@@ -10,7 +10,7 @@
 - AI is Leverage for Expertise · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/Justin%20Math/fbb6d773ff7686a207808975.md)
 - Don’t Look Back At The Reference Too Often · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/Justin%20Math/Don%E2%80%99t%20Look%20Back%20At%20The%20Reference%20Too%20Often.md)
 - From Families to Schools - Math Academy Podcast #9 · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/Justin%20Math/From%20Families%20to%20Schools%20-%20Math%20Academy%20Podcast%20%239.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/59d14e9a0a4f099b02dd7451/reading-cac03729acffbb16ffa5d690763797fe864e843ed5a67cf1ce93a55bba1caf08.md)
-- Keep Building Your Value Function · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/Justin%20Math/d8bdb30e9f37e068bdb69e9d.md)
+- Keep Building Your Value Function · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/Justin%20Math/d8bdb30e9f37e068bdb69e9d.md) · [原稿](../../../%E5%8E%9F%E7%A8%BF/d8bdb30e9f37e068bdb69e9d/6a25ac9a264d2cfc30b4761f8a18656a92e71a2d96ca0dcedc5769c0a18e6044.md)
 - Math Academy Success Stories · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/Justin%20Math/Math%20Academy%20Success%20Stories.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a053c810dcd187c143b2f86e/reading-1c7a04fec08db6d777f43d5bbaa41cba6eaa3c478289f6c9907e783209e57cc0.md)
 - MTS Interview Riemann Hypothesis · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/Justin%20Math/MTS%20Interview%20Riemann%20Hypothesis.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/cc3a30f82e5364e92a6586c1/reading-3af24a6e6049b7c0958e1977b8a94cbb5929a3ba050e40186b560d80c99b2e28.md)
 - Solving Problems Is Not a Sustainable Stress Reduction Strategy · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/Justin%20Math/988d7966144e1d99e133a569.md)

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 450" width="100%" height="100%">
+    <defs>
+        <!-- 箭头标记 -->
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 2 L 10 5 L 0 8 z" fill="#d95e40" />
+        </marker>
+
+        <!-- 金属质感渐变：水平与对角 -->
+        <linearGradient id="metal-vert" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#e6e6e6" />
+            <stop offset="30%" stop-color="#cccccc" />
+            <stop offset="70%" stop-color="#a6a6a6" />
+            <stop offset="100%" stop-color="#808080" />
+        </linearGradient>
+        
+        <linearGradient id="metal-diag" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e6e6e6" />
+            <stop offset="30%" stop-color="#cccccc" />
+            <stop offset="70%" stop-color="#a6a6a6" />
+            <stop offset="100%" stop-color="#808080" />
+        </linearGradient>
+
+        <!-- 阴影滤镜增加立体感 -->
+        <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="2" dy="3" stdDeviation="3" flood-opacity="0.3" />
+        </filter>
+    </defs>
+
+    <!-- 全局字体样式定义 (完美模拟 LaTeX 字体) -->
+    <style>
+        .latex-font {
+            font-family: 'Latin Modern Math', 'Computer Modern', 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 24px;
+            fill: #333333;
+            text-anchor: middle;
+        }
+        .latex-sub {
+            font-size: 0.6em;
+            baseline-shift: sub;
+        }
+    </style>
+
+    <!-- 1. 顶部：均匀直杆 -->
+    <g id="straight-rod">
+        <!-- 杆实体 -->
+        <rect x="70" y="80" width="360" height="12" rx="6" ry="6" fill="url(#metal-vert)" stroke="#999" stroke-width="1" filter="url(#shadow)" />
+        
+        <!-- 重心 O 点及重力矢量 -->
+        <circle cx="250" cy="86" r="3.5" fill="#d95e40" />
+        <line x1="250" y1="86" x2="250" y2="185" stroke="#d95e40" stroke-width="3" marker-end="url(#arrow)" />
+        
+        <!-- 文本标签 -->
+        <text x="250" y="65" class="latex-font">O</text>
+        <text x="250" y="215" class="latex-font">G</text>
+    </g>
+
+    <!-- 2. 左下：均匀圆环 -->
+    <g id="ring">
+        <!-- 圆环实体 -->
+        <circle cx="140" cy="260" r="50" fill="none" stroke="url(#metal-diag)" stroke-width="14" filter="url(#shadow)" />
+        <!-- 圆环内部轮廓线增强立体感 -->
+        <circle cx="140" cy="260" r="43" fill="none" stroke="#999" stroke-width="1" />
+        <circle cx="140" cy="260" r="57" fill="none" stroke="#999" stroke-width="1" />
+        
+        <!-- 重心 O1 点 (位于圆环几何中心，物体之外) 及重力矢量 -->
+        <circle cx="140" cy="260" r="3.5" fill="#d95e40" />
+        <line x1="140" y1="260" x2="140" y2="350" stroke="#d95e40" stroke-width="3" marker-end="url(#arrow)" />
+        
+        <!-- 文本标签 -->
+        <text x="140" y="240" class="latex-font">O<tspan class="latex-sub">1</tspan></text>
+        <text x="140" y="380" class="latex-font">G</text>
+    </g>
+
+    <!-- 3. 右下：弯曲细杆 (修正版) -->
+    <g id="bent-rod">
+        <!-- 弯曲杆实体 -->
+        <path d="M 360,120 L 470,210 L 310,420" fill="none" stroke="url(#metal-diag)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)" />
+        <path d="M 360,120 L 470,210 L 310,420" fill="none" stroke="#999" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.4" />
+
+        <!-- 修正：重心 O2 点严格位于物体外部的合理质心位置 -->
+        <circle cx="400" cy="250" r="3.5" fill="#d95e40" />
+        
+        <!-- 重力矢量向下，自然穿过下半截杆身，与原图完全一致 -->
+        <line x1="400" y1="250" x2="400" y2="340" stroke="#d95e40" stroke-width="3" marker-end="url(#arrow)" />
+        
+        <!-- 文本标签 -->
+        <text x="400" y="230" class="latex-font">O<tspan class="latex-sub">2</tspan></text>
+        <text x="400" y="370" class="latex-font">G</text>
+    </g>
+</svg>

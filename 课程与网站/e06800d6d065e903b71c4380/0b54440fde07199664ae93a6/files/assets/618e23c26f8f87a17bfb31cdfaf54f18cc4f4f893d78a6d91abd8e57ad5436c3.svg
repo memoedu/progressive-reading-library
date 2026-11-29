@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="100%" height="100%">
+    <defs>
+        <!-- 不规则物体的填充渐变和阴影 -->
+        <radialGradient id="blob-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fae6f0" />
+            <stop offset="100%" stop-color="#f5d0e3" />
+        </radialGradient>
+        
+        <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="2" dy="4" stdDeviation="3" flood-opacity="0.2" />
+        </filter>
+        
+        <!-- 重新进行数学建模的非规则物体路径 
+             设计使得 A(0,-120), A'(0,180), B(-100,-58), B'(104,60) 全部精确处于轮廓上 -->
+        <path id="irregular-body" d="M 0,-120 
+             C -40,-120 -80,-90 -100,-58 
+             C -120,-26 -120,20 -100,60 
+             C -80,100 -40,180 0,180 
+             C 40,180 80,100 104,60 
+             C 128,20 60,-120 0,-120 Z" />
+    </defs>
+
+    <!-- 字体样式定义，完美模拟 LaTeX 数字及字母字体 -->
+    <style>
+        .latex-font {
+            font-family: 'Latin Modern Math', 'Computer Modern', 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 22px;
+            fill: #333333;
+        }
+        .latex-prime {
+            font-family: 'Latin Modern Math', 'Computer Modern', 'Times New Roman', serif;
+            font-size: 22px;
+            fill: #333333;
+        }
+    </style>
+
+    <!-- ================= 左图：第一次悬挂 (悬挂点 A) ================= -->
+    <g transform="translate(150, 60)">
+        <!-- 1. 天花板与实线悬绳 -->
+        <line x1="-50" y1="0" x2="50" y2="0" stroke="#333" stroke-width="1.5" />
+        <text x="-25" y="25" class="latex-font">O</text>
+        
+        <!-- 绳子延伸到轮廓上的精确坐标 y=116 -->
+        <line x1="0" y1="0" x2="0" y2="116" stroke="#333" stroke-width="1.2" />
+        
+        <!-- 2. 物体图层 (垫底) -->
+        <!-- 绝对坐标系下重心 C 位于 (0, 200) -->
+        <use href="#irregular-body" transform="translate(0, 200) scale(0.7)" fill="url(#blob-grad)" stroke="#b86a8b" stroke-width="2" filter="url(#shadow)" />
+        
+        <!-- 3. 辅助虚线 AA' -->
+        <line x1="0" y1="116" x2="0" y2="345" stroke="#6ca498" stroke-width="1.5" stroke-dasharray="6,4" />
+        
+        <!-- 4. 标记点位 A 和 A' 及其字母 (附带明确的黑点) -->
+        <!-- A点位于顶部边缘 -->
+        <circle cx="0" cy="116" r="3" fill="#333" />
+        <text x="12" y="112" class="latex-font">A</text>
+        
+        <!-- A'点位于底部边缘 -->
+        <circle cx="0" cy="326" r="3" fill="#333" />
+        <text x="12" y="338" class="latex-font">A<tspan class="latex-prime">'</tspan></text>
+    </g>
+
+    <!-- ================= 右图：第二次悬挂 (悬挂点 B) ================= -->
+    <g transform="translate(420, 60)">
+        <!-- 1. 天花板与实线悬绳 -->
+        <line x1="-50" y1="0" x2="50" y2="0" stroke="#333" stroke-width="1.5" />
+        <text x="-25" y="25" class="latex-font">O</text>
+        
+        <!-- 绳子延伸到轮廓上的精确新坐标 y=119.1 -->
+        <line x1="0" y1="0" x2="0" y2="119.1" stroke="#333" stroke-width="1.2" />
+        
+        <!-- 2. 物体图层 (垫底) -->
+        <!-- 绕重心 C 旋转 +60 度，使得原来的 B 点正好转到正上方最高点 -->
+        <use href="#irregular-body" transform="translate(0, 200) rotate(60) scale(0.7)" fill="url(#blob-grad)" stroke="#b86a8b" stroke-width="2" filter="url(#shadow)" />
+        
+        <!-- 3. 原来的辅助虚线 AA' (随着物体共同发生数学旋转) -->
+        <line x1="81.4" y1="153" x2="-117.8" y2="268" stroke="#6ca498" stroke-width="1.5" stroke-dasharray="6,4" />
+        
+        <!-- 4. 新的重力悬挂虚线 BB' (竖直向下) -->
+        <line x1="0" y1="119.1" x2="0" y2="305" stroke="#6ca498" stroke-width="1.5" stroke-dasharray="6,4" />
+        
+        <!-- 5. 标记点位 A 和 A' (旋转后的准确边缘位置) -->
+        <circle cx="72.7" cy="158" r="3" fill="#333" />
+        <text x="84" y="153" class="latex-font">A</text>
+        
+        <circle cx="-109.1" cy="263" r="3" fill="#333" />
+        <text x="-135" y="275" class="latex-font">A<tspan class="latex-prime">'</tspan></text>
+        
+        <!-- 6. 标记点位 B 和 B' (新的绝对上下边缘交点) -->
+        <circle cx="0" cy="119.1" r="3" fill="#333" />
+        <text x="12" y="115" class="latex-font">B</text>
+        
+        <circle cx="0" cy="284" r="3" fill="#333" />
+        <text x="12" y="295" class="latex-font">B<tspan class="latex-prime">'</tspan></text>
+        
+        <!-- 7. 重心交点 C (两虚线交汇处，绝对坐标系的旋转中心) -->
+        <circle cx="0" cy="200" r="3.5" fill="#333" />
+        <text x="-25" y="195" class="latex-font">C</text>
+    </g>
+</svg>

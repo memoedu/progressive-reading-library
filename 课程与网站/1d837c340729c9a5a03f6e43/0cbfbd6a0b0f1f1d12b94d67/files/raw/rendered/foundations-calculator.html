@@ -1,0 +1,72 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="#introduction">Introduction</a></h3>
+<p>You made it! By now you should have a <em>really</em> firm grasp on the fundamentals of JavaScript. Of course there’s plenty more to learn, but you should be able to create quite a bit at this point. Our final project is going to combine everything you’ve learned so far: you’re going to make an on-screen calculator using JavaScript, HTML, and CSS.</p>
+<p>As usual with these things, there are elements of this project that are not going to be trivial for you, but if you’ve been following the course so far, you definitely have everything you need to finish it. We’re going to walk you through the various steps you can take, but again, how you actually implement them is up to you!</p>
+<div class="lesson-note lesson-note--warning">
+<h4 id="warning-about-eval-and-new-function"><a class="anchor-link" href="#warning-about-eval-and-new-function">Warning about eval() and new Function()</a></h4>
+<p>Before you get started with the project, we need to cover a word of warning. As you look into how to evaluate complex mathematical statements in JavaScript, you will likely come across the tantalizing <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval" rel="noreferrer"><code>eval()</code></a> function. However, this function can be very dangerous and MDN does a good job documenting why you should <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval#never_use_direct_eval!" rel="noreferrer">never use eval</a>! You’ll need to build your own functions to evaluate expressions as part of this project. On the same note, when researching how to calculate expressions, you may encounter solutions that suggest that you return a <code>new Function()</code> that evaluates a string. Similarly to <code>eval()</code>, this should not be used <a href="https://stackoverflow.com/questions/4599857/are-eval-and-new-function-the-same-thing" rel="noreferrer">due to potential pitfalls of evaluating insecure data</a>. Besides, where’s the fun in solutions that do all the work for you? Let’s get to it!</p>
+</div>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<p>Don’t forget to commit early &amp; often! You can reference the <a href="https://www.theodinproject.com/paths/foundations/courses/foundations/lessons/commit-messages" rel="noreferrer">Commit Messages lesson</a> here!</p>
+<p>Here are some use cases (expectations about your project):</p>
+<ol>
+<li>Your calculator is going to contain functions for all of the basic math operators you typically find on calculators, so start by creating functions for the following items and testing them in your browser’s console:
+        <ul>
+<li>add</li>
+<li>subtract</li>
+<li>multiply</li>
+<li>divide</li>
+</ul>
+</li>
+<li>A calculator operation will consist of a number, an operator, and another number. For example, 3 + 5. Create three variables, one for each part of the operation. You’ll use these variables to update your display later.</li>
+<li>Create a new function <code>operate</code> that takes an operator and two numbers and then calls one of the above functions on the numbers.</li>
+<li>Create a basic HTML calculator with buttons for each digit and operator (including <code>=</code>).
+        <ul>
+<li>Don’t worry about making them functional just yet.</li>
+<li>There should also be a display for the calculator. Go ahead and fill it with some dummy numbers so it looks correct.</li>
+<li>Add a “clear” button.</li>
+</ul>
+</li>
+<li>Create the functions that update one of your number variables when the calculator’s digit buttons are clicked. Your calculator’s display should also update to reflect the value of that number variable.</li>
+<li>Make the calculator work! You’ll need to store the first and second numbers input by the user and then <code>operate()</code> on them when the user presses the <code>=</code> button, according to the operator that was selected between the numbers.
+        <ul>
+<li>You should already have the code that can populate the display, so once <code>operate</code> has been called, update the display with the result of the operation.</li>
+<li>This is the hardest part of the project. You need to figure out how to store all the values and call the <code>operate</code> function with them. Don’t feel bad if it takes you a while to figure out the logic.</li>
+</ul>
+</li>
+<li>Gotchas: watch out for and fix these bugs if they show up in your code:
+        <ul>
+<li><strong>Your calculator should not evaluate more than a single pair of numbers at a time.</strong> For example, this is how your calculator should function:
+            <ol>
+<li>Enter a number (<code>12</code>).</li>
+<li>Enter an operator (<code>+</code>).</li>
+<li>Enter a second number (<code>7</code>).</li>
+<li>Enter a second operator (<code>-</code>). At this point, it should evaluate the initial pair of numbers (<code>12 + 7</code>), then display the result (<code>19</code>).</li>
+<li>Enter another number (<code>1</code>).</li>
+<li>Enter another operator or equals sign (<code>=</code>). At this point, it should use the previous result (<code>19</code>) as the first number, the operator (<code>-</code>), and the new number (<code>1</code>) to calculate the new equation <code>19 - 1</code>. You should see the result (<code>18</code>) on the display.</li>
+</ol>
+<ul>
+<li>To see what this looks like in action, feel free to input the equation we just explained <code>12 + 7 - 1 =</code> into this <a href="https://www.calculatorsoup.com/calculators/math/basic.php" rel="noreferrer">online calculator</a>.</li>
+</ul>
+</li>
+<li>You should round answers with long decimals so that they don’t overflow the display.</li>
+<li>Pressing <code>=</code> before entering all of the numbers or an operator could cause problems!</li>
+<li>Pressing “clear” should wipe out any existing data. Make sure the user is really starting fresh after pressing “clear”.</li>
+<li>Display a snarky error message if the user tries to divide by 0… and don’t let it crash your calculator!</li>
+<li>Make sure that your calculator only runs an operation when supplied with two numbers and an operator by the user. Example: you enter a number (<code>2</code>), followed by an operator button (<code>+</code>). You press the operator button (<code>+</code>) a second consecutive time. Your calculator should not evaluate this as (<code>2 + 2</code>) and should not display the result (<code>4</code>). If consecutive operator buttons are pressed, your calculator should not run any evaluations, it should only take the last operator entered to be used for the next operation.</li>
+<li>When a result is displayed, pressing a new digit should clear the result and start a new calculation instead of appending the digit to the existing result. Check whether this is the case on your calculator!</li>
+</ul>
+</li>
+</ol>
+<h4 id="extra-credit"><a class="anchor-link" href="#extra-credit">Extra credit</a></h4>
+<ul>
+<li>Users can get floating point numbers if they do the math required to get one, but they can’t type them in yet. Add a <code>.</code> button and let users input decimals! Make sure you don’t let them type more than one though, like: <code>12.3.56.5</code>. Disable the <code>.</code> button if there’s already a decimal separator in the display.</li>
+<li>Add a “backspace” button, so the user can undo their last input if they click the wrong number.</li>
+<li>Add keyboard support!</li>
+</ul>
+</div>
+</section>

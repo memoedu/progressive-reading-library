@@ -1,0 +1,117 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="#introduction">Introduction</a></h3>
+<p>Reading and understanding error messages is a requirement as a developer. At first glance, many beginners shrink away from error messages as they appear to be “scary” and difficult to understand because they include terms one may not be familiar with.</p>
+<p>However, error messages provide developers with a treasure trove of knowledge, and tell you everything you need to know about how to resolve them! Being able to parse error messages and warnings without fear will enable you to effectively debug your applications, receive meaningful help from others, and empower yourself to push forward when faced with an error.</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="#lesson-overview">Lesson overview</a></h3>
+<p>This section contains a general overview of topics that you will learn in this lesson.</p>
+<ul>
+<li>Name at least three kinds of JavaScript errors.</li>
+<li>Identify two parts of an error message that help you find where the error originates.</li>
+<li>Be able to understand how to research and resolve errors.</li>
+</ul>
+</section>
+<section data-title="the-anatomy-of-an-error">
+<h3 id="the-anatomy-of-an-error"><a class="anchor-link" href="#the-anatomy-of-an-error">The anatomy of an error</a></h3>
+<p>An error is a type of object built into the JS language, consisting of a name/type and a message. Errors contain crucial information that can assist you in locating the code responsible for the error, determining why you have this error, and resolving the error.</p>
+<p>Let’s assume we have written the following code in a <code>script.js</code> file linked to an HTML page:</p>
+<pre><code class="language-javascript">const a = "Hello";
+const b = "World";
+
+console.log(c);
+</code></pre>
+<p>This code will run, but it will generate an error. In technical terms, this is called “throwing” an error. The first part of an error displays the type of error. This provides the first clue as to what you’re dealing with. We’ll learn more about the different error types later in the lesson. In this example, we have a <code>ReferenceError</code>.</p>
+<p><a aria-label="image showing Reference Error Example" href="https://cdn.statically.io/gh/TheOdinProject/curriculum/175b5ef2a1b4758a7b75f4ef43d7e27203e5707b/foundations/javascript_basics/understanding_errors/imgs/00.png" rel="noreferrer"><img alt="Reference Error Example" src="https://cdn.statically.io/gh/TheOdinProject/curriculum/175b5ef2a1b4758a7b75f4ef43d7e27203e5707b/foundations/javascript_basics/understanding_errors/imgs/00.png"/></a></p>
+<p>A <code>ReferenceError</code> is thrown when one refers to a variable that is not declared and/or initialized within the current scope. In our case, the error message explains that the error has occurred because <code>c is not defined</code>.</p>
+<p>Different errors of this type have different messages based on what is causing the <code>ReferenceError</code>. For example, another message you may run into is <code>ReferenceError: can't access lexical declaration 'X' before initialization</code>.</p>
+<p>As we can see, this points to a completely different reason than our original <code>ReferenceError</code> above. Understanding both the error type and the error message is crucial to comprehending why you are receiving the error.</p>
+<p>The next part of an error gives us the name of the file in which you can find the error (in this case, our <code>script.js</code>), and also the line number.</p>
+<p>This allows you to easily navigate to the problematic line in your code. Here, the error originates from the fourth line of <code>script.js</code>, which is displayed as a link under the error message with the text <code>at script.js:4</code>. If you click this link, most browsers will navigate to the exact line of code and the rest of your script in the Sources tab of the Developer Tools.</p>
+<p>Sometimes your browser’s console will also display the column (or character) in the line at which the error is occurring. In our example, this would be <code>at script.js:4:13</code>.</p>
+<p>Another important part of an error is the <strong>stack trace</strong>. This helps you understand when the error was thrown in your application, and what functions were called that led up to the error. So, for example, if we have the following code:</p>
+<pre><code class="language-javascript">const a = 5;
+const b = 10;
+
+function add() {
+  return c;
+}
+
+function print() {
+  add();
+}
+
+print();
+</code></pre>
+<p>Our function <code>print()</code> should call on <code>add()</code>, which returns a variable named <code>c</code>, which currently has not been declared. The corresponding error is as follows:</p>
+<p><a aria-label="image showing Reference Error Stack Trace" href="https://cdn.statically.io/gh/TheOdinProject/curriculum/284f0cdc998be7e4751e29e8458323ad5d320303/foundations/javascript_basics/understanding_errors/imgs/01.png" rel="noreferrer"><img alt="Reference Error Stack Trace" src="https://cdn.statically.io/gh/TheOdinProject/curriculum/284f0cdc998be7e4751e29e8458323ad5d320303/foundations/javascript_basics/understanding_errors/imgs/01.png"/></a></p>
+<p>The stack trace tells us that:</p>
+<ol>
+<li><code>c is not defined</code> in scope of <code>add()</code>, which is declared on line 5.</li>
+<li><code>add()</code> was called by <code>print()</code>, which was declared on line 9.</li>
+<li><code>print()</code> itself was called on line 12.</li>
+</ol>
+<p>Thus the stack trace lets you trace the evolution of an error back to its origin, which here is the declaration of <code>add()</code>.</p>
+</section>
+<section data-title="common-types-of-errors">
+<h3 id="common-types-of-errors"><a class="anchor-link" href="#common-types-of-errors">Common types of errors</a></h3>
+<p>These are some of the most common errors you will encounter, so it’s important to understand them.</p>
+<h4 id="syntax-error"><a class="anchor-link" href="#syntax-error">Syntax error</a></h4>
+<p>A syntax error occurs when the code you are trying to run is not written correctly, i.e., in accordance with the grammatical rules of JavaScript. For example this:</p>
+<pre><code class="language-javascript">function helloWorld() {
+  console.log "Hello World!"
+}
+</code></pre>
+<p>will throw the following error, because we forgot the parentheses for <code>console.log()</code>!</p>
+<p><a aria-label="image showing Syntax Error Example" href="https://cdn.statically.io/gh/TheOdinProject/curriculum/284f0cdc998be7e4751e29e8458323ad5d320303/foundations/javascript_basics/understanding_errors/imgs/02.png" rel="noreferrer"><img alt="Syntax Error Example" src="https://cdn.statically.io/gh/TheOdinProject/curriculum/284f0cdc998be7e4751e29e8458323ad5d320303/foundations/javascript_basics/understanding_errors/imgs/02.png"/></a></p>
+<h4 id="reference-error"><a class="anchor-link" href="#reference-error">Reference error</a></h4>
+<p>We covered reference errors in the first example in this lesson, but it’s important to remember that these arise because whatever variable you are trying to reference does not exist (within the current scope) - or it has been spelled incorrectly!</p>
+<h4 id="type-error"><a class="anchor-link" href="#type-error">Type error</a></h4>
+<p>These errors are thrown for a few different reasons:</p>
+<p>Per MDN, a <code>TypeError</code> may be thrown when:</p>
+<blockquote>
+<ul>
+<li>an operand or argument passed to a function is incompatible with the type expected by that operator or function;</li>
+<li>or when attempting to modify a value that cannot be changed;</li>
+<li>or when attempting to use a value in an inappropriate way.</li>
+</ul>
+</blockquote>
+<p>Say we have two strings that you would like to combine to create one message, such as below:</p>
+<pre><code class="language-javascript">const str1 = "Hello";
+const str2 = "World!";
+const message = str1.push(str2);
+</code></pre>
+<p><a aria-label="image showing Type Error Example" href="https://cdn.statically.io/gh/TheOdinProject/curriculum/4ed59981b4ce2c60b5b83bf7415d3127b61821f5/foundations/javascript_basics/understanding_errors/imgs/03.png" rel="noreferrer"><img alt="Type Error Example" src="https://cdn.statically.io/gh/TheOdinProject/curriculum/4ed59981b4ce2c60b5b83bf7415d3127b61821f5/foundations/javascript_basics/understanding_errors/imgs/03.png"/></a></p>
+<p>Here, we get a <code>TypeError</code> with a message stating that <code>str1.push is not a function</code>. This is a common error message that confuses learners because you might know that <code>.push()</code> is certainly a function (for example, if you have used it to add items to <em>arrays</em> before).</p>
+<p>But that’s the key - <code>.push()</code> is not a String method, it’s an Array method. Hence, it is “not a function” that you can find as a String method. If we change <code>.push()</code> to <code>.concat()</code>, a proper String method, our code runs as intended!</p>
+<p>A good note to keep in mind when faced with a <code>TypeError</code> is to consider the data type you are trying to run a method or operation against. You’ll likely find that it is not what you think, or the operation or method is not compatible with that type.</p>
+</section>
+<section data-title="tips-for-resolving-errors">
+<h3 id="tips-for-resolving-errors"><a class="anchor-link" href="#tips-for-resolving-errors">Tips for resolving errors</a></h3>
+<p>At this point, you might be wondering how we can resolve these errors.</p>
+<ol>
+<li>We can start by understanding that the error message is your friend - not your enemy. Error messages tell you <em>exactly</em> what is wrong with your code, and which lines to examine to find the source of the error. Without error messages it would be a <em>nightmare</em> to debug our code - because it would still not work, we just wouldn’t know why!</li>
+<li>Now, its time to Google the error! Chances are, you can find a fix or explanation on StackOverflow or in the documentation. If nothing else, you will receive more clarity as to why you are receiving this error.</li>
+<li>Use the debugger! As previously mentioned, the debugger is great for more involved troubleshooting, and is a critical tool for a developer. You can set breakpoints, view the value of any given variable at any point in your application’s execution, step through code line by line, and more! It is an extremely valuable tool and every programmer should know how to use it.</li>
+<li>Make use of the console! <code>console.log()</code> is a popular choice for quick debugging. For more involved troubleshooting, using the debugger might be more appropriate, but using <code>console.log()</code> is great for getting immediate feedback without needing to step through your functions. There are also other useful methods such as <code>console.table()</code>, <code>console.trace()</code>, and more!</li>
+</ol>
+</section>
+<section data-title="errors-vs-warnings">
+<h3 id="errors-vs-warnings"><a class="anchor-link" href="#errors-vs-warnings">Errors vs. warnings</a></h3>
+<p>Lastly, many people are met with warnings and treat them as errors. Errors will stop the execution of your program or whatever process you may be attempting to run and prevent further action. Warnings, on the other hand, are messages that provide you insight on potential problems that may not necessarily crash your program at runtime, or at all!</p>
+<p>While you should address these warnings if possible and as soon as possible, warnings are not as significant as errors and are more likely to be informational. Warnings are typically shown in yellow, while errors are typically shown in red. Though these colors are not a rule, frequently there will be a visual differentiation between the two, regardless of the platform you are encountering them on.</p>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<ol>
+<li>
+<p>Now, it’s time to go through the documentation! Learn more about the <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ReferenceError" rel="noreferrer">ReferenceError</a>, the <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError" rel="noreferrer">SyntaxError</a> and the <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError" rel="noreferrer">TypeError</a> from the MDN Docs. Don’t worry about fully understanding all the documentation right now; the goal is to familiarize yourself with the concepts. The examples use “try…catch” statements, which execute the code within the “try” block. If an error occurs, it is automatically caught by the “catch” block. This allows you to tackle errors before they terminate the script, allowing you to handle them appropriately within the “catch” block. For now, just remember that “try…catch” statements exist and that they will become useful as you progress through the curriculum.</p>
+</li>
+<li>
+<p>Work through <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps/What_went_wrong" rel="noreferrer">“What went wrong? Troubleshooting JavaScript”</a>. Be sure to download their starter code that has intentional errors.</p>
+</li>
+</ol>
+</div>
+</section>

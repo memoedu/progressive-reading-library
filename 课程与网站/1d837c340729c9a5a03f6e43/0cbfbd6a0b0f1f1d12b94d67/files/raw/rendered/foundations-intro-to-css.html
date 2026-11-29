@@ -1,0 +1,293 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="#introduction">Introduction</a></h3>
+<p>In the previous lesson, you learned how to write the HTML that determines how a web page is structured. The next step is to make that structure look good with some <em>style</em>, which is exactly what CSS is for. In the next few lessons, we’re going to focus on what we believe are some foundational CSS concepts, things that everyone should know from the beginning — whether they are just starting out or need a refresher.</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="#lesson-overview">Lesson overview</a></h3>
+<p>This section contains a general overview of topics that you will learn in this lesson.</p>
+<ul>
+<li>Adding styles to HTML with CSS.</li>
+<li>How to use the <code>class</code> and <code>id</code> attributes.</li>
+<li>How different CSS selectors work.</li>
+</ul>
+</section>
+<section data-title="adding-css-to-html">
+<h3 id="adding-css-to-html"><a class="anchor-link" href="#adding-css-to-html">Adding CSS to HTML</a></h3>
+<p>Before learning how to write CSS rules, let’s first link a CSS file to our <code>index.html</code> so you’ll be able to experiment with every example throughout this lesson.</p>
+<p>There are three ways to add CSS to HTML:</p>
+<ul>
+<li>External CSS</li>
+<li>Internal CSS</li>
+<li>Inline CSS</li>
+</ul>
+<p>We’ll focus on external CSS for now because it’s the method you’ll use most often. The two remaining methods will be covered later in this lesson.</p>
+<h4 id="external-css"><a class="anchor-link" href="#external-css">External CSS</a></h4>
+<p>External CSS is the most common method you will come across, and it involves creating a separate file for CSS and linking it inside the HTML.</p>
+<pre><code class="language-html">&lt;!-- index.html --&gt;
+
+&lt;head&gt;
+  &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+</code></pre>
+<p>First, we add a void <code>&lt;link&gt;</code> element inside of the opening and closing <code>&lt;head&gt;</code> tags of the HTML file. The <code>href</code> attribute is the location of the CSS file, in our case a path to it that’s relative to the location of the HTML file (but could also be something like a URL to a stylesheet hosted somewhere else). In our example above, we are assuming both files are located in the same directory. The <code>rel</code> attribute is required, and it specifies the relationship between the HTML file and the linked file.</p>
+<p>Then, we create an empty <code>styles.css</code> file in the same directory as your <code>index.html</code> file. We’ll start adding CSS rules to this file in the next section.</p>
+<div class="lesson-note">
+<h4 id="css-file-names"><a class="anchor-link" href="#css-file-names">CSS file names</a></h4>
+<p><code>styles.css</code> is just what we went with as the file name here. You could name the file whatever you want, as long as the file type is <code>.css</code>; “style” or “styles” is just what’s most commonly used.</p>
+</div>
+<p>A couple of the pros to this method are:</p>
+<ol>
+<li>It keeps our HTML and CSS separated, which results in the HTML file being smaller and making things look cleaner.</li>
+<li>We only need to edit the CSS in <em>one</em> place, which is especially handy for websites with many pages that all share similar styles.</li>
+</ol>
+<p>To help us with learning how to write CSS rules, let’s first create an <code>index.html</code> file (with the usual boilerplate) as well as a <code>styles.css</code> file in the same directory, then link both files together as described above.</p>
+</section>
+<section data-title="basic-syntax">
+<h3 id="basic-syntax"><a class="anchor-link" href="#basic-syntax">Basic syntax</a></h3>
+<p>At the most basic level, CSS is made up of various rules. Each rule is made up of a selector (more on this in a bit) and a semicolon-separated list of declarations, with each of those declarations being made up of a property–value pair.</p>
+<p><a aria-label="image showing Basic CSS syntax" href="https://cdn.statically.io/gh/TheOdinProject/curriculum/05ce472eabf8e04eeb2cc9139e66db884074fd7d/foundations/html_css/css-foundations/imgs/00.jpg" rel="noreferrer"><img alt="Basic CSS syntax" src="https://cdn.statically.io/gh/TheOdinProject/curriculum/05ce472eabf8e04eeb2cc9139e66db884074fd7d/foundations/html_css/css-foundations/imgs/00.jpg"/></a></p>
+<div class="lesson-note">
+<h4 id="semantic-html"><a class="anchor-link" href="#semantic-html">Semantic HTML</a></h4>
+<p>A <code>&lt;div&gt;</code> is one of the basic HTML elements. It is an empty container. In general, it is best to use other tags such as <code>&lt;h1&gt;</code> or <code>&lt;p&gt;</code> for content in your projects, but as we learn more about CSS you’ll find that there are many cases where the thing you need is just a container for other elements. Many of our exercises use plain<code>&lt;div&gt;</code>s for simplicity. Later lessons will go into much more depth about when it is appropriate to use the various HTML elements.</p>
+</div>
+</section>
+<section data-title="selectors">
+<h3 id="selectors"><a class="anchor-link" href="#selectors">Selectors</a></h3>
+<p>Selectors refer to the HTML elements to which CSS rules apply; they’re what is actually being “selected” for each rule. The following subsections don’t cover every selector available, but they’re by far the most common and the ones you should get comfortable using first.</p>
+<p>As you go through each example, play around with them to see the results by adding both the HTML and CSS to their respective files.</p>
+<h4 id="universal-selector"><a class="anchor-link" href="#universal-selector">Universal selector</a></h4>
+<p>The universal selector will select elements of every type (as in the whole document), hence the name “universal”, and the syntax for it is a simple asterisk. In the example below, every element would have the <code>color: purple;</code> style applied to it.</p>
+<pre><code class="language-css">* {
+  color: purple;
+}
+</code></pre>
+<h4 id="type-selectors"><a class="anchor-link" href="#type-selectors">Type selectors</a></h4>
+<p>A type selector (or element selector) will select all elements of the given element type, and the syntax is just the name of the element:</p>
+<pre><code class="language-html">&lt;!-- index.html --&gt;
+
+&lt;div&gt;Hello, World!&lt;/div&gt;
+&lt;div&gt;Hello again!&lt;/div&gt;
+&lt;p&gt;Hi...&lt;/p&gt;
+&lt;div&gt;Okay, bye.&lt;/div&gt;
+</code></pre>
+<pre><code class="language-css">/* styles.css */
+
+div {
+  color: white;
+}
+</code></pre>
+<p>Here, all three <code>&lt;div&gt;</code> elements would be selected, while the <code>&lt;p&gt;</code> element wouldn’t be.</p>
+<h4 id="class-selectors"><a class="anchor-link" href="#class-selectors">Class selectors</a></h4>
+<p>Class selectors will select all elements with the given class, which is just an attribute you place on an HTML element. Here’s how you add a class to an HTML tag and select it in CSS:</p>
+<pre><code class="language-html">&lt;!-- index.html --&gt;
+
+&lt;div class="alert-text"&gt;Please agree to our terms of service.&lt;/div&gt;
+</code></pre>
+<pre><code class="language-css">/* styles.css */
+
+.alert-text {
+  color: red;
+}
+</code></pre>
+<p>Note the syntax for class selectors: a period immediately followed by the case-sensitive value of the class attribute. Classes aren’t required to be specific to a particular element, so you can use the same class on as many elements as you want.</p>
+<div class="lesson-note">
+<h4 id="leading-digits-and-classes"><a class="anchor-link" href="#leading-digits-and-classes">Leading digits and classes</a></h4>
+<p>Class selectors won’t work if the class name begins with a number. For example, if you give an element the class name <code>4lert-text</code>, using <code>.4lert-text</code> as a selector won’t match it.</p>
+</div>
+<p>Another thing you can do with the class attribute is to add multiple classes to a single element as a space-separated list, such as <code>class="alert-text severe-alert"</code>. Since whitespace is used to separate class names like this, you should never use spaces for multi-worded names and should use a hyphen instead.</p>
+<h4 id="id-selectors"><a class="anchor-link" href="#id-selectors">ID selectors</a></h4>
+<p>ID selectors are similar to class selectors. They select an element with the given ID, which is another attribute you place on an HTML element. The major difference between classes and IDs is that an element can only have <strong>one</strong> ID. It cannot be repeated on a single page and should not contain any whitespace:</p>
+<pre><code class="language-html">&lt;!-- index.html --&gt;
+
+&lt;div id="title"&gt;My Awesome 90's Page&lt;/div&gt;
+</code></pre>
+<pre><code class="language-css">/* styles.css */
+
+#title {
+  background-color: red;
+}
+</code></pre>
+<p>For IDs, instead of a period, we use a hashtag immediately followed by the case-sensitive value of the ID attribute. A common pitfall is people overusing the ID attribute when they don’t necessarily need to, and when classes will suffice. While there are cases where using an ID makes sense or is needed, such as taking advantage of specificity or having links redirect to a section on the current page, you should use IDs <strong>sparingly</strong> (if at all).</p>
+<div class="lesson-note">
+<h4 id="leading-digits-and-ids"><a class="anchor-link" href="#leading-digits-and-ids">Leading digits and IDs</a></h4>
+<p>Just like class selectors, ID selectors can’t start with a number. For example, if you give an element the ID <code>7itle</code>, the selector <code>#7itle</code> won’t work - it’s not a valid CSS selector.</p>
+</div>
+<h4 id="the-grouping-selector"><a class="anchor-link" href="#the-grouping-selector">The grouping selector</a></h4>
+<p>What if we have two groups of elements that share some of their style declarations?</p>
+<pre><code class="language-css">.read {
+  color: white;
+  background-color: black;
+  /* several unique declarations */
+}
+
+.unread {
+  color: white;
+  background-color: black;
+  /* several unique declarations */
+}
+</code></pre>
+<p>Both our <code>.read</code> and <code>.unread</code> selectors share the <code>color: white;</code> and <code>background-color: black;</code> declarations, but otherwise have several of their own unique declarations. To cut down on the repetition, we can group these two selectors together as a comma-separated list:</p>
+<pre><code class="language-css">.read,
+.unread {
+  color: white;
+  background-color: black;
+}
+
+.read {
+  /* several unique declarations */
+}
+
+.unread {
+  /* several unique declarations */
+}
+</code></pre>
+<p>Both of the examples above (with and without grouping) will have the same result, but the second example reduces the repetition of declarations and makes it easier to edit either the <code>color</code> or <code>background-color</code> for both classes at once.</p>
+<h4 id="chaining-selectors"><a class="anchor-link" href="#chaining-selectors">Chaining selectors</a></h4>
+<p>Another way to use selectors is to chain them as a list without any separation. Let’s say we had the following HTML:</p>
+<pre><code class="language-html">&lt;div&gt;
+  &lt;div class="subsection header"&gt;Latest Posts&lt;/div&gt;
+  &lt;p class="subsection preview"&gt;This is where a preview for a post might go.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+<p>We have two elements with the <code>subsection</code> class that have some sort of unique styles, but what if we only want to apply a separate rule to the element that also has <code>header</code> as a second class? Well, we could chain both the class selectors together in our CSS like so:</p>
+<pre><code class="language-css">.subsection.header {
+  color: red;
+}
+</code></pre>
+<p>What <code>.subsection.header</code> does is it selects any element that has both the <code>subsection</code> <em>and</em> <code>header</code> classes. Notice how there isn’t any space between the <code>.subsection</code> and <code>.header</code> class selectors. This syntax basically works for chaining any combination of selectors, except for chaining more than one <a href="#type-selectors">type selector</a>.</p>
+<p>This can also be used to chain a class and an ID, as shown below:</p>
+<pre><code class="language-html">&lt;div&gt;
+  &lt;div class="subsection header"&gt;Latest Posts&lt;/div&gt;
+  &lt;p class="subsection" id="preview"&gt;
+    This is where a preview for a post might go.
+  &lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+<p>You can take the two elements above and combine them with the following:</p>
+<pre><code class="language-css">.subsection.header {
+  color: red;
+}
+
+.subsection#preview {
+  color: blue;
+}
+</code></pre>
+<p>In general, you can’t chain more than one type selector since an element can’t be two different types at once. For example, chaining two type selectors like <code>div</code> and <code>p</code> would give us the selector <code>divp</code>, which wouldn’t work since the selector would try to find a literal <code>&lt;divp&gt;</code> element, which doesn’t exist.</p>
+<h4 id="descendant-combinator"><a class="anchor-link" href="#descendant-combinator">Descendant combinator</a></h4>
+<p>Combinators allow us to combine multiple selectors differently than either grouping or chaining them, as they show a relationship between the selectors. There are four types of combinators in total, but for right now we’re going to only show you the <strong>descendant combinator</strong>, which is represented in CSS by a single space between selectors. A descendant combinator will only cause elements that match the last selector to be selected if they also have an ancestor (parent, grandparent, etc.) that matches the previous selector.</p>
+<p>So something like <code>.ancestor .child</code> would select an element with the class <code>child</code> if it has an ancestor with the class <code>ancestor</code>. Another way to think of it is that <code>child</code> will only be selected if it is nested inside <code>ancestor</code>, regardless of how deep that nesting is. Take a quick look at the example below and see if you can tell which elements would be selected based on the CSS rule provided:</p>
+<pre><code class="language-html">&lt;!-- index.html --&gt;
+
+&lt;div class="ancestor"&gt;
+  &lt;div class="contents"&gt;
+    &lt;div class="contents"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="contents"&gt;&lt;/div&gt;
+</code></pre>
+<pre><code class="language-css">/* styles.css */
+
+.ancestor .contents {
+  /* some declarations */
+}
+</code></pre>
+<p>In the above example, the first two elements with the <code>contents</code> class (on lines 4 and 5) would be selected, but the last element (on line 9) wouldn’t be. Was your guess correct?</p>
+<p>There’s really no limit to how many combinators you can add to a rule, so <code>.one .two .three .four</code> would be totally valid. This would just select an element that has a class of <code>four</code> if it has an ancestor with a class of <code>three</code>, and if that ancestor has its own ancestor with a class of <code>two</code>, and so on. You generally want to avoid trying to select elements that need this level of nesting, though, as it can get pretty confusing and long, and it can cause issues when it comes to specificity.</p>
+</section>
+<section data-title="properties-to-get-started-with">
+<h3 id="properties-to-get-started-with"><a class="anchor-link" href="#properties-to-get-started-with">Properties to get started with</a></h3>
+<p>There are some CSS properties that you’re going to be using all the time, or at the very least more often than not. We’re going to introduce you to several of these properties, though this is by no means a complete list. Learning the following properties will be enough to help get you started. Note that all properties will have a default initial value, which will be used if neither you nor the browser has set a different value (MDN docs for each CSS property will detail these).</p>
+<h4 id="color-and-background-color"><a class="anchor-link" href="#color-and-background-color">Color and background-color</a></h4>
+<p>The <code>color</code> property sets an element’s text color, while <code>background-color</code> sets, well, the background color of an element. I guess we’re done here?</p>
+<p>Almost. Both of these properties can accept one of several kinds of values. A common one is a keyword, such as an actual color name like <code>red</code> or the <code>transparent</code> keyword. They also accept HEX, RGB, and HSL values, which you may be familiar with if you’ve ever used a photoshop program or a site where you could customize your profile colors.</p>
+<pre><code class="language-css">p {
+  /* hex example: */
+  color: #1100ff;
+}
+
+p {
+  /* rgb example: */
+  color: rgb(100, 0, 127);
+}
+
+p {
+  /* hsl example: */
+  color: hsl(15, 82%, 56%);
+}
+</code></pre>
+<p>Take a quick look at <a href="https://www.w3schools.com/cssref/css_colors_legal.asp" rel="noreferrer">CSS Legal Color Values</a> to see how you can adjust the opacity of these colors by adding an alpha value.</p>
+<h4 id="typography-basics-and-text-align"><a class="anchor-link" href="#typography-basics-and-text-align">Typography basics and text-align</a></h4>
+<p><code>font-family</code> can be a single value or a comma-separated list of values that determine what font an element uses. Each font will fall into one of two categories, either a “font family name” like <code>"Times New Roman"</code> (we use quotes due to the whitespace between words) or a “generic family name” like <code>serif</code> (generic family names never use quotes).</p>
+<p>If a browser cannot find or does not support the first font in a list, it will use the next one, then the next one and so on until it finds a supported and valid font. This is why it’s best practice to include a list of values for this property, starting with the font you want to be used most and ending with a generic font family as a fallback, e.g. <code>font-family: "Times New Roman", serif;</code></p>
+<p><code>font-size</code> will, as the property name suggests, set the size of the font. When giving a value to this property, the value should not contain any whitespace, e.g. <code>font-size: 22px</code> has no space between “22” and “px”.</p>
+<p><code>font-weight</code> affects the boldness of text, assuming the font supports the specified weight. This value can be a keyword, e.g. <code>font-weight: bold</code>, or a number between 1 and 1000, e.g. <code>font-weight: 700</code> (the equivalent of <code>bold</code>). Usually, the numeric values will be in increments of 100 up to 900, though this will depend on the font.</p>
+<p><code>text-align</code> will align text horizontally within an element, and you can use the common keywords you may have come across in word processors as the value for this property, e.g. <code>text-align: center</code>.</p>
+<h4 id="image-height-and-width"><a class="anchor-link" href="#image-height-and-width">Image height and width</a></h4>
+<p>Images aren’t the only elements that we can adjust the height and width on, but we want to focus on them specifically in this case.</p>
+<p>By default, an <code>&lt;img&gt;</code> element’s <code>height</code> and <code>width</code> values will be the same as the actual image file’s height and width. If you wanted to adjust the size of the image without causing it to lose its proportions, you would set either the <code>height</code> or <code>width</code> property to a specific value and set the other property to <code>auto</code>. For example:</p>
+<pre><code class="language-css">img {
+  height: auto;
+  width: 500px;
+}
+</code></pre>
+<p>For example, if an image’s original size was 500px height and 1000px width, using the above CSS would result in a height of 250px.</p>
+<p>You won’t always be writing separate CSS rules for every image, however. You will often find yourself writing more generic rules that can apply to multiple <code>&lt;img&gt;</code> elements. Therefore, these properties often work in conjunction with the <code>height</code> and <code>width</code> attributes of the <code>&lt;img&gt;</code> element(s) in the HTML. Those attributes give the browser details of the image in advance, which allows it to calculate the aspect ratio and use it alongside any CSS applied (such as above) to reserve the correct amount of space before the image has fully loaded. Otherwise, it can lead to “layout shift” when space is only created for the image after it has fully loaded.</p>
+</section>
+<section data-title="additional-methods-for-adding-css-to-html">
+<h3 id="additional-methods-for-adding-css-to-html"><a class="anchor-link" href="#additional-methods-for-adding-css-to-html">Additional methods for adding CSS to HTML</a></h3>
+<p>Now that we’ve learned some basic syntax, there are two additional methods to add CSS to HTML (on top of the external method we learned earlier in this lesson).</p>
+<h4 id="internal-css"><a class="anchor-link" href="#internal-css">Internal CSS</a></h4>
+<p>Internal CSS (or embedded CSS) involves adding the CSS within the HTML file itself instead of creating a completely separate file. With the internal method, you place all the rules inside of a pair of opening and closing <code>&lt;style&gt;</code> tags, which are then placed inside of the opening and closing <code>&lt;head&gt;</code> tags of your HTML file. Since the styles are being placed directly inside of the <code>&lt;head&gt;</code> tags, we no longer need a <code>&lt;link&gt;</code> element that the external method requires.</p>
+<p>Besides these differences, the syntax is exactly the same as the external method (selector, curly braces, declarations):</p>
+<pre><code class="language-html">&lt;head&gt;
+  &lt;style&gt;
+    div {
+      color: white;
+      background-color: black;
+    }
+
+    p {
+      color: red;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  ...
+&lt;/body&gt;
+</code></pre>
+<p>This method can be useful for adding unique styles to a <em>single page</em> of a website, but it doesn’t keep things separate like the external method, and depending on how many rules and declarations there are it can cause the HTML file to get pretty big.</p>
+<h4 id="inline-css"><a class="anchor-link" href="#inline-css">Inline CSS</a></h4>
+<p>Inline CSS makes it possible to add styles directly to HTML elements, though this method isn’t as recommended:</p>
+<pre><code class="language-html">&lt;body&gt;
+  &lt;div style="color: white; background-color: black;"&gt;...&lt;/div&gt;
+&lt;/body&gt;
+</code></pre>
+<p>The first thing to note is that we don’t actually use any selectors here, since the styles are being added directly to the opening <code>&lt;div&gt;</code> tag itself. Next, we have the <code>style</code> attribute, with its value within the pair of quotation marks being the declarations.</p>
+<p>If you need to add a <em>unique</em> style for a <em>single</em> element, this method can work just fine. Generally, though, this isn’t exactly a recommended way for adding CSS to HTML for a few reasons:</p>
+<ul>
+<li>It can quickly become pretty messy once you start adding a <em>lot</em> of declarations to a single element, causing your HTML file to become unnecessarily bloated.</li>
+<li>If you want many elements to have the same style, you would have to copy and paste the same style to each individual element, causing lots of unnecessary repetition and more bloat.</li>
+<li>Any inline CSS will override the other two methods, which can cause unexpected results. (While we won’t dive into it here, this can actually be taken advantage of.)</li>
+</ul>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<ol>
+<li>Go to our <a href="https://github.com/TheOdinProject/css-exercises" rel="noreferrer">CSS exercises repository</a> and read the README file.</li>
+<li>
+<p>Then, once you know how to use the exercises, navigate to the <a href="https://github.com/TheOdinProject/css-exercises/tree/main/foundations/intro-to-css" rel="noreferrer">CSS exercises repository’s <code>foundations/intro-to-css</code> directory</a>. Review each README file prior to completing the following exercises in order:</p>
+<ul>
+<li><code>01-css-methods</code></li>
+<li><code>02-class-id-selectors</code></li>
+<li><code>03-grouping-selectors</code></li>
+<li><code>04-chaining-selectors</code></li>
+<li><code>05-descendant-combinator</code></li>
+</ul>
+<p>Note: Solutions for these exercises can be found in the <code>solution</code> folder of each exercise.</p>
+</li>
+</ol>
+</div>
+</section>

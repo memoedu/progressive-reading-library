@@ -1,0 +1,166 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="#introduction">Introduction</a></h3>
+<p>In this lesson, we’ll cover common Git commands used to manage your projects and to upload your work onto GitHub. We refer to these commands as the <strong>basic Git workflow</strong>. When you’re using Git, these are the commands that you’ll use 70-80% of the time. If you can get these down, you’ll be more than halfway done mastering Git!</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="#lesson-overview">Lesson overview</a></h3>
+<p>This section contains a general overview of topics that you will learn in this lesson.</p>
+<ul>
+<li>How to create a repository on GitHub.</li>
+<li>How to get files to and from GitHub.</li>
+<li>How to take “snapshots” of your code.</li>
+</ul>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<h4 id="before-you-start"><a class="anchor-link" href="#before-you-start">Before you start!</a></h4>
+<ul>
+<li>GitHub recently updated the way it names the default branch. This means you need to make sure you are using a recent version of git (2.28 or later). You can check your version by running:
+<code>git --version</code></li>
+<li>If you haven’t already, set your local default Git branch to <code>main</code>. You can do so by running:
+<code>git config --global init.defaultBranch main</code></li>
+<li>For more information on the change from <code>master</code> to <code>main</code> see <a href="https://github.com/github/renaming" rel="noreferrer">GitHub’s Renaming Repository</a>.</li>
+</ul>
+<h4 id="create-the-repository"><a class="anchor-link" href="#create-the-repository">Create the repository</a></h4>
+<ol>
+<li>
+<p>You should have already created a GitHub account in the <a href="https://www.theodinproject.com/lessons/foundations-setting-up-git" rel="noreferrer">Setting Up Git</a> lesson.</p>
+</li>
+<li>
+<p>From the GitHub homepage, create a new repository by clicking the “+” button in the top-right corner and selecting “New repository”. <em>If you are using a smaller viewport, that button may be hidden. In that case click on your profile picture in the top-right corner and the button will appear next to your profile name.</em></p>
+</li>
+<li>
+<p>Give your repository the name “git_test” in the repository name input field. Switch on the “Add README” option (this automatically creates a <code>README.md</code> file in your new repository). Then create the repository by clicking the “Create repository” button at the bottom of the page.</p>
+</li>
+<li>
+<p>This will redirect you to your new repository on GitHub. To get ready to copy (clone) this repository onto your local machine, click the green “Code” button, which should be to the right of the button displaying the current branch (typically it will display the <em>main</em> branch). Then select the SSH option in the “Clone” section, and copy the line below it. <strong>NOTE: You MUST click the SSH option to get the correct URL.</strong></p>
+</li>
+<li>
+<p>Let’s use the command line on your local machine to create a new directory for all of your Odin projects. Create a directory called <code>repos</code> with the <code>mkdir</code> command in your home folder. Your home folder is represented by <code>~</code>. Note that depending on your OS, there may be some <a href="https://swcarpentry.github.io/shell-novice/02-filedir.html#home-directory-variation" rel="noreferrer">home directory variation</a> - sometimes <code>~</code> stands for <code>/Users/your_username</code> and sometimes it stands for <code>/home/your_username</code>. If you’re not sure if you’re in your home folder, just type <code>cd ~</code>. Once it’s made, move into it with the <code>cd</code> command.</p>
+<pre><code class="language-bash">mkdir repos
+cd repos/
+</code></pre>
+</li>
+<li>
+<p>Now it’s time to clone your repository from GitHub into your newly created <code>repos</code> directory with <code>git clone</code> followed by the URL you copied in the last step. The full command should look similar to <code>git clone git@github.com:USER-NAME/REPOSITORY-NAME.git</code>. If your URL looks like <code>https://github.com/USER-NAME/REPOSITORY-NAME.git</code>, you have selected the HTTPS option, not the required SSH option.</p>
+<pre><code class="language-bash">git clone git@github.com:USER-NAME/REPOSITORY-NAME.git
+</code></pre>
+</li>
+<li>
+<p>That’s it! You have successfully connected the repository you created on GitHub to your local machine. To test this, run <code>cd git_test</code> to move into the new <strong>git_test</strong> folder that was downloaded, then enter <code>git remote -v</code> in your command line. You should see an output similar to the following, where <code>USER-NAME</code> is your GitHub username:</p>
+<pre><code class="language-bash">origin  git@github.com:USER-NAME/git_test.git (fetch)
+origin  git@github.com:USER-NAME/git_test.git (push)
+</code></pre>
+<p>This displays the URL of the repository you created on GitHub, which is the remote for your local copy. You may have also noticed the word <em>origin</em> at the start of the <code>git remote -v</code> output, which is the name of your remote connection. The name “origin” is both the default and the convention for the remote repository, but it could have just as easily been named “party-parrot” or “dancing-banana” (don’t worry about the details of “origin” for now; it will come up again near the end of this tutorial).</p>
+</li>
+</ol>
+<h4 id="use-the-git-workflow"><a class="anchor-link" href="#use-the-git-workflow">Use the Git workflow</a></h4>
+<ol>
+<li>
+<p>Create a new file in the <code>git_test</code> folder called “hello_world.txt” with the command <code>touch hello_world.txt</code>.</p>
+</li>
+<li>
+<p>Type <code>git status</code> in your terminal. In the output, your <code>hello_world.txt</code> file should be shown with a red text color as well as listed in a section titled “Untracked files”. This means that the file is not yet staged.</p>
+</li>
+<li>
+<p>Type <code>git add hello_world.txt</code>. This command adds your hello_world.txt file to the staging area in Git. The staging area is part of the two-step process for making a commit in Git. Think of the staging area as a “waiting room” for your changes until you commit them. Now, type <code>git status</code> again. In the output, notice that your file is now shown in green and in a section titled “Changes to be committed”, which means that this file is now in the staging area.</p>
+</li>
+<li>
+<p>Type <code>git commit -m "Add hello_world.txt"</code> and then type <code>git status</code> once more. The output should now say: “<em>nothing to commit, working tree clean</em>”, indicating your changes have been committed. Don’t worry if you get a message that says “<em>upstream is gone</em>”. This is normal and only shows when your cloned repository currently has no branches. It will be resolved once you have followed the rest of the steps in this project.</p>
+<p>The message, “<em>Your branch is ahead of ‘origin/main’ by 1 commit</em>” just means that you now have newer snapshots than what is on your remote repository. You will be uploading your snapshots further down in this lesson.</p>
+</li>
+<li>
+<p>Type <code>git log</code> and look at the output. You should see an entry for your “<em>Add hello_world.txt</em>” commit. You will also see other details which include the author who made the commit and the date and time of when the commit was made. If your terminal is stuck in a screen with (END) at the bottom, just press “q” to escape. You can configure settings for this later, but don’t worry about it too much for now.</p>
+</li>
+</ol>
+<h4 id="modify-a-file-or-two"><a class="anchor-link" href="#modify-a-file-or-two">Modify a file or two</a></h4>
+<ol>
+<li>
+<p>Open README.md in your text editor of choice. In this example, we will open the directory in Visual Studio Code by using the command <code>code .</code> inside your repository.</p>
+<p>macOS users: If your terminal reads <em>“command not found: code”</em>, you must head back to <a href="https://www.theodinproject.com/lessons/foundations-command-line-basics#opening-files-in-vscode-from-the-command-line" rel="noreferrer">Command Line Basics</a> and follow the instructions provided to allow this command to work.</p>
+</li>
+<li>
+<p>Add “Hello Odin!” to a new line in <code>README.md</code> and save the file with <kbd>Ctrl</kbd> + <kbd>S</kbd> (Mac: <kbd>Cmd</kbd> + <kbd>S</kbd>) if your VS Code is not auto saving changes.</p>
+</li>
+<li>
+<p>Go back to your terminal, or if you’re using Visual Studio Code, open the built-in terminal by pressing <kbd>Ctrl</kbd> + <kbd>`</kbd> (backtick). Then type <code>git status</code>. Notice how the output is similar to when we created our <code>hello_world.txt</code> file before adding it to the staging area, except the <code>README.md</code> file is listed in a section titled “Changes not staged for commit”. The meaning is similar to the “Untracked files” section in that the file is not yet added to the staging area.</p>
+</li>
+<li>
+<p>Add README.md to the staging area with <code>git add README.md</code>.</p>
+</li>
+<li>
+<p>Can you guess what <code>git status</code> will output now? <code>README.md</code> will be displayed in green text in the section titled “Changes to be committed”. That means <code>README.md</code> has been added to the staging area. The file <code>hello_world.txt</code> will not show up because it has not been modified since it was committed.</p>
+</li>
+<li>
+<p>Open hello_world.txt, add some text to it, save it and stage it. You can use <code>git add .</code> to add all files in the current directory and all subsequent directories to the staging area. Then, type <code>git status</code> once more, and everything should now be in the staging area.</p>
+</li>
+<li>
+<p>Finally, let’s commit all of the files that are in the staging area and add a descriptive commit message. <code>git commit -m "Edit README.md and hello_world.txt"</code>. Then, type <code>git status</code> once again, which will output the same “<em>nothing to commit</em>” message as when we previously made a commit.</p>
+</li>
+<li>
+<p>Take one last look at your commit history by typing <code>git log</code>. You should now see three entries.</p>
+</li>
+</ol>
+<h4 id="push-your-work-to-github"><a class="anchor-link" href="#push-your-work-to-github">Push your work to GitHub</a></h4>
+<p>Finally, let’s upload your work to the GitHub repository you created at the start of this tutorial.</p>
+<ol>
+<li>
+<p>Type <code>git push</code>. To be more specific, type <code>git push origin main</code>. Since you are not dealing with another branch (other than <em>main</em>) or a different remote (as mentioned above), you can leave it as <code>git push</code> to save a few keystrokes. <strong>NOTE: If at this point you receive a message that says “Support for password authentication was removed on August 13, 2021. Please use a personal access token instead.”, you have followed the steps incorrectly and cloned with HTTPS, not SSH. Please follow the steps for <a href="https://docs.github.com/en/get-started/getting-started-with-git/managing-remote-repositories?platform=linux#switching-remote-urls-from-https-to-ssh" rel="noreferrer">switching remote URLs from HTTPS to SSH</a> to change your remote to SSH, then attempt to push to Github.</strong></p>
+</li>
+<li>
+<p>Type <code>git status</code> one final time. It should output “<em>Your branch is up to date with ‘origin/main’. nothing to commit, working tree clean</em>”.</p>
+</li>
+<li>
+<p>When you refresh your repository page on GitHub, you should see the README.md and hello_world.txt files that you just pushed there from your local machine.</p>
+</li>
+</ol>
+</div>
+<div class="lesson-note lesson-note--warning">
+<h4 id="avoid-editing-directly-on-github"><a class="anchor-link" href="#avoid-editing-directly-on-github">Avoid editing directly on GitHub</a></h4>
+<p>When trying to make quick changes to the files in your repo, such as attempting to fix a typo in your README.md, you might be tempted to make this change directly via GitHub. However, it is best to avoid this, as it will cause issues that require more advanced Git knowledge than we want to go over at this stage (it is covered in a future lesson). For now, it is advised to make any changes via your local files, then commit and push them using Git commands in your terminal once ready.</p>
+</div>
+<h4 id="cheatsheet"><a class="anchor-link" href="#cheatsheet">Cheatsheet</a></h4>
+<p>This is a reference list of the most commonly used Git commands. (You might consider bookmarking this handy page.) Try to familiarize yourself with the commands so that you can eventually remember them all:</p>
+<ul>
+<li>Commands related to a remote repository:
+      <ul>
+<li><code>git clone git@github.com:USER-NAME/REPOSITORY-NAME.git</code></li>
+<li><code>git push</code> or <code>git push origin main</code> (Both accomplish the same goal in this context)</li>
+</ul>
+</li>
+<li>Commands related to the workflow:
+      <ul>
+<li><code>git add .</code></li>
+<li><code>git commit -m "A message describing what you have done to make this snapshot different"</code></li>
+</ul>
+</li>
+<li>Commands related to checking status or log history
+      <ul>
+<li><code>git status</code></li>
+<li><code>git log</code></li>
+</ul>
+</li>
+</ul>
+<p>The basic Git syntax is <code>program | action | destination</code>.</p>
+<p>For example,</p>
+<ul>
+<li><code>git add .</code> is read as <code>git | add | .</code>, where the period represents everything in the current directory;</li>
+<li><code>git commit -m "message"</code> is read as <code>git | commit -m | "message"</code>; and</li>
+<li><code>git status</code> is read as <code>git | status | (no destination)</code>.</li>
+</ul>
+<h4 id="git-best-practices"><a class="anchor-link" href="#git-best-practices">Git best practices</a></h4>
+<p>There’s a lot to learn about using Git. But it is worth taking the time to highlight some best practices so that you can be a better collaborator. Git is not only helpful when collaborating with others. It’s also useful when working independently. You will be relying more and more on your own commit history in the future when revisiting old code.</p>
+<p>Two helpful best practices to consider are <strong>atomic commits</strong> and leveraging those atomic commits to make your commit messages more useful to future collaborators.</p>
+<p>An atomic commit is a commit that includes changes related to only one feature or task of your program. There are two main reasons for doing this: first, if something you change turns out to cause some problems, it is easy to revert the specific change without losing other changes; and second, it enables you to write better commit messages. You’ll learn more about what a good commit message looks like in a future lesson!</p>
+<h4 id="changing-the-git-commit-message-editor"><a class="anchor-link" href="#changing-the-git-commit-message-editor">Changing the Git commit message editor</a></h4>
+<p>If you are using <em>Visual Studio Code</em> (and you should be if you’re following this curriculum), there’s a way to ensure that if you use <code>git commit</code> without the message flag (<code>-m</code>), you won’t get stuck writing your commit message in <a href="https://en.wikipedia.org/wiki/Vim_(text_editor)" rel="noreferrer">Vim</a>.</p>
+<p>Changing the default message editor is a good idea in case you accidentally omit the flag, unless you prefer using Vim. There is no downside to changing it, because you will have the option to write your commit messages in the terminal or in the comfort of VS Code.</p>
+<p>The following command will set this configuration. Type (or copy &amp; paste) this command into your terminal and hit <kbd>Enter</kbd>.</p>
+<pre><code class="language-bash">git config --global core.editor "code --wait"
+</code></pre>
+<p>There will be no confirmation or any output on the terminal after entering this command.</p>
+<p>With that done, you can now choose to use either <code>git commit -m "your message here"</code> or <code>git commit</code> to type your message with Visual Studio Code!</p>
+<p>To make a commit with Visual Studio Code as the text editor, just type <code>git commit</code>. After you hit <kbd>Enter</kbd> a new tab in VS Code will open for you to write your commit message. You may provide more details on multiple lines as part of your commit message. After typing your commit message, save it <kbd>Ctrl</kbd> + <kbd>S</kbd> (Mac: <kbd>Cmd</kbd> + <kbd>S</kbd>) and close the tab. If you return to the command line, you will see your commit message and a summary of your changes.</p>
+</section>

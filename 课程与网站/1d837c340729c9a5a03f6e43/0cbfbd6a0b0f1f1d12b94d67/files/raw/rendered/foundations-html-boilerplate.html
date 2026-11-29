@@ -1,0 +1,139 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="#introduction">Introduction</a></h3>
+<p>All HTML documents have the same basic structure or boilerplate that needs to be in place before anything useful can be done. In this lesson, we will explore the different parts of this boilerplate and see how it all fits together.</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="#lesson-overview">Lesson overview</a></h3>
+<p>This section contains a general overview of topics that you will learn in this lesson.</p>
+<ul>
+<li>How to write the basic boilerplate for an HTML document.</li>
+<li>How to open HTML documents in your browser.</li>
+</ul>
+</section>
+<section data-title="creating-an-html-file">
+<h3 id="creating-an-html-file"><a class="anchor-link" href="#creating-an-html-file">Creating an HTML file</a></h3>
+<p>To demonstrate an HTML boilerplate, we first need an HTML file to work with.</p>
+<p>Create a new folder on your computer and name it <code>html-boilerplate</code>. Within that folder create a new file and name it <code>index.html</code>.</p>
+<p>You’re probably already familiar with a lot of different types of files, for example doc, pdf, and image files.</p>
+<p>To let the computer know we want to create an HTML file, we need to append the filename with the <code>.html</code> extension, as we have done when creating the <code>index.html</code> file.</p>
+<p>It is worth noting that we named our HTML file <code>index</code>. We should always name the HTML file that will contain the homepage of our website <code>index.html</code>. This is because web servers will by default look for an <code>index.html</code> page when users land on our websites – and not having one will cause big problems.</p>
+</section>
+<section data-title="the-doctype">
+<h3 id="the-doctype"><a class="anchor-link" href="#the-doctype">The DOCTYPE</a></h3>
+<p>Every HTML page starts with a doctype declaration. The doctype’s purpose is to tell the browser what version of HTML it should use to render the document. The latest version of HTML is HTML5, and the doctype for that version is <code>&lt;!DOCTYPE html&gt;</code>.</p>
+<p>The doctypes for older versions of HTML were a bit more complicated. For example, this is the doctype declaration for HTML4:</p>
+<pre><code class="language-html">&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"&gt;
+</code></pre>
+<p>However, we probably won’t ever want to be using an older version of HTML, so we’ll always use <code>&lt;!DOCTYPE html&gt;</code>.</p>
+<p>Open the <code>index.html</code> file created earlier in your text editor and add <code>&lt;!DOCTYPE html&gt;</code> to the very first line.</p>
+</section>
+<section data-title="html-element">
+<h3 id="html-element"><a class="anchor-link" href="#html-element">HTML element</a></h3>
+<p>After we declare the doctype, we need to provide an <code>&lt;html&gt;</code> element. This is what’s known as the root element of the document, meaning that every other element in the document will be a descendant of it.</p>
+<p>This becomes more important later on when we learn about manipulating HTML with JavaScript. For now, just know that the <code>&lt;html&gt;</code> element should be included on every HTML document.</p>
+<p>Back in the <code>index.html</code> file, let’s add the <code>&lt;html&gt;</code> element by typing out its opening and closing tags, like so:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Noticed the word <code>lang</code> here? It represents an HTML attribute which is associated with the given HTML tag i.e. <code>&lt;html&gt;</code> in this case. These attributes provide additional information about HTML elements. (More about <code>HTML attributes</code> in the following lesson.)</p>
+<h4 id="what-is-the-lang-attribute"><a class="anchor-link" href="#what-is-the-lang-attribute">What is the lang attribute?</a></h4>
+<p><code>lang</code> specifies the language of the text content in that element. This attribute is primarily used for improving accessibility of the webpage. It allows assistive technologies, for example screen readers, to adapt according to the language and invoke correct pronunciation.</p>
+</section>
+<section data-title="head-element">
+<h3 id="head-element"><a class="anchor-link" href="#head-element">Head element</a></h3>
+<p>The <code>&lt;head&gt;</code> element is where we put important meta-information <strong>about</strong> our webpages, and stuff required for our webpages to render correctly in the browser.
+Inside the <code>&lt;head&gt;</code>, we <strong>should not</strong> use any element that displays content on the webpage.</p>
+<p>Back in our <code>index.html</code> file, let’s add a <code>&lt;head&gt;</code> element with a <code>&lt;meta&gt;</code> element and a title within it. The <code>&lt;head&gt;</code> element goes within the <code>&lt;html&gt;</code> element and should always be the first element under the opening <code>&lt;html&gt;</code> tag:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;My First Webpage&lt;/title&gt;
+  &lt;/head&gt;
+&lt;/html&gt;
+</code></pre>
+<h4 id="meta-element"><a class="anchor-link" href="#meta-element">Meta element</a></h4>
+<p>We should always have the <code>&lt;meta&gt;</code> tag with the charset encoding of the webpage in the <code>&lt;head&gt;</code> element: <code>&lt;meta charset="UTF-8"&gt;</code>.</p>
+<p>Setting the encoding is very important because it ensures that the webpage will display special symbols and characters from different languages correctly in the browser.</p>
+<h4 id="title-element"><a class="anchor-link" href="#title-element">Title element</a></h4>
+<p>Another element we should always include in the head of an HTML document is the <code>&lt;title&gt;</code> element:</p>
+<p><code>&lt;title&gt;My First Webpage&lt;/title&gt;</code></p>
+<p>The <code>&lt;title&gt;</code> element is used to give webpages a human-readable title, which is displayed in our webpage’s browser tab. For example, if you look at the current tab’s name of your browser, it will read “HTML Boilerplate | The Odin Project”; this is the <code>&lt;title&gt;</code> of the current <code>.html</code> file.</p>
+<p>If we didn’t include a <code>&lt;title&gt;</code> element, the webpage’s title would default to its file name. In our case that would be <code>index.html</code>, which isn’t very meaningful for users; this would make it very difficult to find our webpage if the user has many browser tabs open.</p>
+<p>There are many more elements that can go within the head of an HTML document. However, for now it’s only crucial to know about the two elements we have covered here. We will introduce more elements that go into the head throughout the rest of the curriculum.</p>
+</section>
+<section data-title="body-element">
+<h3 id="body-element"><a class="anchor-link" href="#body-element">Body element</a></h3>
+<p>The final element needed to complete the HTML boilerplate is the <code>&lt;body&gt;</code> element. This is where all the content that will be displayed to users will go - the text, images, lists, links, and so on.</p>
+<p>To complete the boilerplate, add a <code>&lt;body&gt;</code> element to the <code>index.html</code> file. The <code>&lt;body&gt;</code> element also goes within the <code>&lt;html&gt;</code> element and is always below the <code>&lt;head&gt;</code> element, like so:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;My First Webpage&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</section>
+<section data-title="viewing-html-files-in-the-browser">
+<h3 id="viewing-html-files-in-the-browser"><a class="anchor-link" href="#viewing-html-files-in-the-browser">Viewing HTML files in the browser</a></h3>
+<p>The HTML boilerplate in the <code>index.html</code> file is complete at this point, but how do you view it in the browser? There are a couple of different options:</p>
+<ul>
+<li>You can drag and drop an HTML file from your text editor into the address bar of your browser.</li>
+<li>You can open the file directly through the browser by pressing <kbd>Ctrl + O</kbd> (<kbd>Cmd + O</kbd> on macOS) and then navigating to your HTML file.</li>
+<li>You can find the HTML file in your file system and then double click it. This will open up the file in the default browser your system uses.</li>
+<li>You can use the terminal to open the file in your browser:
+      <ul>
+<li>Ubuntu: Navigate to the directory containing the file and type <code>google-chrome index.html</code></li>
+<li>macOS: Navigate to the directory containing the file and type <code>open ./index.html</code></li>
+<li>WSL: Navigate to the directory containing the file and type <code>explorer.exe index.html</code>. This will open the file in your system’s default browser. Note, You must use the filename only. Using a path (e.g., <code>./index.html</code> or an absolute path) will open the Windows File Explorer instead.</li>
+</ul>
+</li>
+</ul>
+<div class="lesson-note lesson-note--warning">
+<h4 id="use-google-chrome"><a class="anchor-link" href="#use-google-chrome">Use Google Chrome</a></h4>
+<p>In order to avoid branching our lesson’s instructions to accommodate for all of the differences between browsers, we are going to be using Google Chrome as our primary browser for the remainder of this course. All references to the browser will pertain specifically to Google Chrome. We <strong>strongly</strong> suggest that you use Google Chrome for all of your testing going forward.</p>
+</div>
+<p>Using one of the methods above, open up the <code>index.html</code> file we have been working on. You’ll notice the screen is blank. This is because we don’t have anything in our body to display.</p>
+<p>Back in the <code>index.html</code> file, let’s add a heading (more on these later) to the body, and save the file:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;My First Webpage&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;h1&gt;Hello World!&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Now, if you refresh the page in the browser, you should see the changes take effect, and the heading “Hello World!” will be displayed.</p>
+</section>
+<section data-title="vscode-shortcut">
+<h3 id="vscode-shortcut"><a class="anchor-link" href="#vscode-shortcut">VSCode shortcut</a></h3>
+<p>VSCode has a built-in shortcut you can use for generating all the boilerplate in one go. Please note that this shortcut only works while editing a file with the <code>.html</code> extension or a text file with the HTML language already selected. To trigger the shortcut, delete everything in the <code>index.html</code> file and just enter <code>!</code> on the first line. This will bring up a couple of options. Press the <kbd>Enter</kbd> key to choose the first one, and voila, you should have all the boilerplate populated for you.</p>
+<p>You may notice that the boilerplate produced by this shortcut includes a line we have not yet mentioned:</p>
+<pre><code class="language-html">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+</code></pre>
+<p>This is not something we need to know about until we discuss responsive design, an advanced topic involving different screen sizes which we will cover much later in the curriculum. For now, you can leave that line as it is.</p>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<ol>
+<li>
+<p>Watch and follow along to Kevin Powell’s brilliant <a href="https://www.youtube.com/watch?v=V8UAEoOvqFg&amp;t=93s" rel="noreferrer">Building Your First Web Page video</a>.</p>
+</li>
+<li>
+<p>Run your boilerplate through the W3 <a href="https://validator.w3.org/#validate_by_input" rel="noreferrer">HTML validator</a>. Validators ensure your markup is correct and are an excellent learning tool, as they provide feedback on syntax errors you may be making often and aren’t aware of, such as missing closing tags and extra spaces in your HTML.</p>
+</li>
+</ol>
+</div>
+</section>

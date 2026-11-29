@@ -1,0 +1,140 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-variables-and-operators#introduction">Introduction</a></h3>
+<p>在前面的章节中，你学会了如何用 HTML 来 structure webpages，并用 CSS 来 style 它们。下一步是让这个 webpage 变得 <em>interactive</em>，这正是 JavaScript 的用途。</p>
+<p>在本节中，我们将重点学习 JavaScript 的 fundamentals，以及你可以如何 use 它来 manipulate 这个 web page 与 user 之间所有各类 interactions。</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-variables-and-operators#lesson-overview">Lesson overview</a></h3>
+<p>本节包含你将在本课中学习的 topics 的总体 overview。</p>
+<ul>
+<li>通过一个 HTML file 进行 Running JavaScript code。</li>
+<li>用 <code>let</code> 和 <code>const</code> 来 Declaring variables。</li>
+<li>Performing number operations。</li>
+<li>Performing string operations。</li>
+<li>Using logical 和 mathematical operators。</li>
+</ul>
+</section>
+<section data-title="how-to-run-javascript-code">
+<h3 id="how-to-run-javascript-code"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-variables-and-operators#how-to-run-javascript-code">如何 run JavaScript code</a></h3>
+<p>在 Foundations 课程的大部分内容中，我们将要 writing 的所有 JavaScript 都会通过 browser 来 run。Foundations 和 NodeJS path 中后续的课程会向你展示如何在 browser environment 之外 run JavaScript。这意味着我们会让 browser execute 我们的 code，即使它来自我们 created 的一个 file。</p>
+<p>在这些课程之外，目前你应该始终 default to 在 browser 中 running 你的 JavaScript，除非另有说明，否则你可能会遇到 unexpected errors。</p>
+<p>最简单的入门方式是 create 一个内含 JavaScript code 的 HTML file。Use 这个 VS Code snippet <code>!</code> + <code>TAB</code>，来在你的 computer 上某处的一个 file 中 create 基本的 HTML skeleton。务必 include 这个 <code>&lt;script&gt;</code> tag：</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Document&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;script&gt;
+    // Your JavaScript goes here!
+    console.log("Hello, World!")
+  &lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Save 并在一个 web browser 中 open 这个 file up，然后 open up 这个 browser 的 console：</p>
+<ol>
+<li>在 blank webpage 上 Right-click。</li>
+<li>在“Inspect”或“Inspect Element”上 Click，以 open 这个 Developer Tools。</li>
+<li>Find 并 select 这个“Console” tab，你应该能在那里看到我们的 <code>console.log</code> statement 的 output。</li>
+</ol>
+<div class="lesson-note lesson-note--tip">
+<h4 id="live-preview"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-variables-and-operators#live-preview">Live preview</a></h4>
+<p>你可以 use <a href="https://marketplace.visualstudio.com/items?itemName=ms-vscode.live-server" rel="noreferrer">Visual Studio Code 中的 Live Preview extension</a>，在你 save 自己的 file 时 automatically update 这个 browser，这样你在 edit 自己的 code 时就不必为了看到任何 changes 而 manually refresh 这个 page。试着 editing 这个 text，让它表达些不同的内容！</p>
+</div>
+<p><code>console.log()</code> 是在你的 browser 中 print 一些内容到 developer console 的 command。你可以用它来 print 以下任何文章和练习中的结果到 console。我们鼓励你跟着本课及后续课程中的所有示例一起 code。</p>
+<p>在一个 webpage 中 include JavaScript 的另一种方式是通过一个 external script。这与 linking external CSS docs 到你的 website 非常 similar。</p>
+<pre><code class="language-html">&lt;script src="javascript.js"&gt;&lt;/script&gt;
+</code></pre>
+<p>JavaScript files 的 extension 是 <code>.js</code>，类似于 stylesheets 的 <code>.css</code>。External JavaScript files 用于更 complex 的 scripts。</p>
+<p>我们 named 我们的 file 为 <code>javascript.js</code>，但也可以选择任何 name，比如 <code>my-script.js</code> 或 <code>i-love-the-odin-project.js</code>。</p>
+</section>
+<section data-title="variables">
+<h3 id="variables"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-variables-and-operators#variables">Variables</a></h3>
+<p>这些是任何 program 的 building blocks。你可以把 variables 想象成你的 code 中用于 data 的“storage containers”。</p>
+<p><a aria-label="image showing Variable Box Illustration" href="https://cdn.statically.io/gh/TheOdinProject/curriculum/d39eaf2ca95e80705f703bb218216c10508f5047/foundations/javascript_basics/fundamentals-1/imgs/00.png" rel="noreferrer"><img alt="Variable Box Illustration" src="https://cdn.statically.io/gh/TheOdinProject/curriculum/d39eaf2ca95e80705f703bb218216c10508f5047/foundations/javascript_basics/fundamentals-1/imgs/00.png"/></a></p>
+<p>你可以使用 <code>let</code> keyword 来 declare variables。来试试吧！（没有双关的意思）。</p>
+<pre><code class="language-javascript">let firstName = "John";
+let lastName = "Doe";
+
+console.log(firstName);
+console.log(lastName);
+</code></pre>
+<p><code>console.log</code> 会 output 什么？试试吧！</p>
+<p>你还可以 re-assign variables：</p>
+<pre><code class="language-javascript">let age = 11;
+console.log(age); // outputs 11 to the console
+
+age = 54;
+
+console.log(age); // what will be output now?
+</code></pre>
+<p>注意 line 4 上没有 <code>let</code> - 我们不需要它，因为这个 variable 之前已经被 <em>declared</em>，而我们在这里仅仅是在 re-assigning 它！</p>
+<p>Re-assigning 确实很酷，但如果我们<em>不</em>希望它发生呢？例如，我们可能有一个永远不需要被 re-assigned 的 <em>constant</em> <code>pi</code>。使用 <code>const</code> keyword 就能做到这一点。</p>
+<pre><code class="language-javascript">const pi = 3.14;
+pi = 10;
+
+console.log(pi); // What will be output?
+</code></pre>
+<p>你的直觉可能会告诉你，<code>3.14</code> 会被 output。试试吧！</p>
+<p>一个 error 被 thrown。它甚至不会 reach <code>console.log</code>！你可能会想，为什么我们会<em>想要</em>在自己的 code 中出现一个 error。说实话，errors 对于告诉我们 code 哪里出了问题，以及 issue 的确切位置，非常有帮助。没有它们，我们的 code 仍然无法做到我们想让它做到的事，但要找出哪里出了问题就会非常麻烦！</p>
+<p>所以，总结一下，declare 一个 variable 有两种方式：</p>
+<ul>
+<li><code>let</code>，我们可以 re-assign 它。</li>
+<li><code>const</code>，我们<strong>不能</strong> re-assign 它，如果尝试，它就会 throw 一个 error。</li>
+</ul>
+<p>还有第三种方式，<code>var</code>，这是最初在 JavaScript 中让 variables 被 declared 的方式。<code>var</code> 与 <code>let</code> 是 similar 的，因为这样 assigned 的 variables 可以被 reassigned，但它还有其他 quirks，在这个 language introduced <code>let</code> 和 <code>const</code> 时已被 cleared up。总的来说，它如今已经不用了。不过，你很可能会在某个时候遇到使用 <code>var</code> 的 code，所以知道它的存在是有用的。</p>
+</section>
+<section data-title="numbers">
+<h3 id="numbers"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-variables-and-operators#numbers">Numbers</a></h3>
+<p>Numbers 是 programming logic 的 building blocks！事实上，很难想到任何不涉及至少一点 basic math 的有用 programming task，所以了解 numbers 如何 work 显然非常重要。幸运的是，在 JavaScript 中，numbers behave 的方式是相当熟悉的。</p>
+<p>例如，JavaScript follows standard mathematical <strong>Order of Operations</strong>（通常通过 <strong>PEMDAS</strong> 或 <strong>BODMAS</strong> 这样的 acronyms 来记忆）。这意味着：</p>
+<ol>
+<li><strong>Parentheses</strong> (或 Brackets) 最先被 evaluated。</li>
+<li><strong>Exponentiation</strong> 接下来按 from right to left 的顺序进行。</li>
+<li><strong>Multiplication</strong> 和 <strong>Division</strong> 接下来按 from left to right 的顺序进行。</li>
+<li><strong>Addition</strong> 和 <strong>Subtraction</strong> 最后按 from left to right 的顺序进行。</li>
+</ol>
+<p>例如，这个 mathematical expression <code>(3 + 2) - 76 * (1 + 1)</code> 是 perfectly valid JavaScript；如果你在一个 <code>console.log</code> 中 put 那个 expression，它就会 evaluate exactly，正如你所预期的那样。</p>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-variables-and-operators#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<p>通过在你的 HTML file 中的一个 script tag 内 adding code，尝试以下 exercises:</p>
+<ol>
+<li>Add 2 个 numbers together! 在你的 script 中，type in <code>console.log(23 + 97)</code>。Running 这个应该会 log <code>120</code>。</li>
+<li>做同样的事，但要 add 6 个 different numbers together。</li>
+<li>现在 log 以下 expression 的 value: <code>(4 + 6 + 9) / 77</code>。这个 console 应该会 log approximately <code>0.24675</code>。</li>
+<li>让我们使用一些 variables!
+        <ol>
+<li>在这个 script tag 中 Add 这个 statement: <code>let a = 10</code>。</li>
+<li>在它下方，add <code>console.log(a)</code>。当你 run 这个时，这个 browser console 应该会 log <code>10</code>。</li>
+<li>之后，用一个 different number value 来 re-assign <code>a</code>。之后再次 Log <code>a</code>，它应该会 show 这个 updated value (之前的 log 应该仍会 show <code>10</code> 的旧 value，因为那是在 <code>a</code> 被 re-assigned 之前)。</li>
+<li>现在在这个 script 的底部 add <code>let b = 7 * a</code>。</li>
+<li>Log <code>b</code> 是什么。它应该会 log 7 multiplied by 你 re-assigned <code>a</code> 时所用内容的 result。</li>
+</ol>
+</li>
+<li>试试这个 sequence:
+        <ol>
+<li>Declare 一个 const variable <code>max</code>，其 value 为 <code>57</code>。</li>
+<li>Declare 另一个 const variable <code>actual</code>，并 assign 它 <code>max - 13</code>。</li>
+<li>Declare 另一个 const variable <code>percentage</code>，并 assign 它 <code>actual / max</code>。</li>
+<li>现在，如果你 log <code>percentage</code>，你应该会在 console 中看到一个类似 <code>0.7719</code> 的 value。</li>
+</ol>
+</li>
+<li>花几分钟继续尝试你的 script tag 中的各种东西。之后，我们会学习如何真正让这些东西 show up 在 webpage 上，但所有这些 logic 都会保持不变。继续之前，请确保你已经熟悉这些内容。</li>
+</ol>
+<p>阅读以下文章，加深你的理解。</p>
+<ol>
+<li>看看 <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps/What_is_JavaScript" rel="noreferrer">MDN 的“JavaScript 是什么？”</a>，了解 JavaScript 在 webpage 上的作用。</li>
+<li>阅读 JavaScript.info 上关于 <a href="https://javascript.info/variables" rel="noreferrer">JavaScript 中的 variables</a> 的介绍。</li>
+<li>这篇关于 <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps/Math" rel="noreferrer">JavaScript math</a> 的 MDN 文章从稍有不同的角度介绍了相同的信息，同时还教你如何在 JavaScript 中 apply 一些 basic math。你还能用 numbers 做更多事情，但这些就是你目前需要了解的全部内容。</li>
+<li>通读这篇关于 <a href="http://javascript.info/operators" rel="noreferrer">JavaScript operators</a> 的文章 (并 code along with!)。别忘了完成页面底部的“Tasks”！它会让你对自己在 JavaScript 中能用 numbers (以及其他东西！) 做些什么有相当清楚的认识。</li>
+</ol>
+</div>
+</section>

@@ -1,0 +1,119 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-object-basics#introduction">Introduction</a></h3>
+<p>恭喜你学到了 Foundations 最后几课中的一课！到这里，你已经学习了 JavaScript 的许多 fundamentals。在本课中，你将学习 Objects - 一个 key-value pairs 的 collection - 以及一些更 powerful 且 commonly used 的 array methods。</p>
+<p>不知不觉间，你就会更好地理解 objects 和 arrays 有多 powerful，以及它们如何都能成为你的 JavaScript tool kit 中不可或缺的一部分！</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-object-basics#lesson-overview">Lesson overview</a></h3>
+<p>本节包含你将在本课中学习的主题的总体 overview。</p>
+<ul>
+<li>Creating objects.</li>
+<li>Accessing object properties.</li>
+<li>Using multiple object operators.</li>
+<li>理解 object 和 primitive data types 之间的 differences。</li>
+</ul>
+</section>
+<section data-title="objects">
+<h3 id="objects"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-object-basics#objects">Objects</a></h3>
+<p>Objects 是 JavaScript language 中<em>非常</em>重要的一部分，虽然大多数情况下，你可以不必操心它们就 accomplish simple 甚至 intermediate tasks，但你将尝试的任何实际 project 都会 feature Objects。Objects 在 JavaScript 中的 uses 可以很快变得深入，所以目前我们只会介绍 basics。之后还会深入学习。</p>
+<ol>
+<li>这篇 JavaScript.info <a href="https://javascript.info/object" rel="noreferrer">关于 objects 的 article</a> 是最适合入门的地方。你不需要做 page 末尾的 exercises。</li>
+<li>跟着 <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Basics" rel="noreferrer">MDN 的“JavaScript object basics”</a> 学习。跳过“Introducing constructors”这一节，因为这是一个更 advanced 的主题，我们会在课程后面再讲到。</li>
+</ol>
+</section>
+<section data-title="differences-between-objects-and-primitives">
+<h3 id="differences-between-objects-and-primitives"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-object-basics#differences-between-objects-and-primitives">objects 和 primitives 之间的 Differences</a></h3>
+<p>之前在课程中，你已经学习了 <a href="https://www.theodinproject.com/lessons/foundations-data-types-and-conditionals" rel="noreferrer">primitive data types</a>。现在，你也见过 object data type，它 includes 但不 limited to objects ({key: value}), arrays 和 functions。二者的主要 difference 是 primitives 只能 contain 一个 single thing (string, number 等)。Objects data types 被 used to store 一个 data 的 collection 和更 complex 的 entities。</p>
+<p>除了 formal differences，还有一些 technical differences，会 affect 我们如何 use 每种 data type。当你 define 一个 primitive variable 时，它会 contain 一份 provided 给它的 information 的 copy：</p>
+<pre><code class="language-javascript">let data = 42;
+// dataCopy will store a copy of what data contains, so a copy of 42
+let dataCopy = data;
+
+// which means that making changes to dataCopy won't affect data
+dataCopy = 43;
+
+console.log(data); // 42
+console.log(dataCopy); // 43
+</code></pre>
+<p>另一方面，当你 define 一个 object variable 时，它会 contain 一个 provided 给它的 object 的 <em>reference</em>：</p>
+<pre><code class="language-javascript">// obj contains a reference to the object we defined on the right side
+const obj = { data: 42 };
+// objCopy will contain a reference to the object referenced by obj
+const objCopy = obj;
+
+// making changes to objCopy will make changes to the object that it refers to
+objCopy.data = 43;
+
+console.log(obj); // { data: 43 }
+console.log(objCopy); // { data: 43 }
+</code></pre>
+<p>这个 behavior 对你来说并不陌生。在上一个 project 中，你通过 using references，made changes to 那个 Etch-A-Sketch grid 中的 cells。我们以这个 code snippet 为例：</p>
+<pre><code class="language-javascript">const element = document.querySelector("#container");
+element.style.backgroundColor = "red";
+</code></pre>
+<p>我们正在 mutating 我们 declared 的那个 variable (<code>element</code>)，但这些 changes 会 affect DOM 中的 corresponding node。为什么会这样？我们 code 中的那个 node 是我们的 DOM uses 的 same node 的一个 <strong>reference</strong>。如果 <code>element</code> 不是一个 reference，而是那个 node 自身的一个 copy (就像 primitive data types behave 的方式)，那么 mutating 它就会<strong>没有</strong> effect，因为 changes 只会 affect 那个 copy，而不是 original。</p>
+<p>当我们 pass arguments to 一个 function 时，也需要考虑这个 behavior。我们以下面的 functions 为例：</p>
+<pre><code class="language-javascript">function increaseCounterObject(objectCounter) {
+  objectCounter.counter += 1;
+}
+
+function increaseCounterPrimitive(primitiveCounter) {
+  primitiveCounter += 1;
+}
+
+const object = { counter: 0 };
+let primitive = 0;
+
+increaseCounterObject(object);
+increaseCounterPrimitive(primitive);
+</code></pre>
+<p>花点时间猜一猜，在我们 make 这些 function calls 之后，<code>object</code> 会发生什么，<code>primitive</code> 又会发生什么。</p>
+<p>如果你的回答是这个 object counter 会 increase by 1，而这个 primitive counter 不会 change，那么你答对了。请记住，这个 parameter <code>objectCounter</code> contains 一个 <em>reference</em>，它与我们给它的那个 <code>object</code> variable 对应的是 same object，而 <code>primitiveCounter</code> 只 contains 这个 primitive value 的一个 copy。</p>
+<div class="lesson-note">
+<h4 id="reassigning-object-data-type-variables"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-object-basics#reassigning-object-data-type-variables">Reassigning object data type variables</a></h4>
+<p>当我们 mutate 一个 referenced by multiple variables 的 object 时，这个 change 对所有那些 variables 都会是 visible，因为它们都 reference 这个 same object。不过，reassigning 其中一个 variables 到一个新的 object，并不会也 reassign 其他 variables。例如：</p>
+<pre><code class="language-javascript">let animal = { species: "dog" };
+let dog = animal;
+
+// reassigning animal variable with a completely new object
+animal = { species: "cat" };
+
+console.log(animal); // { species: "cat" }
+console.log(dog); // { species: "dog" }
+</code></pre>
+</div>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-object-basics#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<ol>
+<li>既然你已经接触过 objects，就回到那些 <a href="https://javascript.info/array-methods#tasks" rel="noreferrer">array methods exercises</a>，它们位于几节课前那篇 JavaScript.info 的 array methods 文章末尾。只做以下 exercises：
+        <ul>
+<li><code>Map to names</code></li>
+<li><code>Map to objects</code></li>
+<li><code>Sort users by age</code></li>
+<li><code>Get average age</code></li>
+<li><code>Create keyed object from array</code></li>
+</ul>
+</li>
+<li>更多关于 objects 的练习（在 arrays 里面！）。Fork 并 clone Wes Bos 的 <a href="https://github.com/wesbos/JavaScript30" rel="noreferrer">JavaScript30 repository</a>。要跟着这两个视频 exercises 一起做，你需要 open 这个 <code>index-START.html</code> file。
+        <ul>
+<li><a href="https://www.youtube.com/watch?v=HB1ZC7czKRs" rel="noreferrer">04 - Array Cardio Day 1</a></li>
+<li><a href="https://www.youtube.com/watch?v=QNmRfyNg1lw" rel="noreferrer">07 - Array Cardio Day 2</a></li>
+</ul>
+</li>
+<li>前往这个 <a href="https://github.com/TheOdinProject/javascript-exercises/tree/main/foundations/object_basics" rel="noreferrer">JavaScript exercises repository’s <code>foundations/object_basics</code> directory</a>。按顺序完成以下 exercises 之前，请先阅读各自的 README file（提醒一下，你随时都可以查看这个 <a aria-label="JavaScript exercises repo README" href="https://github.com/TheOdinProject/javascript-exercises#how-to-use-these-exercises" rel="noreferrer" title="JavaScript exercises repo README">repo 自己的 README</a> 来了解一般说明）：
+        <ul>
+<li><code>01_calculator</code></li>
+<li><code>02_palindromes</code></li>
+<li><code>03_fibonacci</code></li>
+<li><code>04_getTheTitles</code></li>
+<li><code>05_findTheOldest</code></li>
+</ul>
+<p>Note：这些 exercises 的 Solutions 可以在每个 exercise 的 <code>solution</code> folder 中找到。</p>
+</li>
+</ol>
+<p>如果你感到不知所措或卡住了，别怕回头复习，也可以在 <a href="https://discord.gg/fbFCkYabZB" rel="noreferrer">TOP Discord server</a> 中寻求帮助！</p>
+</div>
+</section>

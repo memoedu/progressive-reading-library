@@ -1,0 +1,178 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="#introduction">Introduction</a></h3>
+<p>One of the challenges of programming is repetition. While some manual repetition is completely fine, sometimes we want to streamline repeated instructions to be more readable. Another challenge is dealing with large amounts of data. For example, if you want to store the names of all the students in your class, how would you do it? You could create a variable for each name, but that would be tedious and inefficient. It’ll also be hard to manage and update. What if you want to change or access the names later?</p>
+<p>Luckily, there are ways to handle these problems. In this lesson, you’ll learn about loops, which are control structures that allow you to execute a block of code repeatedly. You’ll also learn about arrays, which are data structures that can store multiple values in a single variable. Arrays are very useful for organizing and manipulating large amounts of data. Loops can often be very handy for performing the same operation on each element of an array. Finally, you’ll be introduced to test-driven development (TDD), which is the practice of writing tests for your code before you write the code itself.</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="#lesson-overview">Lesson overview</a></h3>
+<p>This section contains a general overview of topics that you will learn in this lesson.</p>
+<ul>
+<li>Using loops.</li>
+<li>Using arrays.</li>
+<li>Using array methods such as <code>map</code>, <code>filter</code> and <code>reduce</code>.</li>
+<li>Getting your hands dirty with TDD exercises.</li>
+</ul>
+</section>
+<section data-title="loops">
+<h3 id="loops"><a class="anchor-link" href="#loops">Loops</a></h3>
+<p>Computers don’t get tired, and they’re really, <em>really</em> fast! For that reason, they are well suited to solving problems that involve doing calculations multiple times. In some cases, a computer will be able to repeat a task <em>thousands</em> or even <em>millions</em> of times in just a few short seconds where it might take a human many hours (obviously, speed here depends on the complexity of the calculation and the speed of the computer itself).</p>
+<p>To repeat a set of instructions multiple times, we can use a <strong>loop</strong>. Go through the following resources on loops. Some of them will contain examples that use arrays, which we will go through in more detail in the next section, but for now it will suffice to know that arrays are just lists of items.</p>
+<ol>
+<li>Read <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Looping_code" rel="noreferrer">MDN’s Looping Code</a>. It’s a longer one, but make sure you tackle the exercises near the bottom of the page.</li>
+<li>Once again, same info, slightly different context from <a href="http://javascript.info/while-for" rel="noreferrer">JavaScript.info’s “Loops: While and For”</a>. Be sure to do the exercises at the end of the page. You learn best by doing.</li>
+</ol>
+</section>
+<section data-title="arrays">
+<h3 id="arrays"><a class="anchor-link" href="#arrays">Arrays</a></h3>
+<p>Strings and numbers may be our building blocks, but as your scripts get more complex, you’re going to need a way to deal with large quantities of them. Luckily, JavaScript has a couple of data types that are used for just that. An Array is an ordered collection of items (strings, numbers, or other things). You may recognize that some of the array methods demonstrated in some of the following resources do similar things to loops. Sometimes you may need more control via an actual loop but sometimes the appropriate array method does the job just fine and you prefer the way it reads.</p>
+<ol>
+<li>This <a href="https://www.youtube.com/watch?v=7W4pQQ20nJg" rel="noreferrer">JavaScript Arrays crash course</a> explains an overview of arrays in JavaScript in about 6 minutes.</li>
+<li>Read through this <a href="https://javascript.info/array" rel="noreferrer">intro to arrays</a> from JavaScript.info. You do not need to do the exercises at the end of the page.</li>
+<li>Read through JavaScript.info’s <a href="https://javascript.info/array-methods" rel="noreferrer">array method guide</a> for a deeper look at some further array methods in JavaScript. Again, you do not need to do the exercises at the end of the page; we will come back to these later.</li>
+<li>Bookmark <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" rel="noreferrer">MDN’s Array documentation</a>. You do not need to memorize anything here. This is where you’ll find all built-in array properties and methods and their documentation. This will likely be something you regularly revisit as you code and solve problems.</li>
+</ol>
+</section>
+<section data-title="some-examples-of-array-magic">
+<h3 id="some-examples-of-array-magic"><a class="anchor-link" href="#some-examples-of-array-magic">Some examples of array magic</a></h3>
+<p>Besides being a quick and handy way to store data, arrays also have a set of functions for manipulating that data in very powerful ways. Once you get more experience with these functions, you will start to see ways to use them all over the place! There are really only a handful of these functions, but as you’ll soon see, the possibilities of what you can do with them are near endless.</p>
+<p>As an example of what we mean, let’s consider a <code>sumOfTripledEvens</code> function. It will:</p>
+<ol>
+<li>Take in an array.</li>
+<li>For every even number, it will triple it.</li>
+<li>Then it will sum all those even numbers.</li>
+</ol>
+<p>Can you think of how you could implement a function like that using pseudocode?</p>
+<ol>
+<li>We need to perform an operation only on the even numbers.</li>
+<li>We need to transform <em>those</em> numbers by multiplying them by 3.</li>
+<li>Finally, we need to add the result up from the previous transformation.</li>
+</ol>
+<p>So using that logic, you may end up implementing something like this:</p>
+<pre><code class="language-javascript">function sumOfTripledEvens(array) {
+  let sum = 0;
+  for (let i = 0; i &lt; array.length; i++) {
+    // Step 1: If the element is an even number
+    if (array[i] % 2 === 0) {
+      // Step 2: Multiply this number by three
+      const tripleEvenNumber = array[i] * 3;
+
+      // Step 3: Add the new number to the total
+      sum += tripleEvenNumber;
+    }
+  }
+  return sum;
+}
+</code></pre>
+<p>In the above code, there are 3 important snippets to consider:</p>
+<ul>
+<li><code>if (array[i] % 2 === 0)</code>: checks if a given number is even.</li>
+<li><code>const tripleEvenNumber = array[i] * 3</code>: gets triple that number.</li>
+<li><code>sum += tripleEvenNumber</code>: increments the sum by that number.</li>
+</ul>
+<p>Every single piece solves a crucial problem with our code. However, we can do the same thing with some array methods and sometimes, the result is a little easier to read and understand. Let’s take a moment to see how we might be able to use some.</p>
+<h4 id="the-map-method"><a class="anchor-link" href="#the-map-method">The map method</a></h4>
+<p><code>map</code> is one such function. It expects a <code>callback</code> as an argument, which is a fancy way to say “I want you to pass another function as an argument to my function”.</p>
+<p>Let’s say we had a function <code>addOne</code>, which takes in <code>num</code> as an argument and outputs that <code>num</code> increased by 1, and an array of numbers, <code>[1, 2, 3, 4, 5]</code>. Let’s say we’d like to increment all of these numbers by 1 using our <code>addOne</code> function.</p>
+<p>Instead of making a <code>for</code> loop and iterating over the above array, we could use our <code>map</code> array method instead, which <strong>automatically</strong> iterates over an array for us. We don’t need to do any extra work aside from simply passing the function we want to use in:</p>
+<pre><code class="language-javascript">function addOne(num) {
+  return num + 1;
+}
+const arr = [1, 2, 3, 4, 5];
+const mappedArr = arr.map(addOne);
+console.log(mappedArr); // Outputs [2, 3, 4, 5, 6]
+</code></pre>
+<p><code>map</code> returns a new array and does not change the original array.</p>
+<pre><code class="language-javascript">// The original array has not been changed!
+console.log(arr); // Outputs [1, 2, 3, 4, 5]
+</code></pre>
+<p>Using <code>map</code> in this way can be more elegant than writing a <code>for</code> loop and iterating over the array. But we can do even better. Since we’re not using <code>addOne</code> anywhere else and it’s a simple function, we can define it inline using an arrow function, right inside of <code>map</code> like so:</p>
+<pre><code class="language-javascript">const arr = [1, 2, 3, 4, 5];
+const mappedArr = arr.map((num) =&gt; num + 1);
+console.log(mappedArr); // Outputs [2, 3, 4, 5, 6]
+</code></pre>
+<h4 id="the-filter-method"><a class="anchor-link" href="#the-filter-method">The filter method</a></h4>
+<p><code>filter</code> is somewhat similar to <code>map</code>. It still iterates over the array and applies the callback function on every item. However, instead of transforming the values in the array, it returns a new array where each item is only included <em>if</em> the callback function returns <code>true</code> for it.</p>
+<p>Let’s say we had a function, <code>isOdd</code> that returns either <code>true</code> if a number is odd or <code>false</code> if it isn’t.</p>
+<p>The <code>filter</code> method expects the <code>callback</code> to return either <code>true</code> or <code>false</code>. If it returns <code>true</code>, the value is included in the output. Otherwise, it isn’t. Consider the array from our previous example, <code>[1, 2, 3, 4, 5]</code>. If we wanted to remove all even numbers from this array, we could use <code>.filter()</code> like this:</p>
+<pre><code class="language-javascript">function isOdd(num) {
+  return num % 2 !== 0;
+}
+const arr = [1, 2, 3, 4, 5];
+const oddNums = arr.filter(isOdd);
+console.log(oddNums); // Outputs [1, 3, 5];
+console.log(arr); // Outputs [1, 2, 3, 4, 5], original array is not affected
+</code></pre>
+<ul>
+<li><code>filter</code> will iterate through <code>arr</code> and pass <strong>every value</strong> into the <code>isOdd</code> callback function, one at a time.</li>
+<li><code>isOdd</code> will return <code>true</code> when the value is odd, which means this value is included in the output.</li>
+<li>If it’s an even number, <code>isOdd</code> will return <code>false</code> and not include it in the final output.</li>
+</ul>
+<h4 id="the-reduce-method"><a class="anchor-link" href="#the-reduce-method">The reduce method</a></h4>
+<p>Finally, let’s say that we wanted to multiply all of the numbers in our <code>arr</code> together like this: <code>1 * 2 * 3 * 4 * 5</code>. First, we’d have to declare a variable <code>total</code> and initialize it to 1. Then, we’d iterate through the array with a <code>for</code> loop and multiply the <code>total</code> by the current number.</p>
+<p>But we don’t actually need to do all of that; we have our <code>reduce</code> method that will do the job for us. Just like <code>.map()</code> and <code>.filter()</code>, it expects a callback function. However, there are two key differences with this array method:</p>
+<ul>
+<li>The callback function takes two arguments instead of one. The first argument is the <code>accumulator</code>, which is the current value of the result <em>at that point in the loop</em>. The first time through, this value will either be set to the <code>initialValue</code> (described in the next bullet point), or the first element in the array if no <code>initialValue</code> is provided. The second argument for the callback is the <code>current</code> value, which is the item currently being iterated on.</li>
+<li><code>reduce</code> itself also takes in an <code>initialValue</code> as an optional second argument (after the callback), which helps when we don’t want our initial value to be the first element in the array. For instance, if we wanted to sum all numbers in an array, we could call reduce without an <code>initialValue</code>, but if we wanted to sum all numbers in an array and add 10, we could use 10 as our <code>initialValue</code>.</li>
+</ul>
+<pre><code class="language-javascript">const arr = [1, 2, 3, 4, 5];
+const productOfAllNums = arr.reduce((total, currentItem) =&gt; {
+  return total * currentItem;
+}, 1);
+console.log(productOfAllNums); // Outputs 120;
+console.log(arr); // Outputs [1, 2, 3, 4, 5]
+</code></pre>
+<p>In the above function, we:</p>
+<ul>
+<li>Pass in a callback function, which is <code>(total, currentItem) =&gt; total * currentItem</code>.</li>
+<li>Initialize <code>total</code> to <code>1</code> in the second argument.</li>
+</ul>
+<p>So what <code>.reduce()</code> will do is go through every element in <code>arr</code> and apply the <code>callback</code> function to it. It updates <code>total</code> without actually changing the array itself. After it’s done, it returns <code>total</code>.</p>
+<h4 id="summary"><a class="anchor-link" href="#summary">Summary</a></h4>
+<p>You’ve learnt about three powerful array methods which are <code>map</code>, <code>filter</code> and <code>reduce</code>. They can allow us to write potentially more readable code which in turn may be less prone to bugs.</p>
+<p>For a quick recap of these array methods, consider this picture which should visually explain them in terms of sandwiches:</p>
+<p><a aria-label="image showing example of filter, map and reduce methods being used to visually represent making a sandwich" href="https://cdn.statically.io/gh/TheOdinProject/curriculum/335ab97a10d66d0f07e81d01fc6b1c63d31dc5ae/foundations/javascript_basics/loops_and_arrays/imgs/00.jpg" rel="noreferrer"><img alt="example of filter, map and reduce methods being used to visually represent making a sandwich" src="https://cdn.statically.io/gh/TheOdinProject/curriculum/335ab97a10d66d0f07e81d01fc6b1c63d31dc5ae/foundations/javascript_basics/loops_and_arrays/imgs/00.jpg"/></a></p>
+<p>Before proceeding to the next section, have a look at how we can rewrite the <code>sumOfTripledEvens(array)</code> function using these three methods:</p>
+<pre><code class="language-javascript">function sumOfTripledEvens(array) {
+  return array
+    .filter((num) =&gt; num % 2 === 0) // filter the array to only contain even numbers
+    .map((num) =&gt; num * 3) // multiply each number in the array by 3
+    .reduce((acc, curr) =&gt; acc + curr); // calculate the sum of all numbers in the array
+}
+</code></pre>
+</section>
+<section data-title="test-driven-development">
+<h3 id="test-driven-development"><a class="anchor-link" href="#test-driven-development">Test-driven development</a></h3>
+<p>Test-driven development (TDD) is a phrase you often hear in the dev world. It refers to the practice of writing automated tests that describe how your code should work before you actually write the code. For example, if you want to write a function that adds a couple of numbers, you would first write a test that uses the function and supplies the expected output. The test will fail before you write your code, and you should be able to know that your code works correctly when the test passes.</p>
+<p>In many ways, TDD is much more productive than writing code without tests. If we didn’t have the test for the adding function above, we would have to run the code ourselves over and over, plugging in different numbers until we were sure that it was working… not a big deal for a basic <code>add(2, 2)</code>, but imagine having to do that for more complicated functions, like checking whether or not someone has won a game of tic tac toe: (<code>game_win(["o", null,"x",null,"x",null,"x", "o", "o"])</code>). If you didn’t do TDD, then you might actually have to play multiple games against yourself just to test if the function was working correctly!</p>
+<p>We will teach you the art of actually writing these tests later in the course. For now, you will continue to work on the JavaScript exercises from before.</p>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<ol>
+<li>Go to the <a href="https://javascript.info/array-methods#tasks" rel="noreferrer">array methods exercises</a> at the end of the JavaScript.info array methods article and do the following exercises only:
+        <ul>
+<li><code>Translate border-left-width to borderLeftWidth</code></li>
+<li><code>Filter range</code></li>
+<li><code>Filter range "in place"</code></li>
+<li><code>Sort in decreasing order</code></li>
+<li><code>Copy and sort array</code></li>
+<li><code>Shuffle an array</code></li>
+<li><code>Filter unique array members</code></li>
+</ul>
+</li>
+<li>Go to the <a href="https://github.com/TheOdinProject/javascript-exercises/tree/main/foundations/loops_and_arrays" rel="noreferrer">JavaScript exercises repository’s <code>foundations/loops_and_arrays</code> directory</a>. Review each README file prior to completing the following exercises in order (it may have been a while, so take a moment to remind yourself of the <a aria-label="JavaScript exercises repo README" href="https://github.com/TheOdinProject/javascript-exercises#how-to-use-these-exercises" rel="noreferrer" title="JavaScript exercises repo README">repo’s own README</a> for general instructions):
+        <ul>
+<li><code>01_repeatString</code></li>
+<li><code>02_reverseString</code></li>
+<li><code>03_removeFromArray</code></li>
+<li><code>04_sumAll</code></li>
+<li><code>05_leapYears</code></li>
+<li><code>06_tempConversion</code></li>
+</ul>
+<p>Note: Solutions for these exercises can be found in the <code>solution</code> folder of each exercise.</p>
+</li>
+</ol>
+</div>
+</section>

@@ -1,0 +1,166 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-git-basics#introduction">Introduction</a></h3>
+<p>在这节课中，我们会介绍用于 manage 你的 projects 和 upload 你的成果到 GitHub 的常用 Git commands。我们把这些 commands 称为 <strong>basic Git workflow</strong>。当你 using Git 时，这些就是你在 70-80% 的时间里会 use 的 commands。如果你能学会这些，就已经在掌握 Git 的路上走过一半以上了！</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-git-basics#lesson-overview">Lesson overview</a></h3>
+<p>这一节包含你将在这节课中学习的主题的总体概述。</p>
+<ul>
+<li>如何在 GitHub 上 create 一个 repository。</li>
+<li>如何 get files 往返 GitHub。</li>
+<li>如何为你的 code take “snapshots”。</li>
+</ul>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-git-basics#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<h4 id="before-you-start"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-git-basics#before-you-start">开始之前！</a></h4>
+<ul>
+<li>GitHub 最近 updated 了它 names 这个 default branch 的方式。这意味着你需要确保自己正在 using git 的较新 version (2.28 或更新)。你可以通过 running 来 check 你的 version：
+<code>git --version</code></li>
+<li>如果你还没有这样做，请 set 你的 local default Git branch 为 <code>main</code>。你可以通过 running 来完成：
+<code>git config --global init.defaultBranch main</code></li>
+<li>有关从 <code>master</code> 到 <code>main</code> 的 change 的更多信息，请参阅 <a href="https://github.com/github/renaming" rel="noreferrer">GitHub’s Renaming Repository</a>。</li>
+</ul>
+<h4 id="create-the-repository"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-git-basics#create-the-repository">Create 这个 repository</a></h4>
+<ol>
+<li>
+<p>你应该已经在 <a href="https://www.theodinproject.com/lessons/foundations-setting-up-git" rel="noreferrer">Setting Up Git</a> 这节课中 created 了一个 GitHub account。</p>
+</li>
+<li>
+<p>从 GitHub homepage 开始，通过 clicking 位于 top-right corner 的“+” button 并 selecting “New repository”，来 create 一个新的 repository。<em>如果你正在 using 一个 smaller viewport，那个 button 可能是 hidden。在这种情况下，click on 你在 top-right corner 的 profile picture，那个 button 就会 appear 在你的 profile name 旁边。</em></p>
+</li>
+<li>
+<p>在 repository name input field 中，Give 你的 repository 这个 name：“git_test”。Switch on “Add README” option（这会在你的新 repository 中 automatically creates 一个 <code>README.md</code> file）。然后通过 clicking 页面底部的“Create repository” button 来 create 这个 repository。</p>
+</li>
+<li>
+<p>这会 redirect 你到 GitHub 上的新 repository。为了准备 copy (clone) 这个 repository 到你的 local machine，请 click 那个 green “Code” button，它应该在 displaying 这个 current branch 的 button 的右边（通常它会 display <em>main</em> branch）。然后 select “Clone” section 中的 SSH option，并 copy 它下方的 line。<strong>NOTE: 你必须 click SSH option 才能 get correct URL。</strong></p>
+</li>
+<li>
+<p>让我们 use 你的 local machine 上的 command line，来为你所有的 Odin projects create 一个新的 directory。用 <code>mkdir</code> command 在你的 home folder 中 Create 一个 called <code>repos</code> 的 directory。你的 home folder 由 <code>~</code> represented。请注意，根据你的 OS，可能会有一些 <a href="https://swcarpentry.github.io/shell-novice/02-filedir.html#home-directory-variation" rel="noreferrer">home directory variation</a> - 有时 <code>~</code> stands for <code>/Users/your_username</code>，有时它 stands for <code>/home/your_username</code>。如果你不确定自己是否在 home folder 中，只需 type <code>cd ~</code>。它 made 后，用 <code>cd</code> command move into 它。</p>
+<pre><code class="language-bash">mkdir repos
+cd repos/
+</code></pre>
+</li>
+<li>
+<p>现在该用 <code>git clone</code> followed by 你在上一步 copied 的 URL，来从 GitHub clone 你的 repository 到你刚 created 的 <code>repos</code> directory 了。完整的 command 应该类似于 <code>git clone git@github.com:USER-NAME/REPOSITORY-NAME.git</code>。如果你的 URL 看起来像 <code>https://github.com/USER-NAME/REPOSITORY-NAME.git</code>，那么你 selected 的就是 HTTPS option，而不是所需的 SSH option。</p>
+<pre><code class="language-bash">git clone git@github.com:USER-NAME/REPOSITORY-NAME.git
+</code></pre>
+</li>
+<li>
+<p>就是这样！你已经 successfully connected 你在 GitHub 上 created 的 repository 到你的 local machine。为了 test 这一点，请 run <code>cd git_test</code> 来 move into 那个刚 downloaded 的新 <strong>git_test</strong> folder，然后在你的 command line 中 enter <code>git remote -v</code>。你应该会看到类似下面这样的 output，其中 <code>USER-NAME</code> 是你的 GitHub username：</p>
+<pre><code class="language-bash">origin  git@github.com:USER-NAME/git_test.git (fetch)
+origin  git@github.com:USER-NAME/git_test.git (push)
+</code></pre>
+<p>这会 displays 你在 GitHub 上 created 的 repository 的 URL，它是你的 local copy 的 remote。你可能还注意到了 <code>git remote -v</code> output 开头的 <em>origin</em> 一词，它是你的 remote connection 的 name。“origin” 这个 name 既是 remote repository 的 default，也是 convention，但它也完全可以被 named 为“party-parrot”或“dancing-banana”（暂时不用担心“origin”的细节；在这个教程快结束时还会再次提到它）。</p>
+</li>
+</ol>
+<h4 id="use-the-git-workflow"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-git-basics#use-the-git-workflow">Use 这个 Git workflow</a></h4>
+<ol>
+<li>
+<p>通过 command <code>touch hello_world.txt</code>，在 <code>git_test</code> folder 中 Create 一个 called “hello_world.txt”的新 file。</p>
+</li>
+<li>
+<p>在你的 terminal 中 Type <code>git status</code>。在 output 中，你的 <code>hello_world.txt</code> file 应以 red text color shown，并在一个 titled “Untracked files”的 section 中 listed。这意味着这个 file 尚未 staged。</p>
+</li>
+<li>
+<p>Type <code>git add hello_world.txt</code>。这条 command adds 你的 hello_world.txt file to Git 中的 staging area。staging area 是在 Git 中 making 一个 commit 的 two-step process 的一部分。可以把 staging area 想象成你的 changes 的“候诊室”，直到你 commit 它们。现在，再次 type <code>git status</code>。在 output 中，注意你的 file 现在以 green shown，并位于一个 titled “待 committed 的 Changes”的 section 中，这意味着这个 file 现在位于 staging area 中。</p>
+</li>
+<li>
+<p>Type <code>git commit -m "Add hello_world.txt"</code>，然后再 type <code>git status</code> 一次。output 现在应该显示：“<em>没有可 commit 的内容，working tree 是 clean</em>”，表明你的 changes 已被 committed。如果你收到一条写着“<em>upstream 已 gone</em>”的 message，不用担心。这很正常，只有在你的 cloned repository 当前没有 branches 时才会 shows。当你按照这个项目中剩余的步骤操作后，它就会被 resolved。</p>
+<p>这条 message：“<em>你的 branch 是 ahead of ‘origin/main’ by 1 commit</em>”只是意味着你现在拥有比 remote repository 上更新的 snapshots。在本课后面的部分，你将 uploading 你的 snapshots。</p>
+</li>
+<li>
+<p>Type <code>git log</code> 并查看 output。你应该会看到你的“<em>Add hello_world.txt</em>” commit 对应的一条 entry。你还会看到其他细节，包括 made 这个 commit 的 author，以及这个 commit 被 made 时的 date 和 time。如果你的 terminal 在底部带有 (END) 的 screen 中 stuck，只需 press “q”来 escape。你以后可以 configure 这方面的 settings，但现在不必太担心。</p>
+</li>
+</ol>
+<h4 id="modify-a-file-or-two"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-git-basics#modify-a-file-or-two">Modify 一两个 file</a></h4>
+<ol>
+<li>
+<p>在你选择的 text editor 中 Open README.md。在这个例子中，我们会通过在你的 repository 内 using command <code>code .</code>，在 Visual Studio Code 中 open 这个 directory。</p>
+<p>macOS 用户：如果你的 terminal reads <em>“command not found: code”</em>，你必须返回 <a href="https://www.theodinproject.com/lessons/foundations-command-line-basics#opening-files-in-vscode-from-the-command-line" rel="noreferrer">Command Line Basics</a>，按照其中提供的说明操作，使这条 command 能够 work。</p>
+</li>
+<li>
+<p>在 <code>README.md</code> 的一个 new line 中 Add “Hello Odin!”，如果你的 VS Code 没有在 auto saving changes，就通过 <code>Ctrl</code> + <code>S</code>（Mac: <code>Cmd</code> + <code>S</code>）来 save 这个 file。</p>
+</li>
+<li>
+<p>回到你的 terminal，或者，如果你在 using Visual Studio Code，就通过 pressing <code>Ctrl</code> + <code>`</code>（backtick）来 open 这个 built-in terminal。然后 type <code>git status</code>。注意，这次的 output 与我们之前 created 我们的 <code>hello_world.txt</code> file、但尚未 adding 它到 staging area 时是 similar 的，只不过 <code>README.md</code> file 被 listed 在一个 titled “尚未为 commit 而 staged 的 Changes”的 section 中。它的意思与“Untracked files” section 是 similar 的，即这个 file 尚未被 added to 这个 staging area。</p>
+</li>
+<li>
+<p>通过 <code>git add README.md</code>，Add README.md to 这个 staging area。</p>
+</li>
+<li>
+<p>你能猜到 <code>git status</code> 现在会 output 什么吗？<code>README.md</code> 将以 green text displayed 在 titled “待 committed 的 Changes”的 section 中。这意味着 <code>README.md</code> 已被 added to 这个 staging area。file <code>hello_world.txt</code> 不会 show up，因为它自从被 committed 之后就没有被 modified。</p>
+</li>
+<li>
+<p>Open hello_world.txt，add 一些 text 到其中，save 它并 stage 它。你可以 use <code>git add .</code> 来 add 当前 directory 以及所有 subsequent directories 中的所有 files to 这个 staging area。然后，再次 type <code>git status</code>，现在所有内容都应该在 staging area 中了。</p>
+</li>
+<li>
+<p>最后，让我们 commit staging area 中的所有 files，并 add 一条 descriptive commit message。<code>git commit -m "Edit README.md and hello_world.txt"</code>。然后，再次 type <code>git status</code>，它将 output 与我们之前 made 一个 commit 时相同的“<em>没有可 commit 的内容</em>” message。</p>
+</li>
+<li>
+<p>通过 typing <code>git log</code>，最后再看一眼你的 commit history。你现在应该会看到三条 entries。</p>
+</li>
+</ol>
+<h4 id="push-your-work-to-github"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-git-basics#push-your-work-to-github">Push 你的工作成果 to GitHub</a></h4>
+<p>最后，让我们 upload 你的工作成果到你在本教程开始时 created 的 GitHub repository。</p>
+<ol>
+<li>
+<p>Type <code>git push</code>。更具体地说，type <code>git push origin main</code>。由于你没有在处理另一个 branch（<em>main</em> 除外）或不同的 remote（如上所述），你可以只写 <code>git push</code>，以节省几次 keystrokes。<strong>注意：如果此时你收到一条 message，上面写着“对 password authentication 的 Support 已于 August 13, 2021 被 removed。请改为 use 一个 personal access token。”，那么你 followed 这些 steps incorrectly，而且是通过 HTTPS 进行 cloned，而不是 SSH。请按照<a href="https://docs.github.com/en/get-started/getting-started-with-git/managing-remote-repositories?platform=linux#switching-remote-urls-from-https-to-ssh" rel="noreferrer">从 HTTPS 到 SSH 进行 switching remote URLs</a> 的 steps，来 change 你的 remote 为 SSH，然后尝试 push 到 Github。</strong></p>
+</li>
+<li>
+<p>最后再 Type 一次 <code>git status</code>。它应该 output “<em>你的 branch 与 ‘origin/main’ 是 up to date。没有任何内容需要 commit，working tree 是 clean</em>”。</p>
+</li>
+<li>
+<p>当你在 GitHub 上 refresh 你的 repository page 时，应该能看到你刚从 local machine pushed 到那里的 README.md 和 hello_world.txt files。</p>
+</li>
+</ol>
+</div>
+<div class="lesson-note lesson-note--warning">
+<h4 id="avoid-editing-directly-on-github"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-git-basics#avoid-editing-directly-on-github">避免在 GitHub 上 editing directly</a></h4>
+<p>当你尝试对 repo 中的 files 进行 quick changes，例如尝试 fix 你的 README.md 中的一个 typo 时，你可能会想 directly 通过 GitHub 进行这个 change。不过，最好避免这样做，因为这会造成一些 issues，需要用到比我们现阶段打算介绍的更多 advanced Git knowledge（这些内容会在后面的课程中讲解）。目前，建议通过你的 local files 进行任何 changes，准备好后，再使用 terminal 中的 Git commands 来 commit 和 push 它们。</p>
+</div>
+<h4 id="cheatsheet"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-git-basics#cheatsheet">Cheatsheet</a></h4>
+<p>这是最常用的 Git commands 的 reference list。（你可以考虑为这个实用的页面添加书签。）试着熟悉这些 commands，以便最终能记住它们全部：</p>
+<ul>
+<li>与 remote repository 相关的 Commands：
+      <ul>
+<li><code>git clone git@github.com:USER-NAME/REPOSITORY-NAME.git</code></li>
+<li><code>git push</code> 或 <code>git push origin main</code>（在这里，两者都能达到相同的目的）</li>
+</ul>
+</li>
+<li>与 workflow 相关的 Commands：
+      <ul>
+<li><code>git add .</code></li>
+<li><code>git commit -m "A message describing what you have done to make this snapshot different"</code></li>
+</ul>
+</li>
+<li>与 checking status 或 log history 相关的 Commands
+      <ul>
+<li><code>git status</code></li>
+<li><code>git log</code></li>
+</ul>
+</li>
+</ul>
+<p>basic Git syntax 是 <code>program | action | destination</code>。</p>
+<p>例如，</p>
+<ul>
+<li><code>git add .</code> 应 read as <code>git | add | .</code>，其中 period represents 当前 directory 中的所有内容；</li>
+<li><code>git commit -m "message"</code> 应 read as <code>git | commit -m | "message"</code>；并且</li>
+<li><code>git status</code> 应 read as <code>git | status | (no destination)</code>。</li>
+</ul>
+<h4 id="git-best-practices"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-git-basics#git-best-practices">Git best practices</a></h4>
+<p>关于 using Git，有很多内容需要学习。不过，值得花些时间重点介绍一些 best practices，让你成为更好的 collaborator。Git 不仅在与他人 collaborating 时有帮助，在 working independently 时也很有用。以后 revisiting 旧 code 时，你会越来越依赖自己的 commit history。</p>
+<p>有两项值得考虑的实用 best practices：<strong>atomic commits</strong>，以及利用这些 atomic commits，让你的 commit messages 对未来的 collaborators 更有用。</p>
+<p>一个 atomic commit 是一个 commit，它 includes 仅与 program 的一个 feature 或 task 相关的 changes。这样做主要有两个原因：第一，如果你 change 的某些内容最终造成了问题，就很容易 revert 那个 specific change，而不会 losing 其他 changes；第二，这能让你 write 更好的 commit messages。你将在后面的课程中进一步了解好的 commit message 是什么样的！</p>
+<h4 id="changing-the-git-commit-message-editor"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-git-basics#changing-the-git-commit-message-editor">Changing 这个 Git commit message editor</a></h4>
+<p>如果你正在 using <em>Visual Studio Code</em>（如果你正在学习这套课程，就应该这样做），有一种方法可以确保：如果你 use <code>git commit</code> 时没有 message flag（<code>-m</code>），你就不会被困在 <a href="https://en.wikipedia.org/wiki/Vim_(text_editor)" rel="noreferrer">Vim</a> 中 writing 你的 commit message。</p>
+<p>Changing 这个 default message editor 是个好主意，以防你不小心 omit 这个 flag，除非你更喜欢 using Vim。changing 它没有坏处，因为你可以选择在 terminal 中，或舒舒服服地在 VS Code 中 write 你的 commit messages。</p>
+<p>下面的 command 会 set 这个 configuration。在你的 terminal 中 Type（或 copy &amp; paste）这个 command，然后 hit <code>Enter</code>。</p>
+<pre><code class="language-bash">git config --global core.editor "code --wait"
+</code></pre>
+<p>entering 这个 command 后，terminal 上不会有 confirmation 或任何 output。</p>
+<p>完成后，你现在可以选择 use <code>git commit -m "your message here"</code> 或 <code>git commit</code>，通过 Visual Studio Code 来 type 你的 message！</p>
+<p>要以 Visual Studio Code 作为 text editor 来 make 一个 commit，只需 type <code>git commit</code>。在你 hit <code>Enter</code> 后，VS Code 中的一个新 tab 就会 open，让你 write 你的 commit message。你可以在 multiple lines 上补充更多细节，作为你的 commit message 的一部分。在 typing 你的 commit message 后，save 它 <code>Ctrl</code> + <code>S</code>（Mac: <code>Cmd</code> + <code>S</code>），然后 close 这个 tab。如果你 return 到 command line，你就会看到你的 commit message 和你的 changes 的 summary。</p>
+</section>

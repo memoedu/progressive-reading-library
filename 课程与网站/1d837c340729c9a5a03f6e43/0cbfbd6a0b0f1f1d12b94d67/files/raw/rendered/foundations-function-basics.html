@@ -1,0 +1,84 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="#introduction">Introduction</a></h3>
+<p>Things are about to get <em>really</em> exciting. So far you have been writing an impressive amount of code to solve various problems, but that code has not been as useful as it could be.</p>
+<p>Imagine taking one of your scripts and bundling it into a little package that you could use over and over again without having to rewrite or change the code. That’s the power of functions, and they’re used <em>constantly</em> in JavaScript.</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="#lesson-overview">Lesson overview</a></h3>
+<p>This section contains a general overview of topics that you will learn in this lesson.</p>
+<ul>
+<li>How to define and invoke different kinds of functions.</li>
+<li>How to use the return value.</li>
+<li>What function scope is.</li>
+</ul>
+</section>
+<section data-title="functions">
+<h3 id="functions"><a class="anchor-link" href="#functions">Functions</a></h3>
+<p>Let’s discuss parameters and arguments in the context of the following example function:</p>
+<pre><code class="language-javascript">function favoriteAnimal(animal) {
+    return animal + " is my favorite animal!"
+}
+
+const message = favoriteAnimal('Goat')
+console.log(message)
+</code></pre>
+<p>In JavaScript, parameters are the items listed between the parentheses <code>()</code> in the function declaration. Function arguments are the actual values we decide to pass to the function.</p>
+<p>In the example above, the function definition is written on the first line: <code>function favoriteAnimal(animal)</code>. The parameter, <code>animal</code>, is found inside the parentheses. We could just as easily replace <code>animal</code> with <code>pet</code>, <code>x</code>, or <code>blah</code>. But in this case, naming the parameter <code>animal</code> gives someone reading our code a bit of context so that they don’t have to guess what <code>animal</code> may eventually contain.</p>
+<p>By putting <code>animal</code> inside the parentheses of the <code>favoriteAnimal</code> function declaration, we are telling JavaScript that we will send <em>some</em> value to our <code>favoriteAnimal</code> function. This means that <code>animal</code> is just a <strong>placeholder</strong> for some future value. But what value are we sending?</p>
+<p>In the fifth line, <code>favoriteAnimal('Goat')</code> is where we are calling our <code>favoriteAnimal</code> function and passing the value <code>'Goat'</code> inside that function call. Here, <code>'Goat'</code> is our argument. We are telling the <code>favoriteAnimal</code> function, “Please send <code>'Goat'</code> to the <code>favoriteAnimal</code> function and use <code>'Goat'</code> wherever the <code>animal</code> placeholder is.” Because of the flexibility that using a parameter provides, we can declare any animal to be our favorite.</p>
+<p>Here is a diagram to help you visualize how parameters are passed to a function, and how values get returned from it.</p>
+<p><a aria-label="image showing how parameters are passed to a function and how values are returned from it" href="https://cdn.statically.io/gh/TheOdinProject/curriculum/c53dd9a12f0c9afde0d9229f82a176170f12e120/foundations/javascript_basics/function_basics/imgs/00.png" rel="noreferrer"><img alt="how parameters are passed to a function and how values are returned from it" src="https://cdn.statically.io/gh/TheOdinProject/curriculum/c53dd9a12f0c9afde0d9229f82a176170f12e120/foundations/javascript_basics/function_basics/imgs/00.png"/></a></p>
+<p>Make note that, while we are storing the outcome of <code>favoriteAnimal('Goat')</code> inside the <code>message</code> variable, and later passing <code>message</code> as an argument for <code>log()</code>, it is also possible to pass in a function call as an argument in a different function call.</p>
+<pre><code class="language-javascript">function favoriteAnimal(animal) {
+    return animal + " is my favorite animal!"
+}
+
+console.log(favoriteAnimal('Goat'))
+</code></pre>
+<p>In the example above, we pass in <code>favoriteAnimal('Goat')</code> as an argument in <code>log()</code>. When doing so, the return value of the <code>favoriteAnimal('Goat')</code> function call (the string <code>"Goat is my favorite animal!"</code>) is used as the argument for <code>log()</code>, without first storing it in a separate variable.</p>
+<p>Keep this possibility in mind because you’ll be passing in function calls as arguments somewhat often. If we just called <code>favoriteAnimal('Goat')</code> on its own without passing it as an argument for <code>console.log</code> to print it’s return value, it would still return that string… to nowhere. Nothing would appear in the console, nor would the string get stored in a variable.</p>
+<p>Feel free to experiment with the code on your own and replace <code>'Goat'</code> with your favorite animal. Notice how we can change the argument to anything we like? Try changing <code>animal</code> in the function declaration and in the function body, too. What happens when you do?</p>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<div class="lesson-note lesson-note--warning">
+<h4 id="mdn-exercises"><a class="anchor-link" href="#mdn-exercises">MDN exercises</a></h4>
+<p>Note that the assigned MDN articles also have their own exercises attached, which you should <strong>not</strong> do, as they involve knowledge we haven’t touched yet.</p>
+</div>
+<ol>
+<li>Read the <a href="http://javascript.info/function-basics" rel="noreferrer">function basics</a> article from JavaScript.info. We’ve mentioned this before, but JavaScript has changed a bit over the years and functions have recently received some innovation. This article covers one of the more useful new abilities: ‘default parameters’. (NOTE: The “Functions == Comments” section, as well as the last “task” at the end of this lesson uses loops, which you will learn about in the next lesson.  Don’t worry about them.)</li>
+<li>Read this <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Functions" rel="noreferrer">MDN article on functions</a>. Don’t worry as there may be some functions that can be beyond the reach of this particular lesson, but do pay special attention to the sections on ‘Function Scope’. Scope is a topic that commonly trips up both beginner and intermediate coders, so it pays to spend some time with it upfront.</li>
+<li>Read this article about <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Return_values" rel="noreferrer">return values</a>.</li>
+<li>Now, read the <a href="http://javascript.info/function-expressions" rel="noreferrer">function expressions</a> article about functions in JavaScript to give you a little more context, and read the article on <a href="http://javascript.info/arrow-functions-basics" rel="noreferrer">arrow functions</a> for an introduction to arrow functions. Arrow functions are useful but not crucial, so don’t worry about them too much just yet. We include them here because you are likely to encounter them as you move forward, and it’s better that you have at least <em>some</em> idea of what you’re looking at whenever they crop up.</li>
+<li>Finally, learn about the <a href="https://www.javascripttutorial.net/javascript-call-stack/" rel="noreferrer">JavaScript Call Stack</a>. The article goes in-depth about call stacks and how <code>return</code> works in the context of chained function calls. Don’t worry if you don’t fully understand this yet, but it’s important to keep in mind where your <code>return</code>ed values are going. This doubles as a bit of early computer science as well.</li>
+</ol>
+<p>Let’s write some functions!  Write these in the <code>script</code> tag of a skeleton HTML file. If you’ve forgotten how to set it up, review our instructions on <a href="https://www.theodinproject.com/lessons/foundations-fundamentals-part-1#how-to-run-javascript-code" rel="noreferrer">how to run JavaScript code</a>.</p>
+<p>For now, just write each function and test the output with <code>console.log</code>.</p>
+<ol>
+<li>Write a function called <code>add7</code> that takes one number and returns that number + 7.
+        <ul>
+<li><code>add7(10)</code> should return <code>17</code></li>
+</ul>
+</li>
+<li>Write a function called <code>multiply</code> that takes 2 numbers and returns their product.
+        <ul>
+<li><code>multiply(3, 2)</code> should return <code>6</code></li>
+</ul>
+</li>
+<li>Write a function called <code>capitalize</code> that takes a string and returns that string with <em>only</em> the first letter capitalized.  Make sure that it can take strings that are lowercase, UPPERCASE or BoTh.
+        <ul>
+<li><code>capitalize("abcd")</code> should return <code>"Abcd"</code></li>
+<li><code>capitalize("ABCD")</code> should return <code>"Abcd"</code></li>
+<li><code>capitalize("aBcD")</code> should return <code>"Abcd"</code></li>
+</ul>
+</li>
+<li>Write a function called <code>lastLetter</code> that takes a string and returns the very last letter of that string:
+        <ul>
+<li><code>lastLetter("abcd")</code> should return <code>"d"</code></li>
+</ul>
+</li>
+</ol>
+</div>
+</section>

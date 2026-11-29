@@ -1,0 +1,350 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="#introduction">Introduction</a></h3>
+<p>One of the most unique and useful abilities of JavaScript is its ability to manipulate the DOM. But what <em>is</em> the DOM, and how do we go about changing it? Let’s jump right in…</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="#lesson-overview">Lesson overview</a></h3>
+<p>This section contains a general overview of topics that you will learn in this lesson.</p>
+<ul>
+<li>Explain what the DOM is in relation to a webpage.</li>
+<li>Explain the difference between a “node” and an “element”.</li>
+<li>Explain how to target nodes with “selectors”.</li>
+<li>Explain the basic methods for finding, adding, removing, and altering DOM nodes.</li>
+<li>Explain the difference between a “NodeList” and an “array of nodes”.</li>
+<li>Explain what “bubbling” is and how it works.</li>
+</ul>
+</section>
+<section data-title="document-object-model">
+<h3 id="document-object-model"><a class="anchor-link" href="#document-object-model">Document Object Model</a></h3>
+<p>The DOM (or Document Object Model) is a tree-like representation of the contents of a webpage - a tree of “nodes” with different relationships depending on how they’re arranged in the HTML document. There are many types of nodes, most of which are not commonly used. In this lesson we will be focusing on “element” nodes which are primarily used for manipulating the DOM.</p>
+<pre><code class="language-html">&lt;div id="container"&gt;
+  &lt;div class="display"&gt;&lt;/div&gt;
+  &lt;div class="controls"&gt;&lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<p>In the above example, the <code>&lt;div class="display"&gt;&lt;/div&gt;</code> is a “child” of <code>&lt;div id="container"&gt;&lt;/div&gt;</code> and a “sibling” to <code>&lt;div class="controls"&gt;&lt;/div&gt;</code>. Think of it like a family tree. <code>&lt;div id="container"&gt;&lt;/div&gt;</code> is a <strong>parent</strong>, with its <strong>children</strong> on the next level, each on their own “branch”.</p>
+</section>
+<section data-title="targeting-nodes-with-selectors">
+<h3 id="targeting-nodes-with-selectors"><a class="anchor-link" href="#targeting-nodes-with-selectors">Targeting nodes with selectors</a></h3>
+<p>When working with the DOM, you use “selectors” to target the nodes you want to work with. You can use a combination of CSS-style selectors and relationship properties to target the nodes you want. Let’s start with CSS-style selectors. In the above example, you could use the following selectors to refer to <code>&lt;div class="display"&gt;&lt;/div&gt;</code>:</p>
+<ul>
+<li><code>div.display</code></li>
+<li><code>.display</code></li>
+<li><code>#container &gt; .display</code></li>
+<li><code>div#container &gt; div.display</code></li>
+</ul>
+<p>You can also use relational selectors (i.e., <code>firstElementChild</code> or <code>lastElementChild</code>, etc.) with special properties owned by the nodes.</p>
+<pre><code class="language-javascript">// selects the #container div (don't worry about the syntax, we'll get there)
+const container = document.querySelector("#container");
+
+// selects the first child of #container =&gt; .display
+const display = container.firstElementChild;
+console.log(display);  // &lt;div class="display"&gt;&lt;/div&gt;
+</code></pre>
+<pre><code class="language-javascript">// selects the .controls div
+const controls = document.querySelector(".controls");
+
+// selects the prior sibling =&gt; .display
+const display = controls.previousElementSibling;
+console.log(display); // &lt;div class="display"&gt;&lt;/div&gt;
+</code></pre>
+<p>So you’re identifying a certain node based on its relationships to the nodes around it.</p>
+<div class="lesson-note">
+<h4 id="javascript-objects"><a class="anchor-link" href="#javascript-objects">JavaScript objects</a></h4>
+<p>You might be wondering to yourself why there is a dot (<code>.</code>) notation following our variables. For example, <code>container.firstElementChild</code>.</p>
+<p>This is how we access objects in JavaScript. An object in JavaScript is a data type that holds properties. A property is a “key: value” pair. For example, our <code>container</code> contains many properties and we can access its first element child by accessing the <code>firstElementChild</code> key, to retrieve its value. In this case, its value is a <code>&lt;div&gt;</code> element with the class <code>display</code>.</p>
+<p>This is all you need to know about JavaScript objects for now. Look forward to the Objects Basics lesson to learn more!</p>
+</div>
+</section>
+<section data-title="dom-methods">
+<h3 id="dom-methods"><a class="anchor-link" href="#dom-methods">DOM methods</a></h3>
+<p>When your HTML code is parsed by a web browser, it is converted to the DOM, as was mentioned above. One of the primary differences is that these nodes are JavaScript objects that have many properties and methods attached to them. These properties and methods are the primary tools we are going to use to manipulate our webpage with JavaScript.</p>
+<h4 id="query-selectors"><a class="anchor-link" href="#query-selectors">Query selectors</a></h4>
+<ul>
+<li><code>element.querySelector(selector)</code> - returns a reference to the first match of <em>selector</em>.</li>
+<li><code>element.querySelectorAll(selectors)</code> - returns a “NodeList” containing references to all of the matches of the <em>selectors</em>.</li>
+</ul>
+<div class="lesson-note">
+<h4 id="performance-consideration"><a class="anchor-link" href="#performance-consideration">Performance consideration</a></h4>
+<p>There are several other, more specific queries, that offer potential (marginal) performance benefits, but we won’t be going over them now.</p>
+</div>
+<p>It’s important to remember that when using querySelectorAll, the return value is <strong>not</strong> an array. It looks like an array, and it somewhat acts like an array, but it’s really a “NodeList”. The big distinction is that several array methods are missing from NodeLists. One solution, if problems arise, is to convert the NodeList into an array. You can do this with <code>Array.from()</code> or the <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_operator" rel="noreferrer">spread operator.</a></p>
+<h4 id="element-creation"><a class="anchor-link" href="#element-creation">Element creation</a></h4>
+<ul>
+<li><code>document.createElement(tagName, [options])</code> - creates a new element of tag type tagName. <code>[options]</code> in this case means you can add some optional parameters to the function. Don’t worry about these at this point.</li>
+</ul>
+<pre><code class="language-javascript">const div = document.createElement("div");
+</code></pre>
+<p>This function does NOT put your new element into the DOM - it creates it in memory. This is so that you can manipulate the element (by adding styles, classes, ids, text, etc.) before placing it on the page. You can place the element into the DOM with one of the following methods.</p>
+<h4 id="append-elements"><a class="anchor-link" href="#append-elements">Append elements</a></h4>
+<ul>
+<li><code>parentNode.appendChild(childNode)</code> - appends <em>childNode</em> as the last child of <em>parentNode</em>.</li>
+<li><code>parentNode.insertBefore(newNode, referenceNode)</code> - inserts <em>newNode</em> into <em>parentNode</em> before <em>referenceNode</em>.</li>
+</ul>
+<h4 id="remove-elements"><a class="anchor-link" href="#remove-elements">Remove elements</a></h4>
+<ul>
+<li><code>parentNode.removeChild(child)</code> - removes <em>child</em> from <em>parentNode</em> on the DOM and returns a reference to <em>child</em>.</li>
+</ul>
+<h4 id="altering-elements"><a class="anchor-link" href="#altering-elements">Altering elements</a></h4>
+<p>When you have a reference to an element, you can use that reference to alter the element’s own properties. This allows you to do many useful alterations, like adding, removing, or altering attributes, changing classes, adding inline style information, and more.</p>
+<pre><code class="language-javascript">// creates a new div referenced in the variable 'div'
+const div = document.createElement("div");
+</code></pre>
+<h4 id="adding-inline-style"><a class="anchor-link" href="#adding-inline-style">Adding inline style</a></h4>
+<pre><code class="language-javascript">// sets the indicated style rule to the element in the div variable
+div.style.color = "blue";
+
+// set the entire inline style
+div.setAttribute("style", "color: blue; background: white;");
+</code></pre>
+<p>When accessing a kebab-cased CSS property like <code>background-color</code> with JS, you will need to either use camelCase with dot notation or bracket notation. When using bracket notation, you can use either camelCase or kebab-case, but the property name must be a string.</p>
+<pre><code class="language-javascript">// dot notation with kebab case: doesn't work as it attempts to subtract color from div.style.background
+// equivalent to: div.style.background - color
+div.style.background-color;
+
+// dot notation with camelCase: works, accesses the div's background-color style
+div.style.backgroundColor;
+
+// bracket notation with kebab-case: also works
+div.style["background-color"];
+
+// bracket notation with camelCase: also works
+div.style["backgroundColor"];
+</code></pre>
+<h4 id="editing-attributes"><a class="anchor-link" href="#editing-attributes">Editing attributes</a></h4>
+<pre><code class="language-javascript">// if id exists, update it to 'theDiv', else create an id with value "theDiv"
+div.setAttribute("id", "theDiv");
+
+// returns value of specified attribute, in this case "theDiv"
+div.getAttribute("id");
+
+// removes specified attribute
+div.removeAttribute("id");
+</code></pre>
+<p>See MDN’s section on <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes" rel="noreferrer">HTML Attributes</a> for more information on available attributes.</p>
+<h4 id="working-with-classes"><a class="anchor-link" href="#working-with-classes">Working with classes</a></h4>
+<pre><code class="language-javascript">// adds class "new" to your new div
+div.classList.add("new");
+
+// removes "new" class from div
+div.classList.remove("new");
+
+// if div doesn't have class "active" then add it, or if it does, then remove it
+div.classList.toggle("active");
+</code></pre>
+<p>It is often standard (and cleaner) to toggle a CSS style rather than adding and removing inline CSS.</p>
+<h4 id="adding-text-content"><a class="anchor-link" href="#adding-text-content">Adding text content</a></h4>
+<pre><code class="language-javascript">// creates a text node containing "Hello World!" and inserts it in div
+div.textContent = "Hello World!";
+</code></pre>
+<h4 id="adding-html-content"><a class="anchor-link" href="#adding-html-content">Adding HTML content</a></h4>
+<pre><code class="language-javascript">// renders the HTML inside div
+div.innerHTML = "&lt;span&gt;Hello World!&lt;/span&gt;";
+</code></pre>
+<div class="lesson-note lesson-note--tip">
+<h4 id="security-risks-of-innerhtml"><a class="anchor-link" href="#security-risks-of-innerhtml">Security risks of innerHTML</a></h4>
+<p>Using textContent is preferred over innerHTML for adding text, as innerHTML should be used sparingly to avoid potential security risks.
+To understand the dangers of using innerHTML, watch this <a href="https://youtube.com/watch?v=ns1LX6mEvyM" rel="noreferrer">video about preventing the most common cross-site scripting attack</a>.</p>
+</div>
+<p>Let’s take a minute to review what we’ve covered and give you a chance to practice this stuff before moving on. Check out this example of creating and appending a DOM element to a webpage.</p>
+<pre><code class="language-html">&lt;!-- your HTML file: --&gt;
+&lt;body&gt;
+  &lt;h1&gt;THE TITLE OF YOUR WEBPAGE&lt;/h1&gt;
+  &lt;div id="container"&gt;&lt;/div&gt;
+&lt;/body&gt;
+</code></pre>
+<pre><code class="language-javascript">// your JavaScript file
+const container = document.querySelector("#container");
+
+const content = document.createElement("div");
+content.classList.add("content");
+content.textContent = "This is the glorious text-content!";
+
+container.appendChild(content);
+</code></pre>
+<p>In the JavaScript file, first we get a reference to the <code>container</code> div that already exists in our HTML. Then we create a new div and store it in the variable <code>content</code>. We add a class and some text to the <code>content</code> div and finally append that div to <code>container</code>. After the JavaScript code is run, our DOM tree will look like this:</p>
+<pre><code class="language-html">&lt;!-- The DOM --&gt;
+&lt;body&gt;
+  &lt;h1&gt;THE TITLE OF YOUR WEBPAGE&lt;/h1&gt;
+  &lt;div id="container"&gt;
+    &lt;div class="content"&gt;This is the glorious text-content!&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+</code></pre>
+<p>Keep in mind that the JavaScript does <em>not</em> alter your HTML, but the DOM - your HTML file will look the same, but the JavaScript changes what the browser renders.</p>
+<div class="lesson-note" id="important-note">
+<h4 id="timing-of-javascript"><a class="anchor-link" href="#timing-of-javascript">Timing of JavaScript</a></h4>
+<p>Your JavaScript, for the most part, is run whenever the JS file is run or when the script tag is encountered in the HTML. If you are including your JavaScript at the top of your file, many of these DOM manipulation methods will not work because the JS code is being run <em>before</em> the nodes are created in the DOM. The simplest way to fix this is to include your JavaScript at the bottom of your HTML file so that it gets run after the DOM nodes are parsed and created.</p>
+<p>Alternatively, you can link the JavaScript file in the <code>&lt;head&gt;</code> of your HTML document. Use the <code>&lt;script&gt;</code> tag with the <code>src</code> attribute containing the path to the JS file, and include the <code>defer</code> keyword to load the file <em>after</em> the HTML is parsed, as such:</p>
+<pre><code class="language-html">&lt;head&gt;
+  &lt;script src="js-file.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+</code></pre>
+<p>Find out more about the <a href="https://javascript.info/script-async-defer#defer" rel="noreferrer"><code>defer</code> attribute for script tags</a>.</p>
+</div>
+</section>
+<section data-title="exercise">
+<h3 id="exercise"><a class="anchor-link" href="#exercise">Exercise</a></h3>
+<p>Copy the example above into files on your own computer. To make it work, you’ll need to supply the rest of the HTML skeleton and either link your JavaScript file or put the JavaScript into a script tag on the page. Make sure everything is working before moving on!</p>
+<p>Add the following elements to the container using ONLY JavaScript and the DOM methods shown above:</p>
+<ol>
+<li>a <code>&lt;p&gt;</code> with red text that says “Hey I’m red!”</li>
+<li>an <code>&lt;h3&gt;</code> with blue text that says “I’m a blue h3!”</li>
+<li>a <code>&lt;div&gt;</code> with a black border and pink background color with the following elements inside of it:
+      <ul>
+<li>another <code>&lt;h1&gt;</code> that says “I’m in a div”</li>
+<li>a <code>&lt;p&gt;</code> that says “ME TOO!”</li>
+<li>Hint for this one: after creating the <code>&lt;div&gt;</code> with createElement, append the <code>&lt;h1&gt;</code> and <code>&lt;p&gt;</code> to it before adding it to the container.</li>
+</ul>
+</li>
+</ol>
+</section>
+<section data-title="events">
+<h3 id="events"><a class="anchor-link" href="#events">Events</a></h3>
+<p>Now that we have a handle on manipulating the DOM with JavaScript, the next step is learning how to make that happen dynamically or on demand! Events are how you make that magic happen on your pages. Events are actions that occur on your webpage, such as mouse-clicks or key-presses. Using JavaScript, we can make our webpage listen to and react to these events.</p>
+<p>There are three primary ways to go about this:</p>
+<ul>
+<li>You can specify function attributes directly on your HTML elements.</li>
+<li>You can set properties in the form of <code>on&lt;eventType&gt;</code>, such as <code>onclick</code> or <code>onmousedown</code>, on the DOM nodes in your JavaScript.</li>
+<li>You can attach event listeners to the DOM nodes in your JavaScript.</li>
+</ul>
+<p>Event listeners are definitely the preferred method, but you will regularly see the others in use, so we’re going to cover all three.</p>
+<p>We’re going to create three buttons that all alert “Hello World” when clicked. Try them all out using your own HTML file or using something like <a href="https://codepen.io/" rel="noreferrer">CodePen</a>.</p>
+<h4 id="method-1"><a class="anchor-link" href="#method-1">Method 1</a></h4>
+<pre><code class="language-html">&lt;button onclick="alert('Hello World')"&gt;Click Me&lt;/button&gt;
+</code></pre>
+<p>This solution is less than ideal because we’re cluttering our HTML with JavaScript. Also, we can only set one “onclick” property per DOM element, so we’re unable to run multiple separate functions in response to a click event using this method.</p>
+<h4 id="method-2"><a class="anchor-link" href="#method-2">Method 2</a></h4>
+<pre><code class="language-html">&lt;!-- the HTML file --&gt;
+&lt;button id="btn"&gt;Click Me&lt;/button&gt;
+</code></pre>
+<pre><code class="language-javascript">// the JavaScript file
+const btn = document.querySelector("#btn");
+btn.onclick = () =&gt; alert("Hello World");
+</code></pre>
+<div class="lesson-note lesson-note--tip">
+<h4 id="reviewing-arrow-function-syntax"><a class="anchor-link" href="#reviewing-arrow-function-syntax">Reviewing arrow function syntax</a></h4>
+<p>If you need to review the arrow syntax <code>() =&gt;</code>, check this <a href="http://javascript.info/arrow-functions-basics" rel="noreferrer">article about arrow functions</a>.</p>
+</div>
+<p>This is a little better. We’ve moved the JS out of the HTML and into a JS file, but we still have the problem that a DOM element can only have one “onclick” property.</p>
+<h4 id="method-3"><a class="anchor-link" href="#method-3">Method 3</a></h4>
+<pre><code class="language-html">&lt;!-- the HTML file --&gt;
+&lt;button id="btn"&gt;Click Me Too&lt;/button&gt;
+</code></pre>
+<pre><code class="language-javascript">// the JavaScript file
+const btn = document.querySelector("#btn");
+btn.addEventListener("click", () =&gt; {
+  alert("Hello World");
+});
+</code></pre>
+<p>Now, we maintain separation of concerns, and we also allow multiple event listeners if the need arises. Method 3 is much more flexible and powerful, though it is a bit more complex to set up.</p>
+<p>Note that all three of these methods can be used with named functions like so:</p>
+<pre><code class="language-html">&lt;!-- the HTML file --&gt;
+&lt;!-- METHOD 1 --&gt;
+&lt;button onclick="alertFunction()"&gt;CLICK ME BABY&lt;/button&gt;
+</code></pre>
+<pre><code class="language-javascript">// the JavaScript file
+// METHOD 1
+function alertFunction() {
+  alert("YAY! YOU DID IT!");
+}
+</code></pre>
+<pre><code class="language-html">&lt;!-- the HTML file --&gt;
+&lt;!-- METHODS 2 &amp; 3 --&gt;
+&lt;button id="btn"&gt;CLICK ME BABY&lt;/button&gt;
+</code></pre>
+<pre><code class="language-javascript">// the JavaScript file
+// METHODS 2 &amp; 3
+function alertFunction() {
+  alert("YAY! YOU DID IT!");
+}
+const btn = document.querySelector("#btn");
+
+// METHOD 2
+btn.onclick = alertFunction;
+
+// METHOD 3
+btn.addEventListener("click", alertFunction);
+</code></pre>
+<p>Using named functions can clean up your code considerably, and is a <em>really</em> good idea if the function is something that you are going to want to do in multiple places.</p>
+<p>With all three methods, we can access more information about the event by passing a parameter to the function that we are calling. Try this out on your own machine:</p>
+<pre><code class="language-javascript">btn.addEventListener("click", function (e) {
+  console.log(e);
+});
+</code></pre>
+<div class="lesson-note lesson-note--tip">
+<h4 id="understanding-callbacks"><a class="anchor-link" href="#understanding-callbacks">Understanding callbacks</a></h4>
+<p>When we pass in <code>alertFunction</code> or <code>function (e) {...}</code> as an argument to <code>addEventListener</code>, we call this a <code>callback</code>. A callback is simply a function that is passed into another function as an argument.</p>
+</div>
+<p>The <code>e</code> parameter in that callback function contains an object that references the <strong>event</strong> itself. Within that object you have access to many useful properties and methods (functions that live inside an object) such as which mouse button or key was pressed, or information about the event’s <strong>target</strong> - the DOM node that was clicked. There’s nothing magical about <code>e</code> as a name or where it comes from. JavaScript knows the parameter is an event because an event listener callback takes an <code>Event</code> object by definition. When the callback is run, the event handler passes in its own reference to the event. You can read more about the event objects on <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events#event_objects" rel="noreferrer">MDN’s introduction to events</a>.</p>
+<p>Try this:</p>
+<pre><code class="language-javascript">btn.addEventListener("click", function (e) {
+  console.log(e.target);
+});
+</code></pre>
+<p>and now this:</p>
+<pre><code class="language-javascript">btn.addEventListener("click", function (e) {
+  e.target.style.background = "blue";
+});
+</code></pre>
+<p>Pretty cool, eh?</p>
+<h4 id="attaching-listeners-to-groups-of-nodes"><a class="anchor-link" href="#attaching-listeners-to-groups-of-nodes">Attaching listeners to groups of nodes</a></h4>
+<p>This might seem like a lot of code if you’re attaching lots of similar event listeners to many elements. There are a few ways to go about doing that more efficiently. We learned above that we can get a NodeList of all of the items matching a specific selector with <code>querySelectorAll('selector')</code>. In order to add a listener to each of them, we need to iterate through the whole list, like so:</p>
+<pre><code class="language-html">&lt;div id="container"&gt;
+  &lt;button id="one"&gt;Click Me&lt;/button&gt;
+  &lt;button id="two"&gt;Click Me&lt;/button&gt;
+  &lt;button id="three"&gt;Click Me&lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+<pre><code class="language-javascript">// buttons is a node list. It looks and acts much like an array.
+const buttons = document.querySelectorAll("button");
+
+// we use the .forEach method to iterate through each button
+buttons.forEach((button) =&gt; {
+  // and for each one we add a 'click' listener
+  button.addEventListener("click", () =&gt; {
+    alert(button.id);
+  });
+});
+</code></pre>
+<p>This is just the tip of the iceberg when it comes to DOM manipulation and event handling, but it’s enough to get you started with some exercises. In our examples so far, we have been using the ‘click’ event exclusively, but there are <em>many</em> more available to you.</p>
+<p>Some useful events include:</p>
+<ul>
+<li>click</li>
+<li>dblclick</li>
+<li>keydown</li>
+<li>keyup</li>
+</ul>
+<p>You can find a more complete list with explanations of each event on <a href="https://www.w3schools.com/jsref/dom_obj_event.asp" rel="noreferrer">W3Schools JavaScript Event Reference page</a>.</p>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<p>Manipulating web pages is the primary benefit of the JavaScript language! These techniques are things that you are likely to be messing with <em>every day</em> as a front-end developer, so let’s practice!</p>
+<ol>
+<li>
+<p>Read the following sections from JavaScript Tutorial’s series on the DOM to get a broader idea of how events can be used in your pages.</p>
+<p>As you read, remember that the general ideas can be applied to any event, not only the ones used in examples - but information specific to a certain event type can always be found by checking documentation. Remember that the goal here isn’t to deeply understand these concepts and be able to immediately apply them. Instead, you should be building awareness of the various tools at your disposal related to events.</p>
+<ul>
+<li><a href="https://www.javascripttutorial.net/javascript-dom/javascript-events/" rel="noreferrer">JavaScript events</a></li>
+<li><a href="https://www.javascripttutorial.net/javascript-dom/javascript-mouse-events/" rel="noreferrer">Mouse events</a></li>
+<li><a href="https://www.javascripttutorial.net/javascript-dom/javascript-keyboard-events/" rel="noreferrer">Keyboard events</a></li>
+<li><a href="https://www.javascripttutorial.net/javascript-dom/javascript-event-delegation/" rel="noreferrer">Event delegation</a></li>
+<li><a href="https://www.javascripttutorial.net/javascript-dom/javascript-dispatchevent/" rel="noreferrer">The dispatchEvent method</a></li>
+<li><a href="https://www.javascripttutorial.net/javascript-dom/javascript-custom-events/" rel="noreferrer">Custom events</a></li>
+</ul>
+</li>
+<li>
+<p>Read through <a href="https://dev.to/i3uckwheat/understanding-callbacks-2o9e" rel="noreferrer">Understanding Callbacks in JavaScript</a> for a more in-depth understanding of callbacks.</p>
+</li>
+<li>
+<p>Complete the following sections from MDN to test your skills:</p>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting#doing_some_basic_dom_manipulation" rel="noreferrer">Doing some basic DOM manipulation</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting#creating_a_dynamic_shopping_list" rel="noreferrer">Creating a dynamic shopping list</a></li>
+</ul>
+</li>
+</ol>
+</div>
+</section>

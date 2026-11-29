@@ -1,0 +1,42 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-axes#introduction">Introduction</a></h3>
+<p>我们来看看，flex container 内的 items 的 orientation 如何能被 controlled using <code>flex-direction</code> property。</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-axes#lesson-overview">Lesson overview</a></h3>
+<p>本节包含对你将在本课学习的主题的总体 overview。</p>
+<ul>
+<li>你将了解 flex container 的 2 个“axes”。</li>
+<li>你将学习如何 change 这些 axes，以便 arrange 你的 content，使其呈 columns 而不是 rows。</li>
+</ul>
+</section>
+<section data-title="axes">
+<h3 id="axes"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-axes#axes">Axes</a></h3>
+<p>flexbox 最令人困惑的地方在于，它既可以 work horizontally，也可以 vertically，而且有些 rules 会根据你正在 working 的 direction 而略有 change。
+flex container 的 default direction 是 horizontal，也就是 <code>row</code>，但你可以 change 这个 direction 为 vertical，也就是 <code>column</code>。这个 direction 可以在 CSS 中像这样被 specified：</p>
+<pre><code class="language-css">.flex-container {
+  flex-direction: column;
+}
+</code></pre>
+<p>无论你正在 using 哪个 direction，你都需要把你的 flex-containers 想成具有 2 个 axes：main axis 和 cross axis。当 <code>flex-direction</code> 被 changed 时，正是这些 axes 的 direction 会 changes。在<em>大多数</em>情况下，<code>flex-direction: row</code> 会 puts main axis horizontal（left-to-right），而 <code>column</code> 会 puts main axis vertical（top-to-bottom）。</p>
+<p>换句话说，在我们最早的 example 中，我们 put <code>display: flex</code> 在一个 div 上，它就 arranged 它的 children horizontally。这是对 <code>flex-direction: row</code> 的 demonstration，也就是 default setting。下面的 example 非常相似。如果你 uncomment 写着 <code>flex-direction: column</code> 的那一 line，那些 divs 就会 stack vertically。</p>
+<p class="codepen" data-default-tab="html,result" data-editable="true" data-height="400" data-slug-hash="BaZKPdw" data-user="TheOdinProjectExamples" style="height: 400px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em;">
+<span>查看 Pen [flex-direction example](https://codepen.io/TheOdinProjectExamples/pen/BaZKPdw)，作者为 TheOdinProject ([@TheOdinProjectExamples](https://codepen.io/TheOdinProjectExamples))
+  位于 [CodePen](https://codepen.io)。</span>
+</p>
+<p>需要注意的是，在这个 example 中，如果我们 used shorthand <code>flex: 1</code>，<code>flex-direction: column</code> 就不会按预期 work。现在试一试（也就是去 change <code>flex: 1 1 auto;</code> 那一 line 上的 flex value）。你能想出为什么在 <code>flex: 1</code> 被 used 时它不会 work 吗？这些 divs 会 collapse，尽管它们在那里<em>显然</em>有一个被 defined 的 <code>height</code>。</p>
+<p>原因在于，这个  flex shorthand expands <code>flex-basis</code> 为 <code>0</code>，这意味着所有 <code>flex-grow</code>ing 和 <code>flex-shrink</code>ing 都会从 <code>0</code> begin 它们的 calculations。Empty divs by default 有 0 height，因此，为了让我们的 flex items fill up 它们 container 的 height，它们实际上完全不需要有任何 height。</p>
+<p>上面的 example 通过 specifying <code>flex: 1 1 auto</code> fixed 了这个问题，也就是 telling 这些 flex items 要 default 到它们的 given <code>height</code>。我们也可以通过 putting 一个 height 在 parent <code>.flex-container</code> 上，或者通过 using <code>flex-grow: 1</code> 而不是这个 shorthand 来 fixed 它。</p>
+<p>另一个需要注意的细节：当我们 changed flex-direction 为 <code>column</code> 时，<code>flex-basis</code> refers to <code>height</code>，而不是 <code>width</code>。结合上下文，这可能很明显，但仍然需要留意。</p>
+<p>我们稍微跑题了……我们刚才在谈 flex-direction 和 axes。回到正题，default behavior 是 <code>flex-direction: row</code>，它会 arranges things horizontally。之所以这通常能很好地 works，而无需 changing CSS 中的其他细节，是因为 block-level elements default to 它们 parent 的 full width。通过 using <code>flex-direction: column</code> 来 Changing things 为 vertical 会 adds complexity，因为 block-level elements default to 它们 content 的 height，而在这种情况下，<em>确实</em>没有 content。</p>
+<p>在某些情况下，如果你正在 using 一种 written right-to-left 或甚至 vertically 的 language，<code>flex-direction</code> 的 behavior 可能会 change，不过在你准备好开始 making 一个使用 Arabic 或 Manchu 的 website 之前，不必担心这个问题。</p>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-axes#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<ol>
+<li>像往常一样，MDN docs 会是你的首选，所以去看看 <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-direction" rel="noreferrer">MDN docs for <code>flex-direction</code></a> 以及它们的 examples。</li>
+</ol>
+</div>
+</section>

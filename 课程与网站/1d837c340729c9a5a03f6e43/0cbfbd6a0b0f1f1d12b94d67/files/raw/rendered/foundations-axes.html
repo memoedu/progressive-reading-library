@@ -1,0 +1,43 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="#introduction">Introduction</a></h3>
+<p>Let’s see how the orientation of items within a flex container can be controlled using the <code>flex-direction</code> property.</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="#lesson-overview">Lesson overview</a></h3>
+<p>This section contains a general overview of topics that you will learn in this lesson.</p>
+<ul>
+<li>You’ll learn about the 2 “axes” of a flex container.</li>
+<li>You’ll learn how to change those axes to arrange your content in columns instead of rows.</li>
+</ul>
+</section>
+<section data-title="axes">
+<h3 id="axes"><a class="anchor-link" href="#axes">Axes</a></h3>
+<p>The most confusing thing about flexbox is that it can work either horizontally or vertically, and some rules change a bit depending on which direction you are working with.
+The default direction for a flex container is horizontal, or <code>row</code>, but you can change the direction to vertical, or <code>column</code>. The direction can be specified in CSS like so:</p>
+<pre><code class="language-css">.flex-container {
+  flex-direction: column;
+}
+</code></pre>
+<p>No matter which direction you’re using, you need to think of your flex-containers as having 2 axes: the main axis and the cross axis. It is the direction of these axes that changes when the <code>flex-direction</code> is changed. In <em>most</em> circumstances, <code>flex-direction: row</code> puts the main axis horizontal (left-to-right), and <code>column</code> puts the main axis vertical (top-to-bottom).</p>
+<p>In other words, in our very first example, we put <code>display: flex</code> on a div and it arranged its children horizontally. This is a demonstration of <code>flex-direction: row</code>, the default setting. The following example is very similar. If you uncomment the line that says <code>flex-direction: column</code>, those divs will stack vertically.</p>
+<p class="codepen" data-default-tab="html,result" data-editable="true" data-height="400" data-slug-hash="BaZKPdw" data-user="TheOdinProjectExamples" style="height: 400px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em;">
+<span>See the Pen [flex-direction example](https://codepen.io/TheOdinProjectExamples/pen/BaZKPdw) by TheOdinProject ([@TheOdinProjectExamples](https://codepen.io/TheOdinProjectExamples))
+  on [CodePen](https://codepen.io).</span>
+</p>
+<script async="" src="https://cpwebassets.codepen.io/assets/embed/ei.js"></script>
+<p>One thing to note is that in this example, <code>flex-direction: column</code> would not work as expected if we used the shorthand <code>flex: 1</code>. Try it out now (i.e. go change the flex value on the <code>flex: 1 1 auto;</code> line). Can you figure out why it does not work if <code>flex: 1</code> is used? The divs collapse, even though they <em>clearly</em> have a <code>height</code> defined there.</p>
+<p>The reason for this is that the  flex shorthand expands <code>flex-basis</code> to <code>0</code>, which means that all <code>flex-grow</code>ing and <code>flex-shrink</code>ing would begin their calculations from <code>0</code>. Empty divs by default have 0 height, so for our flex items to fill up the height of their container, they don’t actually need to have any height at all.</p>
+<p>The example above fixed this by specifying <code>flex: 1 1 auto</code>, telling the flex items to default to their given <code>height</code>. We could also have fixed it by putting a height on the parent <code>.flex-container</code>, or by using <code>flex-grow: 1</code> instead of the shorthand.</p>
+<p>Another detail to notice: when we changed the flex-direction to <code>column</code>, <code>flex-basis</code> refers to <code>height</code> instead of <code>width</code>. Given the context this may be obvious, but it’s something to be aware of.</p>
+<p>We’ve strayed from the point slightly… We were talking about flex-direction and axes. To bring it back home, the default behavior is <code>flex-direction: row</code> which arranges things horizontally. The reason this often works well without changing other details in the CSS is because block-level elements default to the full width of their parent. Changing things to vertical using <code>flex-direction: column</code> adds complexity because block-level elements default to the height of their content, and in this case there <em>is</em> no content.</p>
+<p>There are situations where the behavior of <code>flex-direction</code> could change if you are using a language that is written right-to-left or even vertically, but you should not worry about that until you are ready to start making a website in Arabic or Manchu.</p>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<ol>
+<li>As always, MDN docs will be your go-to, so have a look at the <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-direction" rel="noreferrer">MDN docs for <code>flex-direction</code></a> and their examples.</li>
+</ol>
+</div>
+</section>

@@ -1,0 +1,178 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-loops-and-arrays#introduction">Introduction</a></h3>
+<p>programming 的挑战之一是 repetition。虽然一些 manual repetition 完全没问题，但有时我们希望 streamline repeated instructions，让它们 more readable。另一个挑战是 dealing with 大量的 data。例如，如果你想 store 你班上所有学生的 names，你会怎么做？你可以为每个 name create 一个 variable，但那会很繁琐，而且 inefficient。它也会很难 manage 和 update。如果你之后想 change 或 access 这些 names 呢？</p>
+<p>幸运的是，有办法处理这些问题。在本课中，你将学习 loops，它们是允许你 execute 一个 block of code repeatedly 的 control structures。你还将学习 arrays，它们是能在一个 single variable 中 store multiple values 的 data structures。Arrays 对 organizing 和 manipulating 大量的 data 非常有用。Loops 在对一个 array 的每个 element performing 相同的 operation 时，往往很方便。最后，你将接触 test-driven development (TDD)，这是在你 write 这个 code 本身之前，为你的 code writing tests 的做法。</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-loops-and-arrays#lesson-overview">Lesson overview</a></h3>
+<p>本节包含你将在本课中学习的主题的总体 overview。</p>
+<ul>
+<li>Using loops.</li>
+<li>Using arrays.</li>
+<li>Using array methods，例如 <code>map</code>, <code>filter</code> 和 <code>reduce</code>。</li>
+<li>动手练习 TDD exercises。</li>
+</ul>
+</section>
+<section data-title="loops">
+<h3 id="loops"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-loops-and-arrays#loops">Loops</a></h3>
+<p>Computers 不会累，而且它们真的、<em>真的</em>很 fast！因此，它们很适合 solving 那些涉及多次 doing calculations 的 problems。在某些情况下，一个 computer 能在短短几 seconds 内 repeat 一个 task <em>thousands</em> 甚至 <em>millions</em> 次，而人类可能需要很多 hours（显然，这里的 speed depends on calculation 的 complexity 和 computer 本身的 speed）。</p>
+<p>为了多次 repeat 一组 instructions，我们可以 use 一个 <strong>loop</strong>。请阅读以下关于 loops 的资料。其中一些会包含 use arrays 的示例，我们将在下一节更详细地介绍 arrays，不过目前只需知道 arrays 就是 items 的 lists。</p>
+<ol>
+<li>阅读 <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Looping_code" rel="noreferrer">MDN 的 Looping Code</a>。这篇比较长，但请务必完成页面底部附近的 exercises。</li>
+<li>再看一遍相同的信息，这次来自 <a href="http://javascript.info/while-for" rel="noreferrer">JavaScript.info 的“Loops: While 和 For”</a>，讲解的情境略有不同。请务必完成页面末尾的 exercises。通过动手实践，你能学得最好。</li>
+</ol>
+</section>
+<section data-title="arrays">
+<h3 id="arrays"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-loops-and-arrays#arrays">Arrays</a></h3>
+<p>Strings 和 numbers 可能是我们的 building blocks，但随着你的 scripts 变得更 complex，你将需要一种方式来 deal with 数量庞大的这些内容。幸运的是，JavaScript 有几种专门 used 于此的 data types。一个 Array 是一个由 items 组成的 ordered collection (strings, numbers, 或其他东西)。你可能会发现，下面一些资料中演示的某些 array methods 所做的事情与 loops 相似。有时你可能需要通过一个实际的 loop 获得更多 control，但有时合适的 array method 就能很好地完成任务，而且你更喜欢它 reads 的方式。</p>
+<ol>
+<li>这门 <a href="https://www.youtube.com/watch?v=7W4pQQ20nJg" rel="noreferrer">JavaScript Arrays crash course</a> 用大约 6 minutes 介绍了 JavaScript 中 arrays 的 overview。</li>
+<li>通读这篇来自 JavaScript.info 的 <a href="https://javascript.info/array" rel="noreferrer">关于 arrays 的 intro</a>。你不需要完成页面末尾的 exercises。</li>
+<li>通读 JavaScript.info 的 <a href="https://javascript.info/array-methods" rel="noreferrer">array method 指南</a>，以更深入地了解 JavaScript 中更多的 array methods。再次提醒，你不需要完成页面末尾的 exercises；我们之后会再来学习这些内容。</li>
+<li>Bookmark <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" rel="noreferrer">MDN 的 Array documentation</a>。你不需要记住这里的任何内容。在这里，你能找到所有 built-in array properties 和 methods，以及它们的 documentation。在你 code 和 solve problems 时，你很可能会经常回来查阅它。</li>
+</ol>
+</section>
+<section data-title="some-examples-of-array-magic">
+<h3 id="some-examples-of-array-magic"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-loops-and-arrays#some-examples-of-array-magic">一些 array magic 的 examples</a></h3>
+<p>arrays 除了是 store data 的一种快捷方便的方式之外，还有一个由 functions 组成的 set，可以用非常强大的方式 manipulating 那些 data。等你对这些 functions 更有经验后，你就会开始发现，到处都有使用它们的机会！这样的 functions 其实只有几个，但你很快就会看到，用它们能做的事情几乎无穷无尽。</p>
+<p>作为我们所说内容的一个 example，让我们考虑一个 <code>sumOfTripledEvens</code> function。它会：</p>
+<ol>
+<li>Take in 一个 array。</li>
+<li>对于每个 even number，它会 triple 它。</li>
+<li>然后它会 sum 所有那些 even numbers。</li>
+</ol>
+<p>你能想到如何使用 pseudocode 来 implement 一个这样的 function 吗？</p>
+<ol>
+<li>我们需要仅对这些 even numbers perform 一个 operation。</li>
+<li>我们需要 transform <em>那些</em> numbers，方法是 multiplying 它们 by 3。</li>
+<li>最后，我们需要 add 上一步 transformation 得到的 result up。</li>
+</ol>
+<p>所以，使用这个 logic，你最后可能会 implementing 类似这样的内容：</p>
+<pre><code class="language-javascript">function sumOfTripledEvens(array) {
+  let sum = 0;
+  for (let i = 0; i &lt; array.length; i++) {
+    // Step 1: If the element is an even number
+    if (array[i] % 2 === 0) {
+      // Step 2: Multiply this number by three
+      const tripleEvenNumber = array[i] * 3;
+
+      // Step 3: Add the new number to the total
+      sum += tripleEvenNumber;
+    }
+  }
+  return sum;
+}
+</code></pre>
+<p>在上面的 code 中，有 3 个重要的 snippets 需要考虑：</p>
+<ul>
+<li><code>if (array[i] % 2 === 0)</code>: checks 一个 given number 是否是 even。</li>
+<li><code>const tripleEvenNumber = array[i] * 3</code>: gets triple 那个 number。</li>
+<li><code>sum += tripleEvenNumber</code>: increments 这个 sum by 那个 number。</li>
+</ul>
+<p>每一个 piece 都 solves 我们的 code 中的一个关键 problem。不过，我们可以用一些 array methods 做同样的事，而且有时候，result 会稍微更容易 read 和 understand。让我们花点时间，看看可以如何使用其中的一些。</p>
+<h4 id="the-map-method"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-loops-and-arrays#the-map-method">这个 map method</a></h4>
+<p><code>map</code> 就是这样的一个 function。它 expects 一个 <code>callback</code> 作为 argument，这只是一种听起来很高级的说法，意思是“我希望你 pass 另一个 function 作为我的 function 的 argument”。</p>
+<p>假设我们有一个 function <code>addOne</code>，它 takes in <code>num</code> 作为 argument，并 outputs 那个 <code>num</code> increased by 1，以及一个由 numbers 组成的 array <code>[1, 2, 3, 4, 5]</code>。假设我们想使用我们的 <code>addOne</code> function 来 increment 所有这些 numbers by 1。</p>
+<p>与其 making 一个 <code>for</code> loop 并 iterating over 上面的 array，我们可以改用我们的 <code>map</code> array method，它会为我们 <strong>automatically</strong> iterates over 一个 array。除了简单地 passing 我们想使用的 function in，我们不需要做任何额外的工作：</p>
+<pre><code class="language-javascript">function addOne(num) {
+  return num + 1;
+}
+const arr = [1, 2, 3, 4, 5];
+const mappedArr = arr.map(addOne);
+console.log(mappedArr); // Outputs [2, 3, 4, 5, 6]
+</code></pre>
+<p><code>map</code> returns 一个 new array，并且不会 change 原来的 array。</p>
+<pre><code class="language-javascript">// The original array has not been changed!
+console.log(arr); // Outputs [1, 2, 3, 4, 5]
+</code></pre>
+<p>以这种方式 Using <code>map</code>，可能比 writing 一个 <code>for</code> loop 并 iterating over 这个 array 更 elegant。不过，我们还能做得更好。由于我们没有在其他地方 using <code>addOne</code>，而且它是一个 simple function，我们可以使用 arrow function，在 <code>map</code> 内部直接 define 它为 inline，如下所示：</p>
+<pre><code class="language-javascript">const arr = [1, 2, 3, 4, 5];
+const mappedArr = arr.map((num) =&gt; num + 1);
+console.log(mappedArr); // Outputs [2, 3, 4, 5, 6]
+</code></pre>
+<h4 id="the-filter-method"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-loops-and-arrays#the-filter-method">filter method</a></h4>
+<p><code>filter</code> 与 <code>map</code> 有些 similar。它仍然 iterates over 这个 array，并对每个 item 执行 applies 这个 callback function。不过，它不会 transforming 这个 array 中的 values，而是 returns 一个 new array，其中每个 item 仅在 callback function 针对它 returns <code>true</code> <em>时</em>才会被 included。</p>
+<p>假设我们有一个 function <code>isOdd</code>，它在一个 number 是 odd 时 returns <code>true</code>，否则 returns <code>false</code>。</p>
+<p>这个 <code>filter</code> method expects <code>callback</code> return <code>true</code> 或 <code>false</code>。如果它 returns <code>true</code>，这个 value 就会被 included 在 output 中。否则，它就不会被 included。请看上一个例子中的 array <code>[1, 2, 3, 4, 5]</code>。如果我们想从这个 array 中 remove 所有 even numbers，就可以这样使用 <code>.filter()</code>：</p>
+<pre><code class="language-javascript">function isOdd(num) {
+  return num % 2 !== 0;
+}
+const arr = [1, 2, 3, 4, 5];
+const oddNums = arr.filter(isOdd);
+console.log(oddNums); // Outputs [1, 3, 5];
+console.log(arr); // Outputs [1, 2, 3, 4, 5], original array is not affected
+</code></pre>
+<ul>
+<li><code>filter</code> 会 iterate through <code>arr</code>，并逐一 pass <strong>每个 value</strong> 给这个 <code>isOdd</code> callback function。</li>
+<li>当这个 value 是 odd 时，<code>isOdd</code> 会 return <code>true</code>，这意味着这个 value 会被 included 在 output 中。</li>
+<li>如果它是一个 even number，<code>isOdd</code> 就会 return <code>false</code>，并且不会在最终的 output 中 include 它。</li>
+</ul>
+<h4 id="the-reduce-method"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-loops-and-arrays#the-reduce-method">reduce method</a></h4>
+<p>最后，假设我们想这样将 <code>arr</code> 中的所有 numbers 一起 multiply：<code>1 * 2 * 3 * 4 * 5</code>。首先，我们需要 declare 一个 variable <code>total</code>，并 initialize 它为 1。然后，我们会使用一个 <code>for</code> loop 来 iterate through 这个 array，并 multiply 这个 <code>total</code> by 当前的 number。</p>
+<p>不过，我们其实不必做所有这些事情；我们有 <code>reduce</code> method 来帮我们完成。和 <code>.map()</code>、<code>.filter()</code> 一样，它也 expects 一个 callback function。不过，这个 array method 有两个主要区别：</p>
+<ul>
+<li>这个 callback function takes 两个 arguments，而非一个。第一个 argument 是 <code>accumulator</code>，也就是 result <em>在 loop 中那个时刻</em>的 current value。第一次经过时，这个 value 要么会被 set 为 <code>initialValue</code>（在下一个要点中说明），要么在没有提供 <code>initialValue</code> 时成为 array 中的第一个 element。callback 的第二个 argument 是 <code>current</code> value，也就是当前正在被 iterated on 的 item。</li>
+<li><code>reduce</code> 本身还 takes in 一个 <code>initialValue</code>，作为 optional 的第二个 argument（在 callback 之后），这在我们不想让 initial value 是 array 中的第一个 element 时很有帮助。例如，如果我们想 sum 一个 array 中的所有 numbers，可以在不提供 <code>initialValue</code> 的情况下 call reduce；但如果我们想 sum 一个 array 中的所有 numbers 并 add 10，就可以使用 10 作为 <code>initialValue</code>。</li>
+</ul>
+<pre><code class="language-javascript">const arr = [1, 2, 3, 4, 5];
+const productOfAllNums = arr.reduce((total, currentItem) =&gt; {
+  return total * currentItem;
+}, 1);
+console.log(productOfAllNums); // Outputs 120;
+console.log(arr); // Outputs [1, 2, 3, 4, 5]
+</code></pre>
+<p>在上面的 function 中，我们：</p>
+<ul>
+<li>Pass in 一个 callback function，也就是 <code>(total, currentItem) =&gt; total * currentItem</code>。</li>
+<li>在第二个 argument 中 Initialize <code>total</code> to <code>1</code>。</li>
+</ul>
+<p>因此，<code>.reduce()</code> 会 go through <code>arr</code> 中的每个 element，并对它 apply 这个 <code>callback</code> function。它会 updates <code>total</code>，而不会实际 changing 这个 array 本身。完成后，它会 returns <code>total</code>。</p>
+<h4 id="summary"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-loops-and-arrays#summary">Summary</a></h4>
+<p>你已经了解了三个强大的 array methods，分别是 <code>map</code>、<code>filter</code> 和 <code>reduce</code>。它们可以让我们 write 可能更 readable 的 code，进而可能更不 prone to bugs。</p>
+<p>为了对这些 array methods 做个简要 recap，看看这张图片，它应该能用三明治来直观地解释它们：</p>
+<p><a aria-label="image showing example of filter, map and reduce methods being used to visually represent making a sandwich" href="https://cdn.statically.io/gh/TheOdinProject/curriculum/335ab97a10d66d0f07e81d01fc6b1c63d31dc5ae/foundations/javascript_basics/loops_and_arrays/imgs/00.jpg" rel="noreferrer"><img alt="example of filter, map and reduce methods being used to visually represent making a sandwich" src="https://cdn.statically.io/gh/TheOdinProject/curriculum/335ab97a10d66d0f07e81d01fc6b1c63d31dc5ae/foundations/javascript_basics/loops_and_arrays/imgs/00.jpg"/></a></p>
+<p>在进入下一个 section 之前，看看我们如何 using 这三个 methods 来 rewrite 这个 <code>sumOfTripledEvens(array)</code> function：</p>
+<pre><code class="language-javascript">function sumOfTripledEvens(array) {
+  return array
+    .filter((num) =&gt; num % 2 === 0) // filter the array to only contain even numbers
+    .map((num) =&gt; num * 3) // multiply each number in the array by 3
+    .reduce((acc, curr) =&gt; acc + curr); // calculate the sum of all numbers in the array
+}
+</code></pre>
+</section>
+<section data-title="test-driven-development">
+<h3 id="test-driven-development"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-loops-and-arrays#test-driven-development">Test-driven development</a></h3>
+<p>Test-driven development (TDD) 是你在 dev 圈里经常听到的一个说法。它指的是这样一种做法：在你实际 write 这些 code 之前，先 writing automated tests，来 describe 你的 code 应该如何 work。例如，如果你想 write 一个 adds 两个 numbers 的 function，你会先 write 一个 test，这个 test uses 这个 function 并 supplies 这个 expected output。在你 write 你的 code 之前，这个 test 会 fail；当这个 test passes 时，你应该就能知道你的 code works correctly。</p>
+<p>在很多方面，TDD 比在没有 tests 的情况下 writing code 要 productive 得多。如果我们没有上面那个 adding function 的 test，我们就得自己反复 run 这些 code，plugging in different numbers，直到确信它在 working… 对一个 basic <code>add(2, 2)</code> 来说，这没什么大不了的，但想象一下，面对更 complicated 的 functions 时也得这样做，比如 checking 某人是否赢了一局 tic tac toe：(<code>game_win(["o", null,"x",null,"x",null,"x", "o", "o"])</code>)。如果你没有 do TDD，那你可能真的得自己跟自己玩好几局，才能 test 这个 function 是否在 working correctly！</p>
+<p>我们会在之后的 course 中教你实际 writing 这些 tests 的技巧。目前，你会继续做之前的 JavaScript exercises。</p>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-loops-and-arrays#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<ol>
+<li>前往这个 <a href="https://javascript.info/array-methods#tasks" rel="noreferrer">array methods exercises</a>，它位于 JavaScript.info 的 array methods article 末尾，并且只做以下 exercises：
+        <ul>
+<li><code>Translate border-left-width to borderLeftWidth</code></li>
+<li><code>Filter range</code></li>
+<li><code>Filter range "in place"</code></li>
+<li><code>Sort in decreasing order</code></li>
+<li><code>Copy and sort array</code></li>
+<li><code>Shuffle an array</code></li>
+<li><code>Filter unique array members</code></li>
+</ul>
+</li>
+<li>前往这个 <a href="https://github.com/TheOdinProject/javascript-exercises/tree/main/foundations/loops_and_arrays" rel="noreferrer">JavaScript exercises repository’s <code>foundations/loops_and_arrays</code> directory</a>. 在按顺序 completing 以下 exercises 之前，先 Review 每个 README file (可能已经有一阵子没看了，所以花点时间回顾一下这个 <a aria-label="JavaScript exercises repo README" href="https://github.com/TheOdinProject/javascript-exercises#how-to-use-these-exercises" rel="noreferrer" title="JavaScript exercises repo README">repo 本身的 README</a>，以了解通用 instructions):
+        <ul>
+<li><code>01_repeatString</code></li>
+<li><code>02_reverseString</code></li>
+<li><code>03_removeFromArray</code></li>
+<li><code>04_sumAll</code></li>
+<li><code>05_leapYears</code></li>
+<li><code>06_tempConversion</code></li>
+</ul>
+<p>Note: 这些 exercises 的 Solutions 可以在每个 exercise 的 <code>solution</code> folder 中找到。</p>
+</li>
+</ol>
+</div>
+</section>

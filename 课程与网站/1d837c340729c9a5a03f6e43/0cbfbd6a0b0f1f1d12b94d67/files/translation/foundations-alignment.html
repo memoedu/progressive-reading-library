@@ -1,0 +1,60 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-alignment#introduction">Introduction</a></h3>
+<p>到目前为止，我们用 flexbox 接触过的所有内容，都在所有 flex items 上 used 了 rule <code>flex: 1</code>，这让这些 items grow 或 shrink equally，以 fill 所有 available space。不过，很多时候这并不是想要的效果。Flex 对于 arranging 那些具有一个 specific size 的 items 也非常有用。</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-alignment#lesson-overview">Lesson overview</a></h3>
+<p>这个 section 包含了你将在本 lesson 中学习的 topics 的总体 overview。</p>
+<ul>
+<li>你将学习如何在一个 flex container 内 align items，既 vertically 也 horizontally。</li>
+</ul>
+</section>
+<section data-title="alignment">
+<h3 id="alignment"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-alignment#alignment">Alignment</a></h3>
+<p>我们来看一个 example。</p>
+<p class="codepen" data-default-tab="html,result" data-editable="true" data-height="400" data-slug-hash="MWoyBzR" data-user="TheOdinProjectExamples" style="height: 400px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em;">
+<span>查看这个 Pen <a href="https://codepen.io/TheOdinProjectExamples/pen/MWoyBzR">
+  flex-alignment example</a>，作者为 TheOdinProject (<a href="https://codepen.io/TheOdinProjectExamples">@TheOdinProjectExamples</a>)
+  ，发布于 <a href="https://codepen.io">CodePen</a>。</span>
+</p>
+<p>到现在，你应该已经能够预测：如果你在这个 <code>.item</code> 上 put <code>flex: 1</code>，会发生什么。继续之前先试试看！</p>
+<p>在 <code>.item</code> 上 Adding <code>flex: 1</code> 会让每个 items grow，以 fill 这个 available space；但如果我们希望它们 stay 在 same width，同时在 container 内 distribute 得 differently 呢？我们能做到！</p>
+<p>从 <code>.item</code> 中 Remove <code>flex: 1</code>，并在 <code>.container</code> 上 add <code>justify-content: space-between</code>。这样做应该会得到类似下面的结果：</p>
+<p><a aria-label="image showing space between" href="https://cdn.statically.io/gh/TheOdinProject/curriculum/495704c6eb6bf33bc927534f231533a82b27b2ac/html_css/v2/foundations/flexbox/imgs/07.png" rel="noreferrer"><img alt="space between" src="https://cdn.statically.io/gh/TheOdinProject/curriculum/495704c6eb6bf33bc927534f231533a82b27b2ac/html_css/v2/foundations/flexbox/imgs/07.png"/></a></p>
+<p><code>justify-content</code> 会沿着 <strong>main axis</strong> aligns items。这里有几个你可以 use 的 values。你将在 reading assignments 中学习其余的 values，不过现在先试着 changing 它为 <code>center</code>，这应该会沿着 main axis center 这些 boxes。</p>
+<p>要 change 这些 items 沿 <strong>cross axis</strong> 的 placement，请 use <code>align-items</code>。试着通过在 <code>.container</code> 上 adding <code>align-items: center</code> 来 getting 这些 boxes 到这个 container 的 center。期望的结果如下：</p>
+<p><a aria-label="image showing centered" href="https://cdn.statically.io/gh/TheOdinProject/curriculum/495704c6eb6bf33bc927534f231533a82b27b2ac/html_css/v2/foundations/flexbox/imgs/08.png" rel="noreferrer"><img alt="centered" src="https://cdn.statically.io/gh/TheOdinProject/curriculum/495704c6eb6bf33bc927534f231533a82b27b2ac/html_css/v2/foundations/flexbox/imgs/08.png"/></a></p>
+<p>因为 <code>justify-content</code> 和 <code>align-items</code> 都是 based on 你的 container 的 main 和 cross axis，当你 change 一个 flex-container 的 flex-direction 时，它们的 behavior changes。例如，当你 change <code>flex-direction</code> 为 <code>column</code> 时，<code>justify-content</code> aligns vertically，而 <code>align-items</code> aligns horizontally。不过，最常见的 behavior 是 default，即 <code>justify-content</code> aligns items horizontally（因为这个 main axis defaults to horizontal），而 <code>align-items</code> aligns 它们 vertically。初学者学习 flexbox 时遇到的最大难点之一，就是当这种 behavior changes 时会感到困惑。</p>
+<h4 id="gap"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-alignment#gap">Gap</a></h4>
+<p>flex 有一个非常有用的 feature，就是这个 <code>gap</code> property。在一个 flex container 上 Setting <code>gap</code>，会在 flex items 之间 adds 一个 specified space，类似于给这些 items 自身 adding 一个 margin。在上面的 centered example 中 Adding <code>gap: 8px</code>，会 produces 下面的结果。</p>
+<p class="codepen" data-default-tab="html,result" data-editable="true" data-height="300" data-slug-hash="qBjZyea" data-user="TheOdinProjectExamples" style="height: 300px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em;">
+<span>查看这个 Pen <a href="https://codepen.io/TheOdinProjectExamples/pen/qBjZyea">
+  flex-alignment example</a>，作者为 TheOdinProject (<a href="https://codepen.io/TheOdinProjectExamples">@TheOdinProjectExamples</a>)
+  ，发布于 <a href="https://codepen.io">CodePen</a>。</span>
+</p>
+<p>下面的阅读材料中还有更多内容需要学习，不过到这里，你肯定已经能看出 flexbox 有多么有用了。仅凭我们已经讲过的这些 properties，你就已经能够 put together 一些令人印象深刻的 layouts！</p>
+<p>慢慢阅读这些材料。其中会复习一些我们已经讲过的内容，但也会讲得更深入，并涉及一些尚未提到的内容。现在不用因为想记住每一个小细节而感到太大压力；只要跟着这些 examples code along，并尽力理解使用 flexbox <em>可能</em>做到的一切。等你开始做 practice exercises 时，还得再次查阅这些资源，不过这完全没问题。这些东西用得越多，记得就越牢……而你会<em>不断地</em>使用它们。玩得开心！</p>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-alignment#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<ol>
+<li>这份精美的 <a href="https://www.joshwcomeau.com/css/interactive-guide-to-flexbox/" rel="noreferrer">Interactive Guide to Flexbox</a> 介绍了你需要了解的所有内容。它会通过一些非常有趣且富有创意的 examples，帮助你巩固我们已经提到过的 concepts。花些时间看看这里的内容，其中有些到现在应该算是 review，但这里的 foundations 很重要！</li>
+<li>这份 <a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" rel="noreferrer">CSS Tricks “Guide to Flexbox”</a> 是经典之作。其中的 images 和 examples 非常有帮助。建议你 review 1-3 这几部分以及 5 这一部分 (不用担心 media query 部分，我们会在后面的课程中介绍)，然后 bookmark 它，作为一份很棒的 cheat sheet，供日后查阅 (做 practice exercises 时记得放在手边)。</li>
+<li>完成 <a href="https://flexboxfroggy.com/" rel="noreferrer">Flexbox Froggy</a>，这是一个有趣的小游戏，可以用来练习通过 flexbox 来 moving things around。</li>
+<li>完成这些 exercises，它们位于我们的 <a href="https://github.com/TheOdinProject/css-exercises/tree/main/foundations/flex" rel="noreferrer">CSS exercises repository’s <code>foundations/flex</code> directory</a> (记住，instructions 在 README 中)，按以下顺序进行:
+        <ul>
+<li><code>01-flex-center</code></li>
+<li><code>02-flex-header</code></li>
+<li><code>03-flex-header-2</code></li>
+<li><code>04-flex-information</code></li>
+<li><code>05-flex-modal</code></li>
+<li><code>06-flex-layout</code></li>
+<li><code>07-flex-layout-2</code></li>
+</ul>
+<p>Note: 这些 exercises 的 Solutions 可以在每个 exercise 的 <code>solution</code> folder 中找到。</p>
+</li>
+</ol>
+</div>
+</section>

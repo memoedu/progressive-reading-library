@@ -1,0 +1,119 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="#introduction">Introduction</a></h3>
+<p>Congratulations on making it to one of the last lessons in Foundations! By this point, you have learned many of the fundamentals of JavaScript. In this lesson, you will learn about Objects - a collection of key-value pairs - as well as some more powerful and commonly used array methods.</p>
+<p>Before you know it, you’ll have a better understanding of how powerful objects and arrays are and how both can be an indispensable part of your JavaScript tool kit!</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="#lesson-overview">Lesson overview</a></h3>
+<p>This section contains a general overview of topics that you will learn in this lesson.</p>
+<ul>
+<li>Creating objects.</li>
+<li>Accessing object properties.</li>
+<li>Using multiple object operators.</li>
+<li>Understanding the differences between object and primitive data types.</li>
+</ul>
+</section>
+<section data-title="objects">
+<h3 id="objects"><a class="anchor-link" href="#objects">Objects</a></h3>
+<p>Objects are a <em>very</em> important part of the JavaScript language, and while for the most part you can accomplish simple and even intermediate tasks without worrying about them, any real project that you’re going to attempt is going to feature Objects. The uses of Objects in JavaScript can get deep relatively quickly, so for the moment we’re only going to cover the basics. There’ll be an in-depth dive later.</p>
+<ol>
+<li>This JavaScript.info <a href="https://javascript.info/object" rel="noreferrer">article on objects</a> is the best place to get started. You do not need to do the exercises at the end of the page.</li>
+<li>Follow along to <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Basics" rel="noreferrer">MDN’s “JavaScript object basics”</a>. Skip the “Introducing constructors” section, as that’s a more advanced topic we’ll come to later in the curriculum.</li>
+</ol>
+</section>
+<section data-title="differences-between-objects-and-primitives">
+<h3 id="differences-between-objects-and-primitives"><a class="anchor-link" href="#differences-between-objects-and-primitives">Differences between objects and primitives</a></h3>
+<p>Earlier in the curriculum you’ve learned about <a href="https://www.theodinproject.com/lessons/foundations-data-types-and-conditionals" rel="noreferrer">primitive data types</a>. Now, you’ve also seen the object data type, which includes but is not limited to, objects ({key: value}), arrays, and functions. The main difference between the two is that primitives can contain only a single thing (string, number, etc). Objects data types are used to store a collection of data and more complex entities.</p>
+<p>Besides the formal differences, there are also some technical differences which affect how we use each data type. When you define a primitive variable, it will contain a copy of the information provided to it:</p>
+<pre><code class="language-javascript">let data = 42;
+// dataCopy will store a copy of what data contains, so a copy of 42
+let dataCopy = data;
+
+// which means that making changes to dataCopy won't affect data
+dataCopy = 43;
+
+console.log(data); // 42
+console.log(dataCopy); // 43
+</code></pre>
+<p>On the other hand, when you define an object variable, it will contain a <em>reference</em> to the object provided to it:</p>
+<pre><code class="language-javascript">// obj contains a reference to the object we defined on the right side
+const obj = { data: 42 };
+// objCopy will contain a reference to the object referenced by obj
+const objCopy = obj;
+
+// making changes to objCopy will make changes to the object that it refers to
+objCopy.data = 43;
+
+console.log(obj); // { data: 43 }
+console.log(objCopy); // { data: 43 }
+</code></pre>
+<p>This behavior isn’t new to you. In your last project, you made changes to the cells in the Etch-A-Sketch grid by using references. Let’s take this code snippet as an example:</p>
+<pre><code class="language-javascript">const element = document.querySelector("#container");
+element.style.backgroundColor = "red";
+</code></pre>
+<p>We’re mutating the variable we declared (<code>element</code>), yet the changes affect the corresponding node in the DOM. Why does it happen? The node we have in our code is a <strong>reference</strong> to the same node that our DOM uses. If <code>element</code> wasn’t a reference, but instead was a copy of the node itself (like how primitive data types behave), mutating it would have <strong>no</strong> effect because changes would only affect the copy, not the original.</p>
+<p>This behavior is also something to consider when we pass arguments to a function. Let’s take the following functions for example:</p>
+<pre><code class="language-javascript">function increaseCounterObject(objectCounter) {
+  objectCounter.counter += 1;
+}
+
+function increaseCounterPrimitive(primitiveCounter) {
+  primitiveCounter += 1;
+}
+
+const object = { counter: 0 };
+let primitive = 0;
+
+increaseCounterObject(object);
+increaseCounterPrimitive(primitive);
+</code></pre>
+<p>Take a moment and guess what will happen to <code>object</code> and what will happen to <code>primitive</code> after we make the function calls.</p>
+<p>If you answered that the object counter would increase by 1, and the primitive counter wouldn’t change, you’re correct. Remember that the parameter <code>objectCounter</code> contains a <em>reference</em> to the same object as the <code>object</code> variable we gave it, while <code>primitiveCounter</code> only contains a copy of the primitive value.</p>
+<div class="lesson-note">
+<h4 id="reassigning-object-data-type-variables"><a class="anchor-link" href="#reassigning-object-data-type-variables">Reassigning object data type variables</a></h4>
+<p>When we mutate an object that is referenced by multiple variables, the change will be visible through all those variables, since they all reference the same object. However, reassigning one of those variables to a new object will not also reassign the other variables. For example:</p>
+<pre><code class="language-javascript">let animal = { species: "dog" };
+let dog = animal;
+
+// reassigning animal variable with a completely new object
+animal = { species: "cat" };
+
+console.log(animal); // { species: "cat" }
+console.log(dog); // { species: "dog" }
+</code></pre>
+</div>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<ol>
+<li>Now that you’ve been exposed to objects, go back to the <a href="https://javascript.info/array-methods#tasks" rel="noreferrer">array methods exercises</a> at the end of the JavaScript.info array methods article from a few lessons ago. Do only the following exercises:
+        <ul>
+<li><code>Map to names</code></li>
+<li><code>Map to objects</code></li>
+<li><code>Sort users by age</code></li>
+<li><code>Get average age</code></li>
+<li><code>Create keyed object from array</code></li>
+</ul>
+</li>
+<li>More practice with objects (inside arrays!). Fork and clone Wes Bos’ <a href="https://github.com/wesbos/JavaScript30" rel="noreferrer">JavaScript30 repository</a>. To follow along with these two video exercises, you’ll want to open the <code>index-START.html</code> file.
+        <ul>
+<li><a href="https://www.youtube.com/watch?v=HB1ZC7czKRs" rel="noreferrer">04 - Array Cardio Day 1</a></li>
+<li><a href="https://www.youtube.com/watch?v=QNmRfyNg1lw" rel="noreferrer">07 - Array Cardio Day 2</a></li>
+</ul>
+</li>
+<li>Go to the <a href="https://github.com/TheOdinProject/javascript-exercises/tree/main/foundations/object_basics" rel="noreferrer">JavaScript exercises repository’s <code>foundations/object_basics</code> directory</a>. Review each README file prior to completing the following exercises in order (as a reminder, you can always check the <a aria-label="JavaScript exercises repo README" href="https://github.com/TheOdinProject/javascript-exercises#how-to-use-these-exercises" rel="noreferrer" title="JavaScript exercises repo README">repo’s own README</a> for general instructions):
+        <ul>
+<li><code>01_calculator</code></li>
+<li><code>02_palindromes</code></li>
+<li><code>03_fibonacci</code></li>
+<li><code>04_getTheTitles</code></li>
+<li><code>05_findTheOldest</code></li>
+</ul>
+<p>Note: Solutions for these exercises can be found in the <code>solution</code> folder of each exercise.</p>
+</li>
+</ol>
+<p>If you feel yourself getting overwhelmed or stuck, don’t be afraid to go back and review or ask for help in the <a href="https://discord.gg/fbFCkYabZB" rel="noreferrer">TOP Discord server</a>!</p>
+</div>
+</section>

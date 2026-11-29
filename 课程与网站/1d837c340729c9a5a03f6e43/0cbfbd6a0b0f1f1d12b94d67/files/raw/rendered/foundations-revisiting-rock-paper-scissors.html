@@ -1,0 +1,91 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="#introduction">Introduction</a></h3>
+<p>Now that we can manipulate the DOM, it’s time to revisit <a href="https://www.theodinproject.com/paths/foundations/courses/foundations/lessons/rock-paper-scissors" rel="noreferrer">Rock Paper Scissors</a> and add a UI to it.</p>
+<p>Before you start making changes to your Rock Paper Scissors project, you need to learn about a concept in Git called <strong>branching</strong> so that you can make your changes without having to worry about breaking what you have now.</p>
+<p>Branches in Git allow your repository to hold multiple <em>alternate reality</em> versions of your files at the same time. You’ve actually (sort of) been using branches since you made your first commit, you just might not have known it! Back in <a href="https://www.theodinproject.com/paths/foundations/courses/foundations/lessons/setting-up-git" rel="noreferrer">the setting up Git lesson</a> when you ran <code>git config --global init.defaultBranch main</code> you were setting the name of what’s called the <em>default</em> branch for your repos. The default branch is just what we call the branch that is created when you make your first commit on a project, and in that command we set the name to be <code>main</code> as is the current standard.</p>
+<p>Like the branches in a tree (hence the name), all of the branches for a project stem off of a “trunk” (the <code>main</code> branch) or off of <em>other</em> branches.</p>
+<p>When you make commits on a specific branch, those changes only exist on <strong>that</strong> branch, leaving all of your other branches exactly as they were when you branched off of them.</p>
+<p>This means that you can keep your <code>main</code> branch as a place for only finished features that you know are working properly, and add each feature to your project using dedicated branches which we call <em>feature branches</em>.</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="#lesson-overview">Lesson overview</a></h3>
+<p>This section contains a general overview of topics that you will learn in this lesson.</p>
+<ul>
+<li>How to create a new branch.</li>
+<li>How to merge branches.</li>
+<li>Best practices and use cases of branches.</li>
+</ul>
+</section>
+<section data-title="using-branches">
+<h3 id="using-branches"><a class="anchor-link" href="#using-branches">Using branches</a></h3>
+<p>You can make new branches by using the command <code>git branch &lt;branch_name&gt;</code>. You can then change to your new branch using <code>git checkout &lt;branch_name&gt;</code>. You can also create a new branch and change to it in a single command by using the <code>-b</code> flag with <code>checkout</code>, in the form <code>git checkout -b &lt;branch_name&gt;</code>.</p>
+<p>You can see all of your current branches using <code>git branch</code> with no other arguments. The branch that you’re currently on will be indicated with an asterisk. If you want to change back to <code>main</code> from any other branch, you can do so just like changing to any other branch using <code>git checkout main</code>.</p>
+<p>Once you are done working on your feature branch and are ready to bring the commits that you’ve made on it to your main branch, you will need to perform what is known as a <code>merge</code>.</p>
+<p>Merges are done by using the command <code>git merge &lt;branch_name&gt;</code> which will take the changes you’ve committed in <code>branch_name</code> and add them to the branch that you’re currently on. You can see an example of a <code>develop</code> branch being created, committed to, and then merged to <code>main</code> in the diagram below.</p>
+<pre class="mermaid">
+
+---
+title: Example of Git Branching
+---
+gitGraph
+   commit id: "commit1"
+   commit id: "commit2"
+   branch develop
+   checkout develop
+   commit id: "commit1a"
+   commit id: "commit2a"
+   checkout main
+   merge develop id: "merge to main"
+
+</pre>
+<p>Sometimes, the same lines in a file will have been changed by two different branches. When this happens, you will have a merge conflict when you try and merge those branches together. In order to finish merging the branches you will have to first resolve the conflict, which will be covered in a future lesson.</p>
+<p>When you don’t need a branch anymore, it can be deleted using <code>git branch -d &lt;branch_name&gt;</code> if the branch has already been merged into <code>main</code>, or with <code>git branch -D &lt;branch_name&gt;</code> if it hasn’t. You will usually want to delete branches when you’re done with them, otherwise they can pile up and make it more difficult to find the branch you’re looking for when you need it.</p>
+</section>
+<section data-title="sharing-code">
+<h3 id="sharing-code"><a class="anchor-link" href="#sharing-code">Sharing code</a></h3>
+<p>Another great use case for branches is to share code with others that you might not want to commit to your main branch (or feature branch) at all.</p>
+<p>For example: if you have a bug in a new feature you’re working on that you can’t figure out, and it causes your code to break, you don’t want to commit that broken code and have it in your project’s “permanent record”. You could instead create a new temporary branch, switch to it and commit your code to this new branch. If you then push this new temporary branch to GitHub you can share it with others that may be able to help solve your problem. In the assignment below you will get some hands-on practice on making new branches.</p>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<h4 id="warm-up"><a class="anchor-link" href="#warm-up">Warm up</a></h4>
+<ol>
+<li>Let’s practice a little bit of branching first. This <a href="https://learngitbranching.js.org/" rel="noreferrer">interactive Git branching visualizer</a> by Peter Cottle is brilliant. Complete only levels 1-3 of the “Introduction Sequence”.</li>
+</ol>
+<h4 id="adding-a-ui-to-rock-paper-scissors"><a class="anchor-link" href="#adding-a-ui-to-rock-paper-scissors">Adding a UI to Rock Paper Scissors</a></h4>
+<ol>
+<li>Set up a new branch on your previous Rock Paper Scissors repo
+        <ol>
+<li>Since we’ll be making a UI for our Rock Paper Scissors game, make a new branch and change to it with the command <code>git checkout -b rps-ui</code>.</li>
+<li>
+<p>You are now working in the <code>rps-ui</code> branch, locally. However, this branch does not exist in your remote repo yet. If you go to your github repo page, you’ll see that you only have 1 branch, which would be <code>main</code>. Let’s push this new branch to your remote repo with the command <code>git push origin rps-ui</code>. Now, you’ll see two branches in your GitHub repository! You can select the new branch on GitHub using the dropdown branch selector shown in the screenshot below.</p>
+<p><a aria-label="image showing Dropdown menu of branches on GitHub" href="https://cdn.statically.io/gh/TheOdinProject/curriculum/46c18d8445051e016b1e415fe0227a0fa33cc825/foundations/javascript_basics/revisiting_rock_paper_scissors/imgs/00.png" rel="noreferrer"><img alt="Dropdown menu of branches on GitHub" src="https://cdn.statically.io/gh/TheOdinProject/curriculum/46c18d8445051e016b1e415fe0227a0fa33cc825/foundations/javascript_basics/revisiting_rock_paper_scissors/imgs/00.png"/></a></p>
+</li>
+<li>Make sure you are on the <code>rps-ui</code> branch. You can check this, with the <code>git branch</code> command. The branch you are currently on will have an (*)asterisk next to it. If you’re in another branch for some reason, change to <code>rps-ui</code> with the command <code>git checkout rps-ui</code>. Now you’re all set to work on your new feature! Note: You can add files, commit to this branch, and push changes to your repo, just like you would with the main branch. Everything is the same except when you push the changes, you’d use <code>git push origin rps-ui</code> instead of <code>git push origin main</code>, since we’re pushing to our new branch.</li>
+</ol>
+</li>
+<li>In our UI, the player should be able to play the game by clicking on buttons rather than typing their answer in a prompt.
+        <ol>
+<li>For now, remove the logic that plays exactly five rounds.</li>
+<li>Create three buttons, one for each selection. Add an event listener to the buttons that call your <code>playRound</code> function with the correct <code>playerSelection</code> every time a button is clicked. (you can keep the <code>console.log</code>s for this step)</li>
+<li>Add a <code>div</code> for displaying results and change all of your <code>console.log</code>s into DOM methods.</li>
+<li>Display the running score, and announce a winner of the game once one player reaches 5 points.</li>
+<li>You will likely have to refactor (rework/rewrite) your original code to make it work for this. That’s OK! Reworking old code is an important part of a programmer’s life.</li>
+</ol>
+</li>
+<li>Once you’re all done with your UI and made sure everything’s satisfactory, ensure all of your changes are committed to the <code>rps-ui</code> branch with <code>git status</code> before continuing.</li>
+<li>Now let’s take a look at how we can merge the changes from our <code>rps-ui</code> branch back to our <code>main</code> branch.
+        <ol>
+<li>Checkout the branch we want to merge INTO i.e. <code>main</code> with the command <code>git checkout main</code>.</li>
+<li>Now let’s merge our <code>rps-ui</code> branch into <code>main</code>, our current branch, with <code>git merge rps-ui</code>.</li>
+<li>If everything goes fine, our <code>rps-ui</code> branch is now successfully merged with main! Use <code>git log</code> and you’ll see all the commits you’ve made to your feature branch on top of the commits you made to the main branch. Now for our final step!</li>
+<li>Let’s push our <code>main</code> branch into our remote repo by running <code>git push origin main</code> . Go to your GitHub repo and you’ll see that our <code>main</code> branch will have all the changes and commits you made to the <code>rps-ui</code> branch. Congratulations! You’ve successfully pushed your first feature into your production branch!</li>
+<li>Now that we have all our code in the main branch, we don’t really need our <code>rps-ui</code> branch anymore. Let’s do some cleanup, both locally and in the remote repo. Delete the branch from our local repo with <code>git branch -d rps-ui</code> and also delete it from the remote repo on GitHub with <code>git push origin --delete rps-ui</code>. Congrats, we’re all done with our cleanup!</li>
+</ol>
+</li>
+<li>Make sure to publish the project on GitHub Pages and add a live preview link in the <a href="https://www.theodinproject.com/paths/foundations/courses/foundations/lessons/rock-paper-scissors" rel="noreferrer">project lesson</a>.</li>
+</ol>
+</div>
+</section>

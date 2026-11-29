@@ -1,0 +1,112 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="#introduction">Introduction</a></h3>
+<p><a href="https://git-scm.com/" rel="noreferrer">Git</a> is a very popular version control system. You’ll become very familiar with this piece of software throughout TOP, so don’t worry too much about understanding it at this point. There are many lessons focused on Git later in the curriculum.</p>
+<p><a href="https://github.com/" rel="noreferrer">GitHub</a> is a service that allows you to upload, host, and manage your code using Git with a nice web interface.</p>
+<p>Even though GitHub and Git sound similar, they are not the same or even created by the same company.</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="#lesson-overview">Lesson overview</a></h3>
+<p>This section contains a general overview of topics that you will learn in this lesson.</p>
+<ul>
+<li>What Git is.</li>
+<li>What GitHub is.</li>
+<li>Installing and configuring Git.</li>
+<li>Creating a GitHub account.</li>
+<li>Connecting Git to your GitHub account.</li>
+</ul>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<h4 id="install-git"><a class="anchor-link" href="#install-git">Install Git</a></h4>
+<ol>
+<li>Depending on the OS you are running, following the appropriate Git installation guide below:
+        <ul>
+<li><a aria-label="Linux Git installation" href="https://github.com/TheOdinProject/curriculum/tree/main/foundations/installations/installation_guides/git/linux.md" rel="noreferrer" title="Linux Git installation">Linux</a></li>
+<li><a aria-label="macOS Git installation" href="https://github.com/TheOdinProject/curriculum/tree/main/foundations/installations/installation_guides/git/macos.md" rel="noreferrer" title="macOS Git installation">macOS</a></li>
+<li><a aria-label="ChromeOS Git installation" href="https://github.com/TheOdinProject/curriculum/tree/main/foundations/installations/installation_guides/git/chromeos.md" rel="noreferrer" title="ChromeOS Git installation">ChromeOS</a></li>
+</ul>
+</li>
+</ol>
+<h4 id="configure-git-and-github"><a class="anchor-link" href="#configure-git-and-github">Configure Git and GitHub</a></h4>
+<ol>
+<li>
+<p>Go to <a href="https://github.com/" rel="noreferrer">GitHub.com</a> and create an account! During the account setup, it will ask you for an email address. This needs to be a real email, and will be used by default to identify your contributions. If you are privacy conscious, or just don’t want your email address to be publicly available, make sure you tick the following two boxes on the <a href="https://github.com/settings/emails" rel="noreferrer">Email Settings</a> page after you have signed in:</p>
+<p><a aria-label="image showing GitHub private email settings" href="https://cdn.statically.io/gh/TheOdinProject/curriculum/725b80d126105d2f717697f97e7eaefb5f886c7b/foundations/installations/setting_up_git/imgs/01.png" rel="noreferrer"><img alt="GitHub private email settings" src="https://cdn.statically.io/gh/TheOdinProject/curriculum/725b80d126105d2f717697f97e7eaefb5f886c7b/foundations/installations/setting_up_git/imgs/01.png"/></a></p>
+<p>Having these two options enabled will prevent accidentally exposing your personal email address when working with Git and GitHub.</p>
+<p>You may also notice an email address under the <strong>Keep my email addresses private</strong> option. This is your private GitHub email address. <strong>If you plan to use this, make note of it now as you will need it when setting up Git in the next step.</strong></p>
+<ol>
+<li>
+<p>(Optional) Enable GitHub two-factor authentication (2FA), which is an extra layer of security used when logging into websites or apps. With 2FA, you have to log in with your username and password and provide another form of authentication that only you know or have access to.</p>
+<p>Go to <a href="https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication#configuring-two-factor-authentication-using-a-totp-app" rel="noreferrer">GitHub 2FA Docs</a>, then follow the configuration instructions. For step 1, we recommend Google Authenticator, which is a time-based one-time password (TOTP) app. Go to <a href="https://support.google.com/accounts/answer/1066447" rel="noreferrer">Google Account Help</a>, click <code>Android</code> or <code>iPhone &amp; iPad</code>, then follow the download and set up instructions.</p>
+<div class="lesson-note lesson-note--warning">
+<h4 id="losing-2fa-credentials-or-access-to-account-recovery-codes"><a class="anchor-link" href="#losing-2fa-credentials-or-access-to-account-recovery-codes">Losing 2FA credentials or access to account recovery codes</a></h4>
+<p>For security reasons, GitHub Support will not be able to restore access to accounts with two-factor authentication enabled if you lose your two-factor authentication credentials or lose access to your account recovery methods.</p>
+</div>
+</li>
+<li>
+<p><strong>(Optional) Link your GitHub account to your Discord profile:</strong> In Discord, click the gear icon to the right of your username to open <code>User Settings</code>. In the left sidebar, go to <code>Connected Apps</code> &gt; <code>Connections</code>, then click the GitHub icon. In the new tab that opens, click “Allow Access”, then, back in Discord, make sure “Display on profile” is toggled on. This will allow others to see what you’re working on and vice versa!</p>
+</li>
+</ol>
+</li>
+<li>
+<p>For Git to work properly, we need to let it know who we are so that it can link a local Git user (you) to GitHub. When working on a team, this allows people to see what you have committed and who committed each line of code.</p>
+<p>The commands below will configure Git. Be sure to enter your own information inside the quotes (but include the quotation marks!) - if you chose to keep your email private on GitHub, use your special private GitHub email from step 1. For ease of use throughout the curriculum, all Git configuration commands will be run globally using the <code>--global</code> flag. This means these settings will automatically apply to all your Git repositories on this computer.</p>
+<pre><code class="language-bash">git config --global user.name "Your Name"
+git config --global user.email yourname@example.com
+</code></pre>
+<p>For example, if you set your email as private on GitHub, the second command will look something like this:</p>
+<pre><code class="language-bash">git config --global user.email 123456789+odin@users.noreply.github.com # Remember to use your own private GitHub email here.
+</code></pre>
+<p>GitHub recently changed the default branch on new repositories from <code>master</code> to <code>main</code>. Change the default branch for Git using this command:</p>
+<pre><code class="language-bash">git config --global init.defaultBranch main
+</code></pre>
+<p>To verify that things are working properly, enter these commands and verify whether the output matches your name and email address.</p>
+<pre><code class="language-bash">git config --get user.name
+git config --get user.email
+</code></pre>
+<div class="lesson-note">
+<h4 id="for-macos-users"><a class="anchor-link" href="#for-macos-users">For macOS Users</a></h4>
+<p>Run these two commands to tell Git to ignore .DS_Store files, which are automatically created when you use Finder to look into a folder. .DS_Store files are invisible to the user and hold custom attributes or metadata (like thumbnails) for the folder, and if you don’t configure Git to ignore them, pesky .DS_Store files will show up in your commits. Remember to copy and paste each of these commands into your terminal.</p>
+<pre><code class="language-bash">echo .DS_Store &gt;&gt; ~/.gitignore_global
+git config --global core.excludesfile ~/.gitignore_global
+</code></pre>
+</div>
+</li>
+<li>
+<p>Create an SSH key, which is a cryptographically secure identifier. It’s like a really long password used to identify your machine. GitHub uses SSH keys to allow you to upload to your repository without having to type in your username and password every time.</p>
+<div class="lesson-note">
+<h4 id="multiple-ssh-keys"><a class="anchor-link" href="#multiple-ssh-keys">Multiple SSH keys</a></h4>
+<p>If you have already setup an SSH key pair with GitHub on a different machine prior to starting The Odin Project, GitHub allows you to have multiple key pairs associated with your account. You can just follow these instructions again to set up another key pair and register it with GitHub.</p>
+</div>
+<p>First, we need to see if you have an Ed25519 algorithm SSH key already installed. Type this into the terminal and check the output with the information below:</p>
+<pre><code class="language-bash">ls ~/.ssh/id_ed25519.pub
+</code></pre>
+<p>If a message appears in the console containing the text “No such file or directory”, then you do not yet have an Ed25519 SSH key, and you will need to create one. If no such message has appeared in the console output, you can proceed straight to the next step.</p>
+<p>To create a new SSH key, run the following command inside your terminal.</p>
+<pre><code class="language-bash">ssh-keygen -t ed25519
+</code></pre>
+<p>When it prompts you for a location to save the generated key, just push <kbd>Enter</kbd>.</p>
+<p>Next, it will ask you for a passphrase. This passphrase is used to encrypt the private SSH key that is stored on your computer and you will be required to enter this passphrase every time you use SSH with these keys. If you don’t use a passphrase, the private key will be readable by anyone who has access to your computer and will be able to modify all your GitHub repositories. Enter one if you wish, but it’s not required. If you choose not to use a passphrase, just hit <kbd>Enter</kbd> without typing anything.</p>
+</li>
+<li>
+<p>Now, you need to tell GitHub what your SSH key is so that you can push your code without typing in a password every time.</p>
+<p>First, you’ll navigate to where GitHub receives our SSH key. Log into GitHub and click on your profile picture in the top right corner. Then, click on <code>Settings</code> in the drop-down menu.</p>
+<p>Next, on the left-hand side, click <code>SSH and GPG keys</code>. Then, click the green button in the top right corner that says <code>New SSH Key</code>. Name your key something that is descriptive enough for you to remember what device this SSH key came from, for example <code>linux-ubuntu</code>. Leave this window open while you do the next steps.</p>
+<p>Now you need to copy your public SSH key. To do this, we’re going to use a command called <a href="http://www.linfo.org/cat.html" rel="noreferrer"><code>cat</code></a> to read the file to the console. (Note that the <code>.pub</code> file extension is important in this case.)</p>
+<pre><code class="language-bash">cat ~/.ssh/id_ed25519.pub
+</code></pre>
+<p>Highlight and copy the entire output from the command. If you followed the instructions above, the output will likely begin with <code>ssh-ed25519</code> and end with your <code>username@hostname</code>.</p>
+<p>Now, go back to GitHub in your browser window and paste the key you copied into the key field. Keep the key type as <code>Authentication Key</code> and then, click <code>Add SSH key</code>. You’re done! You’ve successfully added your SSH key!</p>
+</li>
+<li>
+<p>Test your key by following <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection?platform=linux" rel="noreferrer">GitHub’s directions for testing your SSH connection</a>. Make sure the fingerprint output in the terminal matches <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints" rel="noreferrer">one of GitHub’s four public fingerprints</a>.</p>
+<p>You should see this response in your terminal: <code>Hi username! You've successfully authenticated, but GitHub does not provide shell access.</code> Don’t let GitHub’s lack of providing shell access trouble you. If you see this message, you’ve successfully added your SSH key and you can move on. If the output doesn’t correctly match up, then try going through these steps again or come to <a href="https://discord.gg/fbFCkYabZB" rel="noreferrer">our Discord server</a> to ask for help.</p>
+</li>
+</ol>
+<h4 id="all-done"><a class="anchor-link" href="#all-done">All done!</a></h4>
+<p>Let us know how it went! You’ve completed the basic installations section, good job! As you progress through the curriculum, there will be other tools to install, so keep an eye out!</p>
+<p>You probably felt like you were way in over your head, and you probably didn’t understand much of what you were doing. That’s 100% normal. Hang in there. You can do this! And we’ve got your back.</p>
+</div>
+</section>

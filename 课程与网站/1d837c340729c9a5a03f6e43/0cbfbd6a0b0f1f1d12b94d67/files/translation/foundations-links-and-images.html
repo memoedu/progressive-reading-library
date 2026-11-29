@@ -1,0 +1,248 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#introduction">Introduction</a></h3>
+<p>Links 是 HTML 的关键 features 之一。它们让我们能够 link 到 web 上的其他 HTML pages。事实上，这就是它被称为 web 的原因。</p>
+<p>在本课中，我们将学习如何 create links，并通过 embedding images 为我们的 websites 增添一些视觉效果。</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#lesson-overview">Lesson overview</a></h3>
+<p>本节包含你将在本课中学习的主题的总体 overview。</p>
+<ul>
+<li>如何 create links 到 internet 上其他 websites 的 pages。</li>
+<li>如何 create links 到你自己的 websites 上的其他 pages。</li>
+<li>absolute 和 relative links 之间的 difference。</li>
+<li>如何通过 using HTML 在 webpage 上 display 一个 image。</li>
+</ul>
+</section>
+<section data-title="preparation">
+<h3 id="preparation"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#preparation">Preparation</a></h3>
+<p>为了在本课中练习 using links 和 images，我们需要一个 HTML project 来进行练习。</p>
+<ol>
+<li>Create 一个新的 directory named <code>odin-links-and-images</code>。</li>
+<li>在那个 directory 中，create 一个新的 file named <code>index.html</code>。</li>
+<li>在 VS Code 中 Open 这个 file，并 fill in 通常的 HTML boilerplate。</li>
+<li>最后，add 以下 h1 到 body：</li>
+</ol>
+<pre><code class="language-html">&lt;h1&gt;Homepage&lt;/h1&gt;
+</code></pre>
+</section>
+<section data-title="anchor-elements">
+<h3 id="anchor-elements"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#anchor-elements">Anchor elements</a></h3>
+<p>要在 HTML 中 create 一个 link，我们 use 这个 anchor element。一个 anchor element 是通过以一个 <code>&lt;a&gt;</code> tag wrapping 我们希望成为 link 的 text 或另一个 HTML element 来 defined 的。</p>
+<p>在我们 created 的 <code>index.html</code> page 的 body 中 Add 以下内容，并在 browser 中 open 它：</p>
+<pre><code class="language-html">&lt;a&gt;About The Odin Project&lt;/a&gt;
+</code></pre>
+<p>你可能已经注意到，clicking 这个 link 不会有任何反应。这是因为单独一个 anchor tag 不会知道我们想 link 到哪里。我们必须告诉它一个要 go to 的 destination。我们通过 using 一个 HTML attribute 来做到这一点。</p>
+<p>一个 HTML attribute gives 额外的 information 给一个 HTML element，并且总是 goes 在这个 element 的 opening tag 中。一个 attribute 通常是 made up of 两个部分：一个 name 和一个 value；不过，并非所有 attributes 都 require 一个 value。在我们的情况下，我们需要 add 一个 <code>href</code> (hypertext reference) attribute 到 opening anchor tag。这个 href attribute 的 value 就是我们希望我们的 link go to 的 destination。</p>
+<p>Add 以下 <code>href</code> attribute 到我们之前 created 的 anchor element，并试着再次 clicking 它，别忘了 refresh 这个 browser，以便新的 changes 能够被 applied。</p>
+<pre><code class="language-html">&lt;a href="https://www.theodinproject.com/about"&gt;About The Odin Project&lt;/a&gt;
+</code></pre>
+<p>By default，任何用不带 <code>href</code> attribute 的 anchor tag wrapped 的 text 都会 look like plain text。如果 <code>href</code> attribute 是 present，browser 就会 give 这个 text 一个 blue color，并 underline 它，以 signify 它是一个 link。</p>
+<p>值得一提的是，你可以 use anchor tags 来 link 到 internet 上任何类型的 resource，而不只是其他 HTML documents。你可以 link 到 videos、pdf files、images 等等，但大多数情况下，你会 linking 到其他 HTML documents。</p>
+</section>
+<section data-title="opening-links-in-a-new-tab">
+<h3 id="opening-links-in-a-new-tab"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#opening-links-in-a-new-tab">在新的 tab 中 Opening links</a></h3>
+<p>上面展示的 method 会在 containing 这些 links 的 webpage 所在的同一个 tab 中 opens links。这是大多数 browsers 的 default behavior，而且可以比较容易地被 changed。我们只需要另一个 attribute：<code>target</code> attribute。</p>
+<p><code>href</code> specifies destination link，而 <code>target</code> specifies linked resource 将在哪里被 opened。如果它不是 present，那么 by default，它会 take on 这个 <code>_self</code> value，而这个 value 会在 current tab 中 opens 这个 link。要在新的 tab 或 window 中 open 这个 link (depends on browser settings)，你可以 set 它为 <code>_blank</code>，如下所示：</p>
+<pre><code class="language-html">&lt;a href="https://www.theodinproject.com/about" target="_blank" rel="noreferrer"&gt;About The Odin Project&lt;/a&gt;
+</code></pre>
+<p>你可能已经注意到，我们在上面悄悄加入了 <code>rel</code> attribute。这个 attribute 用于 describe current page 与 linked document 之间的 relation，并且可以 take multiple values。目前最值得讨论的是：</p>
+<ul>
+<li><code>noopener</code>：Prevents 新的 tab from accessing 原来的 page，否则就可能发生诸如 <a href="https://owasp.org/www-community/attacks/Reverse_Tabnabbing" rel="noreferrer">tabnabbing</a> 这样的 phishing attacks。现代 browsers 都会为任何带有 <code>target="_blank"</code> 的 links set 这一项 automatically，但为了 historic browser compatibility，你仍然经常会看到这一项被 manually set。</li>
+<li><code>noreferrer</code>：与 <code>noopener</code> 相同，但也会 prevents 有关原来的 page 的某些 details 被 passed 到新的 page；<a href="https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/Referer_header:_privacy_and_security_concerns#the_referrer_problem" rel="noreferrer">referrer information 并不总是适合 share</a>。</li>
+</ul>
+</section>
+<section data-title="absolute-and-relative-links">
+<h3 id="absolute-and-relative-links"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#absolute-and-relative-links">Absolute 和 relative links</a></h3>
+<p>一般来说，我们会 create 两种 links：</p>
+<ul>
+<li>到 internet 上其他 websites 的 pages 的 Links。</li>
+<li>到 located 于我们自己 websites 上的 pages 的 Links。</li>
+</ul>
+<h4 id="absolute-links"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#absolute-links">Absolute links</a></h4>
+<p>到 internet 上其他 websites 的 pages 的 Links 被 called absolute links。一个典型的 absolute link 将是 made up of 以下 parts：<code>scheme://domain/path</code>。一个 absolute link 总是会 contain destination 的 <a href="https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Web_mechanics/What_is_a_URL#basics_anatomy_of_a_url" rel="noreferrer">scheme 和 domain</a>。</p>
+<p>我们已经见过一个 absolute link 的实际使用。我们之前 created 的那个通往 The Odin Project 的 About page 的 link 是一个 absolute link，因为它 contains scheme 和 domain。</p>
+<p><code>https://www.theodinproject.com/about</code></p>
+<h4 id="relative-links"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#relative-links">Relative links</a></h4>
+<p>到我们自己 website 内其他 pages 的 Links 被 called relative links。Relative links 不 include domain name，因为它是同一个 site 上的另一个 page，所以它 assumes domain name 将是 same as 我们在其上 created 这个 link 的 page。</p>
+<p>Relative links 只 include 到另一个 page 的 file path，它是 <em>relative</em> 于你正在 creating 这个 link 的 page。这很抽象，让我们通过一个例子看看它的实际效果。</p>
+<p>在 <code>odin-links-and-images</code> directory 中，create 另一个名为 <code>about.html</code> 的 HTML file，并 paste 以下 code 到其中：</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Odin Links and Images&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;h1&gt;About Page&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>回到 index page，add 以下 anchor element，以 create 一个到 about page 的 link：</p>
+<pre><code class="language-html">&lt;body&gt;
+  &lt;h1&gt;Homepage&lt;/h1&gt;
+  &lt;a href="https://www.theodinproject.com/about"&gt;About The Odin Project&lt;/a&gt;
+
+  &lt;a href="./about.html"&gt;About&lt;/a&gt;
+&lt;/body&gt;
+</code></pre>
+<p>在 browser 中 Open 这个 index file，并 click on 这个 about link，以确保它们都已 wired together correctly。Clicking 这个 link 应该会 go to 我们刚刚 created 的 about page。</p>
+<p>这之所以 works，是因为 index 和 about page 在同一个 directory 中。开头的 <code>./</code> 表示“current directory”，所以这个 path 基本上 translates to“在 current directory 中，go to <code>about.html</code>”。</p>
+<p>不过，我们通常会希望 organize 我们的 website directories，让它们更有条理一些。通常，我们只会在 root directory 中有 <code>index.html</code>，而所有其他 HTML files 都在各自的 directory 中。</p>
+<p>在 <code>odin-links-and-images</code> directory 中 Create 一个名为 <code>pages</code> 的 directory，并 move 这个 <code>about.html</code> file 到这个新 directory 中。</p>
+<p>在 browser 中 Refresh 这个 index page，然后 click on 这个 about link。它现在会是 broken。这是因为 about page file 的 location 已经 changed；现在，当这个 link looks“current directory 中的 <code>about.html</code>”时，它什么也 finds 不到。</p>
+<p>要 fix 这个问题，我们只需 update 这个 about link 的 <code>href</code> value，使其 include 这个 <code>pages</code> directory，因为那里现在是 <code>about.html</code> file <em>relative</em> to <code>index.html</code> file 的新 location。</p>
+<pre><code class="language-html">&lt;body&gt;
+  &lt;h1&gt;Homepage&lt;/h1&gt;
+  &lt;a href="./pages/about.html"&gt;About&lt;/a&gt;
+&lt;/body&gt;
+</code></pre>
+<p>在 browser 中 Refresh 这个 index page，并尝试再次 clicking 这个 about link，它现在应该已恢复到 working order。</p>
+<div class="lesson-note">
+<h4 id="relative-links-with-and-without"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#relative-links-with-and-without">包含和不包含 ./ 的 Relative links</a></h4>
+<p>对于从 current directory starting 的 relative paths，在某些情况下，你其实不需要在开头 include <code>./</code>。HTML links 就是这样的一个例子。以下两个 links 都会以相同的方式 work，因为第二个中 missing 的 <code>./</code> 会被 implicitly added：</p>
+<pre><code class="language-html">&lt;a href="./pages/about.html"&gt;About&lt;/a&gt;
+&lt;a href="pages/about.html"&gt;About&lt;/a&gt;
+</code></pre>
+<p>还有其他东西也允许你在 using 一个从 current directory starting 的 relative path 时 omit <code>./</code>。不过，并非所有东西都这样 works。对于某些东西，例如 JavaScript modules（你将在后续课程中遇到），如果你想 use 一个从 current directory starting 的 relative path，你就<em>必须</em> include 这个 leading <code>./</code>（所以，像 <code>a/b</code> 和 <code>./a/b</code> 这样的内容就<em>不会</em>被以相同的方式 treated）。</p>
+<p>所以，虽然在 HTML 中你 technically 可以毫无问题地 omit 这个 starting <code>./</code>，而且你有时肯定会在实际应用中看到这种做法，但如果从 current directory starting，你个人可能会希望始终 lead with <code>./</code>。这样，在应对某些确实 requires 它们的东西时，你就不会措手不及。</p>
+</div>
+<h4 id="a-metaphor"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#a-metaphor">一个 metaphor</a></h4>
+<p>Absolute 和 relative links 是一种很难建立清晰 mental model 的 concept，一个 metaphor 或许能有所帮助：</p>
+<p>把你的 domain name (<code>town.com</code>) 想成一座城镇，把你的 website located 于其中的 directory (<code>/museum</code>) 想成一座博物馆，并把你的 website 上的每个 page 想成博物馆里的一个房间 (<code>/museum/movie_room.html</code> 和 <code>/museum/shops/coffee_shop.html</code>)。像 <code>./shops/coffee_shop.html</code> 这样的 Relative links 就是从当前房间（博物馆放映室 <code>/museum/movie_room.html</code>）到另一个房间（博物馆商店）的路线。而 Absolute links 则是完整的路线，包括 protocol (<code>https</code>)、domain name (<code>town.com</code>) 和从那个 domain name 出发的 path (<code>/museum/shops/coffee_shop.html</code>)：<code>https://town.com/museum/shops/coffee_shop.html</code>。</p>
+</section>
+<section data-title="images">
+<h3 id="images"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#images">Images</a></h3>
+<p>如果 Websites 只能 display text，它们就会相当乏味。幸运的是，HTML provides 各种各样的 elements，用于 displaying 各种不同的 media。其中使用最广泛的是 image element。</p>
+<p>要在 HTML 中 display 一个 image，我们会 use 这个 <code>&lt;img&gt;</code> element。与我们遇到的其他 elements 不同，<code>&lt;img&gt;</code> element 是一个 void element。正如我们之前在课程中看到的，void elements 不需要 closing tag，因为它们是 naturally empty 的，而且不 contain 任何 content。</p>
+<p>它不用 opening 和 closing tag 来 wrapping content，而是 embeds 一个 image 到 page 中，方式是 using 一个 <code>src</code> attribute，这个 attribute 会 tells browser 这个 image file located 在哪里。<code>src</code> attribute works 的方式与 anchor tags 的 <code>href</code> attribute 很相似。它可以 embed 一个 image，using absolute 和 relative paths 均可。</p>
+<p>例如，using 一个 absolute path，我们就可以 display 一个 located 于 The Odin Project site 的 image：</p>
+<p class="codepen" data-default-tab="html,result" data-height="300" data-slug-hash="gORbExZ" data-theme-id="dark" data-user="TheOdinProjectExamples" style="height: 300px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em;">
+<span>查看这个 Pen <a href="https://codepen.io/TheOdinProjectExamples/pen/gORbExZ">
+  absolute-path-image</a>，作者为 TheOdinProject (<a href="https://codepen.io/TheOdinProjectExamples">@TheOdinProjectExamples</a>)
+  ，发布于 <a href="https://codepen.io">CodePen</a>。</span>
+</p>
+<p>要在你的 website 上 display images，而这些 images 是 hosted on 你自己的 web server 的，你可以使用一个 relative path。</p>
+<h4 id="linux-macos-chromeos"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#linux-macos-chromeos">Linux, macOS, ChromeOS</a></h4>
+<ol>
+<li>在 <code>odin-links-and-images</code> project 内 Create 一个 named <code>images</code> 的新 directory。</li>
+<li>接下来，<a href="https://unsplash.com/photos/Mv9hjnEUHR4/download?force=true&amp;w=640" rel="noreferrer">download 我们练习用的 image</a>，并 move 它到我们刚 created 的 images directory 中。</li>
+<li>Rename 这个 image 为 <code>dog.jpg</code>。</li>
+</ol>
+<h4 id="wsl2"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#wsl2">WSL2</a></h4>
+<p>当你从 internet download 一个 file 时，Windows 有一个 security feature，它会 creates 一个 hidden <code>Zone.Identifier</code> file，与您 downloaded 的 file 具有 same name，看起来像 <code>mypicture.jpg:Zone.Identifier</code> 这个 file 是 harmless，但我们希望避免 copying 它过来，弄乱我们的 directories。</p>
+<ol>
+<li>
+<p>在 <code>odin-links-and-images</code> project 内 Create 一个 named <code>images</code> 的新 directory。</p>
+</li>
+<li>
+<p>接下来，<a href="https://unsplash.com/photos/Mv9hjnEUHR4/download?force=true&amp;w=640" rel="noreferrer">download 这张 stock dog image</a>。</p>
+</li>
+<li>
+<p>在 chrome window 底部的新 download 上 Right click，然后 select “Show in folder”。</p>
+<ol>
+<li>或者，如果你在 chrome window 底部什么也没看到，请 open “Customize and control Google Chrome” kebab menu，然后 select “Downloads” item。这会 show 你的所有 downloads，每项都有自己的 “Show in folder” button。</li>
+</ol>
+</li>
+<li>
+<p>Rename 这个 image 为 <code>dog.jpg</code>。</p>
+</li>
+<li>
+<p>从你的 downloads folder Drag 这个 file 到 VSCode 的 file browser 中的新 <code>images</code> directory。</p>
+<ol>
+<li>
+<p>或者，使用你的 Ubuntu terminal，navigate 到你想 copy 这个 image 的目标 folder (例如 <code>cd ~/odin-links-and-images</code>)</p>
+</li>
+<li>
+<p>Type <code>cp &lt;space&gt;</code></p>
+</li>
+<li>
+<p>从一个 Windows Explorer window 中 Drag 这个 <code>dog.jpg</code> image，并 drop 它到 terminal window 上，它应该 appear as <code>"/mnt/c/users/username/Downloads/dog.jpg"</code></p>
+</li>
+<li>
+<p>Type <code>&lt;space&gt; .</code>，以告知 cp 你想 copy 这个 file 到你的 current working directory。完整的 command 看起来会类似于：</p>
+</li>
+</ol>
+<pre><code class="language-bash">cp "/mnt/c/users/username/Downloads/dog.jpg" .
+</code></pre>
+<ol>
+<li>Hit <code>Enter</code> 以 complete 这个 command，并使用 <code>ls</code> 来 confirm 这个 file 现在 exists。</li>
+</ol>
+</li>
+</ol>
+<p>从 Windows 向 VSCode file browser 中 Dragging files，会 prevents 这些 <code>Zone.Identifier</code> files 被 copied over。从现在起，每当你需要像这样 copy pictures 或其他 downloaded files 到 WSL2 中时，都可以用这种方式进行。如果你不小心 copy 这些 <code>Zone.Identifier</code> files 到 WSL2 中，可以 safely delete 它们，而不会有任何问题。</p>
+<h4 id="adding-an-image-to-an-html-file"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#adding-an-image-to-an-html-file">Adding 一个 image 到一个 HTML file</a></h4>
+<p>最后 add 这个 image 到 <code>index.html</code> file：</p>
+<pre><code class="language-html">&lt;body&gt;
+  &lt;h1&gt;Homepage&lt;/h1&gt;
+  &lt;a href="https://www.theodinproject.com/about"&gt;About The Odin Project&lt;/a&gt;
+
+  &lt;a href="./pages/about.html"&gt;About&lt;/a&gt;
+
+  &lt;img src="./images/dog.jpg"&gt;
+&lt;/body&gt;
+</code></pre>
+<p>Save 这个 <code>index.html</code> file，并在一个 browser 中 open 它，欣赏 Charles 的全部风采。</p>
+<div class="lesson-note lesson-note--warning">
+<h4 id="images-you-use-should-be-free-for-your-intended-purpose"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#images-you-use-should-be-free-for-your-intended-purpose">你 use 的 Images 对你的 intended purpose 应当是 free</a></h4>
+<p>许多 online 的 free images 都受某种 license 约束。根据这个 license，你可能需要以某种方式 credit 这个 image 的 creator 或 provider。</p>
+<p>通常，在 image sites 上，你可以查看它们的 support/FAQs（或类似的地方），找到有关你是否需要为自己 use 的 images give attribution 的详细信息。如果需要，你也随时可以 search online，了解针对某个特定 license give attribution 的方法。</p>
+<p>如果你不确定找到的某个 free image 是否可以被 used，那么再找一个你可以 use 的也无妨。</p>
+</div>
+</section>
+<section data-title="parent-directories">
+<h3 id="parent-directories"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#parent-directories">Parent directories</a></h3>
+<p>如果我们想在 about page 中 use 这个 dog image 呢？我们首先得从 pages directory go up one level 到它的 parent directory，这样我们随后就能 access 这个 images directory。</p>
+<p>要 go 到 parent directory，我们需要在 relative filepath 中 use two dots，像这样：<code>../</code>。我们来看看它的实际效果，在 <code>about.html</code> file 的 body 内，在我们先前 added 的 heading 下方 add 以下 image：</p>
+<pre><code class="language-html">&lt;img src="../images/dog.jpg"&gt;
+</code></pre>
+<p>逐项来看：</p>
+<ol>
+<li>首先，我们会 going 到 <code>pages</code> directory 的 parent directory，也就是 <code>odin-links-and-images</code>。</li>
+<li>接着，从这个 parent directory，我们可以 go into 这个 <code>images</code> directory。</li>
+<li>最后，我们可以 access 这个 <code>dog.jpg</code> file。</li>
+</ol>
+<p>沿用我们之前的比喻，在 filepath 中 using <code>../</code>，有点像从你当前所在的房间走到主走廊，以便去另一个房间。</p>
+</section>
+<section data-title="alt-attribute">
+<h3 id="alt-attribute"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#alt-attribute">Alt attribute</a></h3>
+<p>除了 <code>src</code> attribute，每个 image element 还应该 have 一个 <code>alt</code> (alternative text) attribute。</p>
+<p>这个 <code>alt</code> attribute 被 used 来 describe 一个 image。如果这个 image 无法被 loaded，它就会被 used 来代替这个 image。它也会与 screen readers 一起被 used，向 visually impaired users describe 这个 image 是什么。</p>
+<p>下面是我们先前 used 的 The Odin Project logo example 在一个 <code>alt</code> attribute 被 included 后的样子：</p>
+<p class="codepen" data-default-tab="html,result" data-height="300" data-slug-hash="ExXjoEp" data-theme-id="dark" data-user="TheOdinProjectExamples" style="height: 300px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em;">
+<span>查看这个 Pen <a href="https://codepen.io/TheOdinProjectExamples/pen/ExXjoEp">
+  image-alt-attribute</a>，作者为 TheOdinProject (<a href="https://codepen.io/TheOdinProjectExamples">@TheOdinProjectExamples</a>)
+  ，位于 <a href="https://codepen.io">CodePen</a>。</span>
+</p>
+<p>作为一个小练习，为我们 added 到 <code>odin-links-and-images</code> project 的 dog image add 一个 <code>alt</code> attribute。</p>
+</section>
+<section data-title="image-size-attributes">
+<h3 id="image-size-attributes"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#image-size-attributes">Image size attributes</a></h3>
+<p>虽然并非严格必需，但在 image tags 中 specifying height 和 width
+attributes 有助于 browser layout 这个 page，而不会导致 page jump 和 flash。</p>
+<p>始终在每个 image 上 specify 这些 attributes 是个好习惯，即使这个 image 已经是 correct size，或者你正在 using CSS 来 modify 它。这是为了
+在 images load 时 prevent content jumping。在 specifying size 时，Use 这个 image 的 actual dimensions。</p>
+<p>这是我们包含 height 和 width attributes 的 Odin Project logo example：</p>
+<p class="codepen" data-default-tab="html,result" data-height="300" data-slug-hash="PogmYGp" data-user="TheOdinProjectExamples" style="height: 300px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em;">
+<span>查看 Pen <a href="https://codepen.io/TheOdinProjectExamples/pen/PogmYGp">
+  Image Height 和 Width Attributes</a>，由 TheOdinProject (<a href="https://codepen.io/TheOdinProjectExamples">@TheOdinProjectExamples</a>)
+  在 <a href="https://codepen.io">CodePen</a> 上制作。</span>
+</p>
+<p>现在就用 dog image 上的 width 和 height attributes 来 update 这个 <code>odin-links-and-images</code> project。</p>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-links-and-images#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<ol>
+<li>观看 Kevin Powell 的视频：
+        <ul>
+<li><a href="https://www.youtube.com/watch?v=tsEQgGjSmkM" rel="noreferrer">HTML Links</a>。</li>
+<li><a href="https://www.youtube.com/watch?v=0xoztJCHpbQ" rel="noreferrer">HTML Images</a>。</li>
+<li><a href="https://www.youtube.com/watch?v=ta3Oxx7Yqbo" rel="noreferrer">File Structure</a>。</li>
+</ul>
+</li>
+<li>阅读 Interneting is Hard 关于 <a href="https://internetingishard.netlify.app/html-and-css/links-and-images" rel="noreferrer">Links 和 Images</a> 的文章并跟着 code along，直至读完“Text Alternatives” section。这篇文章建议，最好用 CSS 来 set image dimensions。我们仍然建议在所有 images 上 setting width 和 height attributes，正如本课前面提到的那样。</li>
+</ol>
+</div>
+</section>

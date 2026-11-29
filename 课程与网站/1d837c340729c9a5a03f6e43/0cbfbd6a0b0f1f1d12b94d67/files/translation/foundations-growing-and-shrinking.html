@@ -1,0 +1,61 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-growing-and-shrinking#introduction">Introduction</a></h3>
+<p>让我们更仔细地看看，在上一课中你在那些 flex items 上 put <code>flex: 1</code> 时，究竟发生了什么。</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-growing-and-shrinking#lesson-overview">Lesson overview</a></h3>
+<p>本节包含你将在本课中学习的主题的总体 overview。</p>
+<ul>
+<li>你将学习由 <code>flex</code> shorthand defined 的 3 properties，以及如何 use 它们 individually。</li>
+</ul>
+</section>
+<section data-title="the-flex-shorthand">
+<h3 id="the-flex-shorthand"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-growing-and-shrinking#the-flex-shorthand">这个 flex shorthand</a></h3>
+<p>这个 <code>flex</code> declaration 实际上是你可以在一个 flex item 上 set 的 3 properties 的 shorthand。这些 properties affect flex items 在其 container 内如何 size 自身。你之前已经见过一些 shorthand properties，但我们还没有正式 defined 它们。</p>
+<blockquote>
+<p>Shorthand properties 是让你可以 set 其他多个 CSS properties 的 values simultaneously 的 CSS properties。通过 Using 一个 shorthand property，你可以 write 更 concise（而且通常更 readable）的 stylesheets，节省时间和精力。</p>
+<p>Source：<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Shorthand_properties" rel="noreferrer">MDN 上的 Shorthand properties</a></p>
+</blockquote>
+<p>在这里，<code>flex</code> 实际上是 <code>flex-grow</code>、<code>flex-shrink</code> 和 <code>flex-basis</code> 的 shorthand。</p>
+<p><a aria-label="image showing flex shorthand" href="https://cdn.statically.io/gh/TheOdinProject/curriculum/0cc6b26bb0c4b94524369d327c97a8fb11e83b6b/foundations/html_css/flexbox/imgs/10.png" rel="noreferrer"><img alt="flex shorthand" src="https://cdn.statically.io/gh/TheOdinProject/curriculum/0cc6b26bb0c4b94524369d327c97a8fb11e83b6b/foundations/html_css/flexbox/imgs/10.png"/></a></p>
+<p>在上面的 screenshot 中，<code>flex: 1</code> equates to：<code>flex-grow: 1</code>、<code>flex-shrink: 1</code>、<code>flex-basis: 0</code>。</p>
+<h4 id="flex-grow"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-growing-and-shrinking#flex-grow">Flex-grow</a></h4>
+<p><code>flex-grow</code> expects 一个 single number 作为它的 value，而那个 number 被用作这个 flex-item 的“growth factor”。当我们在 container 内的每个 div 上 applied <code>flex: 1</code> 时，我们是在告诉每个 div 都要 grow same amount。结果就是每个 div 最终都有 exact same size。如果我们改为只在其中一个 divs 上 add <code>flex: 2</code>，那么那个 div 就会 grow to 其余那些的 size 的 2x。</p>
+<p>在下面这个 example 中，这个 <code>flex</code> shorthand 中用于 <code>flex-shrink</code> 和 <code>flex-basis</code> 的 values 是按它们的 default values specified 的。</p>
+<p class="codepen" data-default-tab="html,result" data-editable="true" data-height="300" data-slug-hash="YzQqvgK" data-user="TheOdinProjectExamples" style="height: 300px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em;">
+<span>查看这个 Pen <a href="https://codepen.io/TheOdinProjectExamples/pen/YzQqvgK">
+  flex-grow example</a>，作者为 TheOdinProject（<a href="https://codepen.io/TheOdinProjectExamples">@TheOdinProjectExamples</a>）
+  发布于 <a href="https://codepen.io">CodePen</a>。</span>
+</p>
+<h4 id="flex-shrink"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-growing-and-shrinking#flex-shrink">Flex-shrink</a></h4>
+<p><code>flex-shrink</code> 是 similar to <code>flex-grow</code> 的，但它 sets 一个 flex item 的“shrink factor”。只有当所有 flex items 的 size 是 larger than 它们的 parent container 时，<code>flex-shrink</code> 才会最终被 applied。例如，如果上面的 3 个 divs 有一个这样的 width declaration：<code>width: 100px</code>，而且 <code>.flex-container</code> 是 smaller than <code>300px</code> 的，那么我们的 divs 就必须 shrink to fit。</p>
+<p>这个 default shrink factor 是 <code>flex-shrink: 1</code>，这意味着所有 items 都会 shrink evenly。如果你<em>不</em>想让一个 item shrink，那么你可以 specify <code>flex-shrink: 0;</code>。你也可以 specify higher numbers，让某些 items 以 higher rate than normal 的方式 shrink。</p>
+<p>这里有一个 example。注意，我们还 changed 了 <code>flex-basis</code>，原因稍后会解释。如果你 shrink 你的 browser window，你会发现 <code>.two</code> 绝不会 gets smaller than 给定的 250px 的 width，尽管这个 <code>flex-grow</code> rule 本来会 specify 每个 element 都应当是 equally sized 的。</p>
+<p class="codepen" data-default-tab="html,result" data-editable="true" data-height="300" data-slug-hash="JjJXZVz" data-user="TheOdinProjectExamples" style="height: 300px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em;">
+<span>查看这个 Pen <a href="https://codepen.io/TheOdinProjectExamples/pen/JjJXZVz">
+  flex-shrink example</a>，作者为 TheOdinProject（<a href="https://codepen.io/TheOdinProjectExamples">@TheOdinProjectExamples</a>）
+  发布于 <a href="https://codepen.io">CodePen</a>。</span>
+</p>
+<p>这里需要注意的一个重要 implication 是，当你 specify <code>flex-grow</code> 或 <code>flex-shrink</code> 时，flex items 不一定会 respect 你给定的 <code>width</code> 的 values。在上面的 example 中，所有 3 divs 都被 given 一个 250px 的 width，但当它们的 parent 足够 big 时，它们就会 grow 来 fill 它。同样，当 parent 太 small 时，default behavior 是让它们 shrink to fit。这不是 bug，但如果你没有预料到，可能会对这种 behavior 感到困惑。</p>
+<h4 id="flex-basis"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-growing-and-shrinking#flex-basis">Flex-basis</a></h4>
+<p><code>flex-basis</code> sets 一个 flex item 的 initial size，因此任何形式的 <code>flex-grow</code>ing 或 <code>flex-shrink</code>ing 都 starts from 那个 baseline size。这个 shorthand value defaults to <code>flex-basis: 0%</code>。我们在 <code>flex-shrink</code> example 中必须 change 它为 <code>auto</code>，是因为当 basis 被 set to <code>0</code> 时，那些 items 会 ignore 这个 item 的 width，而所有内容都会 shrink evenly。Using <code>auto</code> 作为 flex-basis 会让这个 item check for 一个 width declaration (<code>width: 250px</code>)。</p>
+<div class="lesson-note">
+<h4 id="important-note-about-flex-basis"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-growing-and-shrinking#important-note-about-flex-basis">关于 flex-basis 的重要 note</a></h4>
+<p><code>flex-basis</code> 的 default value 与没有 given <code>flex-basis</code> 时 <code>flex</code> shorthand defines 它的方式有所不同。<code>flex-basis</code> 的实际 default value 是 <code>auto</code>，但当你在一个 element 上 specify <code>flex: 1</code> 时，它会 interprets 其为 <code>flex: 1 1 0</code>。如果你想<em>仅</em> adjust 一个 item 的 <code>flex-grow</code>，可以 directly 这样做，无需使用 shorthand。或者，你可以写得更详细，使用完整的 3 value shorthand <code>flex: 1 1 auto</code>，这也 equivalent to using <code>flex: auto</code>。</p>
+</div>
+<h4 id="what-is-flex-auto"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-growing-and-shrinking#what-is-flex-auto">什么是 flex auto？</a></h4>
+<p>你可能注意到了，我们在前面的 note 中提到了一个新的 flex shorthand <code>flex: auto</code>。不过，我们还没有全面介绍它。<code>flex: auto</code> 是 flex 的 shorthands 之一。当 <code>auto</code> 被 defined 为一个 flex keyword 时，它 equivalent to <code>flex-grow: 1</code>、<code>flex-shrink: 1</code> 和 <code>flex-basis: auto</code> 的 values，或 using 这个 flex shorthand 时的 <code>flex: 1 1 auto</code>。请注意，尽管名称是“auto”，<code>flex: auto</code> 并不是 using 这个 flex shorthand 时的 default value，这一开始可能会让人有点困惑。在阅读 assignment section 时，你会接触并进一步了解 <code>flex: auto</code> 及其潜在的 use-cases。</p>
+<h4 id="in-practice"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-growing-and-shrinking#in-practice">在实践中</a></h4>
+<p>在实践中，你很可能不会为 <code>flex-grow</code>、<code>flex-shrink</code> 或 <code>flex-basis</code> 使用 complex values。通常，你最可能使用像 <code>flex: 1;</code> 这样的 declarations 来让 divs grow evenly，以及 <code>flex-shrink: 0</code> 来防止某些 divs shrinking。</p>
+<p>你<em>确实</em>可以玩些花样，并 set up layouts，让其中一些 columns 按特定的 ratio relate to 彼此，因此知道你可以使用其他 values 是有用的，不过这些情况相对少见。</p>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-growing-and-shrinking#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<ol>
+<li>阅读 <a href="https://www.w3.org/TR/css-flexbox-1/#flex-common" rel="noreferrer">W3C 的“7.1.1 ‘flex’ 的 Basic Values”</a>，以了解常见 flex shorthand values 的 basic values。</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/flex" rel="noreferrer">MDN 关于 flex 的 documentation</a> 概述了全部 flex shorthand values，也介绍了一些前一篇 article 尚未涉及的新 syntax。</li>
+</ol>
+</div>
+</section>

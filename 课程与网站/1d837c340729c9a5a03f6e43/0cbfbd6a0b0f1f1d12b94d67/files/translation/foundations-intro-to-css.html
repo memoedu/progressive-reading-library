@@ -1,0 +1,293 @@
+
+<section data-title="introduction">
+<h3 id="introduction"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#introduction">Introduction</a></h3>
+<p>在上一课中，你学习了如何 write HTML，而这些 HTML determines 一个 web page 如何被 structured。下一步是用一些 <em>style</em> 让那个 structure 看起来美观，而这正是 CSS 的用途。在接下来的几节课中，我们将重点介绍一些我们认为属于基础的 CSS concepts 的内容，这些是每个人从一开始就应该了解的东西——无论他们是刚刚入门，还是需要复习。</p>
+</section>
+<section data-title="lesson-overview">
+<h3 id="lesson-overview"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#lesson-overview">Lesson overview</a></h3>
+<p>这一节概述了你将在本课中学习的主题。</p>
+<ul>
+<li>借助 CSS 来 Adding styles to HTML。</li>
+<li>如何 use <code>class</code> 和 <code>id</code> attributes。</li>
+<li>不同的 CSS selectors 如何 work。</li>
+</ul>
+</section>
+<section data-title="adding-css-to-html">
+<h3 id="adding-css-to-html"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#adding-css-to-html">Adding CSS to HTML</a></h3>
+<p>在学习如何 write CSS rules 之前，我们先来 link 一个 CSS file 到我们的 <code>index.html</code>，这样你就能对本课中的每一个 example 进行 experiment。</p>
+<p>有三种方式可以 add CSS to HTML：</p>
+<ul>
+<li>External CSS</li>
+<li>Internal CSS</li>
+<li>Inline CSS</li>
+</ul>
+<p>我们暂时重点介绍 external CSS，因为这是你最常使用的方式。其余两种方式将在本课稍后介绍。</p>
+<h4 id="external-css"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#external-css">External CSS</a></h4>
+<p>External CSS 是你最常遇到的方式，它涉及为 CSS creating 一个 separate file，并在 HTML 内部 linking 它。</p>
+<pre><code class="language-html">&lt;!-- index.html --&gt;
+
+&lt;head&gt;
+  &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+</code></pre>
+<p>首先，我们在 HTML file 的 opening 和 closing <code>&lt;head&gt;</code> tags 内部 add 一个 void <code>&lt;link&gt;</code> element。<code>href</code> attribute 是 CSS file 的 location；在我们的情况中，这是一个通向它、relative to HTML file 的 location 的 path（但也可能是类似于一个指向在其他地方 hosted 的 stylesheet 的 URL）。在上面的 example 中，我们假定两个 files 都 located 在 same directory 中。<code>rel</code> attribute 是 required，而且它 specifies HTML file 与 linked file 之间的 relationship。</p>
+<p>然后，我们在你的 <code>index.html</code> file 所在的 same directory 中 create 一个 empty <code>styles.css</code> file。我们会在下一节开始 adding CSS rules 到这个 file。</p>
+<div class="lesson-note">
+<h4 id="css-file-names"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#css-file-names">CSS file names</a></h4>
+<p><code>styles.css</code> 只是我们在这里选用的 file name。只要 file type 是 <code>.css</code>，你就可以随意 name 这个 file；“style” 或 “styles” 只是最常用的名称。</p>
+</div>
+<p>这种方法有以下几个优点：</p>
+<ol>
+<li>它 keeps 我们的 HTML 和 CSS separated，因此 HTML file 会 smaller，整体看起来也 cleaner。</li>
+<li>我们只需要在<em>一个</em>地方 edit CSS，这对于拥有许多 pages、且这些 pages 都 share 相似 styles 的 websites 来说尤其方便。</li>
+</ol>
+<p>为了帮助我们学习如何 write CSS rules，我们先在同一个 directory 中 create 一个 <code>index.html</code> file（包含通常的 boilerplate）以及一个 <code>styles.css</code> file，然后按照上面的说明 link 这两个 files。</p>
+</section>
+<section data-title="basic-syntax">
+<h3 id="basic-syntax"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#basic-syntax">Basic syntax</a></h3>
+<p>在最 basic 的层面，CSS 由各种 rules 组成。每个 rule 由一个 selector（稍后会进一步介绍）和一个 declarations 的 semicolon-separated list 组成，而其中每个 declarations 又由一个 property–value pair 组成。</p>
+<p><a aria-label="image showing Basic CSS syntax" href="https://cdn.statically.io/gh/TheOdinProject/curriculum/05ce472eabf8e04eeb2cc9139e66db884074fd7d/foundations/html_css/css-foundations/imgs/00.jpg" rel="noreferrer"><img alt="Basic CSS syntax" src="https://cdn.statically.io/gh/TheOdinProject/curriculum/05ce472eabf8e04eeb2cc9139e66db884074fd7d/foundations/html_css/css-foundations/imgs/00.jpg"/></a></p>
+<div class="lesson-note">
+<h4 id="semantic-html"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#semantic-html">Semantic HTML</a></h4>
+<p>一个 <code>&lt;div&gt;</code> 是 basic HTML elements 之一。它是一个 empty container。通常，对于你的 projects 中的 content，最好 use 其他 tags，例如 <code>&lt;h1&gt;</code> 或 <code>&lt;p&gt;</code>，但随着我们进一步学习 CSS，你会发现，很多时候你需要的只是一个供其他 elements 使用的 container。为了简便，我们的许多 exercises use plain<code>&lt;div&gt;</code>s。后续课程会更深入地讲解何时适合 use 各种 HTML elements。</p>
+</div>
+</section>
+<section data-title="selectors">
+<h3 id="selectors"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#selectors">Selectors</a></h3>
+<p>Selectors refer to 那些 CSS rules apply 的 HTML elements；它们就是每个 rule 实际“selected”的对象。下面的 subsections 并未涵盖所有可用的 selector，但其中介绍的是最常见的，也是你应该先熟悉如何使用的。</p>
+<p>在逐一学习每个 example 时，可以通过在各自的 files 中 adding HTML 和 CSS 来动手尝试，看看 results。</p>
+<h4 id="universal-selector"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#universal-selector">Universal selector</a></h4>
+<p>这个 universal selector 会 select 每种 type 的 elements（也就是整个 document），因此得名“universal”，它的 syntax 就是一个简单的 asterisk。在下面的 example 中，每个 element 都会有 <code>color: purple;</code> style applied。</p>
+<pre><code class="language-css">* {
+  color: purple;
+}
+</code></pre>
+<h4 id="type-selectors"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#type-selectors">Type selectors</a></h4>
+<p>一个 type selector（或 element selector）会 select 给定 element type 的所有 elements，而 syntax 就是 element 的 name：</p>
+<pre><code class="language-html">&lt;!-- index.html --&gt;
+
+&lt;div&gt;Hello, World!&lt;/div&gt;
+&lt;div&gt;Hello again!&lt;/div&gt;
+&lt;p&gt;Hi...&lt;/p&gt;
+&lt;div&gt;Okay, bye.&lt;/div&gt;
+</code></pre>
+<pre><code class="language-css">/* styles.css */
+
+div {
+  color: white;
+}
+</code></pre>
+<p>这里，全部三个 <code>&lt;div&gt;</code> elements 都会被 selected，而那个 <code>&lt;p&gt;</code> element 则不会。</p>
+<h4 id="class-selectors"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#class-selectors">Class selectors</a></h4>
+<p>Class selectors 会 select 具有给定 class 的所有 elements，而 class 只是你在一个 HTML element 上 place 的一个 attribute。下面介绍如何在一个 HTML tag 上 add 一个 class，并在 CSS 中 select 它：</p>
+<pre><code class="language-html">&lt;!-- index.html --&gt;
+
+&lt;div class="alert-text"&gt;Please agree to our terms of service.&lt;/div&gt;
+</code></pre>
+<pre><code class="language-css">/* styles.css */
+
+.alert-text {
+  color: red;
+}
+</code></pre>
+<p>请留意 class selectors 的 syntax：一个 period，immediately followed by class attribute 的 case-sensitive value。Classes 不必 specific to 某个特定的 element，因此你可以在任意多个 elements 上 use 同一个 class。</p>
+<div class="lesson-note">
+<h4 id="leading-digits-and-classes"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#leading-digits-and-classes">Leading digits 和 classes</a></h4>
+<p>如果 class name begins with 一个 number，Class selectors 就不会 work。例如，如果你 give 一个 element class name <code>4lert-text</code>，以 <code>.4lert-text</code> 作为 selector 就不会 match 它。</p>
+</div>
+<p>你还可以通过 class attribute，以 space-separated list 的形式向一个 single element 执行 add multiple classes，例如 <code>class="alert-text severe-alert"</code>。由于 whitespace 被 used 来这样 separate class names，你绝不应该为 multi-worded names use spaces，而应该改用 hyphen。</p>
+<h4 id="id-selectors"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#id-selectors">ID selectors</a></h4>
+<p>ID selectors 与 class selectors 相似。它们 select 一个具有给定 ID 的 element，这个 ID 是你放在 HTML element 上的另一个 attribute。classes 与 IDs 的主要区别在于，一个 element 只能有 <strong>一个</strong> ID。它不能在 single page 上被 repeated，也不应该 contain 任何 whitespace：</p>
+<pre><code class="language-html">&lt;!-- index.html --&gt;
+
+&lt;div id="title"&gt;My Awesome 90's Page&lt;/div&gt;
+</code></pre>
+<pre><code class="language-css">/* styles.css */
+
+#title {
+  background-color: red;
+}
+</code></pre>
+<p>对于 IDs，我们 use 一个 hashtag，而不是 period，其后 immediately followed by ID attribute 的 case-sensitive value。一个常见的陷阱是，人们在未必需要、而且 classes 已经足够的情况下 overusing ID attribute。虽然有些情况下 use 一个 ID 是合理或必要的，例如 taking advantage of specificity，或让 links redirect to 当前 page 上的一个 section，但你应该 <strong>sparingly</strong> use IDs（如果确实要用的话）。</p>
+<div class="lesson-note">
+<h4 id="leading-digits-and-ids"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#leading-digits-and-ids">Leading digits 和 IDs</a></h4>
+<p>与 class selectors 一样，ID selectors 不能 start with 一个 number。例如，如果你 give 一个 element ID <code>7itle</code>，selector <code>#7itle</code> 就不会 work - 它不是一个 valid CSS selector。</p>
+</div>
+<h4 id="the-grouping-selector"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#the-grouping-selector">这个 grouping selector</a></h4>
+<p>如果我们有两组 elements，它们 share 一些 style declarations，那该怎么办？</p>
+<pre><code class="language-css">.read {
+  color: white;
+  background-color: black;
+  /* several unique declarations */
+}
+
+.unread {
+  color: white;
+  background-color: black;
+  /* several unique declarations */
+}
+</code></pre>
+<p>我们的 <code>.read</code> 和 <code>.unread</code> selectors 都 share <code>color: white;</code> 和 <code>background-color: black;</code> declarations，但除此之外，它们各自还有若干 unique declarations。为了 cut down on repetition，我们可以让这两个 selectors 以 comma-separated list 的形式 group 在一起：</p>
+<pre><code class="language-css">.read,
+.unread {
+  color: white;
+  background-color: black;
+}
+
+.read {
+  /* several unique declarations */
+}
+
+.unread {
+  /* several unique declarations */
+}
+</code></pre>
+<p>上面的两个示例（有 grouping 和没有 grouping）都会得到相同的 result，但第二个示例 reduces declarations 的 repetition，也让同时为两个 classes edit <code>color</code> 或 <code>background-color</code> 变得更容易。</p>
+<h4 id="chaining-selectors"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#chaining-selectors">Chaining selectors</a></h4>
+<p>use selectors 的另一种方式，是以 list 的形式 chain 它们，中间没有任何 separation。假设我们有以下 HTML：</p>
+<pre><code class="language-html">&lt;div&gt;
+  &lt;div class="subsection header"&gt;Latest Posts&lt;/div&gt;
+  &lt;p class="subsection preview"&gt;This is where a preview for a post might go.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+<p>我们有两个带有 <code>subsection</code> class 的 elements，它们各有一些 unique styles，但如果我们只想对还以 <code>header</code> 作为第二个 class 的那个 element apply 一个 separate rule 呢？那么，我们可以在 CSS 中这样 chain 这两个 class selectors：</p>
+<pre><code class="language-css">.subsection.header {
+  color: red;
+}
+</code></pre>
+<p><code>.subsection.header</code> 的作用是 selects 任何同时具有 <code>subsection</code> <em>和</em> <code>header</code> classes 的 element。请注意，<code>.subsection</code> 和 <code>.header</code> class selectors 之间没有任何 space。这个 syntax 基本上可以用于 chaining selectors 的任何 combination，但 chaining 超过一个 <a href="https://www.theodinproject.com/lessons/foundations-intro-to-css#type-selectors">type selector</a> 除外。</p>
+<p>这也可以被 used 来 chain 一个 class 和一个 ID，如下所示：</p>
+<pre><code class="language-html">&lt;div&gt;
+  &lt;div class="subsection header"&gt;Latest Posts&lt;/div&gt;
+  &lt;p class="subsection" id="preview"&gt;
+    This is where a preview for a post might go.
+  &lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+<p>你可以取上面的两个 elements，并用下面的内容 combine 它们：</p>
+<pre><code class="language-css">.subsection.header {
+  color: red;
+}
+
+.subsection#preview {
+  color: blue;
+}
+</code></pre>
+<p>一般来说，你不能 chain 超过一个 type selector，因为一个 element 不能同时是两个不同的 types。例如，chaining 两个像 <code>div</code> 和 <code>p</code> 这样的 type selectors 会得到 selector <code>divp</code>，它不会 work，因为这个 selector 会尝试 find 一个 literal <code>&lt;divp&gt;</code> element，而这样的 element 并不存在。</p>
+<h4 id="descendant-combinator"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#descendant-combinator">Descendant combinator</a></h4>
+<p>Combinators 让我们以不同于 grouping 或 chaining 的方式 combine multiple selectors，因为它们 show 了 selectors 之间的 relationship。combinators 总共有四个 types，但现在我们只会向你介绍 <strong>descendant combinator</strong>，它在 CSS 中以 selectors 之间的 single space 被 represented。只有当 match 最后一个 selector 的 elements 还具有一个 matches 前一个 selector 的 ancestor (parent, grandparent, 等) 时，一个 descendant combinator 才会使这些 elements 被 selected。</p>
+<p>所以，像 <code>.ancestor .child</code> 这样的写法会 select 一个 class 为 <code>child</code> 的 element，前提是它有一个 class 为 <code>ancestor</code> 的 ancestor。另一种理解方式是，只有当 <code>child</code> nested inside <code>ancestor</code> 时，它才会被 selected，无论这种 nesting 有多 deep。快速看一下下面的例子，看看你能否根据给出的 CSS rule 判断哪些 elements 会被 selected：</p>
+<pre><code class="language-html">&lt;!-- index.html --&gt;
+
+&lt;div class="ancestor"&gt;
+  &lt;div class="contents"&gt;
+    &lt;div class="contents"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="contents"&gt;&lt;/div&gt;
+</code></pre>
+<pre><code class="language-css">/* styles.css */
+
+.ancestor .contents {
+  /* some declarations */
+}
+</code></pre>
+<p>在上面的例子中，具有 <code>contents</code> class 的前两个 elements（在第 4 和第 5 行）会被 selected，但最后一个 element（在第 9 行）不会。你猜对了吗？</p>
+<p>你可以向一个 rule 中 add 多少 combinators，其实没有 limit，所以 <code>.one .two .three .four</code> 会是完全 valid 的。这只会 select 一个 class 为 <code>four</code> 的 element，前提是它有一个 class 为 <code>three</code> 的 ancestor，而且那个 ancestor 又有一个 class 为 <code>two</code> 的 ancestor，以此类推。不过，你通常应该避免尝试 select 需要这种 nesting 程度的 elements，因为这种写法可能变得相当难懂、冗长，而且可能在 specificity 方面引发问题。</p>
+</section>
+<section data-title="properties-to-get-started-with">
+<h3 id="properties-to-get-started-with"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#properties-to-get-started-with">入门所需的 Properties</a></h3>
+<p>有些 CSS properties 你会一直 using，或者至少大多数时候都会用到。我们将向你介绍其中几个 properties，不过这绝不是一份完整清单。学习下面的 properties 就足以帮助你入门。请注意，所有 properties 都会有一个 default initial value，如果你和 browser 都没有 set 其他 value，就会 used 这个 value（每个 CSS property 的 MDN docs 都会详细说明这些内容）。</p>
+<h4 id="color-and-background-color"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#color-and-background-color">Color 和 background-color</a></h4>
+<p>这个 <code>color</code> property sets 一个 element 的 text color，而 <code>background-color</code> sets 的，嗯，就是一个 element 的 background color。我想这部分就讲完了吧？</p>
+<p>差不多了。这两个 properties 都可以 accept 几种 values 中的一种。常见的一种是 keyword，比如 <code>red</code> 这样的实际 color name，或者 <code>transparent</code> keyword。它们也 accept HEX、RGB 和 HSL values；如果你曾经用过 photoshop program，或者在某个 site 上自定义过自己的 profile colors，你可能对这些已经很熟悉了。</p>
+<pre><code class="language-css">p {
+  /* hex example: */
+  color: #1100ff;
+}
+
+p {
+  /* rgb example: */
+  color: rgb(100, 0, 127);
+}
+
+p {
+  /* hsl example: */
+  color: hsl(15, 82%, 56%);
+}
+</code></pre>
+<p>快速看一下 <a href="https://www.w3schools.com/cssref/css_colors_legal.asp" rel="noreferrer">CSS Legal Color Values</a>，了解如何通过 adding 一个 alpha value 来 adjust 这些 colors 的 opacity。</p>
+<h4 id="typography-basics-and-text-align"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#typography-basics-and-text-align">Typography 基础和 text-align</a></h4>
+<p><code>font-family</code> 可以是一个 single value，也可以是一个 comma-separated list，其中的 values determine 一个 element uses 什么 font。每个 font 都会 fall into 两个 categories 之一：要么是像 <code>"Times New Roman"</code> 这样的“font family name”（我们使用 quotes，是因为单词之间有 whitespace），要么是像 <code>serif</code> 这样的“generic family name”（generic family names 从不使用 quotes）。</p>
+<p>如果一个 browser 无法 find 或不 support 一个 list 中的第一个 font，它就会 use 下一个，再下一个，以此类推，直到它 finds 一个 supported 且 valid 的 font。这就是为什么为这个 property include 一个 values 的 list 是 best practice：这个 list starting with 你最希望被 used 的 font，并 ending with 一个作为 fallback 的 generic font family，例如 <code>font-family: "Times New Roman", serif;</code></p>
+<p>正如这个 property 的名称所示，<code>font-size</code> 会 set 这个 font 的 size。给这个 property 提供 value 时，这个 value 不应该 contain 任何 whitespace，例如 <code>font-size: 22px</code> 在“22”和“px”之间没有 space。</p>
+<p><code>font-weight</code> affects text 的 boldness，前提是这个 font supports 指定的 weight。这个 value 可以是一个 keyword，例如 <code>font-weight: bold</code>，也可以是一个 number，其范围是 between 1 and 1000，例如 <code>font-weight: 700</code>（它是 <code>bold</code> 的 equivalent）。通常，这些 numeric values 会 in increments of 100 up to 900，不过这取决于 font。</p>
+<p><code>text-align</code> 会在一个 element 内 align text horizontally，而你可以 use 你可能在 word processors 中见过的常见 keywords，作为这个 property 的 value，例如 <code>text-align: center</code>。</p>
+<h4 id="image-height-and-width"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#image-height-and-width">Image height 和 width</a></h4>
+<p>Images 并不是我们可以 adjust height 和 width 的唯一 elements，不过这里我们想专门关注它们。</p>
+<p>By default，一个 <code>&lt;img&gt;</code> element 的 <code>height</code> 和 <code>width</code> values 会分别与实际 image file 的 height 和 width 相同。如果你想 adjust 这个 image 的 size，同时不让它 lose 自身的 proportions，你会 set <code>height</code> 或 <code>width</code> property 为一个 specific value，并 set 另一个 property 为 <code>auto</code>。例如：</p>
+<pre><code class="language-css">img {
+  height: auto;
+  width: 500px;
+}
+</code></pre>
+<p>例如，如果一个 image 的 original size 是 500px height 和 1000px width，那么 using 上面的 CSS 就会 result in 250px 的 height。</p>
+<p>不过，你并不会总是为每个 image writing separate CSS rules。你经常会 writing 更 generic 的 rules，它们可以 apply to multiple <code>&lt;img&gt;</code> elements。因此，这些 properties 经常会 work in conjunction with HTML 中 <code>&lt;img&gt;</code> element(s) 的 <code>height</code> 和 <code>width</code> attributes。那些 attributes 会提前给 browser 提供 image 的详细信息，使它能够 calculate 这个 aspect ratio，并 use 它，结合任何已 applied 的 CSS（例如上面的 CSS），在 image 已经 fully loaded 之前 reserve correct amount of space。否则，如果 space 只有在 image 已经 fully loaded 之后才为它 created，就可能 lead to “layout shift”。</p>
+</section>
+<section data-title="additional-methods-for-adding-css-to-html">
+<h3 id="additional-methods-for-adding-css-to-html"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#additional-methods-for-adding-css-to-html">用于 adding CSS to HTML 的其他 methods</a></h3>
+<p>现在我们已经学过一些 basic syntax，除了本课前面学过的 external method 之外，还有另外两种 methods 可以 add CSS to HTML。</p>
+<h4 id="internal-css"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#internal-css">Internal CSS</a></h4>
+<p>Internal CSS (或 embedded CSS) 涉及在 HTML file 本身内 adding CSS，而不是 creating 一个 completely separate file。使用 internal method 时，你会在一对 opening and closing <code>&lt;style&gt;</code> tags 内 place 所有 rules，它们随后会被 placed 在你的 HTML file 的 opening and closing <code>&lt;head&gt;</code> tags 内。由于 styles 正被 placed directly 在 <code>&lt;head&gt;</code> tags 内，我们不再需要 external method 所 requires 的 <code>&lt;link&gt;</code> element。</p>
+<p>除了这些差异，syntax 与 external method 的完全相同 (selector, curly braces, declarations)：</p>
+<pre><code class="language-html">&lt;head&gt;
+  &lt;style&gt;
+    div {
+      color: white;
+      background-color: black;
+    }
+
+    p {
+      color: red;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  ...
+&lt;/body&gt;
+</code></pre>
+<p>这种 method 可以用于 adding unique styles 到 website 的一个 <em>single page</em>，但它不会像 external method 那样 keep 各部分 separate，而且依据 rules 和 declarations 的数量，它可能使 HTML file 变得相当 big。</p>
+<h4 id="inline-css"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#inline-css">Inline CSS</a></h4>
+<p>Inline CSS 使得 add styles directly 到 HTML elements 成为可能，不过这种 method 并不那么受推荐：</p>
+<pre><code class="language-html">&lt;body&gt;
+  &lt;div style="color: white; background-color: black;"&gt;...&lt;/div&gt;
+&lt;/body&gt;
+</code></pre>
+<p>首先要注意的是，我们在这里其实不 use 任何 selectors，因为 styles 正被 added directly 到 opening <code>&lt;div&gt;</code> tag 本身。接下来，我们有 <code>style</code> attribute，它在一对 quotation marks 内的 value 就是 declarations。</p>
+<p>如果你需要 add 一个 <em>unique</em> style 给一个 <em>single</em> element，这种 method 完全可行。不过，一般来说，这并不是一种很受推荐的 adding CSS to HTML 的方式，原因有以下几点：</p>
+<ul>
+<li>一旦你开始 adding <em>大量</em> declarations 到一个 single element，它就可能很快变得相当 messy，导致你的 HTML file 变得不必要地 bloated。</li>
+<li>如果你希望许多 elements 具有相同的 style，你就必须 copy and paste 相同的 style 到每个 individual element，造成大量不必要的 repetition 和更多 bloat。</li>
+<li>任何 inline CSS 都会 override 另外两种 methods，这可能导致 unexpected results。(虽然我们不会在这里深入讨论，但这一点其实可以加以利用。)</li>
+</ul>
+</section>
+<section data-title="assignment">
+<h3 id="assignment"><a class="anchor-link" href="https://www.theodinproject.com/lessons/foundations-intro-to-css#assignment">Assignment</a></h3>
+<div class="lesson-content__panel">
+<ol>
+<li>Go to 我们的 <a href="https://github.com/TheOdinProject/css-exercises" rel="noreferrer">CSS exercises repository</a>，并 read 这个 README file。</li>
+<li>
+<p>然后，当你知道如何 use 这些 exercises 后，navigate to <a href="https://github.com/TheOdinProject/css-exercises/tree/main/foundations/intro-to-css" rel="noreferrer">CSS exercises repository’s <code>foundations/intro-to-css</code> directory</a>。在按顺序 completing 以下 exercises 之前，Review 每个 README file：</p>
+<ul>
+<li><code>01-css-methods</code></li>
+<li><code>02-class-id-selectors</code></li>
+<li><code>03-grouping-selectors</code></li>
+<li><code>04-chaining-selectors</code></li>
+<li><code>05-descendant-combinator</code></li>
+</ul>
+<p>Note: 这些 exercises 的 Solutions 可以在每个 exercise 的 <code>solution</code> folder 中找到。</p>
+</li>
+</ol>
+</div>
+</section>

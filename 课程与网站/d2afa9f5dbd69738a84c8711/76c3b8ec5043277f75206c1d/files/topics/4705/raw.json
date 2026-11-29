@@ -1,0 +1,135 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/52571",
+  "knowledge_graph": {
+    "current_topic_id": 4705,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      47,
+      1257,
+      5392,
+      4705
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Collections / Collection implementations / Sequenced collections / Introduction to Sequenced Collections",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 47,
+        "parent_id": 1215,
+        "title": "Collections",
+        "url": "https://hyperskill.org/knowledge-map/47"
+      },
+      {
+        "id": 1257,
+        "parent_id": 47,
+        "title": "Collection implementations",
+        "url": "https://hyperskill.org/knowledge-map/1257"
+      },
+      {
+        "id": 5392,
+        "parent_id": 1257,
+        "title": "Sequenced collections",
+        "url": "https://hyperskill.org/knowledge-map/5392"
+      }
+    ]
+  },
+  "topic": {
+    "id": 4705,
+    "title": "Introduction to Sequenced Collections",
+    "theory": 52571,
+    "parent_id": 5392,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      46,
+      3428
+    ],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 52571,
+    "title": "Introduction to Sequenced Collections",
+    "topic": 4705,
+    "topic_theory": 52571,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": null,
+    "content_updated_at": null,
+    "block": {
+      "name": "text",
+      "text": "<p>Java’s Collections Framework has long provided powerful abstractions for grouping and managing data. Yet, before JDK 21, there was no single interface to represent all ordered collections uniformly. <code class=\"java\">List</code>, <code class=\"java\">Deque</code>, and <code class=\"java\">LinkedHashSet</code> each provide their mechanisms for front- and back-end operations. Still, the lack of a unified interface has made it difficult to write generic algorithms that can operate seamlessly across all ordered collection types. For example, <code class=\"java\">List</code> uses <code class=\"java\">get(0)</code> to retrieve the first element, <code class=\"java\">Deque</code> uses <code class=\"java\">getFirst()</code>, and <code class=\"java\">LinkedHashSet</code> has no direct method to access the first or last element. This inconsistency made it cumbersome to write reusable, order-aware code that could work generically with any ordered collection.</p><p><a href=\"https://openjdk.org/jeps/431\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">JEP 431</a> introduces Sequenced Collections to address these inconsistencies by providing a clear contract for ordered collections with dedicated methods for bidirectional access. These interfaces are retrofitted into the existing hierarchy. As a result, popular classes like <code class=\"java\">LinkedList</code>, <code class=\"java\">ArrayDeque</code>, <code class=\"java\">LinkedHashSet</code>, and <code class=\"java\">LinkedHashMap </code>automatically gain new sequencing capabilities without any code changes.</p><h5 id=\"key-concepts-and-features\">Key concepts and features</h5><p>A sequenced collection is any collection that guarantees an encounter order, meaning each element has a defined predecessor and successor (except at the ends). Three new interfaces were introduced to standardize ordered behavior across lists, sets, and maps. With these, developers benefit from consistent access patterns, improved API cohesion, and better reusability. With these new interfaces, you can:</p><ul><li><p>Guarantee a clear first and last element in any ordered collection.</p></li><li><p>Invoke consistent methods to add, access, or remove elements at both ends.</p></li><li><p>Use lists that preserve insertion order, although they previously lacked efficient methods to modify both ends.</p></li><li><p>Work with deques that support front and end operations, even though they are primarily designed for queue-like behavior.</p></li><li><p>Handle sets more predictably: while <code class=\"java\">HashSet</code> does not preserve order, <code class=\"java\">LinkedHashSet</code> does, but only now with a standardized interface like <code class=\"java\">SequencedSet</code> to enforce that order consistently.</p></li></ul><h5 id=\"sequenced-collection\">Sequenced collection</h5><p><code class=\"java\">SequencedCollection&lt;E&gt;</code> extends <code class=\"java\">Collection&lt;E&gt;</code> and adds a standardized set of methods for accessing and manipulating the elements at both the beginning and the end of the collection. These include <code class=\"java\">addFirst()</code>, <code class=\"java\">addLast()</code>, <code class=\"java\">getFirst()</code>, <code class=\"java\">getLast()</code>, <code class=\"java\">removeFirst()</code>, <code class=\"java\">removeLast()</code>, and <code class=\"java\">reversed()</code>. This provides a uniform mechanism for handling any collection that maintains a defined order of encounters. The following UML diagram shows the structure and methods of the <code class=\"java\">SequencedCollection&lt;E&gt;</code> interface.</p><p style=\"text-align: center\"><picture><img alt=\"A diagram representing a Sequenced Collection\" height=\"450\" src=\"https://ucarecdn.com/6e8d5645-9da7-4c1c-bf1d-2bad698ae434/\" width=\"450\"/></picture></p><h5 id=\"sequenced-set\">Sequenced set</h5><p><code class=\"java\">SequencedSet&lt;E&gt;</code> extends both <code class=\"java\">Set&lt;E&gt;</code> and <code class=\"java\">SequencedCollection&lt;E&gt;</code>. It retains the uniqueness constraints of a typical set while also preserving insertion order. A key enhancement is the covariant override of the <code class=\"java\">reversed()</code> method, which ensures that the reversed view is also a <code class=\"java\">SequencedSet&lt;E&gt;</code> collection rather than a generic collection. This allows developers to maintain both type safety and ordering semantics while working with ordered sets. The diagram below illustrates the methods defined in the <code class=\"java\">SequencedSet&lt;E&gt;</code> interface.</p><p style=\"text-align: center\"><picture><img alt=\"A diagram representing a Sequenced Set\" height=\"450\" src=\"https://ucarecdn.com/1bfb3938-07fb-4153-8390-5668a29bf9a3/\" width=\"450\"/></picture></p><h5 id=\"sequenced-map\">Sequenced map</h5><p><code class=\"java\">SequencedMap&lt;K, V&gt;</code> extends <code class=\"java\">Map&lt;K, V&gt;</code> by providing ordered views for the map’s keys, values, and entry sets. This means you can now treat a Map not just as a key-value store, but as a sequence with predictable and manipulable order. With <code class=\"java\">SequencedMap</code>operations like inserting or removing entries from either end, or iterating in reverse order, becoming natively supported, making it ideal for use cases like time-stamped logs, ordered caches, or queue-backed maps. The following UML diagram presents the methods provided by the <code class=\"java\">SequencedMap&lt;K, V&gt;</code> interface.</p><p style=\"text-align: center\"><picture><img alt=\"A diagram representing a Sequenced Map\" height=\"450\" src=\"https://ucarecdn.com/86f98c92-67a9-4a59-a6a3-100871b24d2f/\" width=\"450\"/></picture></p><h5 id=\"retrofitting\">Retrofitting</h5><p>These newly added interfaces fit naturally within the existing Java Collection hierarchy, extending the capabilities of familiar types without altering their core structure. The following image illustrates the updated hierarchy.</p><p style=\"text-align: center\"><picture><source media=\"(max-width: 480px)\" srcset=\"https://ucarecdn.com/ddd09326-311b-4006-bd1a-ca05a02d9c64/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/ddd09326-311b-4006-bd1a-ca05a02d9c64/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/ddd09326-311b-4006-bd1a-ca05a02d9c64/-/stretch/off/-/resize/1440x/-/format/webp/ 3x\" type=\"image/webp\"/><source media=\"(max-width: 800px)\" srcset=\"https://ucarecdn.com/ddd09326-311b-4006-bd1a-ca05a02d9c64/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/ddd09326-311b-4006-bd1a-ca05a02d9c64/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/ddd09326-311b-4006-bd1a-ca05a02d9c64/-/stretch/off/-/resize/2400x/-/format/webp/ 3x\" type=\"image/webp\"/><source srcset=\"https://ucarecdn.com/ddd09326-311b-4006-bd1a-ca05a02d9c64/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/ddd09326-311b-4006-bd1a-ca05a02d9c64/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/ddd09326-311b-4006-bd1a-ca05a02d9c64/-/stretch/off/-/resize/3000x/-/format/webp/ 3x\" type=\"image/webp\"/><img alt=\"Class hierarchy diagram for collections and maps.\" height=\"445\" src=\"https://ucarecdn.com/ddd09326-311b-4006-bd1a-ca05a02d9c64/\" width=\"850\"/></picture></p><p>These interfaces were seamlessly integrated into existing collection types, allowing widely used classes to support sequencing behavior without requiring structural changes. In particular:</p><ul><li><p>The <code class=\"java\">List</code> interface now directly extends <code class=\"java\">SequencedCollection</code>, aligning all list implementations with the new sequencing contract.</p></li><li><p>The <code class=\"java\">Deque</code> interface also extends <code class=\"java\">SequencedCollection</code>, making double-ended queues part of the sequenced family.</p></li><li><p><code class=\"java\">LinkedHashSet</code>, which preserves insertion order, now implements <code class=\"java\">SequencedSet</code>, granting it standardized access to the first and last elements.</p></li><li><p><code class=\"java\">SortedSet</code> has been updated to extend <code class=\"java\">SequencedSet</code>, ensuring that all sorted set implementations gain sequencing behavior in addition to their ordering.</p></li><li><p><code class=\"java\">LinkedHashMap</code>, known for maintaining insertion order among entries, now implements <code class=\"java\">SequencedMap</code>, enabling it to support sequencing operations.</p></li><li><p><code class=\"java\">SortedMap</code> has similarly been modified to extend <code class=\"java\">SequencedMap</code>, integrating sequencing capabilities alongside key-based sorting.</p></li></ul><p>These enhancements ensure that the benefits of sequencing, like consistent end-based operations and predictable iteration, are universally available across all major ordered collection types in Java.</p><h5 id=\"why-sequenced-interfaces-matter\">Why sequenced interfaces matter</h5><p>Sequenced collections offer several practical and architectural benefits within the Java Collections Framework. By bringing consistent behavior and operations to all ordered collections, they simplify programming and enhance code clarity. The following are some reasons why sequenced collections are instrumental:</p><ul><li><p>Sequenced interfaces unify the way we interact with ordered collections. Instead of relying on multiple interfaces like <code class=\"java\">List</code> and <code class=\"java\">Deque</code>—each with its method set—developers now have a single, standardized contract for working with any ordered collection. This reduces cognitive load and simplifies code that needs to operate generically over different ordered types.</p></li><li><p>All sequencing methods, such as <code class=\"java\">addFirst()</code>, <code class=\"java\">getLast()</code>, and <code class=\"java\">reversed()</code> are provided as default methods in the interfaces. This means that classes like <code class=\"java\">LinkedList</code>, <code class=\"java\">ArrayDeque</code>, and <code class=\"java\">LinkedHashSet</code> automatically inherit and support these features without requiring any changes in their source code, promoting backward compatibility and smoother transitions.</p></li><li><p>Sequenced collections offer a built-in <code class=\"java\">reversed()</code> method that returns a view of the collection in the opposite order. This makes it trivial to iterate from end to start, without manually reversing the collection or using additional data structures. Such traversal is crucial in many algorithms that require backtracking or reverse processing.</p></li><li><p>One of the strengths of JEP 431 lies in its retrofit-friendly approach. The new interfaces were carefully designed to fit into the existing type hierarchy, meaning developers can take advantage of the new features with minimal disruption to legacy code. You can start using sequenced methods immediately on classes you already use while maintaining full compatibility with previous versions of your codebase.</p></li></ul><h5 id=\"core-sequencing-methods\">Core sequencing methods</h5><p>Rather than learning different method names across types, JEP 431 gives every sequenced interface the same set of operations at both ends. These ship as default methods, so your code can call them on any implementing class.</p><table><tbody><tr><td><p style=\"text-align: center\">Operation</p></td><td><p style=\"text-align: center\">Purpose</p></td></tr><tr><td><p><code class=\"java\">addFirst(E e)</code></p></td><td><p>Insert an element at the start of the collection</p></td></tr><tr><td><p><code class=\"java\">addLast(E e)</code></p></td><td><p>Insert an element at the end of the collection</p></td></tr><tr><td><p><code class=\"java\">getFirst()</code></p></td><td><p>Retrieve (but do not remove) the first element</p></td></tr><tr><td><p><code class=\"java\">getLast()</code></p></td><td><p>Retrieve (but do not remove) the last element</p></td></tr><tr><td><p><code class=\"java\">removeFirst()</code></p></td><td><p>Remove and return the first element</p></td></tr><tr><td><p><code class=\"java\">removeLast()</code></p></td><td><p>Remove and return the last element</p></td></tr><tr><td><p><code class=\"java\">reversed()</code></p></td><td><p>Return a view of the same collection in reverse</p></td></tr></tbody></table><div class=\"alert alert-primary\"><p><strong>Note: </strong>These methods are available on all sequenced types, including lists, deques, and sets (where applicable).</p></div><h5 id=\"collections-utility-methods-for-sequenced-types\">Collections utility methods for sequenced types</h5><p>To complement the new interfaces introduced with JEP 431, the <code class=\"java\">java.util.Collections</code> class has been extended with new utility methods. These additions are important for cases where you want to share a collection while ensuring its contents remain unmodifiable, yet still preserve the encounter order guaranteed by sequenced interfaces.</p><p>In earlier versions of Java, creating unmodifiable collections typically involved methods like <code class=\"java\">Collections.unmodifiableList()</code> or <code class=\"java\">Collections.unmodifiableSet()</code>. While useful, these methods did not provide sequencing guarantees unless applied to a type that happened to maintain insertion order, such as <code class=\"java\">LinkedHashSet</code>. The new methods in JDK 21 ensure that both immutability and sequence order are explicitly respected and enforced.</p><p>The following new methods are available:</p><ul><li><p><code class=\"java\">Collections.unmodifiableSequencedCollection(SequencedCollection&lt;E&gt;):</code> Wraps any <code class=\"java\">SequencedCollection</code> to create a read-only version while maintaining first/last ordering.</p></li><li><p><code class=\"java\">Collections.unmodifiableSequencedSet(SequencedSet&lt;E&gt;):</code> Applies the same immutability to ordered sets, preserving set semantics and encounter order.</p></li><li><p><code class=\"java\">Collections.unmodifiableSequencedMap(SequencedMap&lt;K, V&gt;):</code> Returns a map view where the keys, values, and entries maintain their insertion order, and no modifications are allowed.</p></li></ul><p>These methods are particularly useful when returning data structures from APIs that consumers must not change. For example, an ordered set of configuration keys or a time-ordered map of events can be exposed in an unmodifiable form, ensuring both safety and predictability.</p><div class=\"alert alert-primary\"><p><strong>Note:</strong> The unmodifiable wrappers throw UnsupportedOperationException on any attempt to modify the returned view, such as adding or removing elements.</p></div><h5 id=\"handling-exceptions-in-sequenced-collections\">Handling exceptions in sequenced collections</h5><p>As with many collection operations in Java, certain edge cases can result in runtime exceptions. Understanding when these exceptions may arise helps ensure your code is both safe and predictable. While working with sequenced collections, it’s important to be aware of potential exceptions:</p><ul><li><p><code class=\"java\">UnsupportedOperationException:</code> This is thrown when attempting to modify an unmodifiable sequenced collection created using methods like <code class=\"java\">Collections.unmodifiableSequencedCollection()</code>. Any call to modifying methods such as <code class=\"java\">addFirst()</code>, <code class=\"java\">addLast()</code>, <code class=\"java\">putFirst()</code>, or <code class=\"java\">putLast()</code> on these wrappers will result in this exception, as the underlying structure is explicitly read-only. The same applies to sorted collections because they determine element order using natural ordering or a comparator, allowing insertion at a specific position would violate their ordering.</p></li><li><p><code class=\"java\">NoSuchElementException:</code> This is thrown when trying to access elements (e.g., <code class=\"java\">getFirst()</code> or <code class=\"java\">removeLast()</code>) from an empty sequenced collection. Always ensure the collection is not empty before performing such operations.</p></li></ul><h5 id=\"conclusion\">Conclusion</h5><p>Sequenced interfaces bring clarity and consistency to working with ordered collections in Java. Introducing <code class=\"java\">SequencedCollection</code>, <code class=\"java\">SequencedSet</code>, and <code class=\"java\">SequencedMap</code>JEP 431 provides a unified approach to handling encounter-ordered collections, helping developers work with ordered collections more intuitively and flexibly. With minimal changes to existing classes and the addition of helpful utility methods, these updates simplify development by reducing boilerplate code and enabling consistent behavior across collection types. The retrofit strategy ensures smooth integration with existing APIs and legacy systems, making adoption both easy and beneficial.</p>",
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "key-concepts-and-features",
+          "title": "Key concepts and features"
+        },
+        {
+          "id": "sequenced-collection",
+          "title": "Sequenced collection"
+        },
+        {
+          "id": "sequenced-set",
+          "title": "Sequenced set"
+        },
+        {
+          "id": "sequenced-map",
+          "title": "Sequenced map"
+        },
+        {
+          "id": "retrofitting",
+          "title": "Retrofitting"
+        },
+        {
+          "id": "why-sequenced-interfaces-matter",
+          "title": "Why sequenced interfaces matter"
+        },
+        {
+          "id": "core-sequencing-methods",
+          "title": "Core sequencing methods"
+        },
+        {
+          "id": "collections-utility-methods-for-sequenced-types",
+          "title": "Collections utility methods for sequenced types"
+        },
+        {
+          "id": "handling-exceptions-in-sequenced-collections",
+          "title": "Handling exceptions in sequenced collections"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,71 @@
+<p>在之前的话题中，我们讨论了 <a class="theory-lookup not-relevant" href="/learn/step/3606" target="_blank" title="In Java, a generic class is a class that is parameterized over a type, allowing it to handle different data types in a uniform manner. | The type parameter is specified within angle brackets following the class name, and it can be used within the class body for fields, method arguments, return values, and local variables. The concrete type is determined when an object of the class is created or a method is invoked. Only reference types, such as arrays, standard classes, or custom classes, can be used as concrete types for generic classes. This approach enables the writing of more abstract and reusable code, as the same class or method can process multiple types in the same way.">generic classes</a> 以及如何使用它们。但 Java 也有非常有用的 <a class="theory-lookup not-relevant" href="/learn/step/3606" target="_blank" title="In Java, a generic method is a method that introduces its own type parameters, which can be used to declare the return type and the types of the method's parameters. | A generic method is not restricted by wildcards, which are used to implement an equivalent of inheritance in generics. Wildcards are declared with the '?' symbol and are often used with upper or lower bounds to restrict the type parameter. A generic method can take or return values of non-generic types as well. For example, a generic method can take a generic array and return its size as an integer. A generic method's body is declared like that of any other method. A generic method can be called with any reference type as an argument, such as an array of integers or an array of strings.">generic methods</a>。Generic methods 允许将 <a class="theory-lookup not-relevant" href="/learn/step/3606" target="_blank" title="In Java, a type parameter is a placeholder for a specific type used in a class or method declaration. | It is defined within angle brackets following the class or method name. Once declared, a type parameter can be used within the class or method body as an ordinary type. The advantage of using type parameters is that they enable you to write more abstract code and develop reusable software libraries. At the time of creating an object of the class or invoking the method, a concrete type is determined for the type parameter.">type parameters</a> 传递给一个 method 并在其逻辑中使用。它们也允许一个 type parameter 作为 return type。</p>
+<p>所有 methods 都可以声明它们自己的 type parameters，无论它们属于哪个 class。这意味着一个 non-generic class 可以包含 generic methods。</p>
+<p></p>
+<div class="alert alert-primary"><p><a class="theory-lookup not-relevant" href="/learn/step/3606" target="_blank" title="In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.">Static methods</a> 不能使用它们所属 class 的 type parameters！这些 methods 所属 class 的 type parameters 只能用在 <a class="theory-lookup not-relevant" href="/learn/step/3606" target="_blank" title="In Java, an instance method is a method that belongs to each object created of a particular class. | It can access fields of the specific object of the class. For example, if we have a class with two instance methods: method1() and method2(), and two objects: object1 and object2, the output of these methods will be different for each object because they have different values for the fields. To use an instance method, you must first create an object.">instance methods</a> 中。如果你想在一个 static method 中使用 type parameters，就声明这个 method 自己的 type parameters。</p></div>
+<p></p>
+<p>让我们看一些 generic static 和 instance methods 的例子，并了解它们是如何被使用的。</p>
+<h5 id="generic-static-methods">Generic static methods</h5>
+<p>下面的 static method 被声明为 generic。用尖括号包围的 generic type <code class="language-java">T</code> 的 declaration 允许我们在该 method 中使用这个 type。我们提醒你，它可以属于一个 generic 或 non-generic class，因为这对 generic methods 来说无关紧要。</p>
+<pre><code class="language-java">public static &lt;T&gt; T doSomething(T t) {
+    return t;
+}</code></pre>
+<p>type parameter <code class="language-java">T</code> 可以用来声明 return type 以及该 method 的 arguments 的 type。一个 generic method 也可以接受或 <a class="theory-lookup not-relevant" href="/learn/step/3606" target="_blank" title="In Java, a return value is the result that a method gives after executing its logic. | A method can return a value of a specific data type, or it can return no value, using the void keyword. If a method has a return type, it must include a return statement to provide the result. When invoking a method that returns a value, you can store it in a variable, print it, or pass it as an argument to another method.">return values</a> 非 generic types。例如，下面的 method 接受一个 generic array 并返回其 size 作为一个 <code class="language-java">int</code>。</p>
+<pre><code class="language-java">public static &lt;E&gt; int length(E[] array) {
+    return array.length;
+}</code></pre>
+<p>一个 generic method 的 body 的声明方式与任何其他 method 一样。</p>
+<p>我们可以将一个 integers 的 array 传递给之前定义的 method，并求出它的 length：</p>
+<pre><code class="language-java">Integer[] array = { 1, 2, 3, 4 };
+int len = length(array); // pass an array of Integers</code></pre>
+<p>我们可以用这同一个 method 来求一个 Strings 的 array（或任何其他 <a class="theory-lookup not-relevant" href="/learn/step/3606" target="_blank" title="In Java, a reference type is a type of variable that stores a reference to an object located elsewhere in memory, rather than storing the object's value directly. | When an object is created using the new operator, it returns a reference to the location of the object in memory, allowing access to its fields and methods. Reference types can be assigned to variables, passed as arguments to methods, and returned as values from methods. They are important for creating complex, object-oriented programs in Java. Unlike primitive types, which store their values directly, reference types store a reference to an object. When comparing reference types using the == operator, it compares the references (memory addresses) rather than the actual values. Additionally, assigning one value of a reference variable to another creates a copy of the reference, rather than the value itself. Reference types can also refer to a special value that represents the fact that it is not initialized yet or does not have a value. It is important to note that in Java, the heap is the region of memory where objects are stored and allocated dynamically during runtime.">reference type</a>）的 length。</p>
+<pre><code class="language-java">String[] stringArray = { "a", "b", "c", "d" };
+len = length(stringArray); </code></pre>
+<p></p>
+<div class="alert alert-primary"><p>回想一下，type parameters 只能表示 reference types，而不能表示 <a class="theory-lookup not-relevant" href="/learn/step/3606" target="_blank" title="In Java, a primitive type is one of eight built-in data types provided by the language. | They are represented by keywords and are not objects, unlike reference types. Primitive types are divided into groups based on their meaning, and each group operates similarly but has different sizes and ranges of value. The most commonly used primitive type is `int`, which represents an integer number. Java also provides several types for integer and fractional numbers, which are often used in arithmetic expressions. Primitive types store their value directly, unlike reference types that store a reference to an object located elsewhere.">primitive types</a>。</p></div>
+<p></p>
+<p>作为 generic method 的另一个例子，看看一个打印 generic array 的 elements 的 method。</p>
+<pre><code class="language-java">public static &lt;E&gt; void print(E[] array) {
+    for (int i = 0; i &lt; array.length; i++) {
+        System.out.print(array[i] + " ");
+    }
+    System.out.println();
+}</code></pre>
+<p>让我们创建一个 array 并用这个 method 打印它。</p>
+<pre><code class="language-java">Character[] characters = { 'a', 'b', 'c' };
+print(characters);</code></pre>
+<p>输出将会是：</p>
+<pre><code class="language-java">a b c </code></pre>
+<p></p>
+<div class="alert alert-primary"><p>在这个例子中，我们在该 method 的 <a class="theory-lookup not-relevant" href="/learn/step/3606" target="_blank" title="In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifiers, return type (for methods), and initial values (for variables). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. Java 10 introduced type inference, which allows developers to use the var keyword instead of a specific type, and the type is automatically inferred based on the assigned value.">declaration</a> 中使用了 <code class="language-java">void</code> keyword，因为该 method 不返回任何东西。</p></div>
+<p></p>
+<p>就像在 generic classes 中一样，type parameter section 可以包含多个用逗号分隔的 type parameters。</p>
+<p>例如，下面的 method 声明了两个 type parameters。</p>
+<pre><code class="language-java">public static &lt;T, U&gt; void method(T t, U u) {
+    // do something
+}</code></pre>
+<p>Static generic methods 常被用来编写不依赖于它们所操作的 type 的 generic algorithms。当该 method 必须独立于它所属的 class 使用时，这会很方便。我们经常使用 generic static methods 对 arrays 和 collections 进行不同的 operations：sorting 一个 array、在 collection 中 searching 一个 value、reversing 一个 array，等等。</p>
+<h5 id="generic-instance-methods">Generic instance methods</h5>
+<p>就像 static methods 一样，instance methods 也可以拥有它们自己的 type parameters。与 static methods 相比，它们的 declaration 没有区别，只是缺少 <code class="language-java">static</code> keyword。</p>
+<pre><code class="language-java">class SimpleClass {
+ 
+    public &lt;T&gt; T getParameterizedObject(T t) {
+        return t;
+    }
+}</code></pre>
+<p>上面的 class 不提供 type parameter，所以我们必须在这个 method declaration 中指定 type parameter，以 make 这个 method <code class="language-java">getParameterizedObject</code> generic。</p>
+<p></p>
+<div class="alert alert-primary"><p>注意，在这个 example 中，我们不能把 <code class="language-java">T</code> 用作这个 class 中某个 field 的 type，因为它属于这个 method 而不是这个 class 本身。</p></div>
+<p></p>
+<p>现在我们可以 create 这个 class 的一个 instance 并 invoke 这个 method。它将 return 一个与传入的 value 具有相同 type 的 value。</p>
+<pre><code class="language-java">SimpleClass instance = new SimpleClass();
+Integer value = instance.getParameterizedObject(601); // this will return 601</code></pre>
+<p>尽管 generic methods 可以属于 non-generic classes，但更常见的是 generic method 属于一个也是 generic 的 class。下面是一个包含 generic instance method 的 generic class 的 example。</p>
+<pre><code class="language-java">class SimpleClass&lt;T&gt; {
+ 
+    public &lt;U&gt; T getParameterizedObject(T t, U u) {
+        return t;
+    }
+}</code></pre>
+<p>这个 method 接收这个 class 的 type（<code class="language-java">T</code>）和这个 method 自己的 type（<code class="language-java">U</code>）的 arguments。因为 <code class="language-java">T</code> 已经在 class header 中 declared，这个 method 只需 declare generic type <code class="language-java">U</code>。这个 method returns 类型为 <code class="language-java">T</code> 的 variable。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>Generic methods 对 programmers 来说是 must-have，因为它们允许我们把 type parameters 的 scope 限制到单个 function。generic methods 中的 type parameters 可以用作 return types，也可以用作传递给这个 function 的 arguments 的 types。static 和 instance methods 都可以是 generic。</p>

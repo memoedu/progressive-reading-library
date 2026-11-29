@@ -1,0 +1,110 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/19054",
+  "knowledge_graph": {
+    "current_topic_id": 2070,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      158,
+      1764,
+      2070
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Design patterns / Behavioral patterns / State",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 158,
+        "parent_id": 1258,
+        "title": "Design patterns",
+        "url": "https://hyperskill.org/knowledge-map/158"
+      },
+      {
+        "id": 1764,
+        "parent_id": 158,
+        "title": "Behavioral patterns",
+        "url": "https://hyperskill.org/knowledge-map/1764"
+      }
+    ]
+  },
+  "topic": {
+    "id": 2070,
+    "title": "State",
+    "theory": 19054,
+    "parent_id": 1764,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      157,
+      124,
+      740
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 19054,
+    "title": "State",
+    "topic": 2070,
+    "topic_theory": 19054,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T23:17:46.691000Z",
+    "content_updated_at": "2025-02-13T11:10:23.381000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>Sometimes you need to create a class whose behavior depends on the current state of its object. If there are few states and no complex transitions between them, an if-else statement or a switch statement will be enough. But as the number of states grows and their logic becomes more complex, the code of the class may start looking more like spaghetti and hard to extend. The <strong>State design pattern</strong> might help you avoid such mishaps.</p>\n<h5 id=\"the-problem\">The problem</h5>\n<p>Imagine that you are writing a program simulating the interaction between an observer and a wild animal. Suppose that the animal can be in one of the two states, calm and angry, and react to the observer depending on the state it is currently in. We must keep in mind that later we may want to simulate the animal's behavior in greater detail and add more states, such as frightened, hungry, tired, etc.</p>\n<p>First, we'll determine the animal's behavior in different states and how it transitions from one state to another. Let's presume that when the animal is calm it rests in the grass and when it is angry it chases the observer. For simplicity reasons, let's determine that the current state of the animal changes after a while. We will represent it by the following class:</p>\n<pre><code class=\"language-java\">class Animal {\n    private String state = \"calm\";\n\n    public void observe() {\n        if (state.equals(\"calm\")) {\n            System.out.println(this + \" is lying in the grass.\");\n        } else {\n            System.out.println(this + \" is chasing you. Run away!\");\n        }\n    }\n\n    public void onTimePassed() {\n        if (state.equals(\"calm\")) {\n            state = \"angry\";\n        } else {\n            state = \"calm\";\n        }\n    }\n\n    @Override\n    public String toString() {\n        return \"Animal\";\n    }\n}</code></pre>\n<p>Now let's test our <code class=\"language-java\">Animal</code> implementation:</p>\n<pre><code class=\"language-java\">class Main {\n    public static void main(String[] args) {\n        Animal animal = new Animal();\n        for (int i = 0; i &lt; 4; i++) {\n            animal.observe();\n            animal.onTimePassed();\n        }\n    }\n}</code></pre>\n<p>We will get this output:</p>\n<pre><code class=\"language-no-highlight\">Animal is lying in the grass.\nAnimal is chasing you. Run away!\nAnimal is lying in the grass.\nAnimal is chasing you. Run away!</code></pre>\n<p>Not bad! But we are going to have some issues if we try to extend this class with new behavior, adding more states and/or announcements of state changes. If the behavior gets more complex, the class will grow in size. If the behavior gets more diverse, the class will have too many responsibilities. This is where the State design pattern comes to our rescue.</p>\n<h5 id=\"the-idea-of-a-pattern\">The idea of a pattern</h5>\n<p>The State design pattern helps us avoid the above problem. The idea is to introduce an abstraction that will represent different states of a class. The abstraction will describe the common interface for classes encapsulating the logic of each state. This will allow an instance of the class to vary its behavior depending on its state. For clients, it will look like the class of the object changes during runtime. The image below shows a UML diagram of the State pattern.</p>\n<p><picture><img alt=\"State design pattern\" height=\"520\" name=\"Design_Patterns_-_State.svg\" src=\"https://ucarecdn.com/77b61717-a03c-4467-abea-f0dde77d1873/\" width=\"1474\"/></picture></p>\n<p>Let's go through all elements of this diagram. <code class=\"language-java\">Context</code> defines an interface for interaction with clients and stores a reference to a <code class=\"language-java\">ConcreteState</code> object that represents the current state of <code class=\"language-java\">Context</code>. <code class=\"language-java\">State</code> defines an interface for encapsulating the behavior associated with a concrete state of <code class=\"language-java\">Context</code>. <code class=\"language-java\">ConcreteState</code> classes implement the <code class=\"language-java\">State</code> interface and determine the behavior associated with a certain concrete state of <code class=\"language-java\">Context</code>. The transitions between the states may be defined either in <code class=\"language-java\">Context</code> or in <code class=\"language-java\">ConcreteState</code> classes. The latter option is more flexible but requires <code class=\"language-java\">ConcreteState</code> to have a reference to <code class=\"language-java\">Context</code> in order to set its current state. It also requires any <code class=\"language-java\">ConcreteState</code> class to be aware of at least one other <code class=\"language-java\">ConcreteState</code>.</p>\n<p>Now let's apply the State pattern for our <code class=\"language-java\">Animal</code> class and extend it a bit by adding announcements when the  <code class=\"language-java\">Animal</code> object enters a new state.</p>\n<h5 id=\"pattern-implementation\">Pattern implementation</h5>\n<p>First, we define a common interface for different states. This interface will correspond to <code class=\"language-java\">State</code> in the diagram we looked at in the previous section:</p>\n<pre><code class=\"language-java\">interface State {\n\n    void observe(); // used to observe the current behavior of Animal\n\n    void onStateEntry(); // invoked when the state changes\n\n    void onTimePassed(); // triggers the change of the state\n}</code></pre>\n<p>The <code class=\"language-java\">Animal</code> class will correspond to <code class=\"language-java\">Context</code> in the diagram. We will add a <code class=\"language-java\">State state</code> field to it for storing the current state and the corresponding setter. We will delegate the invocations of the <code class=\"language-java\">observe</code> and <code class=\"language-java\">onTimePassed</code> methods to the corresponding methods of the object representing the current state.</p>\n<pre><code class=\"language-java\">class Animal {\n    private State state;\n\n    public void observe() {\n        state.observe();\n    }\n\n    public void onTimePassed() {\n        state.onTimePassed();\n    }\n\n    public void setState(State state) {\n        if (this.state == null) {\n            this.state = state; // no announcement on initial assignment\n        } else {\n            this.state = state;\n            this.state.onStateEntry();\n        }\n    }\n\n    @Override\n    public String toString() {\n        return \"Animal\";\n    }\n}</code></pre>\n<p>After that, we create implementations of the <code class=\"language-java\">State</code> interface for the two states. Each of them will correspond to a <code class=\"language-java\">ConcreteState</code> in the diagram. In this example, we choose to let the state objects define when and where their transition to another state happens.</p>\n<p>Here is the implementation of the \"calm\" state:</p>\n<pre><code class=\"language-java\">class CalmState implements State {\n    private final Animal animal;\n\n    CalmState(Animal animal) {\n        this.animal = animal;\n    }\n\n    @Override\n    public void observe() {\n        System.out.println(animal + \" is lying in the grass.\");\n    }\n\n    @Override\n    public void onStateEntry() {\n        System.out.println(animal + \" calms down and stops.\");\n    }\n\n    @Override\n    public void onTimePassed() {\n        animal.setState(new AngryState(animal));\n    }\n}</code></pre>\n<p>And here is the implementation of the \"angry\" state:</p>\n<pre><code class=\"language-java\">class AngryState implements State {\n    private final Animal animal;\n\n    AngryState(Animal animal) {\n        this.animal = animal;\n    }\n\n    @Override\n    public void observe() {\n        System.out.println(animal + \" is chasing you. Run away!\");\n    }\n\n    @Override\n    public void onStateEntry() {\n        System.out.println(animal + \" has spotted you.\");\n    }\n\n    @Override\n    public void onTimePassed() {\n        animal.setState(new CalmState(animal));\n    }\n}</code></pre>\n<p>Now we are finally ready to test our new implementation!</p>\n<h5 id=\"showcase\">Showcase</h5>\n<p>Let's test the behavior of the <code class=\"language-java\">Animal</code> class the same way we did before:</p>\n<pre><code class=\"language-java\">class Main {\n    public static void main(String[] args) {\n        Animal animal = new Animal();\n        animal.setState(new CalmState(animal));\n\n        for (int i = 0; i &lt; 4; i++) {\n            animal.observe();\n            animal.onTimePassed();\n        }\n    }\n}</code></pre>\n<p>Now let's run this code and see the output (this time we will have announcements displayed when the animal's state changes):</p>\n<pre><code class=\"language-no-highlight\">Animal is lying in the grass.\nAnimal has spotted you.\nAnimal is chasing you. Run away!\nAnimal calms down and stops.\nAnimal is lying in the grass.\nAnimal has spotted you.\nAnimal is chasing you. Run away!\nAnimal calms down and stops.</code></pre>\n<p>We can extend the animal's behavior by adding other implementations of <code class=\"language-java\">State</code> and defining their transitions.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>The State pattern helps when the behavior of your class depends on its current state and changes during runtime, or when the methods of your class have a lot of <a class=\"theory-lookup not-relevant\" href=\"/learn/step/19054\" target=\"_blank\" title=\"In Java, an if-else statement is a conditional statement that allows a program to make a decision between two courses of action based on whether a certain condition is true or false. | It consists of an if keyword followed by a boolean expression in parentheses, and two bodies enclosed in curly braces - one for the if case and one for the else case. If the expression is true, the code inside the first set of curly braces is executed, and if it's false, the code inside the second set of curly braces is executed.\">if-else statements</a>. However, this pattern requires you to create extra interfaces and implementations and may lead to excessive complexity of the code if your class has few states which change rarely. If used in appropriate cases, this pattern allows for easy extension of the class by adding more states represented by new classes that encapsulate the necessary behavior.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "the-problem",
+          "title": "The problem"
+        },
+        {
+          "id": "the-idea-of-a-pattern",
+          "title": "The idea of a pattern"
+        },
+        {
+          "id": "pattern-implementation",
+          "title": "Pattern implementation"
+        },
+        {
+          "id": "showcase",
+          "title": "Showcase"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

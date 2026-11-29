@@ -1,0 +1,90 @@
+<h5 id="static-initialization-block" style="text-align: center;">Static initialization block</h5>
+<p>一个 <strong>static initialization block</strong> 是 enclosed 在 braces <code class="language-java">{}</code> 中、并且前面有 <code class="language-java">static</code> keyword 的 code block：</p>
+<pre><code class="language-java">static {
+    // code
+}</code></pre>
+<p>它用于 initialize <strong><a class="theory-lookup not-relevant" href="/learn/step/3533" target="_blank" title="In Java, a static field is a field declared with the `static` keyword that is shared by all objects of a class, rather than belonging to an individual instance. | It can hold any primitive or reference type, and all instances of the class share the same value for a static field. Static fields are useful for storing global variables that all instances of a class should share, as they help save memory by not creating separate copies for each instance. However, it's typically not recommended to declare non-final public static fields, as they can be accessed and modified by any code that has access to the class. Additionally, it's important to note that static fields cannot access instance fields or methods, as there is no instance context.">static fields</a></strong> 和 <strong>constants</strong>，就像 constructors 帮助 initialize <a class="theory-lookup not-relevant" href="/learn/step/3533" target="_blank" title="In Java, an instance field is a field declared with the keyword instance variable that is associated with an object (instance) of a class, rather than the class itself. | It can hold any primitive or reference type, and each object of the class has its own unique instance field value, which can be different from other objects of the same class. Instance fields can be accessed within the class using the this keyword. They are often used to store and manipulate the state of an object, and provide more functionality compared to static fields.">instance fields</a> 一样。我们可以在一个 <a class="theory-lookup not-relevant" href="/learn/step/3533" target="_blank" title="In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.">static methods</a> 中 create objects 并 invoke <a class="theory-lookup not-relevant" href="/learn/step/3533" target="_blank" title="In Java, a static block is a block of code enclosed in braces and preceded by the keyword static. | It is used to initialize static fields and constants, similar to how a constructor helps initialize instance fields. A class can have multiple static blocks, which will be executed in the order they appear in the source code. The values initialized in the first block will be overwritten by the following blocks. However, direct assignments to static fields are performed before static blocks.">static block</a>。</p>
+<p>这里有一个 example。</p>
+<pre><code class="language-java">import java.util.Date;
+
+public class StaticInitBlockExample {
+
+    private static String stringField;
+    private static Date dateField;
+
+    private static final String A_STRING_CONSTANT;
+
+    static {
+        stringField = getEmptyString();
+        dateField = new Date();
+        A_STRING_CONSTANT = "unknown";
+    }
+
+    private static String getEmptyString() {
+        return "empty";
+    }
+}
+</code></pre>
+<p>一个 class 可以有多个 static blocks，它们会按照在 source code 中出现的顺序被 executed。在第一个 block 中 initialized 的 values 会被后面的 blocks overwritten。</p>
+<p>但问题是，哪一个更早 performed —— 对 static fields 的 direct assignment 还是 static block？</p>
+<p>看下面的 example。</p>
+<pre><code class="language-java">public class StaticInitOrderExample {
+
+    static int field = 30; // the first assignment
+
+    static {
+        field = 50; // the second assignment
+    }
+}</code></pre>
+<p>首先，对 static field 的 direct assignment 被 performed。之后，static block 被 executed。如果你 print <code class="language-java">field</code> 的 value，它会等于 50。</p>
+<p></p>
+<div class="alert alert-primary"><strong>Note,</strong> it's impossible to access instance fields and methods in a <strong>static block</strong>.</div>
+<p></p>
+<p>一个 static initialization block 对整个 class 只 executed 一次，而不是对 class 的每个 instance 都 executed。</p>
+<h5 id="instance-initialization-block" style="text-align: center;">Instance initialization block</h5>
+<p>还有一个 <strong><a class="theory-lookup not-relevant" href="/learn/step/3533" target="_blank" title="In Java, an instance initialization block is a block of code enclosed in braces and is used to initialize instance fields. | It is executed before any constructor of a class, but after the superclass constructor. This is useful when more complex logic is needed before a constructor is invoked, such as filling an array. The Java compiler invokes the instance initialization block as the first statement in the constructor, before other statements. All instances of this class will be initialized during creation. This is different from a static initialization block, which is used to initialize static fields and constants.">instance initialization block</a></strong>。它用于 initialize instance data members。每当 class 的一个 object 被 created 时，它都会 run。一个 instance initialization block 是 enclosed 在 braces <code class="language-java">{}</code> 中的 code。</p>
+<pre><code class="language-java">class InstanceInitBlockExample {
+
+    private int field;
+
+    {
+        field = 40;
+    }
+}</code></pre>
+<p>当然，我们也可以直接给 fields assign values：</p>
+<pre><code class="language-java">private int field = 40;</code></pre>
+<p>但如果我们需要在一个 constructor 被 invoked 之前 perform 更复杂的 logic，写一个 instance initialization block 会很方便。例如，当我们需要 fill 一个 array 时，instance initialization block 很有用：</p>
+<pre><code class="language-java">class ArrayInitExample {
+
+    private int[] array;
+
+    { 
+        System.out.println("Before the constructor");
+
+        array = new int[10];
+        for (int i = 0; i &lt; array.length; i++) {
+            array[i] = i * i;
+        } 
+    }
+    
+    public void print() {
+        for (int num : array) {
+            System.out.printf("%d ", num);
+        }
+    }
+}</code></pre>
+<p><strong>instance initialization block </strong>会在 class 的任何 constructor 之前被 executed（但在 superclass constructors 之后）。java compiler 会把这个 block 作为 constructor 中的第一条 <a class="theory-lookup not-relevant" href="/learn/step/3533" target="_blank" title="In Java, a statement is a unit of code that performs a specific action. | It can be a standalone instruction or a part of a larger block of code. A statement can take various forms, such as assignment statements, object creation statements, method invocation statements, or control flow statements. Control flow statements, such as if-else statements or switch statements, allow for decision-making and conditional execution of code based on certain conditions. A statement's execution order is determined by the program's control flow, which can be affected by blocks, loops, and other control structures.">statement</a> 来 invoked，位于其他 statements 之前。</p>
+<p>这个 class 的所有 instances 都会在 creation 期间被 initialized。这里有一个 example：</p>
+<pre><code class="language-java">public class UsingArrayExample {
+    public static void main(String args[]) {
+        ArrayInitExample obj = new ArrayInitExample();
+        obj.print();
+    }
+}</code></pre>
+<p>这段 code 输出：</p>
+<pre><code class="language-java">Before the constructor
+0 1 4 9 16 25 36 49 64 81 </code></pre>
+<p>你可以写任意多个 initialization blocks。它们会按照在你的 code 中出现的顺序被 performed。</p>
+<p></p>
+<div class="alert alert-primary"><strong>Note,</strong> static class members can be accessed in an <strong>instance initialization block</strong>.</div>
+<p></p>

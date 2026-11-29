@@ -1,0 +1,99 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/5538",
+  "knowledge_graph": {
+    "current_topic_id": 360,
+    "full_path_ids": [
+      1162,
+      1163,
+      357,
+      1186,
+      516,
+      360
+    ],
+    "path_text": "Computer science / Software development foundations / Computer science fundamentals / Software construction / Software quality / Introduction to logging",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1163,
+        "parent_id": 1162,
+        "title": "Software development foundations",
+        "url": "https://hyperskill.org/knowledge-map/1163"
+      },
+      {
+        "id": 357,
+        "parent_id": 1163,
+        "title": "Computer science fundamentals",
+        "url": "https://hyperskill.org/knowledge-map/357"
+      },
+      {
+        "id": 1186,
+        "parent_id": 357,
+        "title": "Software construction",
+        "url": "https://hyperskill.org/knowledge-map/1186"
+      },
+      {
+        "id": 516,
+        "parent_id": 1186,
+        "title": "Software quality",
+        "url": "https://hyperskill.org/knowledge-map/516"
+      }
+    ]
+  },
+  "topic": {
+    "id": 360,
+    "title": "Introduction to logging",
+    "theory": 5538,
+    "parent_id": 516,
+    "depth": 5,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Software development foundations",
+    "prerequisites": [],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 5538,
+    "title": "Introduction to logging",
+    "topic": 360,
+    "topic_theory": 5538,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:53:55.916000Z",
+    "content_updated_at": "2023-05-22T20:53:56.067000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>Imagine you are investigating a robbery and are trying to figure out what happened. You have witnesses whose testimonies are very vague, but there is no evidence. It will be very difficult to unravel such a mess. If only there were recordings from surveillance cameras to restore the chronology of the events...</p><p>So now, let's say you are investigating a bug, but what 'surveillance cameras' do you have in that case? Obviously, we need records of everything that happened with the program before the incident. Also, it would be nice to know during which operation it happened. All such records are usually kept in a log. So what is a log?</p><h5 id=\"log\">Log</h5><p>Logging refers to the act of recording during the execution of an application. <strong>Logs</strong> are records that give us information about the events in a software application. This record could be a message that is enough to understand the event that happened, it may include a timestamp, a description, and a severity level. These events could be user-generated or system-generated.  We use either a log file or, sometimes, the standard output to make these records.</p><p>We need logging for several reasons. Firstly, it will save a lot of time when we are <strong>troubleshooting</strong> our application at a later stage. If the program, for example, broke or something went wrong in it, then we can find the exact moment at which the error occurred in the log. This makes the debugging process a lot easier. Secondly, it is also possible to trace who used the program with the log. If it is, say, a site, one can find out who sent the requests. Also, logs help to monitor the operation of a particular system, which makes verification and reporting a whole lot easier. This way, we are always aware of how our programs work and how well they perform.</p><p>There are several things to consider when logging: <em>when do we log? what do we log? how do we log?</em> Let’s find out the answers to these questions.</p><h5 id=\"when-what-and-how\">When, What, and How</h5><p>As we've mentioned above, there are several common reasons to generate logs:</p><ul><li><p>troubleshooting</p></li><li><p>auditing</p></li><li><p>profiling</p></li><li><p>statistics</p></li></ul><p>What we log usually depends on the application. In any case, we should be able to understand the execution path of a program through the logs. It is important to avoid excessive logging as it is costly. For example, there's no need to log the start and the end of every method, their arguments, since they are easy to track. Logs are meant to cover server issues, database issues, networking issues, errors from unanticipated user inputs, states of dynamically created objects, configuration values.</p><p>Providing contextual information in your log messages is very important as well. Often, the success or the failure of a program depends on the user inputs. So, you need to put them in your log messages if necessary. For example, when authenticating a user, log the username that is inputted. Context is also important when your program runs in a concurrent environment. In such a case the thread name can be added to the log message.</p><h5 id=\"log-levels\">Log levels</h5><p>We said earlier that a lot of important information can be added to the log file. But what kind of information is it? There are different types that correspond to the accepted logging levels: Debug, Info, Warn, Error, Fatal (from the least critical level to the most critical one).</p><p>Let’s see what those log levels are for.</p><p><strong>Debug</strong> logs are used to diagnose applications. Debugging messages inform us about what the program is doing at a certain step and what it gets as a result of these actions. For example, a message can contain information about the output of some function, so that we can see if it should be fixed.</p><p><strong>Info</strong> is used to log important information about an application. It is used to log service start, service stop, configurations, assumptions. For example, the information about the user who has just registered on the website.</p><p><strong>Warn</strong> logs are considered to be the first level of application failure. They are usually applied to log repeated attempts to access a resource, missing secondary data, or switching from a primary server to a back-up server. For instance, there can be a message about a possible disconnection with the server. However, it does not affect the user at this point.</p><p><strong>Error</strong> log level is used for more critical problems. These kinds of issues usually affect the result of the operation but do not terminate the program. Errors are considered to be the second level of application failures. For example, there can be a message that a user could not log in because the database was temporarily unavailable.</p><p><strong>Fatal</strong> is the third level of application failures. It is used to indicate a much more serious error that causes the termination of the program. Such a message may say that the program totally failed and depending on the time and conditions of this failure the developers can find out how to fix the problem.</p><p>Great, now we know what bugs are usually written into the log file. Now we need to display the log. But what should be displayed? In order to make the log readable and understandable, there is a special recording format. Let's find out more about it below.</p><h5 id=\"log-format\">Log Format</h5><p>To investigate a bug, we need to know when it happened, how serious it was, and who came across it. Thus, the log format generally looks like this:</p><pre><code class=\"language-no-highlight\">[date time][log level][message]</code></pre><p>So, it starts with the date and time of when the error occurred. Then comes the log level, and the last thing is the message with the explanation of what exactly happened. More specifically, if we, for example, want to monitor who registers on our site, we need the corresponding logs with <strong>Info</strong> log level. Then every time a user sends data to the site, we will log a message about this event. For example, on February 2, 2021, a user with the nickname 'demo' registered on the site at 3 pm. Then the log will look like this:</p><pre><code class=\"language-no-highlight\">[2021-02-02 15:00:00] [INFO] User 'demo' has registered</code></pre><p>And if some user named 'alex98' cannot log in because of some technical issues, we will receive an <strong>Error</strong> message:</p><pre><code class=\"language-no-highlight\">[2021-02-02 01:00:10] [ERROR] User 'alex98' cannot log in because the database is temporarily unavailable</code></pre><p>Thus, we will know that user 'alex98' failed to log in due to our database being temporarily unavailable. We have localized the problem and know exactly what we need to do: check the database and fix it.</p><p> </p><p></p><div class=\"alert alert-primary\"><p> There is also a more complex version of this format called <a href=\"https://en.wikipedia.org/wiki/Common_Log_Format\" rel=\"noopener noreferrer nofollow\" target=\"_blank\"><strong>The Common Log Format</strong></a>.</p></div><h5 id=\"conclusion\">Conclusion</h5><p>So, we've figured out what logs are and what they are for. We've also learned what types of logs there are and how we can issue a log message. Now you can start using logs to monitor the operation of your system at any given time.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "log",
+          "title": "Log"
+        },
+        {
+          "id": "when-what-and-how",
+          "title": "When, What, and How"
+        },
+        {
+          "id": "log-levels",
+          "title": "Log levels"
+        },
+        {
+          "id": "log-format",
+          "title": "Log Format"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

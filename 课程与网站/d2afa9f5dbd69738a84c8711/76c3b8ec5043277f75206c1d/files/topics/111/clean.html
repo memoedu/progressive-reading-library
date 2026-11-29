@@ -1,0 +1,70 @@
+<p>正如你已经知道的，<code class="language-java">main</code> method 是每个 Java program 的 entry point。</p>
+<pre><code class="language-java">public static void main(String[] args) {}</code></pre>
+<p>由于它作为 usual method 工作，它可以通过 <code class="language-java">String[] args</code> 部分接收一些 parameters。但因为它是一个程序的 <a class="theory-lookup not-relevant" href="/learn/step/3566" target="_blank" title="In Java, the main method is a special method that serves as the entry point for any application and the starting point for program execution. | It is declared with the keyword public static void main(String[] args), where:
+
+- public indicates that the method can be accessed from outside the class. - static means that the method can be called without creating an instance of the class. - void indicates that the method does not return any value. - main is the name of the method, which should always be the same. - String[] args represents a sequence of arguments passed to the program from the outside world. The main method must be contained within a class, and its name is predefined and case-sensitive.">main method</a>，你可以把它们看作整个程序的 arguments，也就是所谓的 <strong><a class="theory-lookup not-relevant" href="/learn/step/3566" target="_blank" title="In Java, a command-line argument is a parameter that is passed to the main method of a Java program at runtime, via the command line. | These arguments are useful for making a program more flexible and configurable, as they allow for the passing of different values each time the program is run. Command-line arguments can be defined using an IDE tool or manually added as parameters to the program run command. They are received in the main method as an array of strings, allowing for the passing of a varying number of arguments, separated by spaces.">command-line arguments</a></strong>。  </p>
+<p>所以，这里我们将更仔细地看看这些 arguments 是如何被使用的。</p>
+<h5 id="different-numbers-of-parameters-passing-example">不同数量的 parameters + passing 示例</h5>
+<p>向程序提供 command-line args 有不同的方式。例如，你可以用你的 IDE tools 定义它们，或者手动把它们写为 program run command parameters：</p>
+<pre><code class="language-java">java Main myArg
+</code></pre>
+<p>我们可以传递不同数量的 parameters，用 space 分隔它们，并在 <code class="language-java">main(...)</code> 中以 array members 的形式得到这些 values：</p>
+<pre><code class="language-java">public class Main {
+    public static void main(String[] args) {
+        System.out.println(args[0]);
+        System.out.println(args[1]);
+    }
+}
+</code></pre>
+<p>现在，如果我们从 <code class="language-java">Main</code> class 所在的目录用 </p>
+<pre><code class="language-bash">javac Main.java </code></pre>
+<p>编译它，然后用两个 arguments 调用它，我们就会得到预期的 output：</p>
+<pre><code class="language-bash">java Main myFirstArg mySecondArg
+myFirstArg
+mySecondArg</code></pre>
+<p> 如果我们想传递一个由多个用 blank space 分隔的 "words" 组成的 argument，我们必须把这样的 argument 放在 double quotes 中：</p>
+<pre><code class="language-no-highlight">java Main myFirstArg "multiple word arg"
+myFirstArg
+multiple word arg</code></pre>
+<p>我们不必传递任何 arguments，但程序在尝试获取一个未提供的 argument 时会 fail：</p>
+<pre><code class="language-no-highlight">java Main
+Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: 0
+        at Main.main(Main.java:5)</code></pre>
+<h5 id="argument-types">Argument types</h5>
+<p>command-line arguments 总是以 <code class="language-java">Strings</code> 的 array 形式提供。你仍然可以传递 number values，但它们会被接受为 <code class="language-java">Strings</code>。Casting 为 number 或你期望的任何 type 应该在程序中手动完成：</p>
+<pre><code class="language-java">public class Main {
+    public static void main(String[] args) {
+        int i = Integer.parseInt(args[0]);
+        System.out.println("Provided number : " + i);
+    }
+}</code></pre>
+<p></p>
+<div class="alert alert-primary"><p> 我们在这里使用 standard output tools 来简化示例。这不是真实应用程序中 logging/showing error information 的常见方式。</p></div>
+<p></p>
+<p>现在我们需要用 <code class="language-java">javac</code> 重新编译这个 class。</p>
+<p>然后，如果我们用一个正确的 integer value 测试它，它看起来像：</p>
+<pre><code class="language-bash">java Main 5
+Provided number : 5
+</code></pre>
+<h5 id="with-or-without-arguments">带 arguments 还是不带？</h5>
+<p>如果有两个不同的 <code class="language-java">main</code> methods：一个带 args，一个不带 args，会发生什么？ </p>
+<pre><code class="language-java">public class Main {
+    
+    public static void main(String[] args) {
+        System.out.println("Method with arguments called!");
+        System.out.println(args[0]);
+    }
+
+    public static void main() {
+        System.out.println("No arguments method called!");
+    }
+    
+}</code></pre>
+<p>如果你重新编译并尝试用空的 arguments list 调用程序，然后用任意 argument 调用，第一次和第二次都会调用第一个 method。</p>
+<p></p>
+<div class="alert alert-warning"><p>这意味着，在 Java 中 <code class="language-java">main</code> method 总是必须接受 arguments，但你不必总是提供它们。</p></div>
+<p>所以，如果你的程序不需要任何 arguments，它的 <code class="language-java">main</code> method 仍然必须把 <code class="language-java">String[] args</code> 作为 parameter。Java programmers 也不允许改变 <code class="language-java">args</code> array 的 type：它必须是 <code class="language-java">String[]</code>。</p>
+<p></p>
+<h5 id="summary">Summary</h5>
+<p>现在你对 Java 中的 command-line arguments 了解更多了。你可以将它们作为 <code class="language-java">Strings</code> 传递给程序，并在 <code class="language-java">main</code> method 中处理它们，使你的 application 更加 flexible 和 configurable。</p>
+<p>是时候通过一些任务来复习你所学的内容了！</p>

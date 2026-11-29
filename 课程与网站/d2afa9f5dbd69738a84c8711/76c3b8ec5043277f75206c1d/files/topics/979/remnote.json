@@ -1,0 +1,972 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-979",
+  "title": "Grouping collectors",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.950",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functional programming"
+        }
+      ]
+    },
+    {
+      "id": "category.57",
+      "parentId": "category.950",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functional streams"
+        }
+      ]
+    },
+    {
+      "id": "topic.979",
+      "parentId": "category.57",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Grouping collectors"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.1",
+      "parentId": "topic.979",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们已经学习了如何通过使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`collect`"
+        },
+        {
+          "kind": "text",
+          "value": " operation 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collectors`"
+        },
+        {
+          "kind": "text",
+          "value": " class 将 stream elements 累积到一个 collection 或一个 single value 中。然而，除此之外，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`collect`"
+        },
+        {
+          "kind": "text",
+          "value": " 还可以提供其他有用的 operations，例如将 stream elements 划分为两个或更多 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[groups](https://hyperskill.org/learn/step/10512)"
+        },
+        {
+          "kind": "text",
+          "value": "，或者将一个 collector 应用于另一个 collector 的结果。在本主题中，我们将看到如何使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collectors.partitioningBy`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collectors.groupingBy`"
+        },
+        {
+          "kind": "text",
+          "value": " methods 对 stream 的 elements 进行 sort。我们还将学习什么是 downstream collector 以及如何使用它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.2",
+      "parentId": "topic.979",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Partitioning"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.3",
+      "parentId": "topic.979.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "设想我们想将一个 accounts 的 collection 划分为两个 groups：balance 大于或等于 10000 的 accounts，以及 balance 低于 10000 的 accounts。换句话说，我们需要基于一个指定的 condition 将 accounts 划分为两个 groups。通过使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*a partitioning*"
+        },
+        {
+          "kind": "text",
+          "value": " operation，这成为可能。"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.4",
+      "parentId": "topic.979.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "partitioning operation 由接受一个 predicate 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collectors.partitioningBy`"
+        },
+        {
+          "kind": "text",
+          "value": " method 呈现。它将 input elements 拆分为一个包含两个 lists 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": "：一个 list 包含 predicate 为 true 的 elements，另一个包含 predicate 为 false 的 elements。这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 keys 具有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Boolean`"
+        },
+        {
+          "kind": "text",
+          "value": " type。"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.5",
+      "parentId": "topic.979.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了说明这个想法，让我们创建以下 accounts 的 list："
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.6",
+      "parentId": "topic.979.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Account> accounts = List.of(\n        new Account(3333, \"530012\"),\n        new Account(15000, \"771843\"),\n        new Account(0, \"681891\")\n);"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.7",
+      "parentId": "topic.979.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "并通过一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`balance >= 10000`"
+        },
+        {
+          "kind": "text",
+          "value": " predicate 将它们 partition 到两个 lists 中："
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.8",
+      "parentId": "topic.979.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Map<Boolean, List<Account>> accountsByBalance = accounts.stream()\n        .collect(Collectors.partitioningBy(account -> account.getBalance() >= 10000));"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.9",
+      "parentId": "topic.979.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`accountsByBalance`"
+        },
+        {
+          "kind": "text",
+          "value": " map 包含以下 entries："
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.10",
+      "parentId": "topic.979.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "{\n    false=[Account{balance=3333, number='530012'}, Account{balance=0, number='681891'}], \n    true=[Account{balance=15000, number='771843'}]\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.11",
+      "parentId": "topic.979.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "partitioning operation 可以产生一个带有 empty lists 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": "，但它们将始终存在。"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.12",
+      "parentId": "topic.979",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Grouping"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.13",
+      "parentId": "topic.979.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "grouping operation 与 partitioning 类似。然而，grouping operation 不是基于一个 predicate 将 data 拆分为两个 groups，而是可以基于一个将 elements 映射到某个 key 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*classification function*"
+        },
+        {
+          "kind": "text",
+          "value": " 产生任意数量的 groups。"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.14",
+      "parentId": "topic.979.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "grouping operation 由接受一个 classification function 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collectors.groupingBy`"
+        },
+        {
+          "kind": "text",
+          "value": " method 呈现。collector "
+        },
+        {
+          "kind": "markdown",
+          "value": "`groupingBy`"
+        },
+        {
+          "kind": "text",
+          "value": " 也产生一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": "。这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 keys 是将 classification function 应用于 input elements 所产生的 values。这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": " 的对应 values 是包含由 classification function 映射的 elements 的 lists。"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.15",
+      "parentId": "topic.979.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们创建 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Status`"
+        },
+        {
+          "kind": "text",
+          "value": " enum 并向 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Account`"
+        },
+        {
+          "kind": "text",
+          "value": " class 添加 field "
+        },
+        {
+          "kind": "markdown",
+          "value": "`status`"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.16",
+      "parentId": "topic.979.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "enum Status {\n    ACTIVE,\n    BLOCKED,\n    REMOVED\n}\n\npublic class Account {\n    private long balance;\n    private String number;\n    private Status status;\n    \n    // constructors\n    // getters and setters\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.17",
+      "parentId": "topic.979.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "另外，让我们更新 accounts 的 list："
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.18",
+      "parentId": "topic.979.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Account> accounts = List.of(\n        new Account(3333L, \"530012\", Status.REMOVED),\n        new Account(15000L, \"771843\", Status.ACTIVE),\n        new Account(0L, \"681891\", Status.BLOCKED)\n);"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.19",
+      "parentId": "topic.979.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在，我们可以按它们的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`status`"
+        },
+        {
+          "kind": "text",
+          "value": " 将所有 accounts 划分为 groups："
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.20",
+      "parentId": "topic.979.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Map<Status, List<Account>> accountsByStatus = accounts.stream()\n        .collect(Collectors.groupingBy(Account::getStatus));"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.21",
+      "parentId": "topic.979.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`accountsByStatus`"
+        },
+        {
+          "kind": "text",
+          "value": " map 包含以下 entries："
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.22",
+      "parentId": "topic.979.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "{\n    BLOCKED=[Account{balance=0, number='681891'}], \n    REMOVED=[Account{balance=3333, number='530012'}], \n    ACTIVE=[Account{balance=15000, number='771843'}]\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.23",
+      "parentId": "topic.979.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "grouping operation 在需要时产生 entries，这意味着结果 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": " 可能包含任意数量的 entries。例如，如果 input 是一个 empty stream，结果 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": " 将不包含任何 entries。"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.24",
+      "parentId": "topic.979",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Downstream collectors"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.25",
+      "parentId": "topic.979.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "除了一个 predicate 或一个 classification function 之外，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`partitioningBy`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`groupingBy`"
+        },
+        {
+          "kind": "text",
+          "value": " collectors 还可以接受一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**downstream**"
+        },
+        {
+          "kind": "text",
+          "value": " collector。这样的 collector 被应用于另一个 collector 的结果。例如，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`groupingBy`"
+        },
+        {
+          "kind": "text",
+          "value": " collector 接受一个 classification function 和一个 downstream collector，根据一个 classification function 对 elements 进行 group，然后将一个指定的 downstream collector 应用于与给定 key 关联的 values。"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.26",
+      "parentId": "topic.979.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了说明它如何工作，让我们创建以下 accounts 的 list："
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.27",
+      "parentId": "topic.979.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Account> accounts = List.of(\n        new Account(3333L, \"530012\", Status.ACTIVE),\n        new Account(15000L, \"771843\", Status.BLOCKED),\n        new Account(15000L, \"234465\", Status.ACTIVE),\n        new Account(8800L, \"110011\", Status.ACTIVE),\n        new Account(45000L, \"462181\", Status.BLOCKED),\n        new Account(0L, \"681891\", Status.REMOVED)\n);"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.28",
+      "parentId": "topic.979.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "并使用一个 downstream collector 计算 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`blocked`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`active`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`removed`"
+        },
+        {
+          "kind": "text",
+          "value": " accounts 的 total balances："
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.29",
+      "parentId": "topic.979.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Map<Status, Long> sumByStatuses = accounts.stream()\n        .collect(Collectors.groupingBy(\n                Account::getStatus, \n                Collectors.summingLong(Account::getBalance))\n         );"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.30",
+      "parentId": "topic.979.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "上面的 code 按 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`status`"
+        },
+        {
+          "kind": "text",
+          "value": " field 对 accounts 进行 groups，并对由 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`groupingBy`"
+        },
+        {
+          "kind": "text",
+          "value": " operator 创建的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List`"
+        },
+        {
+          "kind": "text",
+          "value": " values 应用一个下游的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`summingLong`"
+        },
+        {
+          "kind": "text",
+          "value": " collector。得到的 map 包含以下 entries："
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.31",
+      "parentId": "topic.979.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "{ REMOVED=0, ACTIVE=27133, BLOCKED=60000 }"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.32",
+      "parentId": "topic.979.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "groupingBy method 还可以接受一个 supplier，用来提供一个空 map，结果将被插入其中。如果你想指定 Map interface 的确切 implementation，它很有用，例如："
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.33",
+      "parentId": "topic.979.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Map<Status, Long> sumByStatuses = accounts.stream()\n        .collect(Collectors.groupingBy(\n                Account::getStatus,\n                LinkedHashMap::new,\n                Collectors.summingLong(Account::getBalance))\n         );"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.34",
+      "parentId": "topic.979",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Teeing collector"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.35",
+      "parentId": "topic.979.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 12 引入了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`teeing`"
+        },
+        {
+          "kind": "text",
+          "value": " collector，它接受两个 downstream collectors 和一个 merger function 作为 arguments，并使用提供的 merger function 将 downstream collectors 的结果合并为最终结果。让我们看一个例子，它使用与上一段相同的 accounts list。"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.36",
+      "parentId": "topic.979.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "假设我们想从 accounts 的 collection 中提取以下信息：blocked accounts 的数量以及 blocked accounts 的 balances 总额。"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.37",
+      "parentId": "topic.979.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这就是我们如何使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[teeing collector](https://hyperskill.org/learn/step/10512)"
+        },
+        {
+          "kind": "text",
+          "value": " 来解决我们的任务："
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.38",
+      "parentId": "topic.979.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "long[] countAndSum = accounts\n        .stream()\n        .filter(account -> account.getStatus() == Status.BLOCKED)\n        .collect(Collectors.teeing(\n                Collectors.counting(),\n                Collectors.summingLong(Account::getBalance),\n                (count, sum) -> new long[]{count, sum})\n        );"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.39",
+      "parentId": "topic.979.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "首先，我们对 stream 进行 filter，以得到具有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`BLOCKED`"
+        },
+        {
+          "kind": "text",
+          "value": " status 的 accounts。然后我们使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`teeing`"
+        },
+        {
+          "kind": "text",
+          "value": " collector，并将 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`counting`"
+        },
+        {
+          "kind": "text",
+          "value": " collector 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`summingLong`"
+        },
+        {
+          "kind": "text",
+          "value": " collector 传给它，以得到 filtered items 的 count 及其 balances 的 sum。之后，我们将 downstream collectors 的结果放入一个 array，在 stream 被处理后，该 array 将包含以下 values："
+        },
+        {
+          "kind": "markdown",
+          "value": "`[2, 60000].`"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.40",
+      "parentId": "topic.979.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以类似的方式，我们可以使用 teeing collector 从单个 stream 返回任意两个 values。"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.41",
+      "parentId": "topic.979",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.979.body.42",
+      "parentId": "topic.979.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "要根据指定 condition 将 stream elements 恰好分成两个 groups，我们可以使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collectors.partitioningBy`"
+        },
+        {
+          "kind": "text",
+          "value": " collector。它接受一个 predicate 并产生一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": "，其 keys 为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Boolean`"
+        },
+        {
+          "kind": "text",
+          "value": "，values 为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List`"
+        },
+        {
+          "kind": "text",
+          "value": "。如果我们需要将 stream elements 分成多于两个 groups，我们可以使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collectors.groupingBy`"
+        },
+        {
+          "kind": "text",
+          "value": " collector。它接受一个 classification function 并根据它来 groups elements。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`groupingBy`"
+        },
+        {
+          "kind": "text",
+          "value": " 也产生一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": "，其 values 为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Lists`"
+        },
+        {
+          "kind": "text",
+          "value": "，keys 的类型是 classification function 的返回类型。两个 collectors 都可以相应地接受一个 predicate 或一个 classification function，以及一个应用于 partitioning 或 grouping 结果的 downstream collector。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/10512",
+    "upstreamTopicId": 979,
+    "originalContentSha256": "39668e60f0e6187ce7a5ca7d1678fe2a7f2b80b258e58b2cafb5305f8aceec22"
+  }
+}

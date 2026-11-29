@@ -1,0 +1,799 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-176",
+  "title": "Managing files",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.174",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "File processing"
+        }
+      ]
+    },
+    {
+      "id": "topic.176",
+      "parentId": "category.174",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Managing files"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.1",
+      "parentId": "topic.176",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "正如你已经知道的，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.io.File`"
+        },
+        {
+          "kind": "text",
+          "value": " 表示一个指向文件或目录的 abstract path，该文件或目录甚至可能并不存在。除了仅仅 traversing 这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[file hierarchy](https://hyperskill.org/learn/step/3648)"
+        },
+        {
+          "kind": "text",
+          "value": " 之外，我们还能够通过 creating、deleting 和 renaming 来 manage files and directories。让我们考虑几种实现它的方法。你能够在不同的 operating systems 中使用所考虑的方法，但在下面的例子中，我们使用的是 UNIX-like OS。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.2",
+      "parentId": "topic.176",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Creating files"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.3",
+      "parentId": "topic.176.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "要在 file system 中 create 一个 file，我们必须做以下事情："
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.4",
+      "parentId": "topic.176.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "用指定的 abstract path 创建一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.io.File`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 instance。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.5",
+      "parentId": "topic.176.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Invoke 这个 instance 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`createNewFile`"
+        },
+        {
+          "kind": "text",
+          "value": " method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.6",
+      "parentId": "topic.176.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在创建一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[instance of](https://hyperskill.org/learn/step/3648)"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "`File`"
+        },
+        {
+          "kind": "text",
+          "value": " 之后，我们应该 invoke method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`createNewFile`"
+        },
+        {
+          "kind": "text",
+          "value": "。如果 file 被成功 created，该 method 返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "；如果它已经存在，则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "。它不会 erase 现有 file 的 content。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.7",
+      "parentId": "topic.176.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "File file = new File(\"/home/username/Documents/file.txt\");\ntry {\n    boolean createdNew = file.createNewFile();\n    if (createdNew) {\n        System.out.println(\"The file was successfully created.\");\n    } else {\n        System.out.println(\"The file already exists.\");\n    }\n} catch (IOException e) {\n    System.out.println(\"Cannot create the file: \" + file.getPath());\n} "
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.8",
+      "parentId": "topic.176.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了更好地理解，试着自己 play 一下这段 code。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.9",
+      "parentId": "topic.176.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你可能会问：“为什么当 file 已经存在时，该 method 返回 false 而不是 throwing 一个 exception”？答案是，有时对于 program 来说，file 是刚刚被 created 还是已经存在并不重要。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.10",
+      "parentId": "topic.176",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Creating directories"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.11",
+      "parentId": "topic.176.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "要 create 一个 directory，我们同样需要先创建一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.io.File`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 instance。之后，我们应该 call 这个 instance 的两个 methods 之一："
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.12",
+      "parentId": "topic.176.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`boolean mkdir`"
+        },
+        {
+          "kind": "text",
+          "value": " creates 这个 directory；只有当 directory 被 created 时它才返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "，否则它返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.13",
+      "parentId": "topic.176.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`boolean mkdirs`"
+        },
+        {
+          "kind": "text",
+          "value": " creates 这个 directory，包括所有必要的 non-existing parent directories；只有当 directory 连同所有指定的 parent directories 一起被 created 时它才返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.14",
+      "parentId": "topic.176.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这两个 methods 都不会 throw "
+        },
+        {
+          "kind": "markdown",
+          "value": "`IOException`"
+        },
+        {
+          "kind": "text",
+          "value": "，与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`createNewFile`"
+        },
+        {
+          "kind": "text",
+          "value": " method 不同。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.15",
+      "parentId": "topic.176.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面的例子演示了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`mkdir`"
+        },
+        {
+          "kind": "text",
+          "value": " method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.16",
+      "parentId": "topic.176.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "File file = new File(\"/home/art/Documents/dir\");\n\nboolean createdNewDirectory = file.mkdir();\nif (createdNewDirectory) {\n    System.out.println(\"It was successfully created.\");\n} else {\n    System.out.println(\"It was not created.\");\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.17",
+      "parentId": "topic.176.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们建议你在自己的 computer 上指定不同的 paths to the file 来 try 这段 code。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.18",
+      "parentId": "topic.176.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一般来说，这段 code 的工作方式如下：如果 directory 不存在，这段 code 会 create 它。如果 directory 存在，这段 code 不会 create 它。如果 path 中存在一个 non-existing parent directory，这个 directory 也不会被 created。任何情况下都不会发生 exceptions。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.19",
+      "parentId": "topic.176.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里是另一个例子，演示了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`mkdirs`"
+        },
+        {
+          "kind": "text",
+          "value": " method。它会 create 目标 directory 以及所有 parent directories（如果它们不存在的话）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.20",
+      "parentId": "topic.176.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "File file = new File(\"/home/art/Documents/dir/dir/dir\");\n\nboolean createdNewDirectory = file.mkdirs();\nif (createdNewDirectory) {\n    System.out.println(\"It was successfully created.\");\n} else {\n    System.out.println(\"It was not created.\");\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.21",
+      "parentId": "topic.176.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果目标 directory 被 created，则这个 boolean variable 为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "，无论 parent directories 是否存在。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.22",
+      "parentId": "topic.176",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Removing files and directories"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.23",
+      "parentId": "topic.176.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "既然我们知道了如何 create 一个 directory，让我们弄清楚如何 remove 一个。有一个名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`delete`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 method 用于 remove 一个 file 或 directory。当且仅当 file 或 directory 被成功 deleted 时它返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "，否则它返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "。如果 file 或 directory 不存在，该 method 返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "。重要的是要记住，如果 directory 包含 subdirectories 或 files，它也会返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "。这意味着该 method 不会 remove 一个 hierarchy，只会 remove 一个特定的 file 或一个 empty directory。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.24",
+      "parentId": "topic.176.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "File file = new File(\"/home/art/Documents/dir/dir/dir\");\n        \nif (file.delete()) {\n    System.out.println(\"It was successfully removed.\");\n} else {\n    System.out.println(\"It was not removed.\");\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.25",
+      "parentId": "topic.176.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "要 delete 一个不是空的 directory，首先你必须 delete 所有 nested files 和 directories。看一下下面的 code。它递归地 deletes directories 及其 content。注意，这个方法假设传入的 directory "
+        },
+        {
+          "kind": "markdown",
+          "value": "`dir`"
+        },
+        {
+          "kind": "text",
+          "value": " 确实存在。否则，会抛出 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`children == null`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NullPointerException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.26",
+      "parentId": "topic.176.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public void deleteDirRecursively(File dir) {\n    File[] children = dir.listFiles();\n    for (File child : children) {\n        if (child.isDirectory()) {\n            deleteDirRecursively(child);\n        } else {\n            child.delete();\n        }\n    }\n\n    dir.delete();\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.27",
+      "parentId": "topic.176.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "方法 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`delete`"
+        },
+        {
+          "kind": "text",
+          "value": " 从不抛出 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`IOException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.28",
+      "parentId": "topic.176.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "还有另一个用于 removing files 的方法。它叫做 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`deleteOnExit`"
+        },
+        {
+          "kind": "text",
+          "value": "，当你的程序停止时它会 removes 一个 file 或一个 directory。注意，一旦请求了 deletion，就无法取消它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.29",
+      "parentId": "topic.176",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Renaming 和 moving files 和 directories"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.30",
+      "parentId": "topic.176.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在，让我们看一下 renaming files 和 directories。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.31",
+      "parentId": "topic.176.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "方法 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`renameTo`"
+        },
+        {
+          "kind": "text",
+          "value": " 通过在 abstract path 中编辑 file 来 changes 它的 name。当且仅当 renaming 成功时它返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "，否则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.32",
+      "parentId": "topic.176.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "File file = new File(\"/home/art/Documents/dir/filename.txt\");\n\nboolean renamed = file.renameTo(new File(\"/home/art/Documents/dir/newname.txt\"));"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.33",
+      "parentId": "topic.176.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "同一个方法可以用来将 file 或 directory 从当前位置 move 到另一个位置："
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.34",
+      "parentId": "topic.176.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "File file = new File(\"/home/art/Documents/dir/file.txt\");\n\nboolean renamed = file.renameTo(new File(\"/home/art/Documents/another/file.txt\"));"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.35",
+      "parentId": "topic.176.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个方法行为的许多方面仍然 platform-dependent。它可能无法将 file 从一个 filesystem move 到另一个，并且如果具有相同 destination 的 file 已经存在，它可能不会成功。应始终检查 return value 以确保 operation 成功。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.36",
+      "parentId": "topic.176.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "File file = new File(\"/home/art/Documents/dir/filename.txt\");\nFile renamedFile = new File(\"/home/art/Documents/dir/newname.txt\");\n\nboolean renamed = file.renameTo(renamedFile);\nif (renamed) {\n    System.out.println(\"It was successfully renamed.\");\n} else {\n    System.out.println(\"It was not renamed.\");\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.37",
+      "parentId": "topic.176.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当 destination file 为 null 时，方法 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`renameTo`"
+        },
+        {
+          "kind": "text",
+          "value": " 抛出 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NullPointerException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.38",
+      "parentId": "topic.176.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "大多数所考虑的方法在你没有权限执行相应 operation 的情况下返回 false：rename、move 或 remove files 和 directories。然而，create 方法在类似情况下抛出 java.io.IOException。"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.39",
+      "parentId": "topic.176",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.176.body.40",
+      "parentId": "topic.176.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们已经考虑了一组用于管理 files 和 directories 的方法：creating、deleting 和 renaming。这些方法返回一个 boolean value，它取决于 operation 的成功与否。现在你可以使用 Java programs 管理 file system 中的 files！"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3648",
+    "upstreamTopicId": 176,
+    "originalContentSha256": "332322da2398e5fb74f6ceb7bd61a460d0243f6e25e360bdc10bf69d915fb2d9"
+  }
+}

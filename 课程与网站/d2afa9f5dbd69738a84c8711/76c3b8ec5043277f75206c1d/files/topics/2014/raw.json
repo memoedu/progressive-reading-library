@@ -1,0 +1,112 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/18471",
+  "knowledge_graph": {
+    "current_topic_id": 2014,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      47,
+      1257,
+      5391,
+      2014
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Collections / Collection implementations / The Map hierarchy implementations / WeakHashMap",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 47,
+        "parent_id": 1215,
+        "title": "Collections",
+        "url": "https://hyperskill.org/knowledge-map/47"
+      },
+      {
+        "id": 1257,
+        "parent_id": 47,
+        "title": "Collection implementations",
+        "url": "https://hyperskill.org/knowledge-map/1257"
+      },
+      {
+        "id": 5391,
+        "parent_id": 1257,
+        "title": "The Map hierarchy implementations",
+        "url": "https://hyperskill.org/knowledge-map/5391"
+      }
+    ]
+  },
+  "topic": {
+    "id": 2014,
+    "title": "WeakHashMap",
+    "theory": 18471,
+    "parent_id": 5391,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      1245,
+      1979
+    ],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 18471,
+    "title": "WeakHashMap",
+    "topic": 2014,
+    "topic_theory": 18471,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T23:11:51.331000Z",
+    "content_updated_at": "2025-02-13T11:09:44.202000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>The Java Collection Framework provides different implementations of the Map interface. Each of them has its own features that we should be aware of. This topic will help you explore <a href=\"https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/WeakHashMap.html\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">WeakHashMap</a> and its behavior. You will learn how it is different from a regular HashMap and in which cases to use it.</p>\n<h5 id=\"weakhashmap-the-basics\">WeakHashMap: the basics</h5>\n<p>You already know that there are different types of references and the garbage collector has a different removal approach for each of them. WeakHashMap is implemented using weak references, which means an object can be recycled at the first garbage collection if there is only a weak reference to it. In this case, the object is the map key which is indirectly connected to the map via a reference object, and the key itself is a referent.<br/>\nNow, let's create a <code class=\"language-java\">Person</code> class, which will be used as a WeakHashMap key:</p>\n<pre><code class=\"language-java\">class Person {\n    private String name;\n    private int birthYear;\n\n    public Person(String name, int birthYear) {\n        this.name = name;\n        this.birthYear = birthYear;\n    }\n\n    // getters and setters\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (o == null || getClass() != o.getClass()) return false;\n        Person person = (Person) o;\n        return birthYear == person.birthYear &amp;&amp; Objects.equals(name, person.name);\n    }\n\n    @Override\n    public int hashCode() {\n        return Objects.hash(name, birthYear);\n    }\n\n    @Override\n    public String toString() {\n        return \"Person{\" +\n                \"name='\" + name + '\\'' +\n                \", birthYear=\" + birthYear +\n                '}';\n    }\n}</code></pre>\n<p>We'll add just one key-value pair to understand the WeakHashMap structure:</p>\n<pre><code class=\"language-java\">public class WeakHashMapDemo {\n    public static void main(String[] args) {\n        Person joshua = new Person(\"Joshua Bloch\", 1961);\n\n        Map&lt;Person, String&gt; map = new WeakHashMap();\n        map.put(joshua, \"Effective Java\"); \n    }\n}</code></pre>\n<p>The diagram below shows an example of the relationship between an entry and a key object from our code sample.</p>\n<p></p>\n<div class=\"alert alert-primary\">In OpenJDK, a WeakHashMap entry is represented by the nested <code class=\"language-java\">Entry&lt;K,V&gt;</code> static class. It extends the <code class=\"language-java\">WeakReference&lt;Object&gt;</code> class and implements a <code class=\"language-java\">Map.Entry&lt;K,V&gt;</code> interface. All the further material in this topic is based on OpenJDK. </div>\n<p> </p>\n<p style=\"text-align: center;\"><picture><img alt=\"Stack and Heap\" height=\"330\" name=\"WeakHashMap.svg\" src=\"https://ucarecdn.com/ba22523c-894b-4dfe-bd62-795bcbd8578e/\" width=\"566\"/></picture></p>\n<p>Here, an entry is stored in the map as long as the <code class=\"language-java\">joshua</code> <a class=\"theory-lookup not-relevant\" href=\"/learn/step/18471\" target=\"_blank\" title=\"In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.\">variable</a> references the key object. Once this strong reference is removed, only a weak reference to the object remains, so the GC can remove it. And when the key is recycled, the entry will also be recycled. This is the main difference between WeakHashMap and HashMap. If we used a HashMap, removing the reference of the <code class=\"language-java\">joshua</code> variable from the object would not lead to removing the key, since the HashMap also refers to it by a strong reference.</p>\n<h5 id=\"weakhashmap-vs-hashmap\">WeakHashMap vs HashMap</h5>\n<p>Now that you've learned the key feature of WeakHashMap, it's time to see it in action. We will write the same code using WeakHashMap and HashMap to compare their behavior. To do this, we will modify the code from the previous section to get a small application where we will add key-value pairs and then remove a strong reference from one key. You can copy the code and test it yourself. </p>\n<p> </p>\n<p></p>\n<div class=\"alert alert-primary\">If you are not familiar with threads yet, look at line 12: there we suspend the thread in which the application is executed for 250 milliseconds. This is done in order to give the JVM time to do its job: remove the key and the whole entry.</div>\n<p> </p>\n<pre><code class=\"language-java\">public class WeakHashMapDemo {\n    public static void main(String[] args) throws InterruptedException {\n        Person joshua = new Person(\"Joshua Bloch\", 1961);\n        Person bruce = new Person(\"Bruce Eckel\", 1957);\n\n        Map&lt;Person, String&gt; map = new WeakHashMap();\n        map.put(joshua, \"Effective Java\");\n        map.put(bruce, \"Thinking in Java\"); \n        \n        joshua = null;\n        System.gc();\n        Thread.sleep(250);\n\n        System.out.println(map.size()); // 1\n    }\n}</code></pre>\n<p>On line 10 we remove the strong reference by which the <code class=\"language-java\">joshua</code> variable referred to the object, thereby leaving only a weak reference from the map. On the next line, we call the GC to perform garbage collection. In that case, the object will be recycled and it will lead to the removal of the entry as a result.</p>\n<p> </p>\n<p></p>\n<div class=\"alert alert-primary\">Important note: calling the <code class=\"language-java\">System.gc()</code> doesn't guarantee that the GC will perform garbage collection. Don't be confused if the WeakHashMap size remains 2 on your machine. In this topic, we assume that calling this method led to garbage collection.</div>\n<br/>\nNow let's run the same code using a HashMap to see what result we will get:\n<p> </p>\n<pre><code class=\"language-java\">public class WeakHashMapDemo {\n    public static void main(String[] args) throws InterruptedException {\n        Person joshua = new Person(\"Joshua Bloch\", 1961);\n        Person bruce = new Person(\"Bruce Eckel\", 1957);\n\n        Map&lt;Person, String&gt; map = new HashMap();\n        map.put(joshua, \"Effective Java\");\n        map.put(bruce, \"Thinking in Java\"); \n        \n        joshua = null;\n        System.gc();\n        Thread.sleep(250);\n\n        System.out.println(map.size()); // 2\n    }\n}</code></pre>\n<p>Remember what we said about HashMap in the previous section? After removing the <code class=\"language-java\">joshua</code> variable reference from the key object, there is still a strong reference from the HashMap, so the object is not recycled. </p>\n<h5 id=\"weakhashmap-as-a-cache\">WeakHashMap as a cache</h5>\n<p>In many resources, you can find information that WeakHashMap is used to store the cache data. It is important to understand that this does not mean a cache as we know it. The purpose of the regular cache is to store data that is frequently used, and to provide quick access to it. Social networks and messengers are good examples. They cache data, especially profile photos, on the device, so as not to download them from the internet. Thanks to this, we save internet traffic, and using data from the device is much faster than downloading it from a server that could be located in another country. The WeakHashMap-based cache, on the other hand, has a different purpose: it stores an entry while its key is in use. In other words, there is at least one strong reference to it. Such a cache is more effective from the memory usage perspective, and it will be especially useful for storing large objects.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>In this topic, we introduced you to a Map implementation that uses weak references for its keys. To sum up, when working with WeakHashMap, you should keep in mind that entries can be automatically deleted. Its state will change even if you don't perform any update operation, which is impossible when working with a regular HashMap. If that is exactly the behavior you expect to get, this map implementation will be a great choice to optimize your application.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "weakhashmap-the-basics",
+          "title": "WeakHashMap: the basics"
+        },
+        {
+          "id": "weakhashmap-vs-hashmap",
+          "title": "WeakHashMap vs HashMap"
+        },
+        {
+          "id": "weakhashmap-as-a-cache",
+          "title": "WeakHashMap as a cache"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

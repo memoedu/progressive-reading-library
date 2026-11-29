@@ -1,0 +1,60 @@
+<h5 id="passing-arrays-to-methods" style="text-align: center;">将 arrays 传递给 methods</h5>
+<p>一个 method 可以拥有任何类型的 parameters，包括 arrays、strings、<a class="theory-lookup not-relevant" href="/learn/step/3594" target="_blank" title="In Java, a primitive type is one of eight built-in data types provided by the language. | They are represented by keywords and are not objects, unlike reference types. Primitive types are divided into groups based on their meaning, and each group operates similarly but has different sizes and ranges of value. The most commonly used primitive type is `int`, which represents an integer number. Java also provides several types for integer and fractional numbers, which are often used in arithmetic expressions. Primitive types store their value directly, unlike reference types that store a reference to an object located elsewhere.">primitive types</a> 等等。</p>
+<p>在下面的例子中，这个 method <code class="language-java">processArray</code> 有一个类型为 <code class="language-java">int[]</code> 的单个 parameter：</p>
+<pre><code class="language-java">public static void processArray(int[] array) { /* do something */ }
+</code></pre>
+<p>在这个 method 的 body 中<strong>，</strong>我们可以以任何方式处理这个 input array。</p>
+<p>一个 array type 的 parameter 看起来像一个 primitive <a class="theory-lookup not-relevant" href="/learn/step/3594" target="_blank" title="In Java, a type parameter is a placeholder for a specific type used in a class or method declaration. | It is defined within angle brackets following the class or method name. Once declared, a type parameter can be used within the class or method body as an ordinary type. The advantage of using type parameters is that they enable you to write more abstract code and develop reusable software libraries. At the time of creating an object of the class or invoking the method, a concrete type is determined for the type parameter.">type parameter</a>。但有一个重要的区别，这与一个 array 是 <a class="theory-lookup not-relevant" href="/learn/step/3594" target="_blank" title="In Java, a reference type is a type of variable that stores a reference to an object located elsewhere in memory, rather than storing the object's value directly. | When an object is created using the new operator, it returns a reference to the location of the object in memory, allowing access to its fields and methods. Reference types can be assigned to variables, passed as arguments to methods, and returned as values from methods. They are important for creating complex, object-oriented programs in Java. Unlike primitive types, which store their values directly, reference types store a reference to an object. When comparing reference types using the == operator, it compares the references (memory addresses) rather than the actual values. Additionally, assigning one value of a reference variable to another creates a copy of the reference, rather than the value itself. Reference types can also refer to a special value that represents the fact that it is not initialized yet or does not have a value. It is important to note that in Java, the heap is the region of memory where objects are stored and allocated dynamically during runtime.">reference type</a> 这一事实有关。</p>
+<p>当你将一个 primitive type 的 value 传递给一个 method 时，会创建这个 value 的一个 copy。当你将一个 array 传递给一个 method 时，会创建这个 reference 的一个 copy，但 value 是相同的。这意味着，如果你在一个 method 的 body 中改变实际的 value（一个 array 的 elements），你将在该 method 之外看到这些 changes。</p>
+<p>下面的 method swaps 它的 parameter（array）的第一个和最后一个 elements。</p>
+<pre><code class="language-java">public static void swapFirstAndLastElements(int[] nums) { // nums is an array
+    if (nums.length &lt; 1) {
+        return; // it returns nothing, i.e. just exits the method
+    }
+
+    int temp = nums[nums.length - 1]; // save the last element in a temporary local variable
+    nums[nums.length - 1] = nums[0];  // now, the last element becomes the first
+    nums[0] = temp;                   // now, the first element becomes the former last
+}</code></pre>
+<p>从 main method 中调用这个 method：</p>
+<pre><code class="language-java">public static void main(String[] args) {
+
+    int[] numbers = { 1, 2, 3, 4, 5 }; // numbers
+
+    System.out.println(Arrays.toString(numbers)); // before swapping
+
+    swapFirstAndLastElements(numbers); // swapping
+
+    System.out.println(Arrays.toString(numbers)); // after swapping
+}</code></pre>
+<p>输出是：</p>
+<pre><code class="language-java">[1, 2, 3, 4, 5]
+[5, 2, 3, 4, 1] </code></pre>
+<p>因此，在 main method 的 body 中，一个 array 显示为 modified。</p>
+<h5 id="varargs" style="text-align: center;">Varargs</h5>
+<p>可以使用一种名为 <strong><a class="theory-lookup not-relevant" href="/learn/step/3594" target="_blank" title="In Java, varargs, short for variable number of arguments, is a feature that allows a method to take an indefinite number of arguments of the same type. | It is specified by three dots after the type in the method declaration, and in the method body, it can be processed as a regular array of the specified type. This feature is useful when you want to write a method that can handle a varying number of arguments, making the code more concise and flexible. Varargs are useful when you want to write a method that can handle a varying number of arguments, making the code more concise and flexible.">varargs</a>（variable-length arguments）</strong>的特殊 syntax 向一个 method 传递任意数量的相同类型的 arguments。这些 arguments 由 type 后面的三个点指定。在这个 method 的 body 中，你可以将这个 parameter 作为指定 type 的一个 regular array 来处理。</p>
+<p>下面的 method 接受一个 integer <strong>vararg </strong>parameter，并使用 arrays 的<strong> length</strong> property 在标准输出中输出 arguments 的数量。</p>
+<pre><code class="language-java">public static void printNumberOfArguments(int... numbers) {
+    System.out.println(numbers.length);
+}</code></pre>
+<p>如你所见，这里使用了一个特殊的 syntax <code class="language-java"><strong>...</strong></code> 来指定一个 <strong>vararg</strong> parameter。</p>
+<p>现在，你可以通过传递几个 integer numbers 或一个 ints 的 array 来 invoke 这个 method。</p>
+<pre><code class="language-java">printNumberOfArguments(1);
+printNumberOfArguments(1, 2);
+printNumberOfArguments(1, 2, 3);
+printNumberOfArguments(new int[] { }); // no arguments here
+printNumberOfArguments(new int[] { 1, 2 });</code></pre>
+<p>这段代码输出：</p>
+<pre><code class="language-java">1
+2
+3
+0
+2</code></pre>
+<p>这个例子还演示了一个 method 的 arguments 和 parameters 之间的区别。这个 method 只有一个 parameter，但可以用几个 arguments 来调用它。</p>
+<h5 id="varargs-and-other-parameters" style="text-align: center;">Varargs 和其他 parameters</h5>
+<p>如果一个 method 有不止一个 parameter，那么 <code class="language-java">vararg</code> parameter 必须是这个 method 的 declaration 中的最后一个。</p>
+<p>这里有一个不正确的例子：</p>
+<pre><code class="language-java">public static void method(double... varargs, int a) { /* do something */ }
+</code></pre>
+<p>这个 method 的 correct version 是：</p>
+<pre><code class="language-java">public static void method(int a, double... varargs) { /* do something */ }</code></pre>

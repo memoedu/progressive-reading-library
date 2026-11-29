@@ -1,0 +1,81 @@
+<p><strong>Constructors</strong> 是特殊的 methods，它们 initialize 类的 <strong>new object </strong>。当使用关键字 <code class="language-java">new</code> 创建 instance 时，会调用类的 constructor。</p>
+<p>constructor 与其他 methods 的不同之处在于：</p>
+<ul>
+<li>
+<p>它与包含它的类具有相同的 name；</p>
+</li>
+<li>
+<p>它没有 return type（甚至没有 <code class="language-java">void</code>）。</p>
+</li>
+</ul>
+<p>Constructors initialize 类的 <strong>instances</strong>（objects）。当 object 被创建时，它们为 fields 设置 values。此外，constructors 可以接受 parameters，以便用给定的 values 来 initializing fields。</p>
+<h5 id="using-constructors">使用 constructors</h5>
+<p>这里有一个名为 <code class="language-java">Patient</code> 的类。该类的 object 具有 name、age 和 height。该类有一个带有 3 个 parameters 的 constructor，用于以特定的 values 来 initialize objects。</p>
+<pre><code class="language-java">class Patient {
+
+    String name;
+    int age;
+    float height;
+
+    public Patient(String name, int age, float height) {
+        this.name = name;
+        this.age = age;
+        this.height = height;
+    }
+}</code></pre>
+<p>让我们进一步使用我们编写的 constructor 来创建该类的若干 instances：</p>
+<pre><code class="language-java">Patient patient1 = new Patient("Heinrich", 40, 182.0f);
+Patient patient2 = new Patient("Mary", 33, 171.5f);</code></pre>
+<p>现在我们有两个 patients，Heinrich 和 Mary，它们具有相同的 fields，但这些 fields 的 values 不同。</p>
+<h5 id="keyword-this">关键字 this</h5>
+<p>在上面的示例中，<code class="language-java">Patient</code> constructor 接受三个 parameters：</p>
+<pre><code class="language-java">this.name = name;
+this.age = age;
+this.height = height;</code></pre>
+<p>为了 initialize 这些 fields，使用了关键字 <code class="language-java">this</code>，它是对当前 object 的 reference。通常，当 instance <a class="theory-lookup not-relevant" href="/learn/step/3535" target="_blank" title="In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.">variable</a> 与 constructor 或 method 的 variable 共享相同的 name 时，会使用关键字 <code class="language-java">this</code>。这个关键字有助于消除这些情况的歧义。</p>
+<p>如果你编写类似 <code class="language-java">name = name</code> 的内容，这意味着你将 <code class="language-java">name</code> variable 赋值给它自身，这当然没有任何意义。坦率地说，你可以通过给该 variable 赋予另一个 name 来简单地区分两个 objects，例如 <code class="language-java">name = newName</code>。这并不被禁止，但被视为 bad practice，因为这些 variables 指向同一个东西。这些就是关键字 <code class="language-java">this</code> 在 constructors、fields 和 methods 中极其有用的原因。没有额外的 variables 使代码看起来更清晰、更少过载。</p>
+<h5 id="default-and-no-argument-constructor">Default 和 no-argument constructor</h5>
+<p>编译器会自动为任何没有 constructors 的类提供 <strong>a default no-argument constructor</strong>。</p>
+<pre><code class="language-java">class Patient {
+
+    String name;
+    int age;
+    float height;
+}</code></pre>
+<p>我们可以使用 no-argument default constructor 创建类 <code class="language-java">Patient</code> 的 instance：</p>
+<pre><code class="language-java">Patient patient = new Patient();</code></pre>
+<p>在这种情况下，所有 fields 都将被填充为其类型的 <a class="theory-lookup not-relevant" href="/learn/step/3535" target="_blank" title="In Java, a default value is a value that is automatically assigned to a variable, field, or array element if no explicit initial value is provided. | For example, an array of a primitive type is initialized with default values. Variables of type boolean are initialized to false, while numeric types are initialized to zero. For object reference types, the default value is null. When creating an object of a class, if no constructor is defined, the compiler automatically provides a default no-argument constructor that initializes all fields with their default values. However, if a specific constructor is defined, the default constructor will not be created.">default values</a>。</p>
+<p>如果你定义了一个特定的 constructor，则不会创建 default constructor。</p>
+<p>我们也可以定义一个不带任何 arguments 的 constructor，但用它来为类的 fields 设置 default values。例如，我们可以用 <code class="language-java">"Unknown"</code> 来 initialize <code class="language-java">name</code>：</p>
+<pre><code class="language-java">class Patient {
+
+    String name;
+    int age;
+    float height;
+
+    public Patient() {
+        this.name = "Unknown";
+    }
+}</code></pre>
+<p>当任何 default value 都比 <code class="language-java">null</code> 更好时，这样的 no-argument constructors 很有用。</p>
+<h5 id="to-sum-up">总结来说</h5>
+<ul>
+<li>
+<p>任何 Java class 都有一个 constructor 来 initialize objects；</p>
+</li>
+<li>
+<p>一个 constructor 与包含它的 class 具有相同的 name；</p>
+</li>
+<li>
+<p>一个 constructor 没有 return type，甚至没有 <code class="language-java">void</code>；</p>
+</li>
+<li>
+<p>如果一个 class 没有 explicit constructors，Java compiler 会自动提供一个 default no-argument constructor；</p>
+</li>
+<li>
+<p>如果我们想引入新的 variables 来表示同一事物，使代码更清晰、更少被额外 variables 所累，就使用关键字 <code class="language-java">this</code>。</p>
+</li>
+</ul>
+<h5 id="conclusion">结论</h5>
+<p><strong>Constructors </strong>是特殊的方法，用于在使用 <code class="language-java">new</code> 关键字创建 class objects 时 initialize 它们。它们与所属的 class 具有相同的 name，并且没有 return type（甚至没有 void）。Constructors 对于 initializing class objects 是必要的，并且可以接受 parameters 来用特定的值 initialize fields。在 constructor 中使用 <code class="language-java">this</code> 关键字来引用当前对象。如果一个 class 没有 explicit constructors，Java compiler 会自动提供一个 default no-argument constructor。<br/><br/>
+</p>

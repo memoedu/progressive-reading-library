@@ -1,0 +1,333 @@
+<p>在 multi-threaded programming 中，一个常见的挑战是管理 threads 之间的 dependencies，明确确保某个特定的 thread 在特定的其他 threads 完成它们的 tasks 之前不会 proceed。固有的复杂性来自 thread execution 的独立性质，其中每个 thread 通常以自己的节奏并按不可预测的顺序完成它的 tasks。Java 提供了一套 synchronization mechanisms 来有效管理这些 inter-thread dependencies，包括 <a class="theory-lookup not-relevant" href="/learn/step/36167" target="_blank" title="In Java, a synchronized block is a section of code within a method that is synchronized for thread safety. | It uses the `synchronized` keyword, followed by the object that will be used as the lock, and then the code block to be synchronized. Only one thread can execute the code in a synchronized block at a time, ensuring that concurrent access to shared resources is controlled and that no two threads can modify the shared data simultaneously. This is useful when you want to synchronize only a specific part of a method, rather than the entire method.">synchronized blocks</a>、locks 和 semaphores。这些工具提供了多种方式来协调 threads 的 execution，从而实现更可控、更可预测的 multi-threaded behavior。</p>
+<h5 id="mechanism">Mechanism</h5>
+<p>在 multi-threaded programming 中，我们经常遇到特定 threads 的 execution 依赖于其他 threads 完成 tasks 的场景。以下是一些典型情况：</p>
+<ul>
+<li><strong>Single thread dependency.</strong> 想象一个负责从文件加载数据的 "DataLoader" thread。多个 "DataProcessor" threads 正在等待 data load completion 以启动它们的 processing。</li>
+<li><strong>Multiple thread dependency.</strong> 考虑这样一个场景：我们在一个大型数字数组中搜索最大值。该 task 被划分给一组 worker threads，每个都搜索数组的一个 segment。另一个 thread 等待所有 worker threads 完成，以聚合和处理结果。</li>
+<li><strong>Operation Count Dependency.</strong> 想象一个能够同时处理固定数量请求的 server。这个 server thread 需要等待的不是一组 threads，而是一个 operation 被完成特定次数。</li>
+</ul>
+<p>处理这些情况需要一个健壮的 synchronization mechanism，而这正是 <code class="language-java">CountDownLatch</code> 发挥作用的地方。<code class="language-java">CountDownLatch</code> 的核心概念是提供一个 synchronization aid，允许一个或多个 threads 等待，直到在其他 threads 中执行的一组 operations 完成。这个 mechanism 确保特定 tasks 在其他 tasks proceed 之前完成，从而有效协调多个 threads 的 execution。</p>
+<p><code class="language-java">CountDownLatch</code> 的运行原理依赖于基于计数的 mechanism。这个 latch 用一个特定的 count 初始化，表示要完成的 tasks 数量或要完成的 threads 数量。当每个 task 结束时，相应的 thread 在这个 latch 上调用 <code class="language-java">countDown()</code> method，使 count 递减。依赖于这些 tasks 完成的 threads 调用 <code class="language-java">await()</code> method。这个调用会阻塞 dependent threads 的 execution，直到 count 达到零。</p>
+<p><code class="language-java">CountDownLatch</code> 的一个关键方面是它的不可逆性：一旦 count 达到零，它就不能被 reset。这一特性使它特别适用于 "one-off" synchronization 场景，在这些场景中 count 在程序的 execution 期间不会发生变化。通过使用 <code class="language-java">CountDownLatch</code>，开发者可以有效地编排 threads 的 execution，确保关键代码段按特定顺序执行，或者在 proceed 之前满足某些前置条件。</p>
+<h5 id="api">API</h5>
+<p>Java 中的 <code class="language-java">CountDownLatch</code> class 是一个 synchronization utility，它使用 countdown mechanism 使 threads 能够等待特定 operations 完成。<code class="language-java">CountDownLatch</code> 的关键组成部分是它的 constructor 和若干 methods：</p>
+<p>这里是 <strong>constructor</strong>：</p>
+<ul>
+<li><code class="language-java">CountDownLatch(int count)</code>：这个 constructor 用一个指定的 count 初始化一个新的 <code class="language-java">CountDownLatch</code> instance。
+
+	<pre><code class="language-java">import java.util.concurrent.CountDownLatch;
+...
+CountDownLatch latch = new CountDownLatch(1);</code></pre>
+</li>
+</ul>
+<p>以下是 <strong>methods</strong>：</p>
+<ul>
+<li><code class="language-java">void await() throws InterruptedException</code>：使调用它的 thread 等待，直到这个 latch 的 count 达到零。需要注意的是，这是一个 blocking call，会使这个 thread 无限期等待，直到 count 达到零。</li>
+<li><code class="language-java">boolean await(long timeout, TimeUnit unit) throws InterruptedException</code>：同样使调用它的 thread 等待，直到这个 latch 的 count 达到零，但只等待到指定的 waiting time 为止。
+	<pre><code class="language-java">import java.util.concurrent.TimeUnit;
+...
+latch.await();  // blocking call
+latch.await(600, TimeUnit.SECONDS);</code></pre>
+</li>
+<li><code class="language-java">void countDown()</code>：使这个 latch 的 count 递减，如果 count 达到零，则释放所有 waiting threads。</li>
+<li><code class="language-java">long getCount()</code>：返回当前的 count。</li>
+<li><code class="language-java">String toString()</code>：返回一个标识这个 latch 及其状态的 string。这个 state 包含字符串 "Count =" 后跟当前的 count。
+	<pre><code class="language-java">latch.countDown(); // count down from 1 to 0
+latch.getCount(); // 0
+latch.toString(); // java.util.concurrent.CountDownLatch@65ab7765[Count = 0]</code></pre>
+</li>
+</ul>
+<p>务必记住，<code class="language-java">CountDownLatch</code> 是一个一次性的 synchronization aid：一旦 count 达到零，它就不能被 reset。如果你需要一个可复用的 synchronization aid，可以考虑使用 <code class="language-java">CyclicBarrier</code> 或 <code class="language-java">Semaphore</code>。</p>
+<h5 id="use-cases">Use cases</h5>
+<p>让我们来完善一下 <code class="language-java">CountDownLatch</code> 的 use cases 的 recap。</p>
+<ul>
+<li><strong>Coordinating thread startup</strong>：在一个系统中，多个 threads 需要在 main processing 之前执行 initialization tasks，此时可以使用 <code class="language-java">CountDownLatch</code> 来确保所有 threads 在系统继续之前完成它们的 initialization。</li>
+<li><strong>Managing parallel tasks</strong>：当一组 tasks 要由多个 threads 并发执行，并且有必要等待所有 tasks 完成后再继续时，<code class="language-java">CountDownLatch</code> 作为 synchronization tool 来管理这些 threads。</li>
+<li><strong>Testing multi-threaded code</strong>：<code class="language-java">CountDownLatch</code> 在涉及 multi-threaded code 的 testing 场景中是一个有价值的工具。它能够模拟 <a class="theory-lookup not-relevant" href="/learn/step/36167" target="_blank" title="In Java, a critical section is a region of code that accesses shared resources and should not be executed by more than one thread at the same time. | Shared resources can be variables, files, input/output ports, databases, or other types of resources. For example, if a class has a static field named two thread increment, and two threads increment it, sometimes a thread may see an intermediate value of the non-atomic operation. This is a visibility and atomicity problem that can occur while working with shared data. To prevent this, Java provides a mechanism called thread synchronization. Each object in Java has an associated implicit monitor that controls concurrent access to the object. A thread can acquire a monitor, and while it holds the monitor, other threads cannot acquire it. They will wait until the owner (the thread that acquired the monitor) releases it. This mechanism allows programmers to protect critical sections from being accessed by multiple threads concurrently.">critical sections</a>，并确保被测代码在这些条件下按预期运行。</li>
+<li><strong>Synchronization in producer-consumer scenarios</strong>：在涉及多个 producer threads 生成数据、多个 consumer threads 处理数据的场景中，<code class="language-java">CountDownLatch</code> 可以确保所有 producers 在 consumers 开始处理之前完成它们的 tasks。</li>
+<li><strong>Parallel computation and aggregation</strong>：对于可以划分为可并行执行的 subtasks 的 tasks，可以使用 <code class="language-java">CountDownLatch</code> 来确保在 results 被 aggregated 之前所有 subtasks 都已完成。在最终 result 取决于所有 subtasks 完成的场景中，这种 synchronization 至关重要。</li>
+</ul>
+<p>在接下来的章节中，我们将通过代表 multi-threaded programming 中常见场景的 code examples 来说明 <code class="language-java">CountDownLatch</code> 的实际使用。</p>
+<h5 id="single-thread-dependency-example">Single thread dependency example</h5>
+<p>考虑这样一种情况：一个 "DataLoader" thread 负责从文件加载数据。与此同时，若干 "DataProcessor" threads 准备处理这些数据。然而，它们必须等到 <code class="language-java">DataLoader</code> 完全加载数据之后才能开始它们的操作。</p>
+<p>你有一个 <code class="language-java">Data</code> class：</p>
+<pre><code class="language-java">class SharedData {
+    private String data;
+
+    void load(String data) {
+        this.data = data;
+    }
+
+    String get() {
+        return data;
+    }
+}</code></pre>
+<p>在这个场景中，我们有两种类型的 threads。第一种类型由 <code class="language-java">dataLoaderThread</code> 表示，执行加载数据的 task：</p>
+<pre><code class="language-java">class WorkerDataLoader implements Runnable {
+    private final SharedData data;
+    private final CountDownLatch latch;
+    
+    WorkerDataLoader(SharedData data, CountDownLatch latch) {
+        this.data = data;
+        this.latch = latch;
+    }
+
+    @Override
+    public void run() {
+        System.out.println("DataLoader is loading data...");
+        try {
+            Thread.sleep(3000); // Simulating time taken to load data
+            data.load("Loaded Data");
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        System.out.println("DataLoader has completed loading data.");
+        latch.countDown();
+    }
+}</code></pre>
+<p>这个场景中的第二种 thread 是 <code class="language-java">dataProcessorThread</code>。这些 threads 负责处理 <code class="language-java">DataLoader</code> thread 加载的数据：</p>
+<pre><code class="language-java">class WorkerDataProcessor implements Runnable {
+    private final SharedData data;
+    private final CountDownLatch latch;
+
+    public WorkerDataProcessor(SharedData data, CountDownLatch latch) {
+        this.data = data;
+        this.latch = latch;
+    }
+
+    @Override
+    public void run() {
+        try {
+            System.out.println("DataProcessor is waiting for data to be loaded...");
+            latch.await();
+            System.out.println("DataProcessor has received data: " + data.get());
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+<p>main class <code class="language-java">DataLoaderProcessorExample</code> 编排 <code class="language-java">DataLoader</code> 和 <code class="language-java">DataProcessor</code> threads 的执行：</p>
+<pre><code class="language-java">public class DataLoaderProcessorExample {
+    public static void main(String[] args) throws InterruptedException {
+        CountDownLatch latch = new CountDownLatch(1);
+        SharedData data = new SharedData();
+        Thread[] dataProcessorThreads = new Thread[3];
+        for (int i = 0; i &lt; dataProcessorThreads.length; i++) {
+            dataProcessorThreads[i] = new Thread(new WorkerDataProcessor(data, latch));
+            dataProcessorThreads[i].start();
+        }
+        Thread dataLoaderThread = new Thread(new WorkerDataLoader(data, latch));
+        dataLoaderThread.start();
+        dataLoaderThread.join();
+        for (Thread thread : dataProcessorThreads) {
+            thread.join();
+        }
+    }
+}</code></pre>
+<p>在这段代码中，<code class="language-java">DataLoader</code> thread 通过 sleeping 3 秒来模拟数据加载的 task。数据加载完成后，它在 <code class="language-java">CountDownLatch</code> 上调用 <code class="language-java">countDown()</code>，将 counter 递减。</p>
+<p>同时，<code class="language-java">DataProcessor</code> threads 在 <code class="language-java">CountDownLatch</code> 上调用 <code class="language-java">await()</code>，使它们暂停执行，直到 counter 达到零。一旦 <code class="language-java">DataLoader</code> thread 完成数据加载（由 counter 达到零来发出信号），<code class="language-java">DataProcessor</code> threads 就被解除阻塞并继续数据处理。</p>
+<h5 id="multiple-thread-dependency-example">Multiple thread dependency example</h5>
+<p>假设我们要在一个大型数字 array 中搜索 maximum value，并且我们希望通过让每个 worker thread 搜索 array 的一部分来并行完成这件事。</p>
+<p>这是我们的 worker thread：</p>
+<pre><code class="language-java">class Worker implements Runnable {
+    private final CountDownLatch latch;
+    private final int[] numbers;
+    private final int start;
+    private final int end;
+    private final AtomicInteger globalMax;
+
+    public Worker(CountDownLatch latch, int[] numbers, int start, int end, AtomicInteger globalMax) {
+        this.latch = latch;
+        this.numbers = numbers;
+        this.start = start;
+        this.end = end;
+        this.globalMax = globalMax;
+    }
+
+    @Override
+    public void run() {
+        int localMax = Integer.MIN_VALUE;
+        for (int j = start; j &lt; end; j++) {
+            localMax = Math.max(localMax, numbers[j]);
+        }
+
+        // update global max
+        int currentGlobalMax;
+        do {
+            currentGlobalMax = globalMax.get();
+            if (localMax &lt;= currentGlobalMax) {
+                break;
+            }
+        } while (!globalMax.compareAndSet(currentGlobalMax, localMax));
+
+        latch.countDown();
+    }
+}</code></pre>
+<p>main class <code class="language-java">ParallelSearchExample</code> 编排 worker threads 的执行：</p>
+<pre><code class="language-java">public class ParallelSearchExample {
+
+    private static final int[] numbers = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20};
+    private static final int NUM_THREADS = 4;
+
+    public static void main(String[] args) throws InterruptedException {
+        CountDownLatch latch = new CountDownLatch(NUM_THREADS);
+        AtomicInteger globalMax = new AtomicInteger(Integer.MIN_VALUE);
+
+        int segmentSize = numbers.length / NUM_THREADS;
+
+        for (int i = 0; i &lt; NUM_THREADS; i++) {
+            int start = i * segmentSize;
+            int end = (i + 1) * segmentSize;
+            if (i == NUM_THREADS - 1) { // last segment should go to the end of the array
+                end = numbers.length;
+            }
+            Thread worker = new Thread(new Worker(latch, numbers, start, end, globalMax));
+            worker.start();
+        }
+
+        latch.await(); // wait for all workers to finish
+
+        System.out.println("Maximum number is " + globalMax.get());
+    }
+}
+</code></pre>
+<p>在这个例子中，我们将这个 array 划分成若干 segments，并把每个 segment 分配给一个 worker thread。每个 worker 找到其 segment 中的 maximum，然后如果它的 local maximum 更大，就更新一个 global maximum。我们使用一个 <code class="language-java">AtomicInteger</code> 来表示这个 global maximum，以确保这个 update 是 <a class="theory-lookup not-relevant" href="/learn/step/36167" target="_blank" title="In Java, thread-safety refers to the ability of a program to function correctly when accessed by multiple threads concurrently. | When shared data is accessed by multiple threads, there can be issues related to visibility and atomicity. To address these issues, Java provides the concept of a monitor, which is a special mechanism that controls concurrent access to an object. Each object in Java has an associated implicit monitor, and a thread can acquire a monitor, preventing other threads from acquiring it until the owner releases it. When it comes to collections, classic collections like ArrayList, HashMap, and HashSet are not thread-safe, which means that they do not provide thread-safety guarantees. As a result, when multiple threads access and modify these collections concurrently, it can lead to problems such as data inconsistency or runtime exceptions. To address this, Java provides synchronized collections like Vector, Hashtable, and Collections.synchronizedList, which are thread-safe but have lower performance.">thread-safe</a>。master thread（在这个例子中是 main thread）通过在 <code class="language-java">CountDownLatch</code> 上调用 <code class="language-java">await()</code> 来等待所有 workers 完成。一旦所有 workers 完成并且 latch count 达到 zero，master thread 就打印出这个 global maximum。</p>
+<h5 id="operation-count-dependency-example">Operation count dependency 示例</h5>
+<p>在这个例子中，一个 server thread 等待所有 requests 完成后再继续。一个单独的 thread 处理每个 request，一旦某个 request 完成，它就在 <code class="language-java">CountDownLatch</code> 上调用 <code class="language-java">countDown()</code>，使 count 递减。server thread 在 <code class="language-java">CountDownLatch</code> 上调用 <code class="language-java">await()</code>，导致它 block 直到 count 达到 zero：</p>
+<pre><code class="language-java">class WorkerServerThread implements Runnable {
+    private final CountDownLatch latch;
+
+    public WorkerServerThread(CountDownLatch latch) {
+        this.latch = latch;
+    }
+
+    @Override
+    public void run() {
+        try {
+            System.out.println("Server is waiting for all requests to be completed...");
+            latch.await();
+            System.out.println("All requests are completed. Server can now proceed to the next batch.");
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+<p>一旦所有 requests 完成并且 count 达到 zero，server thread 就从其 blocking state 中被释放，并可以继续处理下一批 requests。</p>
+<pre><code class="language-java">class WorkerRequestThread implements Runnable {
+    private final CountDownLatch latch;
+
+    public WorkerRequestThread(CountDownLatch latch) {
+        this.latch = latch;
+    }
+
+    @Override
+    public void run() {
+        try {
+            System.out.println("Request " + Thread.currentThread().getName() + " is being processed.");
+            Thread.sleep(2000); // Simulating time taken to process the request
+            System.out.println("Request " + Thread.currentThread().getName() + " is completed.");
+            latch.countDown();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+<p>main class，<code class="language-java">ServerExample</code>，编排 server 和 request threads 的执行：</p>
+<pre><code class="language-java">public class ServerExample {
+    private static final int MAX_REQUESTS = 5;
+
+    public static void main(String[] args) throws InterruptedException {
+        CountDownLatch latch = new CountDownLatch(MAX_REQUESTS);
+        Thread[] requestThreads = new Thread[MAX_REQUESTS];
+        for (int i = 0; i &lt; requestThreads.length; i++) {
+            requestThreads[i] = new Thread(new WorkerRequestThread(latch));
+            requestThreads[i].start();
+        }
+        Thread serverThread = new Thread(new WorkerServerThread(latch));
+        serverThread.start();
+        serverThread.join();
+        for (Thread thread : requestThreads) {
+            thread.join();
+        }
+    }
+}
+</code></pre>
+<h5 id="code-testing-example">Code testing 示例</h5>
+<p><code class="language-java">CountDownLatch</code> 也经常用于 testing multi-threaded code。它允许你模拟 critical sections，并确保被测试的 code 成功克服它们。例如，你可能有一个 test，它 spawn 多个 threads，而你希望确保所有这些 threads 在 test 继续之前完成某个特定 task。 </p>
+<pre><code class="language-java">class Counter {
+    private int value = 0;
+
+    synchronized void increment() {
+        value++;
+    }
+
+    synchronized int getValue() {
+        return value;
+    }
+}</code></pre>
+<p>这是我们的 task：</p>
+<pre><code class="language-java">class CountingTask implements Runnable {
+    private final Counter counter;
+    private final CountDownLatch doneSignal;
+
+    CountingTask(Counter counter, CountDownLatch doneSignal) {
+        this.counter = counter;
+        this.doneSignal = doneSignal;
+    }
+
+    public void run() {
+        counter.increment();
+        doneSignal.countDown();
+    }
+}</code></pre>
+<p>通过使用 <code class="language-java">CountDownLatch</code>，你可以让这个 test 等待直到所有 threads 都完成这个 task，从而确保你的 test 只有在你的 code 的 multi-threaded 部分完成其工作后才继续。</p>
+<pre><code class="language-java">public class TestingExample {
+    @Test
+    public void testMultiThreadedCode() throws InterruptedException {
+        int numberOfThreads = 3;
+        CountDownLatch doneSignal = new CountDownLatch(numberOfThreads);
+        Counter counter = new Counter();
+
+        for (int i = 0; i &lt; numberOfThreads; ++i) {
+            new Thread(new CountingTask(counter, doneSignal)).start();
+        }
+
+        doneSignal.await();
+        assertEquals(numberOfThreads, counter.getValue());
+    }
+}
+</code></pre>
+<h5 id="countdownlatch-vs-semaphore">CountDownLatch vs. Semaphore</h5>
+<p><code class="language-java">CountDownLatch</code> 和 <code class="language-java">Semaphore</code> 都是 Java 中的 synchronization aids，可用于控制和管理的 thread execution，但它们用于不同的目的。</p>
+<ul>
+<li><strong>CountDownLatch</strong></li>
+</ul>
+<p>当一个 thread（或一组 threads）需要等待一个或多个其他 threads 完成它们的 tasks 后才能继续时，使用 <code class="language-java">CountDownLatch</code>。这个 latch 用一个 count 初始化，而 <code class="language-java">await()</code> method 会 block 直到 count 达到 zero。其他 threads 可以通过调用 <code class="language-java">countDown()</code> method 来减少 count。一旦 count 达到 zero，所有对 <code class="language-java">await()</code> 的调用都立即返回。注意 count 不能被 reset。一旦它达到 zero，<code class="language-java">CountDownLatch</code> 就不能再被使用了。</p>
+<ul>
+<li><strong>Semaphore</strong></li>
+</ul>
+<p>另一方面，<code class="language-java">Semaphore</code> 用于控制对 shared resource 的访问。它维护一组 permits，threads 可以 acquire permits（如果有可用的）来访问这个 shared resource。当一个 thread 用完这个 resource 后，它 release 这个 permit。如果没有可用的 permits，<code class="language-java">acquire()</code> method 会 block 直到有一个 permit 变为可用。与 <code class="language-java">CountDownLatch</code> 不同，<code class="language-java">Semaphore</code> 可以被重复使用。当一个 permit 被 release 后，它会回到 pool 中，并可以被另一个 thread acquire。</p>
+<ul>
+<li><strong>CyclicBarrier</strong></li>
+</ul>
+<p><code class="language-java">CyclicBarrier</code> 与 <code class="language-java">CountDownLatch</code> 类似，但它用于当一组 threads 必须到达一个共同的 barrier point 后才能继续的情况。当一个 thread 到达这个 barrier point（通过调用 <code class="language-java">await()</code>）时，它会 block 直到所有其他 threads 都到达这个 barrier point。一旦所有 threads 都到达了这个 barrier point，它们就都可以继续。与 <code class="language-java">CountDownLatch</code> 不同，<code class="language-java">CyclicBarrier</code> 在所有 threads 都通过这个 barrier 后可以被重用。</p>
+<p>那么，何时使用哪一个？</p>
+<ul>
+<li>
+<p>当你必须确保一个或多个 threads 等待其他 threads 完成它们的 tasks 时，使用 <code class="language-java">CountDownLatch</code>。它是一种 synchronization aid，允许一个或多个 threads 等待直到在其他 threads 中执行的一组 operations 完成。</p>
+</li>
+<li>
+<p>当你需要控制对 shared resource 的访问时，使用 <code class="language-java">Semaphore</code>，尤其是当这个 resource 对可以同时访问它的 threads 数量有限制时。它主要通过限制可以并发访问它的 threads 数量来保护一个 expensive 或 critical resource。</p>
+</li>
+<li>
+<p>当你有一组 threads 必须全部 wait for each other 到达一个 common barrier point 时，使用 <code class="language-java">CyclicBarrier</code>。这常用于涉及 divide-and-conquer strategies 的 parallel algorithms，其中 algorithm 被分解为并行求解的 sub-parts。只有当所有 parts 都已被 solved 时，这些 solutions 才会被 combined。</p>
+</li>
+</ul>
+<p>记住，在 <code class="language-java">CountDownLatch</code> 和 <code class="language-java">Semaphore</code> 之间的选择取决于你问题的具体细节。始终彻底分析你的情况，并在决定使用哪一个之前理解这些 classes 的 semantics。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>以下是对你在本主题中学到的内容的快速回顾：</p>
+<ul>
+<li>Java 中的 <code class="language-java">CountDownLatch</code> class 是一个强大的 concurrency utility，它 enables 多个 threads 之间的 synchronization。它允许一个或多个 threads wait，直到其他 threads 中的一组 operations completes，从而为管理 inter-thread dependencies 提供了一种简单而有效的 mechanism。</li>
+<li><code class="language-java">CountDownLatch</code> constructor 使用指定的 count 初始化一个新 instance。它使用 <code class="language-java">countDown()</code> 和 <code class="language-java">await()</code> methods 来控制 threads。</li>
+<li>在 <code class="language-java">CountDownLatch</code>、<code class="language-java">CyclicBarrier</code> 和 <code class="language-java">Semaphore</code> 之间的选择取决于你试图解决的具体问题。始终确保你充分理解你的 scenario，并为该任务选择合适的 tool。</li>
+</ul>

@@ -1,0 +1,43 @@
+<h5 id="introduction">Introduction</h5>
+<p>在之前的文章中，我们提到过 generics 可以接受任何类型的 parameter，并使复用一些代码成为可能。现在让我们考虑一个例子，它将揭示 generics 的另一个方面。设想我们有一个 generic <code class="language-java">Storage&lt;T&gt;</code> class，它可以包含任何 class 的 objects。但在某些情况下，我们希望限制这些 objects。例如，我们可以说，这个 storage 必须只能包含 books。在这类情况下，我们应该使用 type bounds。</p>
+<h5 id="usage">Usage</h5>
+<p>让我们更仔细地看看 type bounds。考虑这段代码：</p>
+<pre><code class="language-java">class Storage&lt;T&gt; {
+    private T nameOfElements;
+    //other methods
+}</code></pre>
+<p>我们可以把任何类型的 object 放进 <code class="language-java">Storage&lt;T&gt;</code> 中。如前所述，我们希望限制这个 class 只能存储 books。假设我们有一个 <code class="language-java">Books</code> class 来表示所有 books。那么我们可以通过添加 <code class="language-java">&lt;T extends Books&gt;</code> 来实现我们的限制：</p>
+<pre><code class="language-java">class Storage&lt;T extends Books&gt; {
+    private T nameOfElements;
+    //other methods
+}</code></pre>
+<p>让我们创建三个 classes：</p>
+<pre><code class="language-java">public class Books { }
+public class Brochures extends Books { }
+public class Computers { }</code></pre>
+<p>现在创建三个 <code class="language-java">Storage</code> objects 会导致不同的结果：</p>
+<pre><code class="language-java">Storage&lt;Books&gt; storage1 = new Storage&lt;&gt;(); //no problem
+Storage&lt;Brochures&gt; storage2 = new Storage&lt;&gt;(); //no problem
+Storage&lt;Computers&gt; storage3 = new Storage&lt;&gt;(); //a compile-time error</code></pre>
+<p>前两行将毫无问题地 compile。然而，第三行将返回一个 error：<code class="language-java">Type parameter 'Computers' is not within its bound; should extend Books.</code> 由于这是一个 <a class="theory-lookup not-relevant" href="/learn/step/8216" target="_blank" title="In Java, a compile-time error is a type of error that prevents a Java program from being compiled due to issues such as syntax errors, incorrect keyword usage, missing symbols, improper source code file names, invocation of non-existing methods, and other issues. | These errors are different from run-time errors, which occur during the execution of a program. Compile-time errors are typically easier to identify and fix because they prevent the program from compiling, while run-time errors may not be discovered until the program is running.">compile-time error</a>，我们在它出现在真实 application 中之前就 catch 了这个问题。因此，type bounds 是安全可用的。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p>注意，<code class="language-java">extends</code> 不仅可以表示某个 class 的 extension，还可以表示某个 interface 的 implementation。一般来说，这个词被用作 normal classes 的 extension 的替代，而不是 <a class="theory-lookup not-relevant" href="/learn/step/8216" target="_blank" title="In Java, a generic class is a class that is parameterized over a type, allowing it to handle different data types in a uniform manner. | The type parameter is specified within angle brackets following the class name, and it can be used within the class body for fields, method arguments, return values, and local variables. The concrete type is determined when an object of the class is created or a method is invoked. Only reference types, such as arrays, standard classes, or custom classes, can be used as concrete types for generic classes. This approach enables the writing of more abstract and reusable code, as the same class or method can process multiple types in the same way.">generic classes</a>。试图 extend 一个 generic class（例如 <code class="language-java">Storage&lt;Brochures&gt; extends Storage&lt;Books&gt;</code>）将导致一个 error。</p></div>
+<p></p>
+<p> </p>
+<h5 id="principles">Principles</h5>
+<p>Type bounding 涉及两个 keywords，"extends" 和 "super"，每个都有各自调节其使用的规则。然而，在本主题中，我们处理 type bounds 最常见的用法：用 "extends" keyword 设置一个 upper bound。我们将在 "Wildcards" 主题中进一步了解这些 keywords 背后的 principles。</p>
+<p>注意，在底层，每个声明为 <a class="theory-lookup not-relevant" href="/learn/step/8216" target="_blank" title="In Java, a type variable is a type parameter that is declared in a class or method and is used to represent a concrete type that will be specified when an instance of the class or method is created. | Type variables are used for fields, method arguments, return values, and local variables within the class. They allow for flexibility and reusability by enabling the creation of classes and methods that can process different types in the same way. Only reference types, such as arrays, standard classes, or custom classes, can be used as concrete types for generic type variables.">type variable</a> 的 <a class="theory-lookup not-relevant" href="/learn/step/8216" target="_blank" title="In Java, a type parameter is a placeholder for a specific type used in a class or method declaration. | It is defined within angle brackets following the class or method name. Once declared, a type parameter can be used within the class or method body as an ordinary type. The advantage of using type parameters is that they enable you to write more abstract code and develop reusable software libraries. At the time of creating an object of the class or invoking the method, a concrete type is determined for the type parameter.">type parameter</a> 都有一个 bound。如果没有声明 bound，那么 <code class="language-java">Object</code> 就是那个 bound。因此，</p>
+<pre><code class="language-java">class SomeClass&lt;T&gt; {...}</code></pre>
+<p>等价于</p>
+<pre><code class="language-java">class SomeClass&lt;T extends Object&gt; {...}</code></pre>
+<h5 id="multiple-bounds">Multiple bounds</h5>
+<p>一个 type variable 可以有一个单一的 <a class="theory-lookup not-relevant" href="/learn/step/8216" target="_blank" title="In Java, a type bound is a constraint placed on a type parameter in a generic class or interface. | It specifies that the type parameter must be, at a minimum, a specific class or implement certain interfaces. This is used to restrict the types that can be used as arguments for the type parameter, ensuring type safety. A type bound can include both a class and one or more interfaces, with the class (if present) specified first. If no explicit bound is declared, then the default bound is the Object class.">type bound</a>：</p>
+<pre><code class="language-java">&lt;T extends A&gt;</code></pre>
+<p>或者有多个 bounds：</p>
+<pre><code class="language-java">&lt;T extends A &amp; B &amp; C &amp; ...&gt;</code></pre>
+<p>第一个 type bound（"A"）可以是一个 class 或一个 interface。其余的 type bounds（从 "B" 起）必须是 interfaces。</p>
+<p>注意：如果 <code class="language-java">T</code> 有一个是 class 的 bound，那么这个 class 必须被首先指定！否则，就会出现一个 compile-time error：</p>
+<pre><code class="language-java">&lt;T extends B &amp; C &amp; A &amp; ...&gt; //an error if A is a class</code></pre>
+<h5 id="conclusion">Conclusion</h5>
+<p>Type bounds 被广泛用于限制 type parameters。type bounds 最常见的用法是用 <code class="language-java">extends</code> keyword 设置 upper bounds。然而，某些情况需要使用 wildcards，这是一个与 type bounds 密切相关的主题。你将在下一篇文章中了解 wildcards。</p>

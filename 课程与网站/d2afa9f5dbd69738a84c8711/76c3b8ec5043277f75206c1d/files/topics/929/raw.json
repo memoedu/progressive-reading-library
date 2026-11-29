@@ -1,0 +1,100 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/10180",
+  "knowledge_graph": {
+    "current_topic_id": 929,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      950,
+      57,
+      929
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Functional programming / Functional streams / Infinite streams",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 950,
+        "parent_id": 1258,
+        "title": "Functional programming",
+        "url": "https://hyperskill.org/knowledge-map/950"
+      },
+      {
+        "id": 57,
+        "parent_id": 950,
+        "title": "Functional streams",
+        "url": "https://hyperskill.org/knowledge-map/57"
+      }
+    ]
+  },
+  "topic": {
+    "id": 929,
+    "title": "Infinite streams",
+    "theory": 10180,
+    "parent_id": 57,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      50
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 10180,
+    "title": "Infinite streams",
+    "topic": 929,
+    "topic_theory": 10180,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T21:44:35.838000Z",
+    "content_updated_at": "2025-02-13T11:13:25.240000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>Collections in Java always have a finite number of elements because the memory of a computer is limited. However, Stream API allows us to operate on <a class=\"theory-lookup not-relevant\" href=\"/learn/step/10180\" target=\"_blank\" title=\"In Java, an infinite stream is a stream of elements that has no predefined end size. | It is made possible by the lazy evaluation nature of the Stream API, which only generates elements when a terminal operation is executed. This allows for the creation of infinite streams through the use of methods such as `iterate()`, which takes a supplier function that produces an object to be included in the stream. Infinite streams are useful in situations where a value needs to be generated, such as in the creation of streams or in lazy evaluation. They allow for a more declarative style of coding, where the focus is on what the code should do rather than how it should do it. Additionally, this approach makes parallelizing easy. It is important to note that even though an infinite stream has no predefined end size, it can still be finite at the moment a terminal operation is executed. This is because the stream only generates elements as needed, up until the point where the terminal operation is executed. In summary, an infinite stream in Java is a stream of elements that can be lazily evaluated and generated on-the-fly using methods such as `iterate()`.\">infinite streams</a> of elements. It is possible due to the lazy nature of streams: creating an infinite stream is an intermediate operation, so it actually does not create elements until a terminal operation is executed. It is supposed that a stream has already become finite at this moment.</p>\n<p>In this topic, we will learn how to create infinite streams by using <code class=\"language-java\">generate</code> and <code class=\"language-java\">iterate</code> methods, and how they can be used.</p>\n<h5 id=\"generating-a-stream-of-objects\">Generating a stream of objects</h5>\n<p>The first method we consider is <code class=\"language-java\">generate</code>. It takes a <strong>supplier function</strong> that produces an object that'll be a part of the stream.</p>\n<pre><code class=\"language-java\">Stream&lt;T&gt; generate(Supplier&lt;T&gt; supplier)</code></pre>\n<p>In the example below, we create an infinite stream of random numbers by using the reference to the <code class=\"language-java\">random</code> method of the <code class=\"language-java\">Math</code> class.</p>\n<pre><code class=\"language-java\">Stream&lt;Double&gt; randomNumbers = Stream.generate(Math::random);</code></pre>\n<p>The supplier function can be a constructor of a class as well:</p>\n<pre><code class=\"language-java\">Stream&lt;User&gt; userStream = Stream.generate(User::new);</code></pre>\n<p>It generates a stream of <code class=\"language-java\">User</code> objects employing its no-argument constructor.</p>\n<p>Depending on how the <strong>supplier function</strong> works all the elements of such a stream may be different or the same.</p>\n<p>But why don't we try to print the elements of an infinite stream by using the <code class=\"language-java\">forEach</code> method? Well, it's not a good idea. Your computer simply does not have enough memory to do that.</p>\n<p> </p>\n<p></p>\n<div class=\"alert alert-warning\">No matter how you've created an infinite stream you have to make it finite by using <code class=\"language-java\">limit</code> before invoking a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/10180\" target=\"_blank\" title=\"In Java, a terminal operation is a type of stream operation that produces a single value as output, rather than another stream. | These operations are called terminal because they mark the end of the stream pipeline, after which no more operations can be performed on the stream. Examples of terminal operations include reduction operations like `reduce()`, which combine all elements in a stream into a single summary value, and collection operations like `collect()`, which gather the elements of a stream into a collection such as a List or Set.\">terminal operation</a> or to invoke only special kinds of terminal operations like <code class=\"language-java\">findFirst</code> / <code class=\"language-java\">findAny</code> that does not try to generate all the elements in the infinite stream.</div>\n<p> </p>\n<p>In the following example, we create an infinite stream and take only the first five elements from it:</p>\n<pre><code class=\"language-java\">Stream.generate(Math::random)\n        .limit(5) // don't miss it\n        .forEach(System.out::println);\n</code></pre>\n<p>It generates and prints five random numbers. Your output may look like the following:</p>\n<pre><code class=\"language-java\">0.9700910364529439\n0.04347176223398197\n0.2887419669771004\n0.32376617731162183\n0.22532773260604255</code></pre>\n<p>Of course, we can also use a variable to produce an arbitrary number of elements, instead of a specific constant.</p>\n<p>Let's look at another example that applies the <code class=\"language-java\">findAny</code> method. This method just returns a single element from a stream.</p>\n<pre><code class=\"language-java\">double randomNumber = Stream.generate(Math::random).findAny().get();</code></pre>\n<p>This code works perfectly because the <code class=\"language-java\">findAny</code> method causes only one element to be generated. It doesn't try to create the whole infinite stream.</p>\n<h5 id=\"iterations\">Iterations</h5>\n<p>The second method we consider is <code class=\"language-java\">iterate</code>. It is a complete alternative to standard loops.</p>\n<p>It takes a starting value (a <strong>seed</strong>) and an <strong>operator function</strong> to generate the next value based on the previous one.</p>\n<pre><code class=\"language-java\">Stream&lt;T&gt; iterate(T seed, UnaryOperator&lt;T&gt; next)</code></pre>\n<p>As an example, here is an infinite stream of odd numbers:</p>\n<pre><code class=\"language-java\">Stream&lt;Integer&gt; oddNumbersStream = Stream.iterate(1, x -&gt; x + 2); // 1, 3, 5, ...</code></pre>\n<p>Here the starting value is <code class=\"language-java\">1</code>, and the function to produce the next values is <code class=\"language-java\">x -&gt; x + 2</code>.</p>\n<p>Similarly to the <code class=\"language-java\">generate</code> method, this stream is infinite. If we'd like to obtain the values, we should make this stream finite.</p>\n<p>In the following example, we print the first five odd numbers using the <code class=\"language-java\">iterate</code> method.</p>\n<pre><code class=\"language-java\">Stream.iterate(1, x -&gt; x + 2)\n        .limit(5)\n        .forEach(System.out::println); // 1 3 5 7 9</code></pre>\n<p>If we use the <code class=\"language-java\">findFirst</code> method as the terminal operation instead of <code class=\"language-java\">forEach</code>, we can skip the <code class=\"language-java\">limit</code> operation because it is obvious that the first element is 1 (the seed).</p>\n<p>Interestingly, the following code will lead to an error. Try to guess why!</p>\n<pre><code class=\"language-java\">int min = Stream.iterate(1, x -&gt; x + 1).min(Comparator.naturalOrder()).get();</code></pre>\n<p>To us, it is obvious that the smallest element here is 1. But the computer does not know the properties of the function that is used to produce the next values and cannot comprehend that the function will not create another minimum value. The same mistake will occur if we try to perform any operation that formally requires processing all elements of the infinite stream.</p>\n<p>In addition, the <code class=\"language-java\">iterate</code> method has an overloaded version that generates a finite stream. It takes a <strong>predicate</strong> to determine whether the stream has another element.</p>\n<pre><code class=\"language-java\">Stream&lt;T&gt; iterate(T seed, Predicate&lt;T&gt; hasNext, UnaryOperator&lt;T&gt; next)</code></pre>\n<p>In the following example, we use this method to print the odd numbers that are less than 10:</p>\n<pre><code class=\"language-java\">Stream.iterate(1, x -&gt; x &lt; 10, x -&gt; x + 2)\n        .forEach(System.out::println); // 1 3 5 7 9</code></pre>\n<p>Look! It is a complete alternative to the classic <code class=\"language-java\">for</code> loop.</p>\n<pre><code class=\"language-java\">for (int i = 1; i &lt; 10; i += 2) {\n    System.out.println(i);\n}</code></pre>\n<p>With this example, we are completing our consideration of infinite streams and methods to produce them.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>We have considered two methods to produce infinite streams: <code class=\"language-java\">generate</code> and <code class=\"language-java\">iterate</code>. The first one generates a stream of objects, while the second one creates iterations by using a counter and can be used as an alternative to loops. When working with infinite streams, do not forget to limit them or use only suitable terminal operations that do not process all elements of the stream.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "generating-a-stream-of-objects",
+          "title": "Generating a stream of objects"
+        },
+        {
+          "id": "iterations",
+          "title": "Iterations"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

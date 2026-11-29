@@ -1,0 +1,729 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-132",
+  "title": "Recursion",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.95",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.132",
+      "parentId": "category.95",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Recursion"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.1",
+      "parentId": "topic.132",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所知，一个 method 可以 call 另一个 method。更有趣的是，一个 method 可以 call 它自己。这种可能性被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**recursion**"
+        },
+        {
+          "kind": "text",
+          "value": "，而 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[method calling](https://hyperskill.org/learn/step/10973)"
+        },
+        {
+          "kind": "text",
+          "value": " 它自己被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[**recursive method**](https://hyperskill.org/learn/step/5135)"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.2",
+      "parentId": "topic.132",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "像任何普通 method 一样，一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**recursive method**"
+        },
+        {
+          "kind": "text",
+          "value": " 可以包含 parameters 并 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[return](https://hyperskill.org/learn/step/10982)"
+        },
+        {
+          "kind": "text",
+          "value": " 某个东西，或者它可以 take 或 return 什么都没有。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.3",
+      "parentId": "topic.132",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "但一个 method 应该 call 它自己多少次呢？它应该是有限的。这个 method 必须有一个特殊条件来停止 recursion，否则，call stack 会 overflow，execution 会以一个 error 停止。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.4",
+      "parentId": "topic.132",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "要编写 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**recursive methods**"
+        },
+        {
+          "kind": "text",
+          "value": "，你应该把问题的 solution 看作同一个问题的更小版本。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.5",
+      "parentId": "topic.132",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "factorial 示例"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.6",
+      "parentId": "topic.132.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "recursion 的经典示例是一个计算 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**the**"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "[**factorial**](https://hyperskill.org/learn/step/13511)"
+        },
+        {
+          "kind": "text",
+          "value": " 的数学函数。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.7",
+      "parentId": "topic.132.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你已经忘了或不知道，一个非负整数 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**n**"
+        },
+        {
+          "kind": "text",
+          "value": " 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**factorial**"
+        },
+        {
+          "kind": "text",
+          "value": " 是从 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**1**"
+        },
+        {
+          "kind": "text",
+          "value": " 到 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**n**"
+        },
+        {
+          "kind": "text",
+          "value": "（含）的所有正整数的 product。例如，4 的 factorial 是 1 * 2 * 3 * 4 = 24。0 的 factorial 等于 1。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.8",
+      "parentId": "topic.132.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里有一个 recursive method，它使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**the recursive call**"
+        },
+        {
+          "kind": "text",
+          "value": " 做同样的事："
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.9",
+      "parentId": "topic.132.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static long factorial(long n) {\n    if (n == 0 || n == 1) {\n        return 1; // the trivial case\n    } else {\n        return n * factorial(n - 1); // the recursive call\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.10",
+      "parentId": "topic.132.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 method 有一个 long parameter 并返回一个 long result。实现包括："
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.11",
+      "parentId": "topic.132.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**1**"
+        },
+        {
+          "kind": "text",
+          "value": " 这个值而没有任何 recursive calls 的 trivial case；"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.12",
+      "parentId": "topic.132.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "带有 recursive call 以简化问题的 reduction step。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.13",
+      "parentId": "topic.132.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们假设 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**passed argument \\>= 0**"
+        },
+        {
+          "kind": "text",
+          "value": "。如果 passed value 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**0**"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**1**"
+        },
+        {
+          "kind": "text",
+          "value": "，result 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**1**"
+        },
+        {
+          "kind": "text",
+          "value": "，否则，我们 invoke 同一个 method，将 argument 减一。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.14",
+      "parentId": "topic.132.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们 invoke 这个 method，传入不同的 arguments："
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.15",
+      "parentId": "topic.132.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "long fact0 = factorial(0); // 1 (by definition)\nlong fact1 = factorial(1); // 1\nlong fact2 = factorial(2); // 2 (1 * 2)\nlong fact3 = factorial(3); // 6 (1 * 2 * 3)\nlong fact4 = factorial(4); // 24 (1 * 2 * 3 * 4)"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.16",
+      "parentId": "topic.132.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，它返回预期的 results。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.17",
+      "parentId": "topic.132.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "但如果一个 recursive method 永远到达不了 base case 会怎样？stack 将永远不会停止增长。如果一个程序的 stack 超过 limit size，就会发生 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`StackOverflowError`"
+        },
+        {
+          "kind": "text",
+          "value": "。它会使 execution 崩溃。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.18",
+      "parentId": "topic.132",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "用 loop 替换 recursion"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.19",
+      "parentId": "topic.132.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "每个 recursive method 都可以使用一个 loop 以迭代方式编写。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.20",
+      "parentId": "topic.132.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们以这种方式重写 factorial method："
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.21",
+      "parentId": "topic.132.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static long factorial(long n) {\n    int result = 1;\n    for (int i = 1; i <= n; i++) {\n        result *= i;\n    }\n    return result;\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.22",
+      "parentId": "topic.132.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你可以确定 result 会是一样的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.23",
+      "parentId": "topic.132",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "recursions 的类型"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.24",
+      "parentId": "topic.132.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有几种类型的 recursions。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.25",
+      "parentId": "topic.132.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**1) Direct recursion。**"
+        },
+        {
+          "kind": "text",
+          "value": " 一个 method invokes 它自身，就像所考虑的 factorial method 那样。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.26",
+      "parentId": "topic.132.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**2) Indirect recursion。**"
+        },
+        {
+          "kind": "text",
+          "value": " 一个 method invokes 另一个 method，而后者 invokes 原来的 method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.27",
+      "parentId": "topic.132.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**3) Tail-recursion。**"
+        },
+        {
+          "kind": "text",
+          "value": " 一个 call 是 tail-recursive，如果在这个 call returns 之后不需要做任何事。也就是说，当这个 call returns 时，result 立即从 calling method 中 returned。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.28",
+      "parentId": "topic.132.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "换句话说，"
+        },
+        {
+          "kind": "markdown",
+          "value": "[**tail recursion**](https://hyperskill.org/learn/step/5135)"
+        },
+        {
+          "kind": "text",
+          "value": " 是指 recursive call 是 method 中的最后一条 statement。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.29",
+      "parentId": "topic.132.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "所考虑的用于 calculating factorial 的 recursive method 不是 tail-recursion，因为在 recursive call 之后它 multiplies 这个 result 乘以一个值。但它可以写成一个 tail recursive function。总体思路是使用一个额外的 argument 来 accumulate factorial value。当 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**n**"
+        },
+        {
+          "kind": "text",
+          "value": " reaches "
+        },
+        {
+          "kind": "markdown",
+          "value": "**0**"
+        },
+        {
+          "kind": "text",
+          "value": " 时，这个 method 应当 return 所 accumulated 的值。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.30",
+      "parentId": "topic.132.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static long factorialTailRecursive(long n, long accum) {\n    if (n == 0) {\n        return accum;\n    }\n    return factorialTailRecursive(n - 1, n * accum);\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.31",
+      "parentId": "topic.132.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "并编写一个特殊的 wrapper 以更方便的方式 invoke 它："
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.32",
+      "parentId": "topic.132.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static long factorial(long n) {\n    return factorialTailRecursive(n, 1);\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.33",
+      "parentId": "topic.132.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**4)**"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "[**Multiple recursion**](https://hyperskill.org/learn/step/5135)"
+        },
+        {
+          "kind": "markdown",
+          "value": "**。**"
+        },
+        {
+          "kind": "text",
+          "value": " 一个 method 递归地 invokes 它自身多次。众所周知的例子是使用 recursion 计算 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**N-th**"
+        },
+        {
+          "kind": "text",
+          "value": " Fibonacci number。"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.34",
+      "parentId": "topic.132.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 recurrent formula："
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.35",
+      "parentId": "topic.132.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Fib(n) = Fib(n - 1) + Fib(n - 2); Fib(0) = 0, Fib(1) = 1."
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.36",
+      "parentId": "topic.132.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Fibonacci sequence 以如下开始："
+        },
+        {
+          "kind": "markdown",
+          "value": "`0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, ...`"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.37",
+      "parentId": "topic.132.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static int fib(int n) {\n    if (n <= 1) {\n        return n;\n    }\n    return fib(n - 1) + fib(n - 2);\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.132.body.38",
+      "parentId": "topic.132.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 solution 非常低效，它只是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**multiple recursion**"
+        },
+        {
+          "kind": "text",
+          "value": " 的一个例子。试着以 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**45**"
+        },
+        {
+          "kind": "text",
+          "value": " 作为 argument 启动这个 method。它花费太多时间。如果你用 loop 替换 recursion，它会运行得快得多。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3550",
+    "upstreamTopicId": 132,
+    "originalContentSha256": "4490291fdb2973bcfc4dad281012b827005515862b55942f6100a4c81c9d5cd3"
+  }
+}

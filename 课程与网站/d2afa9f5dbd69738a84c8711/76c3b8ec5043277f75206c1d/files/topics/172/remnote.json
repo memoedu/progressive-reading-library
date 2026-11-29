@@ -1,0 +1,861 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-172",
+  "title": "File class",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.174",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "File processing"
+        }
+      ]
+    },
+    {
+      "id": "topic.172",
+      "parentId": "category.174",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "File class"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.1",
+      "parentId": "topic.172",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "经常出现的情况是，一个 program 需要 process 和 store 位于 codebase 之外的数据：configuration settings、一些用于 processing 的 datasets、execution 的 logs 等等。store 数据最简单的方式是使用 files，所有现代 operating systems 都支持它们。你可以把一个 file 看作存储在 disk 或另一个 device 上的 data 的 collection，并且当通过它的 name 被 addressed 时，它可以作为一个 single unit 被 manipulated。Files 可以被 organized 到 directories 中，这些 directories 充当其他 files 和 directories 的 folders。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.2",
+      "parentId": "topic.172",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在本主题中，我们将学习如何直接从 Java program 中 work with files。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.3",
+      "parentId": "topic.172",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "File class"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.4",
+      "parentId": "topic.172.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.io`"
+        },
+        {
+          "kind": "text",
+          "value": " package 中有一个叫做 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`File`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 class。这个 class 的一个 object 表示一个 existing 或 non-existing 的 file 或一个 directory。这个 class 可以用来 manipulate files 和 directories：creating、removing、accessing properties 等等。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.5",
+      "parentId": "topic.172.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "create 一个 file object 最简单的方式是向它的 constructor 传入一个 string path。这个 string 的 valid format 取决于 operating system："
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.6",
+      "parentId": "topic.172.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Windows 对 paths 使用 backslashes（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`'\\'`"
+        },
+        {
+          "kind": "text",
+          "value": "），"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.7",
+      "parentId": "topic.172.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Linux、OS X、Android 以及其他 UNIX-like systems 使用 forward slash（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`'/'`"
+        },
+        {
+          "kind": "text",
+          "value": "）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.8",
+      "parentId": "topic.172.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 work with files 时，你应该记住这个 difference。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.9",
+      "parentId": "topic.172.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你的 operating system 是 Windows，不要忘记使用 escape character "
+        },
+        {
+          "kind": "markdown",
+          "value": "`'\\'`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.10",
+      "parentId": "topic.172.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们为不同的 platforms create 两个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`File`"
+        },
+        {
+          "kind": "text",
+          "value": " class 的 objects。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.11",
+      "parentId": "topic.172.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "File fileOnUnix = new File(\"/home/username/Documents\");    // a directory on a UNIX-like system\nFile fileOnWin = new File(\"D:\\\\Materials\\\\java-materials.pdf\"); // a file on Windows"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.12",
+      "parentId": "topic.172.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "即使一个 file 或一个 directory 在你的 file system 中实际上并不 exist，这段 code 也会 work。它不会 create 一个新的 file 或 directory。它只是表示一个已经 exists 或将来可能被 created 的 \"a virtual\" file 或 directory。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.13",
+      "parentId": "topic.172.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "要 display 在你这里用于 separating 指向一个 file 的 path 的 character，你可以 print 以下内容："
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.14",
+      "parentId": "topic.172.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "System.out.println(File.separator); // '/' - for Linux"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.15",
+      "parentId": "topic.172.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`File`"
+        },
+        {
+          "kind": "text",
+          "value": " class 的 objects 是 immutable 的；也就是说，一旦被 created，一个 object 所表示的 abstract pathname 将永远不会 change。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.16",
+      "parentId": "topic.172",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Absolute 和 relative path"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.17",
+      "parentId": "topic.172.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你已经见过由 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**[absolute path](https://hyperskill.org/learn/step/3635)**"
+        },
+        {
+          "kind": "text",
+          "value": " 描述的 files 的例子。简单地说，如果一个 path 以 file system 的 root element 开头，那么它就是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**absolute**"
+        },
+        {
+          "kind": "text",
+          "value": " 的。它拥有关于 file location 的完整信息，包括 operating system 的类型。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.18",
+      "parentId": "topic.172.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在你的 programs 内部使用一个 file 的 absolute path 来 locate 它被认为是 bad practice，因为你会失去在不同 platforms 上 reuse 你的 program 的能力。另一个问题是，你无法将 file 连同指定的 directory 一起 transfer，你将不得不 change 访问它的 code。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.19",
+      "parentId": "topic.172.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**[relative path](https://hyperskill.org/learn/step/3635)**"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个不包含 file system 的 root element 的 path。它总是从你的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**[working directory](https://hyperskill.org/learn/step/3635)**"
+        },
+        {
+          "kind": "text",
+          "value": " 开始。这个 directory 由一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`.`"
+        },
+        {
+          "kind": "text",
+          "value": "（dot）表示。一个 relative path 不是完整的，需要与 current directory path 相结合才能 reach 所请求的 file。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.20",
+      "parentId": "topic.172.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里有一个例子，其中的 file 位于 images directory 内，而该 directory 在你的 working directory 中："
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.21",
+      "parentId": "topic.172.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "File fileOnUnix = new File(\"./images/picture.jpg\");\nFile fileOnWin = new File(\".\\\\images\\\\picture.jpg\");"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.22",
+      "parentId": "topic.172.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，两个 paths 看起来完全相同，这提供了 platform independence。有趣的是，dot character 可以被 skipped，所以 path "
+        },
+        {
+          "kind": "markdown",
+          "value": "`images/picture.jpg`"
+        },
+        {
+          "kind": "text",
+          "value": " 也是正确的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.23",
+      "parentId": "topic.172.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了 construct platform-independent programs，一个常见的 convention 是尽可能使用 relative paths。你也可以在没有任何 code modifications 的情况下 transfer 包含 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`images/picture.jpg`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 working directory。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.24",
+      "parentId": "topic.172.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "要访问 parent directory，只需写 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`..`"
+        },
+        {
+          "kind": "text",
+          "value": "（double dot）。所以，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`../picture.jpg`"
+        },
+        {
+          "kind": "text",
+          "value": " 是放在 working directory 的 parent directory 中的一个 file。relative path "
+        },
+        {
+          "kind": "markdown",
+          "value": "`images/../images/picture.jpg`"
+        },
+        {
+          "kind": "text",
+          "value": " 表示 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`images`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 parent directory，然后再是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`images`"
+        },
+        {
+          "kind": "text",
+          "value": " folder。而 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`picture.jpg`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`images`"
+        },
+        {
+          "kind": "text",
+          "value": " folder 内的 file。一般来说 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`images/../images/picture.jpg`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`images/picture.jpg`"
+        },
+        {
+          "kind": "text",
+          "value": " 是相同的 paths。 "
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.25",
+      "parentId": "topic.172",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Basic methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.26",
+      "parentId": "topic.172.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`File`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 instance 有一个 methods 列表。看看其中一些："
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.27",
+      "parentId": "topic.172.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`String getPath()`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回指向这个 file 或 directory 的 string path；"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.28",
+      "parentId": "topic.172.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`String getName()`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回这个 file 或 directory 的 name（只是 path 的 last name）"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.29",
+      "parentId": "topic.172.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果它是 directory 且存在，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`boolean isDirectory()`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "，否则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "；"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.30",
+      "parentId": "topic.172.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果它是存在的 file（不是 directory），"
+        },
+        {
+          "kind": "markdown",
+          "value": "`boolean isFile()`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "，否则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "；"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.31",
+      "parentId": "topic.172.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果这个 file 或 directory 确实存在于你的 file system 中，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`boolean exists()`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "，否则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "；"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.32",
+      "parentId": "topic.172.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`String getParent()`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回指向包含这个 file 或 directory 的 parent directory 的 string path。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.33",
+      "parentId": "topic.172.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个列表并不完整，但目前我们将专注于这些。对于其他 methods，"
+        },
+        {
+          "kind": "markdown",
+          "value": "[see here](https://docs.oracle.com/javase/7/docs/api/java/io/File.html)"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.34",
+      "parentId": "topic.172.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们创建一个现有 file 的 instance，并打印出关于它的一些 info。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.35",
+      "parentId": "topic.172.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "File file = new File(\"/home/username/Documents/javamaterials.pdf\");\n\nSystem.out.println(\"File name: \" + file.getName());\nSystem.out.println(\"File path: \" + file.getPath());\nSystem.out.println(\"Is file: \" + file.isFile());\nSystem.out.println(\"Is directory: \" + file.isDirectory());\nSystem.out.println(\"Exists: \" + file.exists());\nSystem.out.println(\"Parent path: \" + file.getParent());"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.36",
+      "parentId": "topic.172.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "正如我们所料，code 打印出以下内容："
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.37",
+      "parentId": "topic.172.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "File name: javamaterials.pdf\nFile path: /home/username/Documents/javamaterials.pdf\nIs file: true\nIs directory: false\nExists: true\nParent path: /home/username/Documents"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.38",
+      "parentId": "topic.172.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在假设我们有一个表示不存在的 file 的 instance，并打印关于它的 details："
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.39",
+      "parentId": "topic.172.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "File name: javamaterials1.pdf\nFile path: /home/art/Documents/javamaterials1.pdf\nIs file: false\nIs directory: false\nExists: false\nParent path: /home/art/Documents"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.40",
+      "parentId": "topic.172.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 file 不存在，所以 application 不知道它的 type。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.41",
+      "parentId": "topic.172.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "还有一组 methods "
+        },
+        {
+          "kind": "markdown",
+          "value": "`canRead()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`canWrite()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`canExecute()`"
+        },
+        {
+          "kind": "text",
+          "value": "，用于测试 application 能否 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**read/modify/execute**"
+        },
+        {
+          "kind": "text",
+          "value": " 由 path 表示的 file。建议使用这些 methods，否则，当你的 user 没有足够的 permissions 对 file 执行 operation 时，你可能会遇到 file access errors。"
+        }
+      ]
+    },
+    {
+      "id": "topic.172.body.42",
+      "parentId": "topic.172.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们相信 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`File`"
+        },
+        {
+          "kind": "text",
+          "value": " class 提供了一个非常清晰的 API 来处理不同平台上的 files 和 directories。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3635",
+    "upstreamTopicId": 172,
+    "originalContentSha256": "8406f5018509d1f0f2503953ac631396f83e28756e48e503833cbaccb5b8e5e7"
+  }
+}

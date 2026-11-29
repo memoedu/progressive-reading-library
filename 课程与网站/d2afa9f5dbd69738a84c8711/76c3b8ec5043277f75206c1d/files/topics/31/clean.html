@@ -1,0 +1,76 @@
+<p><code class="language-java">char</code> type 用于表示 letters（包括 uppercase 和 lowercase）、digits 以及其他 symbols。每个 character 只是一个用单引号括起来的 symbol。</p>
+<pre><code class="language-java">char lowerCaseLetter = 'a';
+char upperCaseLetter = 'Q';
+char number = '1';
+char space = ' ';
+char dollar = '$';</code></pre>
+<p>这个 type 可以表示所有语言中的所有 characters，以及一些 special 和 computer symbols。它对应 <strong>Unicode</strong>（UTF-16）format。Unicode 是一种 computer encoding methodology，它为每个 character 分配一个 unique number。无论是什么语言，或在什么 computer platform 上，都无关紧要。这在全球化的网络世界中很重要，对于必须容纳多种语言和 special characters 的 computer systems 也很重要。Unicode 真正将所有这些统一为一个 single standard。</p>
+<h5 id="initializing-characters-with-codes">用 codes 初始化 characters</h5>
+<p>一个 character 也可以使用它在 <a class="theory-lookup not-relevant" href="/learn/step/3514" target="_blank" title="In Java, a hexadecimal is a number system that represents numbers using a base of 16, utilizing the digits 0-9 and letters A-F. | It is often used in programming to represent large numbers or specific character codes, such as Unicode. For instance, Unicode characters can be represented by a hexadecimal code starting with \u followed by four hexadecimal digits. In Java, a character is actually an integer type that stores the 16-bit Unicode integer value of each character. Therefore, character literals can be used as integers if needed.">hexadecimal</a> code 来创建，该 code 位于 <a href="https://unicode-table.com/en/" rel="noopener noreferrer nofollow" target="_blank">the Unicode table</a> 中。这个 code 以 <code class="language-java">\u</code> 开头。</p>
+<pre><code class="language-java">char ch = '\u0040'; // it represents '@'
+System.out.println(ch); // @</code></pre>
+<p>尽管我们使用一个 characters 序列来表示这样的一个 code，但这个 code 恰好表示一个 character。</p>
+<p>例如，capital Latin letters 的 hexadecimal codes 从 <code class="language-java">'\u0041'</code> 到 <code class="language-java">'\u005A'</code>，而 small Latin letters 的 codes 从 <code class="language-java">'\u0061'</code> 到 <code class="language-java">'\u007A'</code>。</p>
+<p><code class="language-java">char</code> type 有一个 minimum value，编码为 <code class="language-java">'\u0000'</code>，以及一个 maximum value，编码为 <code class="language-java">'\uffff'</code>。</p>
+<p>也可以用 positive integer number 来初始化一个 char。</p>
+<pre><code class="language-java">char ch = 64;
+System.out.println(ch); // @</code></pre>
+<p>number <code class="language-java">64</code> 恰好对应 Unicode hexadecimal code <code class="language-java">'\u0040'</code>。</p>
+<p>任何 <code class="language-java">char</code> variable 都可以被视为一个 unsigned integer value，范围从 0 到 65535。</p>
+<h5 id="retrieving-subsequent-characters">获取后续的 characters</h5>
+<p>有两个 operators 用于对 integer numbers 进行 adding（<code class="language-java">+</code>）和 subtracting（<code class="language-java">-</code>），以便按照 Unicode order 得到 next 和 previous character。</p>
+<pre><code class="language-java">char ch = 'b';
+ch += 1; // 'c'
+ch -= 2; // 'a'</code></pre>
+<p>也可以对两个 characters 进行 add 或 subtract。</p>
+<pre><code class="language-java">char ch = 'b';
+ch += 'a';
+ch -= 'b';
+System.out.println(ch); // prints 'a' without quotes</code></pre>
+<p>实际上，这些 operations 操作的是 characters 的 codes，<code class="language-java">'b'</code> 拥有 <code class="language-java">'a'</code> 之后的 next code。</p>
+<p>可以使用 prefix 和 postfix 形式的 increment（<code class="language-java">++</code>）和 decrement（<code class="language-java">--</code>）operators。</p>
+<pre><code class="language-java">char ch = 'A';
+ch += 10;
+System.out.println(ch);   // 'K'
+System.out.println(++ch); // 'L'
+System.out.println(++ch); // 'M'
+System.out.println(--ch); // 'L'
+</code></pre>
+<h5 id="escape-sequences">Escape sequences</h5>
+<p>有一些以反斜杠 <code class="language-java">\</code> 开头的 special characters，它们被称为 escape 或 control sequences。它们没有对应的 symbols，也无法在键盘上找到。为了表示这样的 characters，我们使用一对 regular symbols。在程序中，这一对将被视为恰好一个具有相应 code 的 character。</p>
+<ul>
+<li>
+<p><code class="language-java">'\n'</code> 是 newline character；</p>
+</li>
+<li>
+<p><code class="language-java">'\t'</code> 是 tab character；</p>
+</li>
+<li>
+<p><code class="language-java">'\r'</code> 是 carriage return character；</p>
+</li>
+<li>
+<p><code class="language-java">'\\'</code> 是 backslash character 本身；</p>
+</li>
+<li>
+<p><code class="language-java">'\''</code> 是 single quote mark；</p>
+</li>
+<li>
+<p><code class="language-java">'\"'</code> 是 double quote mark。</p>
+</li>
+</ul>
+<p>这里有几个 examples：</p>
+<pre><code class="language-java">System.out.print('\t'); // makes a tab
+System.out.print('a');  // prints 'a'
+System.out.print('\n'); // goes to the new line
+System.out.print('c');  // prints 'c'</code></pre>
+<p>这段 code prints：</p>
+<pre><code class="language-java">  a
+c</code></pre>
+<p> </p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary">
+<p>还有一个 character 用来表示单个 space <code class="language-java">' '</code>。它只是一个 regular character，而不是 <a class="theory-lookup not-relevant" href="/learn/step/3514" target="_blank" title="In Java, an escape sequence is a set of characters used to represent a special character that does not have a corresponding symbol on a keyboard. | They begin with a backslash (\) followed by a special character or a regular symbol. Some examples of escape sequences include \n for newline, \t for tab, \r for carriage return, \\ for backslash, \' for single quote mark, and \ for double quote mark. These sequences are used to represent special characters that cannot be directly typed out in a program.">escape sequence</a>。</p>
+<p></p></div>
+<h5 id="conclusion">Conclusion</h5>
+<p><code class="language-java">char</code>type 能表示所有语言的 characters 和 special symbols，这得益于它的 <strong>Unicode </strong>支持。Characters 可以用它们的 hexadecimal Unicode codes 来初始化，这些 codes 由 <code class="language-java">'\u'</code> 后跟 code 来表示。char type 的最小值是 <code class="language-java">'\u0000'</code>，最大值是 <code class="language-java">'\uffff'</code>。Characters 可以通过 arithmetic operations 来操作，以根据它们的 <strong>Unicode </strong>order 获取后续或前面的 characters。Escape sequences 以 backslash <code class="language-java">'\'</code> 开头，用于表示键盘上没有对应 symbols 的 special characters。理解 <code class="language-java">char</code>type 及其 capabilities 对于在 Java 中处理 textual data 是必不可少的。</p>

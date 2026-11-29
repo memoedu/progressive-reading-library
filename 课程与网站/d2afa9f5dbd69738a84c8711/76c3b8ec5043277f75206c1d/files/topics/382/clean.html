@@ -1,0 +1,116 @@
+<p>想象你是某个 factory 的老板<em>，</em>任何生产你能想象到的任何产品的 factory。你有一个正在被使用的完美的 creational algorithm。然而，有一天你决定扩展业务，在另一个城市再开一个 factory。这意味着你必须为旧的和新的 factories 封装你的 creational algorithm。这就是 <em>Abstract Factory</em> 所涉及的内容。</p>
+<h5 id="the-abstract-factory-pattern">Abstract Factory pattern</h5>
+<p><strong>Abstract Factory</strong> 是 creational patterns 之一。它封装 related 或 dependent objects 的 creational process。这里最有趣的是，不需要指定这些 objects 的 <a class="theory-lookup not-relevant" href="/learn/step/5732" target="_blank" title="In Java, a concrete class is a class that implements or extends a generic class or interface and provides concrete, non-generic types for its type parameters. | When creating an instance of a generic class, you must specify a concrete type that will replace the type parameter. This means that instead of using primitive types, you must use wrapper classes such as Integer, Double, or Character when creating an object of a generic class. A concrete class can process many different types in the same way, making it a powerful tool for writing flexible and reusable code.">concrete classes</a>。</p>
+<p><picture><img alt="The Abstract Factory pattern" height="394" src="https://ucarecdn.com/832526da-d80c-454c-8baa-b4203db94645/" width="1361"/></picture></p>
+<p>让我们进入正题，创建一个 <em>TableFactory</em>。我们想成为一家杰出的公司，所以像 IKEA 一样，我们将生产易于搭建的东西。因此，也有必要创建 <em>ToolsFactory</em>。在开始实现之前，澄清 <em>Abstract Factory</em> 的定义很重要。这个 pattern 是 creational，所以一般来说，它不应该修改所提供的 objects，它应该只是以简单的方式提供它们。</p>
+<h5 id="example-tablefactory">示例：TableFactory</h5>
+<p>首先，让我们定义我们的 <em>Table</em><strong> </strong>interface 以及它的 <em>Kitchen</em> 和 <em>Office</em> implementations：</p>
+<pre><code class="language-java">interface Table {
+    String getTable();
+}
+
+public class KitchenTable implements Table {
+    @Override
+    public String getTable() {
+        return "This is a kitchen table";
+    }
+}
+
+public class OfficeTable implements Table {
+    @Override
+    public String getTable() {
+        return  "This is an office table";
+    }
+}</code></pre>
+<p>其次，我们需要将为完整套件提供的 tools：</p>
+<pre><code class="language-java">interface TableTools {
+    String getTool();
+}
+
+public class KitchenTableTool implements TableTools {
+    @Override
+    public String getTool() {
+        return "These are kitchen table tools";
+    }
+}
+
+public class OfficeTableTool implements TableTools {
+    @Override
+    public String getTool() {
+        return "These are office table tools";
+    }
+}</code></pre>
+<p>第三，是时候创建一个 <em>AbstractFactory</em> 了。我们拥有 relational objects 所需的全部部件。例如，<em>KitchenTableTools</em> 与 <em>KitchenTable</em> 相关。这意味着我们需要在 <em>TableFactory</em> 中封装 creational process，最终我们就会得到 <strong>Abstract Factory</strong> pattern。</p>
+<pre><code class="language-java">interface TableFactory {
+    Table makeTable();
+    TableTools makeTableTools();
+}
+
+public class KitchenTableFactory implements TableFactory {
+    @Override
+    public Table makeTable() {
+        return new KitchenTable();
+    }
+
+    @Override
+    public TableTools makeTableTools() {
+        return new KitchenTableTool();
+    }
+}
+
+public class OfficeTableFactory implements TableFactory {
+    @Override
+    public Table makeTable() {
+        return new OfficeTable();
+    }
+
+    @Override
+    public TableTools makeTableTools() {
+        return new OfficeTableTool();
+    }
+}
+</code></pre>
+<p>最后，让我们测试我们创建的东西。两位幸运的顾客来到我们的商店，一位 <em>cook</em> 和一位 <em>office manager</em>。他们想买用于工作的 tables。</p>
+<pre><code class="language-java">Table table;
+TableTools tableTools;
+
+TableFactory kitchenTableFactory = new KitchenTableFactory();
+TableFactory officeTableFactory = new OfficeTableFactory();
+
+System.out.println("-I work as a cook. I need a kitchen table");
+System.out.println("-Got It! Give me a sec,- Calling the KitchenTableFactory. - Bring me the KitchenTable with KitchenTableTools");
+Thread.sleep(5000);
+        
+table = kitchenTableFactory.makeTable();
+tableTools = kitchenTableFactory.makeTableTools();
+
+System.out.println(table.getTable() + "\n" + tableTools.getTool());
+System.out.println("-There they are!\n");
+Thread.sleep(5000);
+
+System.out.println("-I am an office manager. I need an office table");
+System.out.println("-Got It! Give me a sec,- Calling the OfficeTableFactory. - Bring me the OfficeTable with OfficeTableTools");
+Thread.sleep(5000);
+        
+table = officeTableFactory.makeTable();
+tableTools = officeTableFactory.makeTableTools();
+
+System.out.println(table.getTable() + "\n" + tableTools.getTool());
+System.out.println("-There they are!");</code></pre>
+<p>最终的输出是：</p>
+<pre><code class="language-no-highlight">-I work as a cook. I need a kitchen table
+-Got It! Give me a sec,- Calling the KitchenTableFactory. - Bring me the KitchenTable with KitchenTableTools
+This is a kitchen table
+These are kitchen table tools
+-There they are!
+
+-I am an office manager. I need an office table
+-Got It! Give me a sec,- Calling the OfficeTableFactory. - Bring me the OfficeTable with OfficeTableTools
+This is an office table
+These are office table tools
+-There they are!</code></pre>
+<h5 id="conclusion">结论</h5>
+<p>我们实现了一个控制 creational process 的 <em>TableFactory</em>。每个 factory implementation 都封装了它的 product。例如，<em>KitchenTableFactory</em> 封装了 <em>KitchenTable</em> 和 <em>KitchenTableTools</em>。好处之一是我们能确保得到与相应 <em>Table</em> 匹配的正确 <em>TableTools</em>。</p>
+<p>1) Abstract Factory 提供一个 interface（或 <a class="theory-lookup not-relevant" href="/learn/step/5732" target="_blank" title="In Java, an abstract class is a class declared with the keyword abstract that represents an abstract concept and is used as a base class for subclasses. | It can have fields, constructors, and abstract methods, which are declared by adding the keyword abstract and have a declaration (modifier, a return type, and a signature) but don't have an implementation. Each concrete (non-abstract) subclass must implement these abstract methods. An abstract class cannot be instantiated, and its abstract method's implementation is provided by concrete subclasses.">abstract class</a>），用于创建一族 related objects，而无需指定它们的 concrete classes。</p>
+<p>2) Abstract Factory 基于 composition：object creation 发生在一个通过 factory interface（或 abstract class）访问的 method 中。</p>
+<p>3) Abstract Factory 通过减少运行代码中 classes 的 concrete dependencies 来确保 low coupling<em> </em>。</p>

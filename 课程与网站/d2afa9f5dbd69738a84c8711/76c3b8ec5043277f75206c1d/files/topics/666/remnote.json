@@ -1,0 +1,1104 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-666",
+  "title": "Streams of primitives",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.950",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functional programming"
+        }
+      ]
+    },
+    {
+      "id": "category.57",
+      "parentId": "category.950",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functional streams"
+        }
+      ]
+    },
+    {
+      "id": "topic.666",
+      "parentId": "category.57",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Streams of primitives"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.1",
+      "parentId": "topic.666",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 generic "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Stream<T>`"
+        },
+        {
+          "kind": "text",
+          "value": " class 用于 process 总是由 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[reference types](https://hyperskill.org/learn/step/8407)"
+        },
+        {
+          "kind": "text",
+          "value": " 表示的 objects。例如，要处理 integers，可以创建 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Stream<Integer>`"
+        },
+        {
+          "kind": "text",
+          "value": "，它把 primitive "
+        },
+        {
+          "kind": "markdown",
+          "value": "`int`"
+        },
+        {
+          "kind": "text",
+          "value": " 包装进 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Integer`"
+        },
+        {
+          "kind": "text",
+          "value": " class。但这不是处理 integers 的高效方式，因为它需要额外的 wrapper objects。幸运的是，有三种 primitive specialized types，称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`IntStream`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`LongStream`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`DoubleStream`"
+        },
+        {
+          "kind": "text",
+          "value": "，它们可以有效地 process primitive values，而无需额外的 boxing。"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.2",
+      "parentId": "topic.666",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "没有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CharStream`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`ByteStream`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`ShortStream`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`FloatStream`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`BooleanStream`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.3",
+      "parentId": "topic.666",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "创建 primitive-type streams"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.4",
+      "parentId": "topic.666.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有很多方式可以创建 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[primitive-type streams](https://hyperskill.org/learn/step/8407)"
+        },
+        {
+          "kind": "text",
+          "value": "。其中一些方式适用于所有 streams，而另一些则不适用。"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.5",
+      "parentId": "topic.666.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`of`"
+        },
+        {
+          "kind": "text",
+          "value": " method 中传入 elements："
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.6",
+      "parentId": "topic.666.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "IntStream ints = IntStream.of(1, 2, 3);\nLongStream longs = LongStream.of(1, 2, 3);\nDoubleStream doubles = DoubleStream.of(12.2, 18.1);"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.7",
+      "parentId": "topic.666.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这看起来与 collections 非常相似。也可以调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`IntStream.of()`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`IntStream.empty()`"
+        },
+        {
+          "kind": "text",
+          "value": " 来创建 empty stream。"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.8",
+      "parentId": "topic.666.body.7",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "从 primitives 的 array 创建："
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.9",
+      "parentId": "topic.666.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "IntStream numbers = Arrays.stream(new int[]{1, 2, 3});"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.10",
+      "parentId": "topic.666.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这种方式适用于所有类型的 primitive specialized streams。也可以指定 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`start`"
+        },
+        {
+          "kind": "text",
+          "value": "（inclusive）和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`end`"
+        },
+        {
+          "kind": "text",
+          "value": "（exclusive）位置，仅从 subarray 创建 stream。"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.11",
+      "parentId": "topic.666.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "对于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`IntStream`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LongStream`"
+        },
+        {
+          "kind": "text",
+          "value": "，可以调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`range()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`rangeClosed()`"
+        },
+        {
+          "kind": "text",
+          "value": " 从 ranges 创建 streams。"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.12",
+      "parentId": "topic.666.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "IntStream numbers = IntStream.range(10, 15); // from 10 (incl) to 15 (excl)\nLongStream longs = LongStream.rangeClosed(1_000_000, 2_000_000); // it includes both borders"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.13",
+      "parentId": "topic.666.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "区别在于 method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`rangeClosed`"
+        },
+        {
+          "kind": "text",
+          "value": " 包含其 upper bound，而 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`range`"
+        },
+        {
+          "kind": "text",
+          "value": " 不包含。"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.14",
+      "parentId": "topic.666.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "从 string 获取 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`IntStream`"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.15",
+      "parentId": "topic.666.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "IntStream stream = \"aibohphobia\".chars(); // It returns an IntStream!"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.16",
+      "parentId": "topic.666.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这只适用于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`IntStream`"
+        },
+        {
+          "kind": "text",
+          "value": "，因为 characters 可以表示为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`int`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.17",
+      "parentId": "topic.666.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "创建 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[primitive type](https://hyperskill.org/learn/step/8407)"
+        },
+        {
+          "kind": "text",
+          "value": " streams 的其他方式与 generic streams 相同："
+        },
+        {
+          "kind": "markdown",
+          "value": "`generate`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`iterate`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`concat`"
+        },
+        {
+          "kind": "text",
+          "value": " 等等。下面是一个用十个随机数生成 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`DoubleStream`"
+        },
+        {
+          "kind": "text",
+          "value": " 并打印它们的示例："
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.18",
+      "parentId": "topic.666.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "DoubleStream.generate(Math::random)\n        .limit(10)\n        .forEach(System.out::println);"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.19",
+      "parentId": "topic.666.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在让我们看看一些针对 primitive streams 的 operations。"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.20",
+      "parentId": "topic.666",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Additional operations"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.21",
+      "parentId": "topic.666.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "primitive streams 拥有与 generic streams 完全相同的 methods，但它们的 methods 接受 primitive specialized functions 作为 arguments。例如，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`IntStream`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`forEach`"
+        },
+        {
+          "kind": "text",
+          "value": " method 接受 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`IntConsumer`"
+        },
+        {
+          "kind": "text",
+          "value": "，而不接受 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Consumer<Integer>`"
+        },
+        {
+          "kind": "text",
+          "value": "。幸运的是，这并不影响 streams 的可能性。"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.22",
+      "parentId": "topic.666.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "还有一些额外的 aggregating operations，例如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`min`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`max`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`average`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`sum`"
+        },
+        {
+          "kind": "text",
+          "value": "。前三个返回一个 optional object，它表示一个结果或什么都没有，因为初始 stream 可能为空。"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.23",
+      "parentId": "topic.666.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "注意，实际上 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Stream<T>`"
+        },
+        {
+          "kind": "text",
+          "value": " 也提供 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`min`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`max`"
+        },
+        {
+          "kind": "text",
+          "value": "，但它的 methods 需要 comparator 作为 argument。"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.24",
+      "parentId": "topic.666.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下代码演示了这些 methods："
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.25",
+      "parentId": "topic.666.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "int[] numbers = { 10, 11, 25, 14, 22, 21, 18 };\n\nint max = IntStream.of(numbers).max().getAsInt();\nSystem.out.println(max); // 25\n\nint min = IntStream.of(numbers).min().getAsInt();\nSystem.out.println(min); // 10\n\ndouble avg = IntStream.of(numbers).average().orElse(0.0);\nSystem.out.println(avg); // 17.2857...\n\nint sum = IntStream.of(numbers).sum();\nSystem.out.println(sum); // 121"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.26",
+      "parentId": "topic.666.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "也可以使用一次 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`summaryStatistics`"
+        },
+        {
+          "kind": "text",
+          "value": " method 的调用同时计算这些 aggregates。"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.27",
+      "parentId": "topic.666.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "IntSummaryStatistics stat = IntStream.rangeClosed(1, 55_555).summaryStatistics();\n\nSystem.out.println(String.format(\"Count: %d, Min: %d, Max: %d, Avg: %.1f\",\n        stat.getCount(), stat.getMin(), stat.getMax(), stat.getAverage()));"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.28",
+      "parentId": "topic.666.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里是结果："
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.29",
+      "parentId": "topic.666.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Count: 55555, Min: 1, Max: 55555, Avg: 27778.0"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.30",
+      "parentId": "topic.666.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "哇！而且这里没有 loops。"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.31",
+      "parentId": "topic.666",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Transforming streams"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.32",
+      "parentId": "topic.666.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你可以对 primitive-type streams 执行各种 transformations。"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.33",
+      "parentId": "topic.666.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**将一个 primitive type stream 转换为另一个**"
+        },
+        {
+          "kind": "text",
+          "value": "，使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`asDoubleStream()`"
+        },
+        {
+          "kind": "text",
+          "value": " 表示 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`IntStream`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LongStream`"
+        },
+        {
+          "kind": "text",
+          "value": "，或仅使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`asLongStream()`"
+        },
+        {
+          "kind": "text",
+          "value": " 表示 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`IntStream`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.34",
+      "parentId": "topic.666.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里有一个示例，将一个 stream of integers 转换为一个 stream of doubles："
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.35",
+      "parentId": "topic.666.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "IntStream.of(1, 2, 3, 4)\n        .asDoubleStream()\n        .forEach(System.out::println); // it prints doubles 1.0, 2.0, ..."
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.36",
+      "parentId": "topic.666.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**将一个 primitive-type stream 转换为一个 generalized stream**"
+        },
+        {
+          "kind": "text",
+          "value": "，使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`boxed()`"
+        },
+        {
+          "kind": "text",
+          "value": " 方法（即 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`IntStream`"
+        },
+        {
+          "kind": "text",
+          "value": " → "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Stream<Integer>`"
+        },
+        {
+          "kind": "text",
+          "value": "）。所有 primitive-type streams 都有这个。"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.37",
+      "parentId": "topic.666.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Stream<Integer> streamOfNumbers = IntStream.range(1, 10).boxed();"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.38",
+      "parentId": "topic.666.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**将一个 generalized stream 转换为一个 stream of primitives**"
+        },
+        {
+          "kind": "text",
+          "value": " 可以通过调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`mapToInt()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`mapToLong()`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`mapToDouble()`"
+        },
+        {
+          "kind": "text",
+          "value": " 方法之一来完成，以 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`i -> i`"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "[lambda expression](https://hyperskill.org/learn/step/8407)"
+        },
+        {
+          "kind": "text",
+          "value": " 作为参数："
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.39",
+      "parentId": "topic.666.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Integer> numbers = List.of(1, 5, 9);\nint sum = numbers.stream().mapToInt(i -> i).sum(); // 15"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.40",
+      "parentId": "topic.666.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当你想要调用其中一个 primitive stream methods 时，这可能特别有用。"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.41",
+      "parentId": "topic.666",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.42",
+      "parentId": "topic.666.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们已经考虑了三个 primitive specialized streams，它们与 generalized stream 相似，但具有一些 features："
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.43",
+      "parentId": "topic.666.body.42",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它们的方法将 primitive specialized functions 作为参数；"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.44",
+      "parentId": "topic.666.body.42",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它们有额外的方法，例如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`range`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`sum`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`average`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`summaryStatistics`"
+        },
+        {
+          "kind": "text",
+          "value": " 以及其他一些；"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.45",
+      "parentId": "topic.666.body.42",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它们具有 performance benefits，因为不需要执行 boxing/unboxing operations；"
+        }
+      ]
+    },
+    {
+      "id": "topic.666.body.46",
+      "parentId": "topic.666.body.42",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它们可以被转换为一个 generalized stream，反之亦然。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/8407",
+    "upstreamTopicId": 666,
+    "originalContentSha256": "63849f5a37700b0a9334acb85291aaed16ddeb4e7c1d76db94f615730fe57c67"
+  }
+}

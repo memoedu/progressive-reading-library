@@ -1,0 +1,127 @@
+<p>欢迎回来，traveler，在你深入 concurrency 的旅程中！还记得你的一位朋友叫 <code class="language-java">HashMap</code> 吗？今天该了解如何在 multithreaded environment 中处理 key-value 概念了。<a class="theory-lookup not-relevant" href="/learn/step/17081" target="_blank" title="In Java, a thread-safe map is a type of map that is safe to use in a concurrent environment with multiple threads accessing and modifying it simultaneously. | The Java standard library provides two ways to create a thread-safe map: `Collections.synchronizedMap` and `ConcurrentHashMap`. `Collections.synchronizedMap` is an early implementation that uses synchronized blocks to ensure thread safety. It takes a classic Java map as input and returns a thread-safe map that is backed by the input map and contains the same elements. However, using both the original map and the synchronized map concurrently can lead to inconsistencies. On the other hand, `ConcurrentHashMap` is a modern implementation that uses a lock-striping approach, allowing multiple threads to access different parts of the same map without blocking each other. This results in better performance compared to `Collections.synchronizedMap`.">Thread-safe maps</a> 相当流行。想象你基于一个 map 实现了一个 cache。你有两个 writer threads 和一个 reader thread。如果你使用 <code class="language-java">HashMap</code>，就无法保证 reader thread 会看到 writer thread 在这些更改发生后立即做出的 updates。另一个问题是，writer thread 的一些 updates 可能会丢失，或者更改后的数据会处于 inconsistent state。</p>
+<p>所以如果你的 map 要被多个 threads 使用，有两条路可选：<code class="language-java">ConcurrentHashMap</code> 和 <code class="language-java">Collections.synchronizedMap</code>。让我们从第一个诞生的开始！</p>
+<h5 id="collectionssynchronizedmap">Collections.synchronizedMap</h5>
+<p><code class="language-java">Collections.synchronizedMap</code> 首次出现在 Java 2 中，它是标准 <code class="language-java">java.util.Collections</code> class 的一个 <a class="theory-lookup not-relevant" href="/learn/step/17081" target="_blank" title="In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.">static method</a>。</p>
+<p><code class="language-java">synchronizedMap</code> method 输入一个 classic Java map 并返回一个 thread-safe map。返回的 map 由输入 map 支持，并包含相同的 elements：</p>
+<pre><code class="language-java">Map&lt;String, String&gt; map = new HashMap&lt;&gt;();
+map.put("a", "Apple");
+map.put("b", "Banana");
+
+Map&lt;String, String&gt; synchronizedMap = Collections.synchronizedMap(map); // contains the same as the input map
+</code></pre>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p>只使用返回的 map，否则你将无法确保 thread safety。</p></div>
+<p></p>
+<p> </p>
+<p>让我们考虑以下示例。这里我们有两个 threads：<code class="language-java">writer</code>，它向 map 中添加 non-negative numbers；以及 <code class="language-java">main</code> thread，它向 map 中添加 negative numbers。</p>
+<pre><code class="language-java">public static void main(String[] args) throws InterruptedException {
+    Map&lt;Integer, String&gt; synchronizedNumbers = Collections.synchronizedMap(new HashMap&lt;&gt;());
+
+    Thread writer = new Thread(() -&gt; addPositiveNumbers(synchronizedNumbers));
+    writer.start();
+
+    addNegativeNumbers(synchronizedNumbers); // add negative numbers from the main thread
+
+    writer.join(); // wait for the writer thread
+
+    System.out.println(synchronizedNumbers.size()); // the size is always 200_000
+}
+
+private static void addPositiveNumbers(Map&lt;Integer, String&gt; target) {
+    for (int i = 0; i &lt; 100_000; i++) {
+        target.put(i, "Number is " + i);
+    }
+}
+
+private static void addNegativeNumbers(Map&lt;Integer, String&gt; target) {
+    for (int i = -100_000; i &lt; 0; i++) {
+        target.put(i, "Number is " + i);
+    }
+}</code></pre>
+<p>一切按预期工作，map 的最终 size 始终相同。然而，如果你进行实验，使用一个 classic non-synchronized map 而不是 <code class="language-java">synchronizedMap</code>，返回的 map 的 size 可能完全不可预测。</p>
+<p>以下是 <code class="language-java">Collections.synchronizedMap</code> 需要记住的主要 features：</p>
+<ul><li><p>synchronization 由一个 object 执行。</p></li><li><p><code class="language-java">synchronizedMap</code> 的 methods（因此所有 operations）受一个 lock 保护，这提供了 thread-safe access。</p></li><li><p>要 iterate over 一个 <code class="language-java">synchronizedMap</code>，你需要使用一个 <strong>synchronized block</strong><em>：</em></p></li></ul>
+<pre><code class="language-java">synchronized (synchronizedMap) {
+    Iterator&lt;String&gt; iterator = synchronizedMap.keySet().iterator();
+    while (iterator.hasNext()) {
+        // do important things
+        iterator.next();
+    }
+}</code></pre>
+<p>没有 <a class="theory-lookup not-relevant" href="/learn/step/17081" target="_blank" title="In Java, a synchronized block is a section of code within a method that is synchronized for thread safety. | It uses the `synchronized` keyword, followed by the object that will be used as the lock, and then the code block to be synchronized. Only one thread can execute the code in a synchronized block at a time, ensuring that concurrent access to shared resources is controlled and that no two threads can modify the shared data simultaneously. This is useful when you want to synchronize only a specific part of a method, rather than the entire method.">synchronized block</a>，iterator 可能会抛出 <code class="language-java">ConcurrentModificationException</code>。如果一个 thread 正在 iterate over 一个 map，而另一个 thread 试图修改我们的 map，就会发生这种情况。</p>
+<ul><li><p>   一次只有一个 thread 可以访问该 map，其他 threads 被阻塞。</p></li></ul>
+<h5 id="concurrenthashmap">ConcurrentHashMap</h5>
+<p><code class="language-java">ConcurrentHashMap</code> class 的创建是为了允许多个 threads 访问同一个 map 而不会互相阻塞，从而提升它们的 performance。你可以在 <code class="language-java">java.util.concurrent</code> package 中找到 <code class="language-java">ConcurrentHashMap</code>。此时你可能会想：<code class="language-java">ConcurrentHashMap</code> class 怎么会如此出色？秘密在于 <strong>Lock Striping</strong>。这种 technique 意味着 lock 机制只发生在单独的 stripes（或 buckets）上，而不是整个 data structure 上。</p>
+<p>当一个 thread 访问某个 stripe 时，它只锁定那个 stripe，让其他 stripes 保持可用。你可以在下图中看到它的样子。</p>
+<p style="text-align: center;"><picture><img alt="diagram of Lock Striping technique" height="255" src="https://ucarecdn.com/7112ed95-59c7-4cea-b9f2-dcba8b3ca5af/" width="317"/></picture></p>
+<p style="text-align: center;">Lock Striping technique</p>
+<p>在 Java 的历史中，<code class="language-java">ConcurrentHashMap</code> class 的内部实现发生了很大变化。自 Java 8 以来，它一直是我们所熟知的样子。让我们快速看看直到 Java 7 之前它是什么样的，以及之后它如何变化。</p>
+<h5 id="early-implementation">早期实现</h5>
+<p>首先，这两个版本有一个共同点：<strong><a class="theory-lookup not-relevant" href="/learn/step/17081" target="_blank" title="In Java, a retrieval operation is a type of operation that is performed on a stream of elements, which returns a result based on the elements in the stream. | Retrieval operations are also known as terminal operations because they typically mark the end of a stream pipeline, consuming the stream and producing a result. Examples of retrieval operations include methods such as count(), min(), max(), and average(). These methods perform calculations on the elements in the stream and return a single result. It's important to note that once a retrieval operation is performed, the stream cannot be used again.">retrieval operations</a></strong>（例如 <code class="language-java">get</code>）不会 block，并且会给出最近一次 update operations 的结果。</p>
+<p>直到 Java 7，<code class="language-java">ConcurrentHashMap</code> 由若干个 <code class="language-java">Segments</code> 组成，其中一个 <code class="language-java">Segment</code> 是一个 specialized 且 concurrently readable 的 hash table。<code class="language-java">Segments</code> 的数量在 <code class="language-java">ConcurrentHashMap</code> 的 constructor 中给出，称为 <code class="language-java">concurrencyLevel</code>。默认情况下，<code class="language-java">concurrencyLevel</code> 是 16。</p>
+<p>从名字可以猜到，<code class="language-java">concurrencyLevel</code> 表示有多少个 threads 可以同时 update data。此外，<code class="language-java">concurrencyLevel</code> 是固定的，因此建议选择它来容纳将同时 modify 这个 <code class="language-java">ConcurrentHashMap</code> 的确切 threads 数量。</p>
+<p>下面是一张图来说明它如何工作：</p>
+<p style="text-align: center;"><picture><img alt="ConcurrentHashMap until Java 7" height="299" src="https://ucarecdn.com/bc59a200-9b21-4318-843c-9dd0abd00111/" width="622"/></picture></p>
+<p> </p>
+<p><code class="language-java">concurrencyLevel</code> 和 <code class="language-java">Segments</code> 仍然存在，但我们只用它们来与之前版本的 <code class="language-java">ConcurrentHashMap</code> 组合。</p>
+<h5 id="modern-implementation">现代实现</h5>
+<p>自 Java 8 起，<code class="language-java">ConcurrentHashMap</code> 默认包含 16 个 buckets，数量与 <code class="language-java">HashMap</code> 中相同。其中每个 bucket 是一个带有 key-value nodes 的 list。如你所见，结构看起来更紧凑：</p>
+<p style="text-align: center;"><picture><img alt="ConcurrentHashMap since Java 8" height="270" src="https://ucarecdn.com/242bc184-94c6-4b9f-ad4d-1c7a67b950c9/" width="335"/></picture></p>
+<p>以下是 <code class="language-java">ConcurrentHashMap</code> 的主要特性：</p>
+<ul><li><p>synchronization 是在 bucket level 上执行的。</p></li><li><p>Retrieval operations 不需要 block。</p></li><li><p>当一个 thread 正在 iterate 一个 map 而另一个 thread 试图 modify 它时，iterator 不会<em> </em>throw <code class="language-java">ConcurrentModificationException</code><em> </em>。然而，不能保证 iterator 会看到另一个 thread 所做的 changes。</p></li><li><p>如果 <code class="language-java">ConcurrentHashMap</code> 的 size 已经增加，那么同时与 <code class="language-java">ConcurrentHashMap</code> 一起工作的 threads 数量可以增加。</p></li></ul>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p>注意，<code class="language-java">ConcurrentHashMap</code> 不允许使用 <code class="language-java">null</code> 作为 key 或 value</p></div>
+<p></p>
+<p> </p>
+<h5 id="concurrenthashmap-example">ConcurrentHashMap 示例</h5>
+<p>以下是 <code class="language-java">ConcurrentHashMap</code> 用法的一个示例：</p>
+<pre><code class="language-java">public static void main(String[] args) throws InterruptedException {
+
+    Map&lt;Integer, String&gt; map = new ConcurrentHashMap&lt;&gt;();
+
+    Thread writer1 = new Thread(() -&gt; addPositiveNumbers(map));
+    Thread writer2 = new Thread(() -&gt; addNegativeNumbers(map));
+
+    writer1.start();
+    writer2.start();
+
+    // Here, in the main thread, we can use Iterator, retrieve values or update the map
+
+    writer1.join(); // wait for writer1 thread
+    writer2.join(); // wait for writer2 thread
+
+    System.out.println(map.size()); // the result is always the same
+}
+
+private static void addPositiveNumbers(Map&lt;Integer, String&gt; target) {
+    for (int i = 0; i &lt; 100_000; i++) {
+        target.put(i, "Number is " + i);
+    }
+}
+
+private static void addNegativeNumbers(Map&lt;Integer, String&gt; target) {
+    for (int i = -100_000; i &lt; 0; i++) {
+        target.put(i, "Number is " + i);
+    }
+}</code></pre>
+<h5 id="performance-comparison">性能比较</h5>
+<p>这一切听起来很棒，但事实胜于雄辩，对吧？让我们比较 <code class="language-java">ConcurrentHashMap</code> 和 <code class="language-java">synchronizedMap</code> 的 <code class="language-java">put</code> 和 <code class="language-java">get</code> 方法的 throughput！</p>
+<p>为了让它更有趣，我们将使用随机 keys 测试 JDK 11 的 throughput。两个 maps 将具有相同数量的 elements —— 1000。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p>免责声明：所示图表的数值是近似的。它们只是比较这两种方法。不要关注数字，重要的是趋势！</p></div>
+<p></p>
+<p> </p>
+<p> </p>
+<p></p>
+<div class="alert alert-warning"><p>这里具有代表性的范围是 [1 - 8] 个 threads。之后，其他效应开始起作用。</p></div>
+<p></p>
+<p> </p>
+<p>如你所见，<code class="language-java">ConcurrentHashMap</code> 在两种场景下都有好得多的 performance。non-blocking 的 <code class="language-java">get</code> operation 让 <code class="language-java">ConcurrentHashMap</code> 即使对单个 thread 也更快。随后 throughput 逐渐 increases，而 <code class="language-java">SynchronizedMap</code> 的 values 保持不变。</p>
+<p style="text-align: center;"><picture><img alt="throughput of get method" height="490" src="https://ucarecdn.com/a17cfdca-6289-49b7-9d23-fddaf070592c/" width="724"/></picture></p>
+<p>在单个 thread 的情况下，<code class="language-java">put</code> operation 显示出相同的 throughput，但之后情况看起来与 <code class="language-java">get</code> operation 类似。</p>
+<p style="text-align: center;"><picture><img alt="throughput of put method" height="480" src="https://ucarecdn.com/21ee108b-6c2d-4907-86cb-85d54c46f2de/" width="722"/></picture></p>
+<h5 id="conclusion">Conclusion</h5>
+<p>标准库中有两个 Map interface 的 thread-safe implementations：<code class="language-java">ConcurrentHashMap</code> 和 <code class="language-java">Collections.synchronizedMap</code>。它们使用完全不同的思路来达到相同的结果。<code class="language-java">Collections.synchronizedMap</code> inputs 一个经典的 Java map，并用 synchronized blocks 包装它的 methods。<code class="language-java">ConcurrentHashMap</code> 依赖 lock-striping approach。它允许多个 threads 访问同一个 map 的不同部分而不会互相 blocking。在实践中，<code class="language-java">ConcurrentHashMap</code> 是更受青睐的选择，因为 performance 更好。它执行 <code class="language-java">get</code> 和 <code class="language-java">put</code> operations 都比 <code class="language-java">Collections.synchronizedMap</code> 更快</p>

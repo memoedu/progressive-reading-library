@@ -1,0 +1,86 @@
+<p>如你所知，一个 class 是 Java 中的 fundamental concepts 之一。你通过在 classes 内创建 fields 和 methods 来开发程序的 logic。Fields 描述一个 object 的 properties，methods 描述一个 object 做什么。在本主题中，我们将继续讨论 Java 中 methods 的本质。所有 methods 可以分为两组：<strong>instance</strong><em> </em>和<em> </em><strong>static</strong>。之前我们主要关注 static 的那些，所以现在让我们进一步了解 <a class="theory-lookup not-relevant" href="/learn/step/3495" target="_blank" title="In Java, an instance method is a method that belongs to each object created of a particular class. | It can access fields of the specific object of the class. For example, if we have a class with two instance methods: method1() and method2(), and two objects: object1 and object2, the output of these methods will be different for each object because they have different values for the fields. To use an instance method, you must first create an object.">instance methods</a>，以更好地理解两者之间的差异。</p>
+<h5 id="whats-the-difference">区别是什么？</h5>
+<p>让我们看看下面的代码。这里我们有一个名为 <code class="language-java">Human</code> 的 class，它有两个 fields 和两个 methods。</p>
+<pre><code class="language-java">class Human {
+    String name;
+    int age;
+
+    public static void printStatic() {
+        System.out.println("It's a static method");
+    }
+
+    public void printInstance() {
+        System.out.println("It's an instance method");
+    }
+}</code></pre>
+<p>modifier <code class="language-java">public</code> 现在对我们来说不重要。它只是意味着其他 classes 也可以访问我们的 methods。</p>
+<p>如你所见，methods <code class="language-java">printStatic</code> 和 <code class="language-java">printInstance</code> 在 <a class="theory-lookup not-relevant" href="/learn/step/3495" target="_blank" title="In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifiers, return type (for methods), and initial values (for variables). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. Java 10 introduced type inference, which allows developers to use the var keyword instead of a specific type, and the type is automatically inferred based on the assigned value.">declaration</a> 上有差异。当你看到一个 method 时，你可以很容易地理解：如果有单词 <code class="language-java">static</code>，那么这个 method 是 <strong>static</strong>；如果没有单词 <code class="language-java">static</code>，那么这个 method 是一个 <strong>instance </strong>的。</p>
+<p>现在让我们看看这真正意味着什么！</p>
+<h5 id="understanding-static-and-instance">理解：static 和 instance</h5>
+<p>要 invoke 一个 <a class="theory-lookup not-relevant" href="/learn/step/3495" target="_blank" title="In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.">static method</a>，我们不需要创建一个 object。我们只需用 class name 调用这个 method。</p>
+<pre><code class="language-java">public static void main(String[] args) {
+
+    Human.printStatic(); // will print "It's a static method"
+}
+</code></pre>
+<p>换句话说，你可以说一个 static method 属于一个 class（因为我们不需要一个 object）。</p>
+<p>一个 instance method 需要不同的 invocation。正如你已经猜到的，要 invoke 一个 instance method，我们必须先创建一个 object。否则，就没有办法使用一个 instance method。</p>
+<p>它被称为 instance method，因为一个 instance 是一个 object 的具体表示。</p>
+<p>这里我们为两个不同的 objects 调用 method <code class="language-java">printInstance</code>：</p>
+<pre><code class="language-java">public static void main(String[] args) {
+        
+    Human peter =  new Human();
+    peter.printInstance(); // will print "It's an instance method"
+
+    Human alice =  new Human();
+    alice.printInstance(); // will print "It's an instance method"
+}</code></pre>
+<p>所以，我们可以说一个 instance method 是一个属于我们创建的特定 class 的每个 object 的 method。</p>
+<h5 id="instance-methods-features">Instance methods：features</h5>
+<p>Instance methods 有一个很大的优势：它们可以访问 class 的特定 object 的 fields。</p>
+<p>为了说明这个 feature，让我们修改我们的 class <code class="language-java">Human</code>。我们有一个 static method <code class="language-java">averageWorking</code> 和两个 instance methods：<code class="language-java">work</code> 和 <code class="language-java">workTogetherWith</code>。</p>
+<pre><code class="language-java">class Human {
+    String name;
+    int age;
+
+    public static void averageWorking() {
+        System.out.println("An average human works 40 hours per week.");
+    }
+
+    public void work() {
+        System.out.println(this.name + " loves working!");
+    }
+
+    public void workTogetherWith(Human other) {
+        System.out.println(this.name + " loves working with " + other.name + '!');
+    }
+}</code></pre>
+<p>keyword <code class="language-java">this</code> 代表 class 的一个特定 instance。</p>
+<p>通过一个例子更容易理解：</p>
+<pre><code class="language-java">public static void main(String[] args) {
+        
+    Human.averageWorking(); // "An average human works 40 hours per week."
+
+    Human peter =  new Human();
+    peter.name = "Peter";
+    peter.work(); // "Peter loves working!"
+
+        
+    Human alice =  new Human();
+    alice.name = "Alice";
+    alice.work(); // "Alice loves working!"
+
+    peter.workTogetherWith(alice); // "Peter loves working with Alice!"
+}</code></pre>
+<p>看，现在 method <code class="language-java">work</code> 有不同的 outputs，因为两个不同的 objects 对 <code class="language-java">name</code> 有不同的 values。首先，我们创建了 <code class="language-java">peter</code> 并给了他一个名字，然后通过 invoking <code class="language-java">peter.work()</code>，我们实际上在 output 中看到了他的名字。我们对 <code class="language-java">alice</code> 做了同样的事，也在 output 中看到了她的名字。</p>
+<p>看看 <code class="language-java">workTogetherWith</code> method。keyword <code class="language-java">this</code> 允许我们访问特定 object 的一个 field，并将它与另一个 object 的同一个 field 区分开来。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p>在这种情况下，keyword <code class="language-java">this</code> 是 optional 的，所以没有它代码也会以相同方式工作。但添加它是一个好做法，以避免混淆。</p></div>
+<p></p>
+<p> </p>
+<p>当然，instance methods 可以接受 arguments 和 <a class="theory-lookup not-relevant" href="/learn/step/3495" target="_blank" title="In Java, a return value is the result that a method gives after executing its logic. | A method can return a value of a specific data type, or it can return no value, using the void keyword. If a method has a return type, it must include a return statement to provide the result. When invoking a method that returns a value, you can store it in a variable, print it, or pass it as an argument to another method.">return values</a>，正如你在之前主题中看到的那样。Return values 可以是任何 type，包括与所定义 class 相同的 type。</p>
+<h5 id="summary">Summary</h5>
+<p>在 Java 中，每个 method 都应该在一个 class 内声明。Instance methods 与 static methods 之间的区别在于它们是否与一个 object 交互。让我们回顾一下：</p>
+<ul><li><p>static method 与整个 class 相关联；</p></li><li><p>一个 instance method 只能通过一个 class 的 instance 来 invoked，因此你必须先创建一个 object；</p></li><li><p>instance methods 可以用 <code class="language-java">this</code> keyword 访问 class 的 fields。</p></li></ul>
+<p>Instance methods 允许程序员操作一个 class 的特定 objects。正因为如此，它们为我们提供了更多 functionality，并且比 static methods 更常被使用！</p>

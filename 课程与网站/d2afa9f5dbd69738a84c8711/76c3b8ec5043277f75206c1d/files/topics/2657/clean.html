@@ -1,0 +1,87 @@
+<p>Java 中的 <code class="language-java">HashMap</code> class 是 Java Collections Framework 的一个 member，并且被实现为一个 <a class="theory-lookup not-relevant" href="/learn/step/25732" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a hash table is an implementation of the Map interface that provides fast access to its elements. | It is represented by the HashMap class. Internally, a hash table is organized as an array of buckets, where each bucket is a linked list. Each bucket can hold multiple key-value pairs that have the same hash code. When a key-value pair is added to a hash table, a hash function is applied to the key to determine the index of the bucket where the pair should be stored. If there are no collisions, the time complexity of basic operations such as insertion, retrieval, deletion, and search is constant, i.e., O(1). However, as the table fills up, collisions increase, leading to more table look-ups and lower performance, which can degrade to O(n). To prevent this, the load factor is used to trigger a resizing of the table.">hash table</a>。这意味着它以 <a class="theory-lookup not-relevant" href="/learn/step/25732" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a key-value pair is a data structure that stores a unique key and a value associated with that key. | It is a fundamental part of the Map interface, which is a collection of such key-value pairs. The key is similar to an index in an array, and the value is the data that is retrieved when the key is used to access it. Key-value pairs are useful in situations where you need to store and retrieve data using a unique identifier. For example, in a phone book, the unique identifier (key) is the name of the contact, and the value associated with that key is the phone number.">key-value pairs</a> 的形式存储数据，其中每个 key 都是 unique，并且被用来 retrieve 对应的 value。insertion、retrieval 和 deletion 这些 basic operations 在平均 O(1) 的时间内被执行，这使得 <code class="language-java">HashMap</code> 成为许多类型应用的一个非常高效的 <a class="theory-lookup not-relevant" href="/learn/step/25732" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a data structure is a collection of elements that are grouped together in a specific way to allow for efficient storage, retrieval, and manipulation of data. | They are represented by different classes from the Java Standard Library and can be generic or non-generic. Data structures can be more sophisticated and flexible than arrays as they are resizable, allowing you to add any number of elements to a collection. Additionally, collections provide a rich set of methods that are already implemented for you, making it easier to perform common operations. Different types of collections have different internal storage structures, so you can choose a collection type that best matches your problem and optimizes your most frequent operations.">data structure</a>。</p>
+<p>这使得 <code class="language-java">get()</code> 和 <code class="language-java">put()</code> methods 的执行即使对于 large sets 也能保持 constant。你应该记住，<code class="language-java">HashMap</code> 并不保证其 elements 的顺序——elements 被添加的顺序可能相同，也可能不同。</p>
+<h5 id="how-to-create-a-hashmap">如何创建一个 HashMap</h5>
+<p>首先，你需要在你的 Java 程序中 import <code class="language-java">HashMap</code> package：</p>
+<pre><code class="language-java">import java.util.HashMap;</code></pre>
+<p>然后，在方法内部的 <a class="theory-lookup not-relevant" href="/learn/step/25732" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifiers, return type (for methods), and initial values (for variables). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. Java 10 introduced type inference, which allows developers to use the var keyword instead of a specific type, and the type is automatically inferred based on the assigned value.">declaration</a> 处，你需要按如下方式 declare 它：</p>
+<pre><code class="language-java">HashMap&lt;K, V&gt; map = new HashMap&lt;&gt;();</code></pre>
+<p>这里，K 和 V 是 key 和 value 的类型。</p>
+<p></p>
+<div class="alert alert-primary"><p> <a href="https://hyperskill.org/learn/step/3492" rel="noopener noreferrer nofollow" target="_blank">了解更多关于 generics 的内容</a></p></div>
+<p></p>
+<h5 id="hashmap-methods">HashMap methods</h5>
+<ul><li><p><code class="language-java">get(K)</code>：返回与给定 key 关联的 value，如果该 key 不在 map 中则返回 null。例如：</p></li></ul>
+<pre><code class="language-java">HashMap&lt;String, Integer&gt; myMap = new HashMap&lt;&gt;();
+myMap.put("apple", 5);
+myMap.put("banana", 3);
+int appleCount = myMap.get("apple"); // appleCount will be 5
+</code></pre>
+<ul><li><p><code class="language-java">getOrDefault(K,V)</code>：返回与给定 key 关联的 value，如果该 key 不在 map 中则返回 <a class="theory-lookup not-relevant" href="/learn/step/25732" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a default value is a value that is automatically assigned to a variable, field, or array element if no explicit initial value is provided. | For example, an array of a primitive type is initialized with default values. Variables of type boolean are initialized to false, while numeric types are initialized to zero. For object reference types, the default value is null. When creating an object of a class, if no constructor is defined, the compiler automatically provides a default no-argument constructor that initializes all fields with their default values. However, if a specific constructor is defined, the default constructor will not be created.">default value</a>。例如：</p></li></ul>
+<pre><code class="language-java">HashMap&lt;String, Integer&gt; myMap = new HashMap&lt;&gt;();
+myMap.put("apple", 5);
+int bananaCount = myMap.getOrDefault("banana", 0); // bananaCount will be 0
+</code></pre>
+<ul><li><p><code class="language-java">put(K,V)</code>：将指定的 key-value pair 插入到 map 中。如果该 key 已经存在，则 existing value 会被 new one 替换。例如：</p></li></ul>
+<pre><code class="language-java">HashMap&lt;String, Integer&gt; myMap = new HashMap&lt;&gt;();
+myMap.put("apple", 5);
+myMap.put("apple", 7); // replaces the existing value of 5 with 7 for the key "apple"
+</code></pre>
+<ul><li><p><code class="language-java">remove(K)</code>：从 map 中移除与给定 key 关联的 key-value pair。例如：</p></li></ul>
+<pre><code class="language-java">HashMap&lt;String, Integer&gt; myMap = new HashMap&lt;&gt;();
+myMap.put("apple", 5);
+myMap.put("banana", 3);
+myMap.remove("apple"); // removes the key-value pair associated with the key "apple"
+</code></pre>
+<ul><li><p><code class="language-java">size()</code>：返回 map 中 key-value pairs 的数量。例如：</p></li></ul>
+<pre><code class="language-java">HashMap&lt;String, Integer&gt; myMap = new HashMap&lt;&gt;();
+myMap.put("apple", 5);
+myMap.put("banana", 3);
+int mapSize = myMap.size(); // mapSize will be 2
+</code></pre>
+<ul><li><p><code class="language-java">containsKey(K)</code>：如果 map 包含指定的 key 则返回 <code class="language-java">true</code>，否则返回 <code class="language-java">false</code>。例如：</p></li></ul>
+<pre><code class="language-java">HashMap&lt;String, Integer&gt; myMap = new HashMap&lt;&gt;();
+myMap.put("apple", 5);
+boolean hasApple = myMap.containsKey("apple"); // hasApple will be true
+</code></pre>
+<ul><li><p><code class="language-java">containsValue(V)</code>：如果 map 包含指定的 value 则返回 <code class="language-java">true</code>，否则返回 <code class="language-java">false</code>。例如：</p></li></ul>
+<pre><code class="language-java">HashMap&lt;String, Integer&gt; myMap = new HashMap&lt;&gt;();
+myMap.put("apple", 5);
+myMap.put("banana", 3);
+boolean hasValue3 = myMap.containsValue(3); // hasValue3 will be true
+</code></pre>
+<ul><li><p><code class="language-java">keySet()</code>：返回 map 中包含的 keys 的 set view。例如：</p></li></ul>
+<pre><code class="language-java">HashMap&lt;String, Integer&gt; map = new HashMap&lt;&gt;();
+map.put("apple", 1);
+map.put("banana", 2);
+map.put("orange", 3);
+
+// Print all keys
+System.out.println("Keys: " + map.keySet()); 
+// Output: Keys: [apple, banana, orange]</code></pre>
+<ul><li><p><code class="language-java">values()</code>：返回 map 中包含的 values 的 collection view。例如：</p></li></ul>
+<pre><code class="language-java">HashMap&lt;String, Integer&gt; map = new HashMap&lt;&gt;();
+map.put("apple", 1);
+map.put("banana", 2);
+map.put("orange", 3);
+
+// Print all values
+System.out.println("Values: " + map.values());
+// Output: Values: [1, 2, 3]</code></pre>
+<ul><li><p><code class="language-java">entrySet()</code>：返回 map 中包含的 mappings 的 set view。例如：</p></li></ul>
+<pre><code class="language-java">HashMap&lt;String, Integer&gt; map = new HashMap&lt;&gt;();
+map.put("apple", 1);
+map.put("banana", 2);
+map.put("orange", 3);
+
+// Print all key-value pairs
+System.out.println("Entries: " + map.entrySet());
+// Output: Entries: [apple=1, banana=2, orange=3]
+</code></pre>
+<h5 id="limitations">Limitations</h5>
+<p>尽管 <code class="language-java">HashMap</code> 是处理 key-value storage 的一个有用的 data structure，它仍然有几个缺点：</p>
+<ul><li><p><code class="language-java">HashMap</code> keys 必须是 distinct；如果你尝试插入一个具有相同 value 的 key 超过一次，之前的 value 将被 replaced。<code class="language-java">HashMap</code> 提供了许多 O(1) time complexity 的 methods，但 <code class="language-java">containsValue(V)</code> 具有 O(n) time complexity。</p></li><li><p>items 的 item insertion 顺序不被 <code class="language-java">HashMap</code> preserved。</p></li><li><p>标准的 <code class="language-java">HashMap</code> key classes 包括 String、Character、Integer、Long 和 Boolean。当使用 <a class="theory-lookup not-relevant" href="/learn/step/25732" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a custom class is a user-defined class that you create to serve a specific purpose in your program. | It allows you to define fields (also known as variables or data members) and methods that are tailored to your needs. Fields hold the current state of an instance of the class, and their values can vary for different instances. Custom classes can be used to create objects, assign values to their fields, and use those objects in your program.">custom classes</a> 作为 keys 时，正确地 override <code class="language-java">equals()</code> 和 <code class="language-java">hashCode()</code> methods 以确保 proper behavior 是很重要的。如果你不这样做，它可能导致从 map 中 losing elements，或者由于 hash table 中的 collisions 而导致 poor performance。</p></li></ul>
+<p></p>
+<div class="alert alert-primary"><p><a href="https://hyperskill.org/learn/step/19587" rel="noopener noreferrer nofollow" target="_blank">你可以在这里了解更多关于 overloading hashCode() 和 equals() 的内容。</a></p></div>
+<p></p>
+<h5 id="conclusion">Conclusion</h5>
+<p>Java 中的 <code class="language-java">HashMap</code> class 是一个强大且高效的 data structure，用于实现 key-value storage。它提供了广泛的 methods 来处理 data，包括 insertion、retrieval、deletion 和 querying。基本 operations 的平均 time complexity 为 O(1)，使其适用于许多类型的 applications。然而，当使用 custom classes 作为 keys 时，正确地 override <code class="language-java">equals()</code> 和 <code class="language-java">hashCode()</code> methods 以确保 proper behavior 是很重要的。总体而言，<code class="language-java">HashMap</code> 是许多需要快速 key-value storage 的 use cases 的绝佳选择。</p>

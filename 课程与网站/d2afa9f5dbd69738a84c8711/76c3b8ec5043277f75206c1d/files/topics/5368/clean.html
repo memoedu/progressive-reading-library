@@ -1,0 +1,91 @@
+<p><code class="language-java">SequencedCollection&lt;E&gt;</code> interface 用将 elements 视为具有两个 accessible ends 的 ordered sequence 的能力来 extends <code class="language-java">Collection&lt;E&gt;</code>。它并非只关注 containment（正如 standard collections 所做的那样），而是引入了一种一致的方式来处理 collection 的 front 和 back。</p><p>它将 collection 的 general-purpose nature 与通常与 <code class="language-java">List</code> 或 <code class="language-java">Deque</code> 相关联的 bidirectional capabilities 结合起来。通过一组小而一致的 methods，它允许你从任一端 access、insert 和 remove elements，以及在不复制的情况下获得同一数据的 reversed view。</p><p>这种 abstraction 使得能够编写在不同 collection types 之间统一运作、同时保留其自然 encounter order semantics 的 algorithms。</p><h5 id="the-sequencedcollection-interface">SequencedCollection interface</h5><p><code class="language-java">SequencedCollection&lt;E&gt;</code> extends 标准的 <code class="language-java">Collection&lt;E&gt;</code> interface。它是 sequenced collections 的 root interface，并由 <code class="language-java">List</code> 和 <code class="language-java">Deque</code> 直接 extends。</p><p>以下是这个 interface 的样子：</p><pre><code class="language-java">interface SequencedCollection&lt;E&gt; extends Collection&lt;E&gt; {
+    // Returns a reverse-ordered view of this collection
+    SequencedCollection&lt;E&gt; reversed();
+
+    // Methods promoted from Deque
+    void addFirst(E e);
+    void addLast(E e);
+    E getFirst();
+    E getLast();
+    E removeFirst();
+    E removeLast();
+}</code></pre><p>注意，除了 <code class="language-java">reversed()</code> 之外，这些 methods 几乎全部都是从 <code class="language-java">Deque</code> interface 中 promoted 而来的。它们还获得了 default implementations。这意味着像 <code class="language-java">ArrayList</code> 和 <code class="language-java">LinkedList</code> 这样的现有 classes 自动 inherited 了这些 capabilities，而无需完全重写。</p><h5 id="key-api-methods">关键 API methods</h5><p>这个 interface 引入了若干用于 double-ended access 的 methods。下面详细分解它们的工作方式。</p><ul><li><p><code class="language-java">addFirst(E e)</code>：这个 method 在 collection 的 front 处 inserts 一个新 element：</p></li></ul><pre><code class="language-java">SequencedCollection&lt;String&gt; items = new LinkedHashSet&lt;&gt;();
+items.add("B");
+items.add("C");
+
+items.addFirst("A");
+
+// Output: [A, B, C]
+System.out.println(items);</code></pre><p><strong>Implementation requirements:</strong> 默认情况下，这个 method 会 throws 一个 <code class="language-java">UnsupportedOperationException</code>。自动确定 elements 位置的 implementations（例如基于 natural order 的 <code class="language-java">TreeSet</code>）无法支持这一点。然而，允许 positional insertion 的 collections，例如 <code class="language-java">ArrayList</code>、<code class="language-java">LinkedList</code> 和 <code class="language-java">LinkedHashSet</code>，会 override 这个 method 以支持它。</p><ul><li><p><code class="language-java">addLast(E e)</code>：这个 method 在 collection 的 end 处 inserts 一个新 element：</p></li></ul><pre><code class="language-java">SequencedCollection&lt;String&gt; items = new LinkedHashSet&lt;&gt;();
+items.addFirst("A");
+items.addLast("Z");
+
+// Output: [A, Z]
+System.out.println(items);</code></pre><p><strong>Implementation requirements:</strong> 正如 <code class="language-java">addFirst()</code> 一样，除非特定 class 显式支持 positional insertion，否则 default implementation 会 throws 一个 <code class="language-java">UnsupportedOperationException</code>。</p><ul><li><p><code class="language-java">getFirst()</code>：这个 method 按照 encounter order returns collection 中的第一个 element：</p></li></ul><pre><code class="language-java">SequencedCollection&lt;String&gt; tasks = new ArrayList&lt;&gt;();
+tasks.add("Design");
+tasks.add("Code");
+
+// Output: First task: Design
+System.out.println("First task: " + tasks.getFirst());</code></pre><p><strong>Implementation requirements:</strong> default implementation 从 collection 中获取一个 iterator，并 returns 它产生的第一个 element。如果 collection 为空，它会 throws 一个 <code class="language-java">NoSuchElementException</code>。</p><p><strong>Returns:</strong> collection 中的第一个 element。</p><ul><li><p><code class="language-java">getLast()</code>：这个 method returns collection 中的最后一个 element：</p></li></ul><pre><code class="language-java">SequencedCollection&lt;String&gt; tasks = new ArrayList&lt;&gt;();
+tasks.add("Design");
+tasks.add("Code");
+
+// Output: Last task: Code
+System.out.println("Last task: " + tasks.getLast());</code></pre><p><strong>Implementation requirements:</strong> default implementation 从 collection 的 reversed view 中获取一个 iterator，并 returns 它找到的第一个 element。如果 collection 为空，它会 throws 一个 <code class="language-java">NoSuchElementException</code>。</p><p><strong>Returns:</strong> collection 中的最后一个 element。</p><ul><li><p><code class="language-java">removeFirst()</code>：这个 method removes 并 returns collection 中的第一个 element。与只检查 element 的 <code class="language-java">getFirst()</code> 不同，这个 method 会修改 collection：</p></li></ul><pre><code class="language-java">SequencedCollection&lt;String&gt; queue = new LinkedList&lt;&gt;();
+queue.add("Task 1");
+queue.add("Task 2");
+
+String removed = queue.removeFirst();
+
+// Output: Removed: Task 1
+System.out.println("Removed: " + removed);
+
+// Output: Remaining: [Task 2]
+System.out.println("Remaining: " + queue);</code></pre><p><strong>Implementation requirements:</strong> 这个 default implementation 会 retrieves 一个 iterator，调用它的 <code class="language-java">next()</code> method 来 get 第一个 element，使用这个 iterator 的 <code class="language-java">remove()</code> method 将其 removes，并 returns 这个 element。如果这个 collection 是 empty，它会 throws 一个 <code class="language-java">NoSuchElementException</code>。</p><p><strong>Returns:</strong> 被 removed 的第一个 element。</p><ul><li><p><code class="language-java">removeLast()</code>: 这个 method removes 并 returns 这个 collection 中的最后一个 element：</p></li></ul><pre><code class="language-java">SequencedCollection&lt;String&gt; queue = new LinkedList&lt;&gt;();
+queue.add("Task 1");
+queue.add("Task 2");
+
+String removed = queue.removeLast();
+
+// Output: Removed: Task 2
+System.out.println("Removed: " + removed);
+
+// Output: Remaining: [Task 1]
+System.out.println("Remaining: " + queue);</code></pre><p><strong>Implementation requirements:</strong> 这个 default implementation 从 <code class="language-java">reversed()</code> view 中 retrieves 一个 iterator，removes 它 yields 的第一个 element，并 returns 它。如果这个 collection 是 empty，它会 throws 一个 <code class="language-java">NoSuchElementException</code>。</p><p><strong>Returns:</strong> 被 removed 的最后一个 element。</p><ul><li><p><code class="language-java">Collections.unmodifiableSequencedCollection(SequencedCollection&lt;E&gt; c)</code>: 这个 utility method returns 一个特定 <code class="language-java">SequencedCollection</code> 的 unmodifiable view：</p></li></ul><pre><code class="language-java">SequencedCollection&lt;String&gt; items = new ArrayList&lt;&gt;();
+items.addLast("A");
+items.addLast("B");
+
+SequencedCollection&lt;String&gt; readOnlyItems = Collections.unmodifiableSequencedCollection(items);
+
+// Reading works perfectly
+// Output: A
+System.out.println(readOnlyItems.getFirst());
+
+// This will throw an UnsupportedOperationException
+readOnlyItems.addFirst("C");</code></pre><p><strong>Implementation requirements:</strong> 它把提供的 collection 包装在一个 view 中，该 view blocks 任何 structural modifications。如果你调用像 <code class="language-java">addFirst()</code>、<code class="language-java">removeLast()</code> 或 <code class="language-java">clear()</code> 这样的 mutating methods，程序会 throws 一个 <code class="language-java">UnsupportedOperationException</code>。</p><p><strong>Returns:</strong> 一个 read-only sequenced collection view。</p><h5 id="the-reversed-view">这个 reversed() view</h5><p>这个 interface 最有用的 features 之一是 <code class="language-java">reversed()</code> method。在这个 method 出现之前，向后 iterating 一个 collection 很不方便。它通常需要传统的 <code class="language-java">for</code> loops，配合递减的 indexes 或特殊的 iterators。</p><p>这个 <code class="language-java">reversed()</code> method 通过 returns 原始 collection 的一个 reverse-ordered view 来解决这个问题。</p><p>注意它并不会 creates 一个新的 collection，也不会 copies 数据。它只是 provides 一个 window，从后向前 looks at 现有的 elements。由于它是一个 view，对原始 collection 所做的任何 modifications 都会立即 reflects 在 reversed view 中，反之亦然。</p><pre><code class="language-java">import java.util.ArrayList;
+import java.util.SequencedCollection;
+
+public class ReversedViewDemo {
+    public static void main(String[] args) {
+        SequencedCollection&lt;Integer&gt; numbers = new ArrayList&lt;&gt;();
+        numbers.add(1);
+        numbers.add(2);
+        numbers.add(3);
+
+        SequencedCollection&lt;Integer&gt; reversedNumbers = numbers.reversed();
+
+        System.out.println("Original: " + numbers);         // Output: [1, 2, 3]
+        System.out.println("Reversed: " + reversedNumbers); // Output: [3, 2, 1]
+
+        // Modifying the original collection
+        numbers.add(4);
+        
+        System.out.println("Original after adding 4: " + numbers);         // Output: [1, 2, 3, 4]
+        System.out.println("Reversed after adding 4: " + reversedNumbers); // Output: [4, 3, 2, 1]
+
+        // Modifying the reversed view
+        reversedNumbers.removeFirst(); // Removes "4" (the first element in the reversed view)
+        
+        System.out.println("Original after removing from view: " + numbers); // Output: [1, 2, 3]
+    }
+}</code></pre><p>如你所见，<code class="language-java">reversedNumbers.removeFirst()</code> 实际上对底层的原始 collection performs 一个类似于 <code class="language-java">removeLast()</code> 的 operation。</p><h5 id="performance-characteristics">Performance characteristics</h5><p>虽然 <code class="language-java">SequencedCollection</code> 让你的代码更简洁、更统一，但这个 interface 并不会 changes 底层 data structure 的 performance characteristics。你仍然需要仔细选择你的 implementations。</p><p>在实践中，大多数标准 JDK implementations 对第一个和最后一个 element 都 provides <span class="math-tex">\(O(1)\)</span> constant-time access，但这并不是这个 interface 本身所 guarantees 的。Performance 最终取决于具体的 implementation：</p><ul><li><p><code class="language-java">ArrayList</code>: 一个 <code class="language-java">ArrayList</code> 由内存中一块 contiguous array 作为 backed。用 <code class="language-java">addLast()</code> 或 <code class="language-java">removeLast()</code> 在末尾 adding 或 removing elements 通常非常快。这些是 <span class="math-tex">\(O(1)\)</span> operations。然而，调用 <code class="language-java">addFirst()</code> 或 <code class="language-java">removeFirst()</code> 会迫使 JVM 将 array 中后续的每一个 element 都 shifts 一个位置。这使得 front-end operations 很慢，导致 <span class="math-tex">\(O(n)\)</span> time complexity。对 <code class="language-java">ArrayList</code> 使用 front operations 要谨慎。</p></li><li><p><code class="language-java">LinkedHashSet</code>: 这个 structure 使用一个 hash table，并配合一条贯穿其 entries 的 doubly-linked list。由于这条 linked list，在 front 或 back 处 accessing、adding 或 removing elements 都是快速的 <span class="math-tex">\(O(1)\)</span> operation。</p></li><li><p><code class="language-java">LinkedList</code> 或 <code class="language-java">ArrayDeque</code>: 这些 structures 是专门为在两端进行高效 modifications 而设计的。对 <code class="language-java">Deque</code> 或 <code class="language-java">LinkedList</code> 调用 <code class="language-java">addFirst()</code> 或 <code class="language-java">removeFirst()</code> 仍然是快速的 <span class="math-tex">\(O(1)\)</span> operation。</p></li></ul><p>在实践中，由于 <code class="language-java">LinkedList</code> 的内存使用特性，<code class="language-java">ArrayDeque</code> 在大多数场景下 delivers 更好的 performance。它应当是默认选择，只有在除了 deque operations 之外还特别需要与 <code class="language-java">List</code> interface 打交道时，才考虑 <code class="language-java">LinkedList</code>。</p><h5 id="conclusion">结论</h5><p>这个 <code class="language-java">SequencedCollection&lt;E&gt;</code> interface 在 JDK 21 中引入，为 Java 中的 ordered collections 带来了 clarity 和 consistency。</p><p>下面是它的 key characteristics 的概述：</p><ul><li><p><strong>Uniform end-access:</strong> 它提供了标准方法来 add、retrieve 和 remove collection 两端的 elements。</p></li><li><p><strong>Backward iteration:</strong> <code class="language-java">reversed()</code> method 提供了 collection 的一个 live、reverse-ordered view。这使得 backward iteration 就像标准的 <code class="language-java">for-each</code> loop 一样简单。</p></li><li><p><strong>Seamless integration:</strong> 它自然地融入现有的 Java hierarchy，这意味着 <code class="language-java">List</code> 和 <code class="language-java">Deque</code> 自动 implement 它。</p></li><li><p><strong>Performance depends on implementation:</strong> 这个 interface 提供了这些 methods，但 underlying class 决定了这些 operations 是快还是慢。</p></li><li><p><strong>Exception handling:</strong> 当从空的 collection 中 retrieve 时，它 throws <code class="language-java">NoSuchElementException</code>；当 modify 一个 unmodifiable collection 时，它 throws <code class="language-java">UnsupportedOperationException</code>。</p></li></ul><p>通过面向 <code class="language-java">SequencedCollection</code> interface 编程，你可以写出富有表现力、order-aware 的代码，轻松适应不同的 collection implementations。</p>

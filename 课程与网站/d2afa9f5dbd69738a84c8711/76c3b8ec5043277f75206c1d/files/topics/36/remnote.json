@@ -1,0 +1,926 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-36",
+  "title": "Floating-point types and operations",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.252",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Basics"
+        }
+      ]
+    },
+    {
+      "id": "category.306",
+      "parentId": "category.252",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Operations on primitive types"
+        }
+      ]
+    },
+    {
+      "id": "topic.36",
+      "parentId": "category.306",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Floating-point types and operations"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.1",
+      "parentId": "topic.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 floating point numeral 一般指一种数的 notation，它包含一个 integer part、一个 fractional part 以及它们之间的 separator（例如 0.01 或 3.1415）。这样的数表示 fractions，它们常用于 science、statistics、engineering 以及许多其他领域。"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.2",
+      "parentId": "topic.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 有两种 basic types 来表示这样的数："
+        },
+        {
+          "kind": "markdown",
+          "value": "`float`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`double`"
+        },
+        {
+          "kind": "text",
+          "value": "。它们被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[**floating-point types**](https://hyperskill.org/learn/step/3517)"
+        },
+        {
+          "kind": "text",
+          "value": "。事实上，这些 types 无法表示任意的 decimal number，因为它们只支持有限数量的 significant decimal digits（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`float`"
+        },
+        {
+          "kind": "text",
+          "value": " 为 6-7 位，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`double`"
+        },
+        {
+          "kind": "text",
+          "value": " 为 14-16 位）。此外，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`double`"
+        },
+        {
+          "kind": "text",
+          "value": " 能表示的数的范围比 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`float`"
+        },
+        {
+          "kind": "text",
+          "value": " 更广。"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.3",
+      "parentId": "topic.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在实践中，programmers 大多使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`double`"
+        },
+        {
+          "kind": "text",
+          "value": " type，我们建议你在我们的 code challenges 中使用它。但下面所有信息对 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`float`"
+        },
+        {
+          "kind": "text",
+          "value": " type 同样 valid。"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.4",
+      "parentId": "topic.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "声明 variables 并赋值"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.5",
+      "parentId": "topic.36.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在程序中，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`double`"
+        },
+        {
+          "kind": "text",
+          "value": " literal 看起来像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`5.2`"
+        },
+        {
+          "kind": "text",
+          "value": "，其中 dot character 分隔一个数的 integer 和 fractional parts。"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.6",
+      "parentId": "topic.36.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面有几个已初始化的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`double`"
+        },
+        {
+          "kind": "text",
+          "value": " variables："
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.7",
+      "parentId": "topic.36.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "double zero = 0.0;\ndouble one = 1.0;\ndouble negNumber = -1.75;\ndouble pi = 3.1415;\n\nSystem.out.println(pi); // 3.1415"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.8",
+      "parentId": "topic.36.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "也可以将一个 integer value 赋给一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`double`"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "[variable](https://hyperskill.org/learn/step/3517)"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.9",
+      "parentId": "topic.36.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "double one = 1;\nSystem.out.println(one); // 1.0"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.10",
+      "parentId": "topic.36.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你想声明并初始化一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`float`"
+        },
+        {
+          "kind": "text",
+          "value": " variable，你必须用特殊字母 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`f`"
+        },
+        {
+          "kind": "text",
+          "value": " 标记所赋的值（float literal）："
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.11",
+      "parentId": "topic.36.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "float pi = 3.1415f;\nfloat negValue = -0.15f;\nSystem.out.println(pi); // 3.1415 without f"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.12",
+      "parentId": "topic.36.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这两种 types 都只能存储有限数量的 significant decimal digits："
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.13",
+      "parentId": "topic.36.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "float f = 0.888888888888888888f; // a value with a lot of decimal digits\nSystem.out.println(f);           // it only prints 0.8888889"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.14",
+      "parentId": "topic.36.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Floating-point types 有一种特定的方式来标记带 mantissa 的值："
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.15",
+      "parentId": "topic.36.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "double eps = 5e-3; // means 5 * 10^(-3) = 0.005\ndouble n = 0.01e2; // means 0.01 * 10^2 = 1.0"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.16",
+      "parentId": "topic.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "算术运算"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.17",
+      "parentId": "topic.36.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你可以对 floating-point types 执行所有类型的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[arithmetic operations](https://hyperskill.org/learn/step/3517)"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.18",
+      "parentId": "topic.36.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "double one = 1.0;\ndouble number = one + 1.5; // 2.5\n\ndouble a = 1.75;\ndouble b = 5.0;\ndouble c = b - a; // 3.25\n\ndouble pi = 3.1415;\ndouble squaredPi = pi * pi; // 9.86902225"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.19",
+      "parentId": "topic.36.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "对于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`double`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`float`"
+        },
+        {
+          "kind": "text",
+          "value": " operands，operator "
+        },
+        {
+          "kind": "markdown",
+          "value": "`/`"
+        },
+        {
+          "kind": "text",
+          "value": " 执行的是 division，而不是 integer division。"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.20",
+      "parentId": "topic.36.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "System.out.println(squaredPi / 2); // 4.934511125"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.21",
+      "parentId": "topic.36.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Pay attention**"
+        },
+        {
+          "kind": "text",
+          "value": " 一件初学者常忽略的重要事情："
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.22",
+      "parentId": "topic.36.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "double d1 = 5 / 4; // 1.0\ndouble d2 = 5.0 / 4; // 1.25"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.23",
+      "parentId": "topic.36.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在第一种情况下，我们执行 integer division，它产生一个 integer result，然后将该结果赋给 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`d1`"
+        },
+        {
+          "kind": "text",
+          "value": "。在第二种情况下，我们执行 real division，它产生一个 double value，然后将该值赋给 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`d2`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.24",
+      "parentId": "topic.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "计算过程中的 errors"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.25",
+      "parentId": "topic.36.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "小心！对 floating-point numbers 的 operations 可能产生不准确的结果："
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.26",
+      "parentId": "topic.36.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "System.out.println(3.3 / 3); // prints 1.0999999999999999"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.27",
+      "parentId": "topic.36.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Errors 可能在 computation 过程中累积。在下面的例子中，我们计算十个 decimals "
+        },
+        {
+          "kind": "markdown",
+          "value": "**0.1**"
+        },
+        {
+          "kind": "text",
+          "value": " 的 sum："
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.28",
+      "parentId": "topic.36.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "double d = 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1;\nSystem.out.println(d); // it prints 0.9999999999999999"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.29",
+      "parentId": "topic.36.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这类 errors 之所以发生，是因为 floating point numbers 实际上以 binary form 存储和运算，而且并非所有 real numbers 都能被精确表示（类似地，我们无法用 decimal form 表示 1/3 fraction 的精确值）。在接下来的主题中，我们将了解如何处理这个问题。目前，只需把它考虑在内。"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.30",
+      "parentId": "topic.36.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你想进一步了解 floating-point numbers，可以阅读"
+        },
+        {
+          "kind": "markdown",
+          "value": "[这篇文章](https://introcs.cs.princeton.edu/java/91float/)"
+        },
+        {
+          "kind": "text",
+          "value": "作为补充。"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.31",
+      "parentId": "topic.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "读取 floating-point numbers"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.32",
+      "parentId": "topic.36.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你可以使用一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Scanner`"
+        },
+        {
+          "kind": "text",
+          "value": " 从 standard input 读取两种 floating-point types 的 values。"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.33",
+      "parentId": "topic.36.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Scanner scanner = new Scanner(System.in);\n\nfloat f = scanner.nextFloat();\ndouble d = scanner.nextDouble();"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.34",
+      "parentId": "topic.36.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如上所述，我们建议你使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`double`"
+        },
+        {
+          "kind": "text",
+          "value": " 来解决我们的 programming problems。"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.35",
+      "parentId": "topic.36.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "作为一个例子，考虑一个计算三角形的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`area`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 program。为了找到它，这个 program 从 standard input 读取 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`base`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`height`"
+        },
+        {
+          "kind": "text",
+          "value": "，然后将它们相乘，并除以 2。注意 base 和 height 是相互 perpendicular 的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.36",
+      "parentId": "topic.36.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.Scanner;\n\npublic class AreaOfTriangle {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n\n        double base = scanner.nextDouble();\n        double height = scanner.nextDouble();\n\n        double area = (base * height) / 2;\n\n        System.out.println(area);\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.37",
+      "parentId": "topic.36.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们计算一个 base 为 3.3 meters、height 为 4.5 meters 的三角形的 area。"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.38",
+      "parentId": "topic.36.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Input 1:**"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.39",
+      "parentId": "topic.36.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "3.3 4.5"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.40",
+      "parentId": "topic.36.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Output 1:**"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.41",
+      "parentId": "topic.36.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "7.425"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.42",
+      "parentId": "topic.36.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，它的 area 是 7.425 square meters！"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.43",
+      "parentId": "topic.36.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Keep in mind**"
+        },
+        {
+          "kind": "text",
+          "value": "，这个 program 的 output 可能有很多 zeros，就像下面的 output 一样，因为一个对 floating-point numbers 的 operation 可能产生 inaccurate results。"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.44",
+      "parentId": "topic.36.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Input 2:**"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.45",
+      "parentId": "topic.36.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "2.2 4.01"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.46",
+      "parentId": "topic.36.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Output 2:**"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.47",
+      "parentId": "topic.36.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "4.4110000000000005"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.48",
+      "parentId": "topic.36.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "对一个 double result 进行 round 或 format 是可能的，但我们不会在本课中这样做。在 coding problems 中，按原样 output 一个 result。"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.49",
+      "parentId": "topic.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "decimal separator"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.50",
+      "parentId": "topic.36.body.49",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你在本地解决我们的 coding problems 或尝试重复我们的 examples，你可能会遇到你的计算机具有不同 locale settings 的问题。在这种情况下，"
+        },
+        {
+          "kind": "markdown",
+          "value": "**Scanner**"
+        },
+        {
+          "kind": "text",
+          "value": " 无法读取带有 dot character（"
+        },
+        {
+          "kind": "markdown",
+          "value": "**3.1415**"
+        },
+        {
+          "kind": "text",
+          "value": "）的 floating-point numbers。尝试 input 用 comma separator（"
+        },
+        {
+          "kind": "markdown",
+          "value": "**3,1415**"
+        },
+        {
+          "kind": "text",
+          "value": "）写成的 numbers。"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.51",
+      "parentId": "topic.36.body.49",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你想在不修改本地 settings 的情况下使用 dot character，尝试使用以下 code 来创建一个 scanner："
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.52",
+      "parentId": "topic.36.body.49",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Scanner scanner = new Scanner(System.in).useLocale(Locale.US);"
+        }
+      ]
+    },
+    {
+      "id": "topic.36.body.53",
+      "parentId": "topic.36.body.49",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在我们的 forms 中提交你的 solutions 时，你不需要更改任何东西。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3517",
+    "upstreamTopicId": 36,
+    "originalContentSha256": "34725427bab664584ca7d41253cae17c79c686cbe91b1e54b3a898f9af535f79"
+  }
+}

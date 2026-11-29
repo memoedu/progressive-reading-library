@@ -1,0 +1,972 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-167",
+  "title": "Introduction to generic programming",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.76",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generic programming"
+        }
+      ]
+    },
+    {
+      "id": "category.1272",
+      "parentId": "category.76",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generics essentials"
+        }
+      ]
+    },
+    {
+      "id": "topic.167",
+      "parentId": "category.1272",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Introduction to generic programming"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.1",
+      "parentId": "topic.167",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generic programming"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.2",
+      "parentId": "topic.167.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有些情况下，methods 和 classes 并不依赖于它们所操作的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[data types](https://hyperskill.org/learn/step/3492)"
+        },
+        {
+          "kind": "text",
+          "value": "。例如，用于在 array 中查找一个 element 的 algorithm 可以处理 strings、integers 或 custom classes 的 arrays。这个 array 存储什么并不重要：这个 algorithm 始终是相同的。然而我们无法把这个 algorithm 写成一个单独的 method，因为它需要不同的 arguments（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`int[]`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`String[]`"
+        },
+        {
+          "kind": "text",
+          "value": " 等）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.3",
+      "parentId": "topic.167.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "自版本 5 起，Java 就支持 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[generic programming](https://hyperskill.org/learn/step/3492)"
+        },
+        {
+          "kind": "text",
+          "value": "，它引入了对 types 的 abstraction。"
+        },
+        {
+          "kind": "markdown",
+          "value": "[Generic methods](https://hyperskill.org/learn/step/3492)"
+        },
+        {
+          "kind": "text",
+          "value": " 和 classes 能以相同的通用方式处理不同的 types。 只有当开发者创建该 class 的一个 object 或调用该 method 时，才会确定一个 concrete type。这种方法使我们能够编写更抽象的代码并开发可复用的 software libraries。让我们用 Java 编写的示例逐步来考虑它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.4",
+      "parentId": "topic.167",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Type parameters"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.5",
+      "parentId": "topic.167.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 generic type 是一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[generic class](https://hyperskill.org/learn/step/3492)"
+        },
+        {
+          "kind": "text",
+          "value": "（或 interface），它被 parameterized over types。要声明一个 generic class，我们需要声明一个带有由尖括号 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`<`"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "`>`"
+        },
+        {
+          "kind": "text",
+          "value": " 分隔的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[type parameter](https://hyperskill.org/learn/step/3492)"
+        },
+        {
+          "kind": "text",
+          "value": " 部分的 class，该部分位于 class name 之后。"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.6",
+      "parentId": "topic.167.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在下面的示例中，class "
+        },
+        {
+          "kind": "markdown",
+          "value": "`GenericType`"
+        },
+        {
+          "kind": "text",
+          "value": " 有一个名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": " 的单个 type parameter。我们假设 type "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 \"some type\"，并且无论 concrete type 是什么都编写 class body。"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.7",
+      "parentId": "topic.167.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class GenericType<T> { \n\n    /**\n     * A field of \"some type\"\n     */\n    private T t;\n\n    /**\n     * Takes a value of \"some type\" and assigns it to the field\n     */\n    public GenericType(T t) {\n        this.t = t;\n    }\n\n    /**\n     * Returns a value of \"some type\"\n     */\n    public T get() {\n        return t;\n    }\n\n    /**\n     * Takes a value of \"some type\", assigns it to a field and then returns it\n     */\n    public T set(T t) {\n        this.t = t;\n        return this.t;   \n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.8",
+      "parentId": "topic.167.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在声明之后，一个 type parameter 可以在 class body 内作为普通 type 使用。例如，上面的示例以如下方式使用 type parameter "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.9",
+      "parentId": "topic.167.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*field*"
+        },
+        {
+          "kind": "text",
+          "value": " 的 type"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.10",
+      "parentId": "topic.167.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*constructor*"
+        },
+        {
+          "kind": "text",
+          "value": " argument type"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.11",
+      "parentId": "topic.167.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个"
+        },
+        {
+          "kind": "markdown",
+          "value": "*[instance method](https://hyperskill.org/learn/step/3492)*"
+        },
+        {
+          "kind": "text",
+          "value": " 的 argument 和 return type"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.12",
+      "parentId": "topic.167.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "两个 instance methods 的行为都不依赖于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 concrete type；它可以以相同的方式接收/返回一个 string 或一个 number。"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.13",
+      "parentId": "topic.167.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 class 可以有任意数量的 type parameters。例如，下面的 class 有三个。"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.14",
+      "parentId": "topic.167.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Three<T, U, V> {\n    T t;\n    U u;\n    V v;\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.15",
+      "parentId": "topic.167.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "但大多数 generic classes 只有一两个 type parameters。"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.16",
+      "parentId": "topic.167",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Type parameters 的命名约定"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.17",
+      "parentId": "topic.167.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有一种命名约定，它将 type parameter 的名称选择限制为单个大写字母。没有这种约定，就很难区分一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[type variable](https://hyperskill.org/learn/step/3492)"
+        },
+        {
+          "kind": "text",
+          "value": " 和一个普通的 class name。"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.18",
+      "parentId": "topic.167.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "最常用的 type parameter 名称是："
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.19",
+      "parentId": "topic.167.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": " – Type"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.20",
+      "parentId": "topic.167.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`S`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`U`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`V`"
+        },
+        {
+          "kind": "text",
+          "value": " 等 – 第 2 个、第 3 个、第 4 个 types"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.21",
+      "parentId": "topic.167.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`E`"
+        },
+        {
+          "kind": "text",
+          "value": " – Element（被不同的 collections 广泛使用）"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.22",
+      "parentId": "topic.167.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`K`"
+        },
+        {
+          "kind": "text",
+          "value": " – Key"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.23",
+      "parentId": "topic.167.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`V`"
+        },
+        {
+          "kind": "text",
+          "value": " – Value"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.24",
+      "parentId": "topic.167.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`N`"
+        },
+        {
+          "kind": "text",
+          "value": " – Number"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.25",
+      "parentId": "topic.167",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "创建 generic classes 的 objects"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.26",
+      "parentId": "topic.167.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "要创建 generic class（standard 或 custom）的 object，我们需要在 type name 之后指定 type argument。"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.27",
+      "parentId": "topic.167.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "GenericType<Integer> obj1 = new GenericType<Integer>(10);\n\nGenericType<String> obj2 = new GenericType<String>(\"abc\");"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.28",
+      "parentId": "topic.167.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "It is important to note that a type argument must be a "
+        },
+        {
+          "kind": "markdown",
+          "value": "[reference type](https://hyperskill.org/learn/step/3492)"
+        },
+        {
+          "kind": "text",
+          "value": ". "
+        },
+        {
+          "kind": "markdown",
+          "value": "[Primitive types](https://hyperskill.org/learn/step/3492)"
+        },
+        {
+          "kind": "text",
+          "value": " like int or double are invalid type arguments. "
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.29",
+      "parentId": "topic.167.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 7 使得可以用一个空的 type arguments 集合来替换调用 generic class 的 constructor 所需的 type arguments，只要 compiler 能从上下文中 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*infer*"
+        },
+        {
+          "kind": "text",
+          "value": " 这些 type arguments。"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.30",
+      "parentId": "topic.167.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "GenericType<Integer> obj1 = new GenericType<>(10);\n\nGenericType<String> obj2 = new GenericType<>(\"abc\");"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.31",
+      "parentId": "topic.167.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在之后的所有示例中，我们将使用这种格式。"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.32",
+      "parentId": "topic.167.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "The pair of angle brackets "
+        },
+        {
+          "kind": "markdown",
+          "value": "`<>`"
+        },
+        {
+          "kind": "text",
+          "value": " is informally called the "
+        },
+        {
+          "kind": "markdown",
+          "value": "*diamond operator.*"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.33",
+      "parentId": "topic.167.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有时，"
+        },
+        {
+          "kind": "markdown",
+          "value": "[declaring](https://hyperskill.org/learn/step/3492)"
+        },
+        {
+          "kind": "text",
+          "value": " 一个 generic type 的 variable 可能很冗长且难以阅读。从 Java 10 开始，我们可以写 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`var`"
+        },
+        {
+          "kind": "text",
+          "value": " 而不是具体类型，以强制基于所赋值类型的自动 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[type inference](https://hyperskill.org/learn/step/3492)"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.34",
+      "parentId": "topic.167.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "var obj3 = new GenericType<>(\"abc\");"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.35",
+      "parentId": "topic.167.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在我们创建了具有指定 type argument 的 object 之后，我们可以调用该 class 中接受或返回 type parameter 的 methods："
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.36",
+      "parentId": "topic.167.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Integer number = obj1.get(); // 10\nString string = obj2.get();  // \"abc\"\n\nSystem.out.println(obj1.set(20));    // prints the number 20\nSystem.out.println(obj2.set(\"def\")); // prints the string \"def\""
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.37",
+      "parentId": "topic.167.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果一个 class 有多个 type parameters，我们在创建 instances 时需要指定所有这些 type parameters："
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.38",
+      "parentId": "topic.167.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "GenericType<Type1, Type2, ..., TypeN> obj = new GenericType<>(...);"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.39",
+      "parentId": "topic.167",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Custom generic array"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.40",
+      "parentId": "topic.167.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "作为一个更复杂的示例，让我们考虑下面这个 class，它表示一个 generic immutable array。它有一个 field 用于存储 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": " 类型的 items，一个 constructor 用于设置 items，一个 method 用于通过 index 获取 item，以及另一个 method 用于获取 internal array 的 length。这个 class 是 immutable 的，因为它没有提供修改 items array 的 methods。"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.41",
+      "parentId": "topic.167.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class ImmutableArray<T> {\n\n    private final T[] items;\n\n    public ImmutableArray(T[] items) {\n        this.items = items.clone();\n    }\n\n    public T get(int index) {\n        return items[index];\n    }\n\n    public int length() {\n        return items.length;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.42",
+      "parentId": "topic.167.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 class 表明，一个 generic class 可以拥有完全不使用 parameter type 的 methods（如 length）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.43",
+      "parentId": "topic.167.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面的代码创建 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ImmutableArray`"
+        },
+        {
+          "kind": "text",
+          "value": " 的一个 instance 来存储三个 strings，然后将这些 items 输出到 standard output。"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.44",
+      "parentId": "topic.167.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "var stringArray = new ImmutableArray<>(new String[] {\"item1\", \"item2\", \"item3\"});\n\nfor (int i = 0; i < stringArray.length(); i++) {\n    System.out.print(stringArray.get(i) + \" \");\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.45",
+      "parentId": "topic.167.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "可以用任何 reference type 来 parameterize "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ImmutableArray`"
+        },
+        {
+          "kind": "text",
+          "value": "，包括 arrays、standard classes 或你自己的 classes。"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.46",
+      "parentId": "topic.167.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "var doubleArray = new ImmutableArray<>(new Double[] {1.03, 2.04});\n\nMyClass obj1 = ..., obj2 = ...; // suppose, you have two objects of your custom class\n\nvar array = new ImmutableArray<>(new MyClass[] {obj1, obj2});"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.47",
+      "parentId": "topic.167.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在上面的示例中，我们使用了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`var`"
+        },
+        {
+          "kind": "text",
+          "value": " 以节省空间。我们本可以显式指定类型，而不是使用 var，例如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ImmutableArray<String> stringArray = ...;`"
+        },
+        {
+          "kind": "text",
+          "value": " 等等。"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.48",
+      "parentId": "topic.167",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.49",
+      "parentId": "topic.167.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 class 可以声明一个或多个 type parameters，并在 class body 内部将它们用作 fields、method arguments、"
+        },
+        {
+          "kind": "markdown",
+          "value": "[return values](https://hyperskill.org/learn/step/3492)"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[local variables](https://hyperskill.org/learn/step/3492)"
+        },
+        {
+          "kind": "text",
+          "value": " 的类型。在这种情况下，这个 class 并不知道它所操作的 concrete type。在创建这个 class 的 instances 时必须指定 concrete type。这种方法允许你编写能够以相同方式处理许多不同 types 的 classes 和 methods。"
+        }
+      ]
+    },
+    {
+      "id": "topic.167.body.50",
+      "parentId": "topic.167.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "请记住，只有 reference type（array、standard class、custom class）才能用作 generics 的 concrete type。这意味着在创建 generic class 的 object 时，我们使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[wrapper classes](https://hyperskill.org/learn/step/3492)"
+        },
+        {
+          "kind": "text",
+          "value": "（如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Integer`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Double`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Boolean`"
+        },
+        {
+          "kind": "text",
+          "value": " 等等）而不是 primitive types。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3492",
+    "upstreamTopicId": 167,
+    "originalContentSha256": "89e379fe609d65ddf8f44163fdd8b4c98f8d5a79066877211ae16120d76c0811"
+  }
+}

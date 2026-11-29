@@ -1,0 +1,117 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/17081",
+  "knowledge_graph": {
+    "current_topic_id": 1830,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      79,
+      1281,
+      1830
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Multithreading / Thread-safe collections / Thread-safe maps",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 79,
+        "parent_id": 1215,
+        "title": "Multithreading",
+        "url": "https://hyperskill.org/knowledge-map/79"
+      },
+      {
+        "id": 1281,
+        "parent_id": 79,
+        "title": "Thread-safe collections",
+        "url": "https://hyperskill.org/knowledge-map/1281"
+      }
+    ]
+  },
+  "topic": {
+    "id": 1830,
+    "title": "Thread-safe maps",
+    "theory": 17081,
+    "parent_id": 1281,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      304,
+      46
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 17081,
+    "title": "Thread-safe maps",
+    "topic": 1830,
+    "topic_theory": 17081,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T22:54:41.190000Z",
+    "content_updated_at": "2025-02-13T11:10:53.481000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>Welcome back, traveler, on your journey to the depths of concurrency! Remember one of your friends called <code class=\"language-java\">HashMap</code>? Today it's time to know how to work with the key-value concept in a multithreaded environment. <a class=\"theory-lookup not-relevant\" href=\"/learn/step/17081\" target=\"_blank\" title=\"In Java, a thread-safe map is a type of map that is safe to use in a concurrent environment with multiple threads accessing and modifying it simultaneously. | The Java standard library provides two ways to create a thread-safe map: `Collections.synchronizedMap` and `ConcurrentHashMap`. `Collections.synchronizedMap` is an early implementation that uses synchronized blocks to ensure thread safety. It takes a classic Java map as input and returns a thread-safe map that is backed by the input map and contains the same elements. However, using both the original map and the synchronized map concurrently can lead to inconsistencies. On the other hand, `ConcurrentHashMap` is a modern implementation that uses a lock-striping approach, allowing multiple threads to access different parts of the same map without blocking each other. This results in better performance compared to `Collections.synchronizedMap`.\">Thread-safe maps</a> are quite popular. Imagine you implement a cache based on a map. You have two writer threads and one reader thread. If you use <code class=\"language-java\">HashMap</code>, there is no guarantee that the reader thread will see updates made by a writer thread right after these changes were made. Another problem is that some of writer thread's updates may be lost, or that the changed data will turn out in an inconsistent state.</p>\n<p>So if your map is meant to be used by several threads, there are two paths for you: <code class=\"language-java\">ConcurrentHashMap</code> and <code class=\"language-java\">Collections.synchronizedMap</code>. Let's start with the firstborn!</p>\n<h5 id=\"collectionssynchronizedmap\">Collections.synchronizedMap</h5>\n<p><code class=\"language-java\">Collections.synchronizedMap</code> first appeared in Java 2 and it is a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/17081\" target=\"_blank\" title=\"In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.\">static method</a> of the standard <code class=\"language-java\">java.util.Collections</code> class.</p>\n<p>The <code class=\"language-java\">synchronizedMap</code> method inputs a classic Java map and returns a thread-safe map. The returned map is backed by the input map and contains the same elements:</p>\n<pre><code class=\"language-java\">Map&lt;String, String&gt; map = new HashMap&lt;&gt;();\nmap.put(\"a\", \"Apple\");\nmap.put(\"b\", \"Banana\");\n\nMap&lt;String, String&gt; synchronizedMap = Collections.synchronizedMap(map); // contains the same as the input map\n</code></pre>\n<p> </p>\n<p></p>\n<div class=\"alert alert-primary\"><p>Use only the returned map, otherwise, you won't be able to ensure thread safety.</p></div>\n<p></p>\n<p> </p>\n<p>Let's consider the following example. Here we have two threads: <code class=\"language-java\">writer</code> which adds non-negative numbers to the map, and the <code class=\"language-java\">main</code> thread which adds negative numbers to the map.</p>\n<pre><code class=\"language-java\">public static void main(String[] args) throws InterruptedException {\n    Map&lt;Integer, String&gt; synchronizedNumbers = Collections.synchronizedMap(new HashMap&lt;&gt;());\n\n    Thread writer = new Thread(() -&gt; addPositiveNumbers(synchronizedNumbers));\n    writer.start();\n\n    addNegativeNumbers(synchronizedNumbers); // add negative numbers from the main thread\n\n    writer.join(); // wait for the writer thread\n\n    System.out.println(synchronizedNumbers.size()); // the size is always 200_000\n}\n\nprivate static void addPositiveNumbers(Map&lt;Integer, String&gt; target) {\n    for (int i = 0; i &lt; 100_000; i++) {\n        target.put(i, \"Number is \" + i);\n    }\n}\n\nprivate static void addNegativeNumbers(Map&lt;Integer, String&gt; target) {\n    for (int i = -100_000; i &lt; 0; i++) {\n        target.put(i, \"Number is \" + i);\n    }\n}</code></pre>\n<p>Everything works as intended and the resulting size of the map is always the same. However, if you experiment and use a classic non-synchronized map instead of a <code class=\"language-java\">synchronizedMap</code> , the size of the returned map can be totally unpredictable.</p>\n<p>Here are the main features of the <code class=\"language-java\">Collections.synchronizedMap</code> to keep in mind:</p>\n<ul><li><p>The synchronization is performed by an object.</p></li><li><p>The methods (and as a result, all operations) of a <code class=\"language-java\">synchronizedMap</code> are protected by a lock, which provides thread-safe access.</p></li><li><p>To iterate over a <code class=\"language-java\">synchronizedMap</code>  you need to use a <strong>synchronized block</strong><em>:</em></p></li></ul>\n<pre><code class=\"language-java\">synchronized (synchronizedMap) {\n    Iterator&lt;String&gt; iterator = synchronizedMap.keySet().iterator();\n    while (iterator.hasNext()) {\n        // do important things\n        iterator.next();\n    }\n}</code></pre>\n<p>Without the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/17081\" target=\"_blank\" title=\"In Java, a synchronized block is a section of code within a method that is synchronized for thread safety. | It uses the `synchronized` keyword, followed by the object that will be used as the lock, and then the code block to be synchronized. Only one thread can execute the code in a synchronized block at a time, ensuring that concurrent access to shared resources is controlled and that no two threads can modify the shared data simultaneously. This is useful when you want to synchronize only a specific part of a method, rather than the entire method.\">synchronized block</a> the iterator may throw <code class=\"language-java\">ConcurrentModificationException</code>. This will happen if one thread is iterating over a map and another thread is trying to modify our map.</p>\n<ul><li><p>   Only one thread at a time has access to the map, other threads are blocked. </p></li></ul>\n<h5 id=\"concurrenthashmap\">ConcurrentHashMap</h5>\n<p>The <code class=\"language-java\">ConcurrentHashMap</code> class was created to allow multiple threads access to the same map without blocking each other and, as a consequence, to increase their performance. You can find <code class=\"language-java\">ConcurrentHashMap</code> in the <code class=\"language-java\">java.util.concurrent</code> package. At this point, you may wonder: how come the <code class=\"language-java\">ConcurrentHashMap</code> class was made to be so amazing? The secret is in <strong>Lock Striping</strong>. This technique means that the lock mechanism occurs only on separate stripes (or buckets), but not on the whole data structure.</p>\n<p>When a thread accesses the stripe, it locks only that stripe, leaving other stripes available. You can see what it looks like in the diagram below.</p>\n<p style=\"text-align: center;\"><picture><img alt=\"diagram of Lock Striping technique\" height=\"255\" src=\"https://ucarecdn.com/7112ed95-59c7-4cea-b9f2-dcba8b3ca5af/\" width=\"317\"/></picture></p>\n<p style=\"text-align: center;\">Lock Striping technique</p>\n<p>In the history of Java, the internal realization of the <code class=\"language-java\">ConcurrentHashMap</code> class has changed quite a lot. It has been the way we know it since Java 8. Let's quickly look into what it was like until Java 7 and how it has changed later on.</p>\n<h5 id=\"early-implementation\">Early implementation</h5>\n<p>First, there is something both of these versions have in common: <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/17081\" target=\"_blank\" title=\"In Java, a retrieval operation is a type of operation that is performed on a stream of elements, which returns a result based on the elements in the stream. | Retrieval operations are also known as terminal operations because they typically mark the end of a stream pipeline, consuming the stream and producing a result. Examples of retrieval operations include methods such as count(), min(), max(), and average(). These methods perform calculations on the elements in the stream and return a single result. It's important to note that once a retrieval operation is performed, the stream cannot be used again.\">retrieval operations</a></strong> (such as <code class=\"language-java\">get</code>) do not block and give the results of the most recent update operations.</p>\n<p>Until Java 7,  <code class=\"language-java\">ConcurrentHashMap</code>  consisted of several <code class=\"language-java\">Segments</code>, where one <code class=\"language-java\">Segment</code> is a specialized and concurrently readable hash table. The number of <code class=\"language-java\">Segments</code> is given in a constructor of <code class=\"language-java\">ConcurrentHashMap</code> and called <code class=\"language-java\">concurrencyLevel</code>. By default, <code class=\"language-java\">concurrencyLevel</code> is 16.</p>\n<p>As you can guess from the name, <code class=\"language-java\">concurrencyLevel</code> represents how many threads can update data at the same time. Also, <code class=\"language-java\">concurrencyLevel</code> is fixed, so it is recommended to choose it to accommodate the exact number of threads that will ever modify the <code class=\"language-java\">ConcurrentHashMap</code> at the same time.</p>\n<p>Here is a diagram to illustrate how it works:</p>\n<p style=\"text-align: center;\"><picture><img alt=\"ConcurrentHashMap until Java 7\" height=\"299\" src=\"https://ucarecdn.com/bc59a200-9b21-4318-843c-9dd0abd00111/\" width=\"622\"/></picture></p>\n<p> </p>\n<p><code class=\"language-java\">concurrencyLevel</code> and <code class=\"language-java\">Segments</code> are still with us but we only use them for combining with the previous versions of <code class=\"language-java\">ConcurrentHashMap</code>.</p>\n<h5 id=\"modern-implementation\">Modern implementation</h5>\n<p>Since Java 8 <code class=\"language-java\">ConcurrentHashMap</code> contains 16 buckets by default, the same number as in the <code class=\"language-java\">HashMap</code>. There every bucket is a list with key-value nodes. As you can see, the structure looks more compact:</p>\n<p style=\"text-align: center;\"><picture><img alt=\"ConcurrentHashMap since Java 8\" height=\"270\" src=\"https://ucarecdn.com/242bc184-94c6-4b9f-ad4d-1c7a67b950c9/\" width=\"335\"/></picture></p>\n<p>Here are the main features of <code class=\"language-java\">ConcurrentHashMap</code>:</p>\n<ul><li><p>The synchronization is performed at the bucket level.</p></li><li><p>Retrieval operations don't require a block. </p></li><li><p>The iterator won't<em> </em>throw <code class=\"language-java\">ConcurrentModificationException</code><em> </em>when one thread is iterating over a map and another thread is trying to modify it. However, there is no guarantee that the iterator will see changes made by another thread.</p></li><li><p>The number of threads working simultaneously with the <code class=\"language-java\">ConcurrentHashMap</code> can increase if the size of the <code class=\"language-java\">ConcurrentHashMap</code> has been increased.</p></li></ul>\n<p> </p>\n<p></p>\n<div class=\"alert alert-primary\"><p>Note that <code class=\"language-java\">ConcurrentHashMap</code> doesn't allow using <code class=\"language-java\">null</code> as a key or a value</p></div>\n<p></p>\n<p> </p>\n<h5 id=\"concurrenthashmap-example\">ConcurrentHashMap example</h5>\n<p>Here is an example of  <code class=\"language-java\">ConcurrentHashMap</code> usage:</p>\n<pre><code class=\"language-java\">public static void main(String[] args) throws InterruptedException {\n\n    Map&lt;Integer, String&gt; map = new ConcurrentHashMap&lt;&gt;();\n\n    Thread writer1 = new Thread(() -&gt; addPositiveNumbers(map));\n    Thread writer2 = new Thread(() -&gt; addNegativeNumbers(map));\n\n    writer1.start();\n    writer2.start();\n\n    // Here, in the main thread, we can use Iterator, retrieve values or update the map\n\n    writer1.join(); // wait for writer1 thread\n    writer2.join(); // wait for writer2 thread\n\n    System.out.println(map.size()); // the result is always the same\n}\n\nprivate static void addPositiveNumbers(Map&lt;Integer, String&gt; target) {\n    for (int i = 0; i &lt; 100_000; i++) {\n        target.put(i, \"Number is \" + i);\n    }\n}\n\nprivate static void addNegativeNumbers(Map&lt;Integer, String&gt; target) {\n    for (int i = -100_000; i &lt; 0; i++) {\n        target.put(i, \"Number is \" + i);\n    }\n}</code></pre>\n<h5 id=\"performance-comparison\">Performance comparison</h5>\n<p>This all sounds great, but facts speak louder than words, right? Let's compare the throughput of <code class=\"language-java\">put</code> and <code class=\"language-java\">get</code> methods for <code class=\"language-java\">ConcurrentHashMap</code> and <code class=\"language-java\">synchronizedMap</code>!</p>\n<p>To make it more interesting, we will test the throughput for JDK 11 with random keys. Both maps will have the same number of elements — 1000.</p>\n<p> </p>\n<p></p>\n<div class=\"alert alert-primary\"><p>Disclaimer: the values of the charts shown are approximate. They just compare the two approaches. Do not focus on numbers, it is the trend that matters!</p></div>\n<p></p>\n<p> </p>\n<p> </p>\n<p></p>\n<div class=\"alert alert-warning\"><p>The representative range here is [1 - 8] threads. After that, other effects come into play.</p></div>\n<p></p>\n<p> </p>\n<p>As you see, <code class=\"language-java\">ConcurrentHashMap</code> has a much better performance in both scenarios. The non-blocking <code class=\"language-java\">get</code> operation makes <code class=\"language-java\">ConcurrentHashMap</code> faster even for a single thread. Then the throughput gradually increases, while the values of <code class=\"language-java\">SynchronizedMap</code> remain unchanged.</p>\n<p style=\"text-align: center;\"><picture><img alt=\"throughput of get method\" height=\"490\" src=\"https://ucarecdn.com/a17cfdca-6289-49b7-9d23-fddaf070592c/\" width=\"724\"/></picture></p>\n<p>The <code class=\"language-java\">put</code> operation in the case of a single thread shows the same throughput, but then the situation looks similar to the <code class=\"language-java\">get</code> operation.</p>\n<p style=\"text-align: center;\"><picture><img alt=\"throughput of put method\" height=\"480\" src=\"https://ucarecdn.com/21ee108b-6c2d-4907-86cb-85d54c46f2de/\" width=\"722\"/></picture></p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>There are two thread-safe implementations of a Map interface in the standard library: <code class=\"language-java\">ConcurrentHashMap</code> and <code class=\"language-java\">Collections.synchronizedMap</code>. They use totally different ideas to achieve the same result. <code class=\"language-java\">Collections.synchronizedMap</code> inputs a classic Java map and wraps its methods by synchronized blocks. <code class=\"language-java\">ConcurrentHashMap</code> relies on a lock-striping approach. It allows multiple threads to access different parts of the same map without blocking each other. In practice, <code class=\"language-java\">ConcurrentHashMap</code> is a more preferred choice because of better performance. It performs both the <code class=\"language-java\">get</code> and <code class=\"language-java\">put</code> operations faster than <code class=\"language-java\">Collections.synchronizedMap</code></p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "collectionssynchronizedmap",
+          "title": "Collections.synchronizedMap"
+        },
+        {
+          "id": "concurrenthashmap",
+          "title": "ConcurrentHashMap"
+        },
+        {
+          "id": "early-implementation",
+          "title": "Early implementation"
+        },
+        {
+          "id": "modern-implementation",
+          "title": "Modern implementation"
+        },
+        {
+          "id": "concurrenthashmap-example",
+          "title": "ConcurrentHashMap example"
+        },
+        {
+          "id": "performance-comparison",
+          "title": "Performance comparison"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

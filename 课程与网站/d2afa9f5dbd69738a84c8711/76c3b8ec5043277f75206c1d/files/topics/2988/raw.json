@@ -1,0 +1,110 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/29842",
+  "knowledge_graph": {
+    "current_topic_id": 2988,
+    "full_path_ids": [
+      1162,
+      1163,
+      357,
+      5091,
+      1028,
+      1287,
+      2988
+    ],
+    "path_text": "Computer science / Software development foundations / Computer science fundamentals / Version control / Git / Git commands / Git undo/reset",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1163,
+        "parent_id": 1162,
+        "title": "Software development foundations",
+        "url": "https://hyperskill.org/knowledge-map/1163"
+      },
+      {
+        "id": 357,
+        "parent_id": 1163,
+        "title": "Computer science fundamentals",
+        "url": "https://hyperskill.org/knowledge-map/357"
+      },
+      {
+        "id": 5091,
+        "parent_id": 357,
+        "title": "Version control",
+        "url": "https://hyperskill.org/knowledge-map/5091"
+      },
+      {
+        "id": 1028,
+        "parent_id": 5091,
+        "title": "Git",
+        "url": "https://hyperskill.org/knowledge-map/1028"
+      },
+      {
+        "id": 1287,
+        "parent_id": 1028,
+        "title": "Git commands",
+        "url": "https://hyperskill.org/knowledge-map/1287"
+      }
+    ]
+  },
+  "topic": {
+    "id": 2988,
+    "title": "Git undo/reset",
+    "theory": 29842,
+    "parent_id": 1287,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Software development foundations",
+    "prerequisites": [
+      1081,
+      1284,
+      1053
+    ],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 29842,
+    "title": "Git undo/reset",
+    "topic": 2988,
+    "topic_theory": 29842,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-31T09:00:28.551000Z",
+    "content_updated_at": "2023-06-12T16:11:54.656000Z",
+    "block": {
+      "name": "text",
+      "text": "<p> Everyone makes mistakes. You can make mistakes while working on your own project, such as deleting the wrong file or making a change that breaks the code. When working with other developers, someone may accidentally push a change that breaks the code. From time to time you can experiment with different approaches or solutions to a problem. In all these cases, you should be able to revert your project to a previous working state. Let's look at how to do it.</p>\n<h5 id=\"reset\">Reset</h5>\n<p>The main command you need to know for undoing changes is <strong>git reset</strong>. We will show you the most used options of this command.</p>\n<p>First one <code class=\"java\">--soft</code>. With <code class=\"java\">@~1</code> it undoes the last commit only but keeps the state of the staging area and working tree intact.</p>\n<pre><code class=\"language-no-highlight\">$ git reset --soft @~1</code></pre>\n<p> </p>\n<p></p><div class=\"alert alert-primary\">\n<p><code class=\"java\">@</code> is an alias for <code class=\"java\">HEAD</code> and instead of <code class=\"java\">@~1</code> you can type the hash of any commit you want to reset changes to or move further in history relative to the current one like <code class=\"java\">@~2</code> — to the commit before the last one.</p>\n<p></p></div>\n<p> </p>\n<p>The second one is <code class=\"java\">--mixed</code> (or without any option, it's the default version of <code class=\"java\">git reset</code>) which will reset to a pointed commit and match the staging area, but keep the state of the working tree.</p>\n<pre><code class=\"language-no-highlight\">$ git reset --mixed @~1</code></pre>\n<p>The last one is <code class=\"java\">--hard</code>, maybe you can already guess that it would reset to the pointed commit and match the state of the staging area and also the working tree with that commit in the repository.</p>\n<pre><code class=\"language-no-highlight\">$ git reset --hard @~1</code></pre>\n<p> </p>\n<p></p><div class=\"alert alert-warning\">\n<p>As this command removes changes in the files in the working tree you should use it carefully. If changes made in the working tree were never committed, we could not recover them later. However if changes in local files were committed once, there is a way how to \"reset changes of <code class=\"java\">git reset --hard</code>\". We will show it later.</p>\n<p></p></div>\n<p><picture><img alt=\"git reset commands\" height=\"817\" name=\"1(3).svg\" src=\"https://ucarecdn.com/734b27c3-9fbb-4b31-8ac7-0e9b1d022554/\" width=\"1474\"/></picture></p>\n<h5 id=\"in-the-staging-area-and-working-tree\">In the staging area and working tree</h5>\n<p>Now, what if you want to unstage some files from the staging area? Or remove changes in modified files in the working tree? Let's see how to do that.</p>\n<p>Say, you staged files <em>file-1</em> and <em>file-2 </em>for commit, but you changed your mind and don't want <em>file-2</em> in this commit anymore. There are two ways how to remove it from the staging area. One is with the command we already know — <code class=\"java\">git reset</code>. We use it with <code class=\"java\">@</code> (or <code class=\"java\">HEAD</code>) and filename, like this:</p>\n<pre><code class=\"language-no-highlight\">$ git reset @ file-2</code></pre>\n<p>Another one is with new command <strong>git restore </strong>and option <code class=\"java\">--staged</code>:</p>\n<pre><code class=\"language-no-highlight\">$ git restore --staged file-2</code></pre>\n<p>If you for any reason want to remove changes made in local files in the working tree, you can do it by restoring files to the state they were in the last commit. Here you also have two ways how to do it:</p>\n<ul>\n<li>\n<p>you can use <code class=\"java\">git restore</code> command</p>\n</li>\n</ul>\n<pre><code class=\"language-no-highlight\">$ git restore file-1</code></pre>\n<ul>\n<li>\n<p>or you can use <code class=\"java\">git checkout</code> with option <code class=\"java\">--</code></p>\n</li>\n</ul>\n<pre><code class=\"language-no-highlight\">$ git checkout -- file-1</code></pre>\n<p> </p>\n<p></p><div class=\"alert alert-warning\">\n<p>Be careful with these commands, as they will rewrite your files. Once again — all changes you didn't commit could not be recovered.</p>\n<p></p></div>\n<p> </p>\n<h5 id=\"revert\">Revert</h5>\n<p>We know the command <code class=\"java\">git reset</code> can help to undo changes in the local repo. Now, what if you committed the wrong stuff to the remote repo and want to undo it? In this case, you shouldn't use <code class=\"java\">git reset</code> as someone could already pull the changes from that repository and you will have inconsistent history. The right way to undo changes in this situation is to make a new commit which will revert all the changes to the previous state.</p>\n<p><strong>git revert</strong> command will help to do that. It makes \"mirrored\" changes to the last commit and undoes all of them, so your new commit will be the same as the commit before the last one. Here are the commands:</p>\n<pre><code class=\"language-no-highlight\">git revert @   # make new revert commit from the current commit\ngit push origin main # Push the new revert commit to your remote repository</code></pre>\n<p></p><div class=\"alert alert-primary\"> As with <code class=\"java\">git reset</code> you can use the hash of any commit you want to revert changes of that commit.</div>\n<p>The <code class=\"java\">git revert</code> command allows you to undo changes made in a previous commit without deleting that commit.</p>\n<h5 id=\"how-to-undo-git-reset-hard\">How to undo git reset --hard?</h5>\n<p>Remember what we told you about <code class=\"java\">git reset --hard</code>? You should use it carefully since you can lose all your changes. Actually, changes are not lost, they are still inside Git if you commit them once. To find them you just need to use <code class=\"java\">git reflog</code> command.</p>\n<p>The <code class=\"java\">git reflog</code> command shows a list of all the commits and their hashes in the repository, even if they have been deleted or lost. You can use this information to recover lost commits or branches.</p>\n<pre><code class=\"language-no-highlight\">$ git reflog</code></pre>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>Now you understand how to undo changes in git and hopefully feel more confident with all those commands. Let's sum up the most essential ones.</p>\n<ul>\n<li>\n<p>To reset the commit, use <code class=\"java\">git reset --soft</code> with keeping the state of the staging area and working tree, <code class=\"java\">git reset --mixed</code> to keep only the state of the working tree and <code class=\"java\">git reset --hard</code> to undo changes in working tree also.</p>\n</li>\n<li>\n<p>To make new commit that will revert all the changes in the pointed one use <code class=\"java\">git revert.</code></p>\n</li>\n<li>\n<p>To find commits that were resetting before use <code class=\"java\">git reflog</code> command.</p>\n</li>\n</ul>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "reset",
+          "title": "Reset"
+        },
+        {
+          "id": "in-the-staging-area-and-working-tree",
+          "title": "In the staging area and working tree"
+        },
+        {
+          "id": "revert",
+          "title": "Revert"
+        },
+        {
+          "id": "how-to-undo-git-reset-hard",
+          "title": "How to undo git reset --hard?"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+<p><strong>EnumSet</strong> 是 <code class="language-java">Set</code> interface 的一个 specialized implementation，它 extends <strong>AbstractSet</strong>，并且在 Java 中与 enum types 一起使用。如果你打算使用 enums，那么 EnumSet 就是正确的选择。你可以在下图中看到这个 class 的 hierarchy：</p>
+<p style="text-align: center;"><picture><img alt="EnumSet hierarchy" height="439" src="https://ucarecdn.com/2e7a53a0-3024-41af-9bbb-43fee3acba9c/" width="395"/></picture></p>
+<h5 id="creating-an-enumset">创建 EnumSet</h5>
+<p><code class="language-java">EnumSet</code> 是一个 <a class="theory-lookup not-relevant" href="/learn/step/19793" target="_blank" title="In Java, an abstract class is a class declared with the keyword abstract that represents an abstract concept and is used as a base class for subclasses. | It can have fields, constructors, and abstract methods, which are declared by adding the keyword abstract and have a declaration (modifier, a return type, and a signature) but don't have an implementation. Each concrete (non-abstract) subclass must implement these abstract methods. An abstract class cannot be instantiated, and its abstract method's implementation is provided by concrete subclasses.">abstract class</a>，所以我们不能直接创建它的 object。这意味着为了使用 EnumSet，implementation 提供了各种派得上用场的 factory methods。要在程序中使用 EnumSet，我们需要写 <code class="language-java">import java.util.EnumSet;</code>。</p>
+<p>考虑一个 enum class <code class="language-java">BallsColor</code>，它包含一个 const enum，并描绘各种颜色的 balls。</p>
+<pre><code class="language-java">enum BallsColor {
+        RED, GREEN, BLUE, YELLOW, ORANGE
+}</code></pre>
+<p>在视觉上，我们可以把它表示为一个 box，其中包含所有 enum constants 作为相应颜色的 balls。</p>
+<p style="text-align: center;"><picture><img alt="Balls colors image" height="132" src="https://ucarecdn.com/9aed7fee-79d6-4238-8772-c061e5eb37df/" width="112"/></picture></p>
+<p>要创建一个 EnumSet，我们可以使用 <a class="theory-lookup not-relevant" href="/learn/step/19793" target="_blank" title="In Java, a static factory method is a static method that creates, initializes, and returns an instance of a class. | It is a simple factory that has a single static method which creates objects of a hierarchy, taking a required type as a string or enum argument and returning a corresponding subclass instance through the base class. The static factory method is useful for encapsulating the code for creating objects of a hierarchy in a special place (factory), protecting the client code from changes in the class hierarchy and making it simpler to understand and maintain. It also protects it from change when new classes are added to the hierarchy.">static factory methods</a>。需要注意的是，所有 static factory methods 每次都会返回一个相同 type 的新 EnumSet。</p>
+<p>现在，让我们详细讨论一些 static factory methods。</p>
+<h5 id="static-factory-methods">Static factory methods</h5>
+<ul><li><p><code class="language-java">of()</code></p></li></ul>
+<p>如果我们想要一个具有相同 dimensions 但不同 identity 的新 box（换句话说，一个相同 type 的 EnumSet），其中包含某些 color constants，我们应该使用 <code class="language-java">of()</code> method，并把所需的 enums 作为 argument 传入。我们可以传入任意数量的 arguments。</p>
+<p>注意 <code class="language-java">of()</code> method 如何创建一个相同 dimension（也就是相同 type）但不同 identity 的新 box（因为带有 blue lid 的 box 是一个 enum class，而带有 dark blue lid 的 box 是一个 EnumSet）。</p>
+<p style="text-align: center;"><picture><img alt="Balls colors" height="139" src="https://ucarecdn.com/59e5e584-f54b-4b56-b703-23203fce4881/" width="469"/></picture></p>
+<p>它在语法上看起来是这样的：</p>
+<pre><code class="language-java">EnumSet&lt;BallsColor&gt; colors2 = EnumSet.of(BallsColor.GREEN, BallsColor.BLUE);
+System.out.println(colors2); // [GREEN, BLUE]</code></pre>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p></p><p>在本主题的其余部分，每个新的 "box" 都将表示一个新的 EnumSet。另外，把 "the same dimension" 视为与左侧指定的相同 type。</p><p></p></div>
+<p></p>
+<p> </p>
+<ul><li><p><code class="language-java">allOf()</code> </p></li></ul>
+<p>如果我们需要一个包含 <code class="language-java">BallsColor</code> class 中所有 enums 的新 box，我们可以使用 <code class="language-java">allOf()</code> method 来创建它。这里我们把 enum class 作为 argument 传入。</p>
+<p style="text-align: center;"><picture><img alt="Balls colors and color set" height="146" src="https://ucarecdn.com/df20d8bf-1703-40e9-9511-762df75c5327/" width="493"/></picture></p>
+<p>它在语法上看起来是这样的：</p>
+<pre><code class="language-java">EnumSet&lt;BallsColor&gt; colorsSet = EnumSet.allOf(BallsColor.class);
+System.out.println(colorsSet); // [RED, GREEN, BLUE, YELLOW, ORANGE]
+</code></pre>
+<ul><li><p><code class="language-java">noneOf()</code> </p></li></ul>
+<p>如果我们想要一个相同 dimension 的空 box，我们可以使用 <code class="language-java">noneOf()</code> method，它本质上会为我们创建一个新的空 box。这里我们把 enum class 作为 argument 传入。</p>
+<p style="text-align: center;"><picture><img alt="Balls colors and colors set image" height="146" src="https://ucarecdn.com/8a9b30fd-9cf7-44d6-91d6-7fd29724660a/" width="493"/></picture></p>
+<p>在语法上：</p>
+<pre><code class="language-java">EnumSet&lt;BallsColor&gt; colorsSet = EnumSet.noneOf(BallsColor.class);
+System.out.println(colorsSet); // []</code></pre>
+<ul><li><p><code class="language-java">complementOf()</code> </p></li></ul>
+<p>假设我们已经有一个名为 <code class="language-java">color2</code> 的 box，其中只有 blue 和 green。要得到一个包含除 <code class="language-java">color2</code> 中颜色之外所有颜色的新 box，我们可以使用<strong> </strong><code class="language-java">complementOf()</code> method。</p>
+<p style="text-align: center;"><picture><img alt="Balls colors and new colors set" height="146" src="https://ucarecdn.com/e00f3f11-a64c-4f73-8151-9c935f4f040e/" width="493"/></picture></p>
+<p>在语法上：</p>
+<pre><code class="language-java">EnumSet&lt;BallsColor&gt; newColorsSet = EnumSet.complementOf(colors2); // [GREEN, BLUE]
+System.out.println(newColorsSet); // [RED, YELLOW, ORANGE]
+</code></pre>
+<ul><li><p><code class="language-java">range()</code><strong> </strong></p></li></ul>
+<p>这个 method 接受两个 parameters：第一个 enum 和最后一个 enum，并返回一个包含它们之间所有 enums 的 EnumSet，包括指定的这两个。</p>
+<pre><code class="language-java">EnumSet&lt;BallsColor&gt; ballsColors = EnumSet.range(BallsColor.RED, BallsColor.YELLOW);
+System.out.println(ballsColors); // [RED, GREEN, BLUE, YELLOW]</code></pre>
+<p>需要注意的是，EnumSet 的 type 应该与在各种 static factory methods 中传入的 enum const 的 type 相同。EnumSet 实现了 <code class="language-java">Set</code> interface，所以我们可以使用它的所有 operations/methods。</p>
+<p>这里有一个 example：</p>
+<pre><code class="language-java">enum Status {
+    RECEIVED, PROCESSING, CHECKING, DISPATCHED, PAYMENT_COLLECTION
+}
+
+EnumSet&lt;Status&gt; statuses = EnumSet.range(Status.RECEIVED, Status.DISPATCHED);
+statuses.remove(Status.CHECKING); // true
+statuses.remove(Status.DISPATCHED); // true
+
+statuses.add(Status.CHECKING); 
+
+// Notice how Checking Enum is placed at the correct position 
+// as in Status class in spite of adding it afterwards
+System.out.println(statuses); // [RECEIVED, PROCESSING, CHECKING]
+statuses.contains(Status.PROCESSING); // true
+</code></pre>
+<p>在 Java 中还有许多其他 operations，你通常可以将它们与 <code class="language-java">HashSet</code> 或 <code class="language-java">Set</code> 一起使用。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p></p><p>如果你留意的话，EnumSet 还教给你几个良好的 design practices，用来创建 flexible 且 maintainable 的 code！</p><p></p></div>
+<p></p>
+<p> </p>
+<h5 id="regularenumset-and-jumboenumset">RegularEnumSet 和 JumboEnumSet</h5>
+<p>记住，EnumSet 只是一个 abstract class，这意味着实际的 logic 和 computation 由名为 <code class="language-java">RegularEnumSet</code> 和 <code class="language-java">JumboEnumSet</code> 的 subclasses 实现。</p>
+<p style="text-align: center;"><picture><img alt="Abstract EnumSet class" height="309" src="https://ucarecdn.com/899e1988-fea1-4b8b-8579-53ac7c9e0cff/" width="367"/></picture></p>
+<p>区别在于，当传入的 enum 的 size 大于 64 时，会选择 <code class="language-java">JumboEnumSet</code>。<code class="language-java">RegularEnumSet</code> 使用单个 <code class="language-java">long</code> 来表示 bit vector。<code class="language-java">long</code> 元素的每一位代表 enum 的一个值。enum 的第 i 个值将存储在 i-th bit 中，因此很容易知道某个值是否存在。由于 <code class="language-java">long</code> 是 64-bit data type，这个 implementation 最多可以存储 64 个 elements，而 <code class="language-java">JumboEnumSet</code> 使用一个 <code class="language-java">long</code> 类型的 elements 的 array 用于存储。</p>
+<h5 id="characteristics-of-enumset">EnumSet 的 Characteristics</h5>
+<ol><li><p>EnumSet 在内部以 bit vector 表示。它将 bit field 的 end performance 与 enum types 的许多 advantages 结合在一起。</p></li><li><p>由于上述 implementation，EnumSet 比 HashSet 更快（尽管这并不保证）。</p></li><li><p>EnumSet 不能用于存储除 enums 之外的任何其他 object。同时，你不能存储两个不同 enums 的 instances。</p></li><li><p>EnumSet 不允许 null elements。</p></li><li><p>它是一个 mutable set。我们可以通过使用 <a href="https://docs.oracle.com/javase/8/docs/api/java/util/Collections.html#unmodifiableSet-java.util.Set-" rel="noopener noreferrer nofollow" target="_blank">Collections.unmodifiableSet</a> 使其变为 immutable。记住 final keyword 不能用于创建 immutable data structure。你可以参考 <a href="https://stackoverflow.com/questions/2420096/what-does-collections-unmodifiableset-do-in-java" rel="noopener noreferrer nofollow" target="_blank">这个</a> StackOverflow question。</p></li></ol>
+<h5 id="conclusion">Conclusion</h5>
+<p>作为经验法则，如果你想使用一组 enums，除非另有说明，EnumSet 应该是你的首选。内部 implementation 使用 bit arithmetic，这对 enums 来说非常 compact 且 efficient。<code class="language-java">EnumSet</code> class 根据传入的 enums 数量被分成两个 package-private classes。EnumSet 提供 static factory methods 来与它交互。我们可以通过用 Collections.unmodifiableSet 包装它来创建 immutable EnumSet，代价是 performance。一如既往，你可以在文档<a href="https://docs.oracle.com/javase/8/docs/api/java/util/EnumSet.html?msclkid=c9f10891bcdc11ec855e36530e3de813" rel="noopener noreferrer nofollow" target="_blank">这里</a>找到更多关于 EnumSet 的信息。</p>

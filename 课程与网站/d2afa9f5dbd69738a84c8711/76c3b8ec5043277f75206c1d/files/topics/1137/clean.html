@@ -1,0 +1,109 @@
+<p>有时开发者需要使用一个小的 class，它只 <strong>once</strong> overrides 另一个 class 或 interface 的一些 methods。在这种情况下，<a class="theory-lookup not-relevant" href="/learn/step/11896" target="_blank" title="In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifier, return type (for method), and initial value (for variable). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. In the context of variables, a declaration specifies the type, name, and initial value of a variable. The type of a variable determines what possible operations can be performed on the variable and which value can be stored in it. Every variable has a name (also known as an identifier) to distinguish it from others. Before using a variable, it must be declared. The general form of a variable declaration is: `type identifier = value;`
+
+It's important to note that a declaration is not the same as an assignment.">declaring</a> 一个新的 class 可能是多余的。幸运的是，Java 提供了一种机制，可以在单个 <a class="theory-lookup not-relevant" href="/learn/step/11896" target="_blank" title="In Java, a statement is a unit of code that performs a specific action. | It can be a standalone instruction or a part of a larger block of code. A statement can take various forms, such as assignment statements, object creation statements, method invocation statements, or control flow statements. Control flow statements, such as if-else statements or switch statements, allow for decision-making and conditional execution of code based on certain conditions. A statement's execution order is determined by the program's control flow, which can be affected by blocks, loops, and other control structures.">statement</a> 中创建一个 class，而无需 declare 一个新的 named class。这样的 classes 被称为 <strong>anonymous</strong>，因为它们没有像 <code class="java">String</code> 或 <code class="java">MyClass</code> 这样的 name identifiers（但它们确实有一个 internal name）。</p>
+<h5 id="what-is-an-anonymous-class" style="text-align: center;">什么是 anonymous class？</h5>
+<p><a class="theory-lookup not-relevant" href="/learn/step/11896" target="_blank" title="In Java, an anonymous class is a small class that implements an interface or extends another class (concrete or abstract) and is declared and instantiated at the same time, without the need to declare a new named class. | It is called anonymous because it doesn't have a name identifier. Anonymous class enables you to declare and instantiate a class in a single statement, which is useful when you need to use a class that overrides some methods of another class or interface only once. The syntax of an anonymous class is similar to a constructor call, except that it contains a class definition in a block of code.">Anonymous classes</a> 使你能够同时 declare 和 <a class="theory-lookup not-relevant" href="/learn/step/11896" target="_blank" title="In Java, instantiation is the process of creating an object from a class blueprint. | This is done using the 'new' keyword followed by the class name, which allocates memory for the object and calls its constructor to initialize the object's state. Instantiated objects have their own identity and state, allowing them to interact with other objects and methods in the program. It's important to note that instantiation is a fundamental concept in object-oriented programming, as it enables the creation of multiple instances of a class, each with its own unique characteristics and behavior.">instantiate</a> 一个 class。</p>
+<p>一个 anonymous class 总是 implements 一个 interface 或 extends 另一个 class（concrete 或 abstract）。以下是创建 anonymous class 的常见 syntax：</p>
+<pre><code class="java">new SuperClassOrInterfaceName() {
+
+    // fields
+
+    // overridden methods
+};</code></pre>
+<p>一个 anonymous class 的 <a class="theory-lookup not-relevant" href="/learn/step/11896" target="_blank" title="In Java, syntax refers to a set of rules that define how a program needs to be written in order to be valid. | It includes the order of components, such as statements written from top to bottom in a sequential manner, and the use of specific symbols, such as semicolons to terminate a statement. Java has its own specific syntax, which includes the use of keywords, identifiers, literals, operators, and separators. These tokens must adhere to the specific rules of the Java syntax and are separated by whitespace.">syntax</a> 是一个 <a class="theory-lookup not-relevant" href="/learn/step/11896" target="_blank" title="In Java, an expression is a construct that can be evaluated to a value. | This value can then be used in further computations or assigned to a variable. A lambda expression, specifically, is an anonymous function that can be assigned to a variable. Its general form consists of a list of parameters followed by the body of the function. The body can return a value. Lambda expressions are particularly useful when you want to pass a small function as a parameter to a method, or when you want to create a function on the fly, without having to define a separate method for it. Unlike a switch statement, which can update the value of a predefined variable, a switch expression evaluates to a specific value and is assigned to a variable.">expression</a>。它类似于一个 constructor call，不同之处在于有一个包含在 code block 中的 class definition。</p>
+<p></p>
+<div class="alert alert-warning">An anonymous class must override all abstract methods of the superclass. That is, all interface methods must be overridden except default methods. If an anonymous class extends a class that has no abstract methods, it doesn't have to override anything.</div>
+<p></p>
+<h5 id="writing-anonymous-classes" style="text-align: center;">编写 anonymous classes</h5>
+<p>假设我们有以下带有两个 methods 的 interface：</p>
+<pre><code class="java">interface SpeakingEntity {
+
+    void sayHello();
+
+    void sayBye();
+}</code></pre>
+<p>以下是一个表示说英语的人的 anonymous class：</p>
+<pre><code class="java">SpeakingEntity englishSpeakingPerson = new SpeakingEntity() {
+            
+    @Override
+    public void sayHello() {
+        System.out.println("Hello!");
+    }
+
+    @Override
+    public void sayBye() {
+        System.out.println("Bye!");
+    }
+};</code></pre>
+<p>这个 anonymous class 同时被 declare 和 instantiate——作为一个 expression。它 overrides 这个 interface 的两个 methods。</p>
+<p>我们将 <strong>anonymous class</strong> 的一个 instance 赋给 interface 类型的 variable。现在，我们可以 invoke 被 overridden 的 methods：</p>
+<pre><code class="java">englishSpeakingPerson.sayHello();
+englishSpeakingPerson.sayBye();</code></pre>
+<p>当然，结果是</p>
+<pre><code class="java">Hello!
+Bye!</code></pre>
+<p>让我们 declare 并 instantiate 另一个 anonymous class：</p>
+<pre><code class="java">SpeakingEntity cat = new SpeakingEntity() {
+
+    @Override
+    public void sayHello() {
+        System.out.println("Meow!");
+    }
+
+    @Override
+    public void sayBye() {
+        System.out.println("Meow!");
+    }
+};</code></pre>
+<p>当我们 invoke 相同的 methods 时，我们得到以下结果：</p>
+<pre><code class="java">Meow!
+Meow!</code></pre>
+<p>因此，<code class="java">englishSpeakingPerson</code> 和 <code class="java">cat</code> 是不同 anonymous classes 的 instances，它们 implements 同一个 interface。</p>
+<h5 id="accessing-context-variables" style="text-align: center;">访问 context variables</h5>
+<p>在一个 anonymous class 的 body 中，可以从定义它的 context 中 capture variables：</p>
+<ul>
+<li>一个 anonymous class 可以 capture 其 enclosing class（outer class）的 members；</li>
+<li>一个 anonymous class 可以 capture 被 declare 为 <code class="java">final</code> 或 <strong>effectively final</strong> 的 local variables（即该 variable 未被改变，但它没有 <code class="java">final</code> keyword）。</li>
+</ul>
+<p>以下是另一个 implements <code class="java">SpeakingEntity</code> interface 的 anonymous class：</p>
+<pre><code class="java">public class AnonymousClassExample {
+
+    private static String BYE_STRING = "Auf Wiedersehen!"; // static constant
+
+    public static void main(String[] args) {
+
+        final String hello = "Guten Tag!"; // final local variable
+
+        SpeakingEntity germanSpeakingPerson = new SpeakingEntity() {
+
+            @Override
+            public void sayHello() {
+                System.out.println(hello); // it captures the local variable
+            }
+
+            @Override
+            public void sayBye() {
+                System.out.println(BYE_STRING); // it captures the constant field
+            }
+        };
+
+        germanSpeakingPerson.sayHello();
+
+        germanSpeakingPerson.sayBye();
+    }
+}</code></pre>
+<p>这个 anonymous class captures 常量字段 <code class="java">BYE_STRING</code> 和 local <a class="theory-lookup not-relevant" href="/learn/step/11896" target="_blank" title="In Java, a final variable is a variable that is declared with the final keyword and cannot be modified once it has been initialized. | Final variables can be of any data type, including primitive types and reference types. They are typically used for values that should remain constant throughout the execution of a program. Once a final variable is assigned a value, it cannot be reassigned. However, if the final variable is a reference type, the state of the object it references can still be modified, as long as the reference itself remains unchanged. If a final variable is not initialized at the time of declaration, it must be assigned a value in a constructor of the class.">final variable</a> <code class="java">hello</code>。这段代码成功编译并打印出我们期望的结果：</p>
+<pre><code class="java">Guten Tag!
+Auf Wiedersehen!</code></pre>
+<p></p>
+<div class="alert alert-primary">A declaration of a variable or a method in an anonymous class shadows any other declaration in the enclosing scope that has the same name. You cannot access any shadowed declarations by their names.</div>
+<p></p>
+<h5 id="when-to-use-anonymous-classes" style="text-align: center;">何时使用 anonymous classes</h5>
+<p>一般来说，当以下情况时，你应该考虑使用 anonymous class：</p>
+<ul>
+<li>只需要这个 class 的一个 instance</li>
+<li>这个 class 有一个非常短的 body</li>
+<li>这个 class 在它被 defined 之后立即被 used</li>
+</ul>
+<p>在本主题中，我们考虑了相当简单的 anonymous classes，以理解 basic syntax，但在 real-life applications 中，它们提供了一种强大的 mechanism，用于创建 encapsulate behaviors 的 classes 并将它们传递给 suitable methods。这是一种与我们的 application 的各个部分或与某些 third-party libraries 交互的便捷方式。</p>
+<p>而在下一个关于 anonymous classes 的主题中，你将熟悉更困难的 examples，并将深入了解 anonymous classes 的 intricacies。很快再见！</p>

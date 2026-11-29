@@ -1,0 +1,1363 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-85",
+  "title": "Wildcards",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.76",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generic programming"
+        }
+      ]
+    },
+    {
+      "id": "category.1272",
+      "parentId": "category.76",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generics essentials"
+        }
+      ]
+    },
+    {
+      "id": "topic.85",
+      "parentId": "category.1272",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Wildcards"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.1",
+      "parentId": "topic.85",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "之前，当我们在讨论 type bounds 时，我们提到了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*Wildcards*"
+        },
+        {
+          "kind": "text",
+          "value": " 作为一种服务于类似目的并且有广泛应用的 feature。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.2",
+      "parentId": "topic.85",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Wildcards 是一种特定的 Java 工具，它允许实现不同 generic objects 之间的某种 compatibility。本质上，wildcard 就是 \""
+        },
+        {
+          "kind": "markdown",
+          "value": "**?\"**"
+        },
+        {
+          "kind": "text",
+          "value": " 符号，用于表示一个 class、method 或 field 与不同的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[type parameters](https://hyperskill.org/learn/step/9455)"
+        },
+        {
+          "kind": "text",
+          "value": " 兼容。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.3",
+      "parentId": "topic.85",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为什么是 Wildcards？"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.4",
+      "parentId": "topic.85.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "作为一种 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[object-oriented](https://hyperskill.org/learn/step/9455)"
+        },
+        {
+          "kind": "text",
+          "value": " 语言，Java 依赖于 inheritance 的概念。但由于 generics 是 type-safe structures，不可能为 generic objects 引入 inheritance。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.5",
+      "parentId": "topic.85.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了说明这个问题，让我们考虑两个 classes："
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.6",
+      "parentId": "topic.85.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Book {}\nclass Album extends Book {}"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.7",
+      "parentId": "topic.85.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们可能会假设一个 albums 的 list 可以被当作一个 books 的 list，因为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Album`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Book`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 subclass。但 compiler 的想法不同："
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.8",
+      "parentId": "topic.85.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Album> albums = new ArrayList<>();\nList<Book> books = albums; // compile-time error"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.9",
+      "parentId": "topic.85.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "问题的根源在于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List<Album>`"
+        },
+        {
+          "kind": "text",
+          "value": " 不是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List<Book>`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 subclass：inheritance 不适用于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[generic classes](https://hyperskill.org/learn/step/9455)"
+        },
+        {
+          "kind": "text",
+          "value": "。这种行为被称为 invariance。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Album`"
+        },
+        {
+          "kind": "text",
+          "value": " extends "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Book`"
+        },
+        {
+          "kind": "text",
+          "value": " 并不重要，因为像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List<T>`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Set<T>`"
+        },
+        {
+          "kind": "text",
+          "value": " 等 containers 被当作独立的 classes 对待。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.10",
+      "parentId": "topic.85.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "上面的例子正是 wildcards 可以帮上忙的地方。用 wildcards 声明的 generic class 或 method 可以避免 inheritance 问题。要实现 wildcards，在 angle brackets 内使用 \"?\"（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`<?>`"
+        },
+        {
+          "kind": "text",
+          "value": "）。让我们用它来解决 compiler error："
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.11",
+      "parentId": "topic.85.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Album> albums = new ArrayList<>();\nList<? extends Book> albumsAndBooks = albums; // it is ok"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.12",
+      "parentId": "topic.85.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "或者"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.13",
+      "parentId": "topic.85.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Album> albums = new ArrayList<>();\nList<? super Album> albumsAndBooks = albums; // it is ok as well"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.14",
+      "parentId": "topic.85.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Wildcards 通常与 type bounds 一起使用。在 type bounds 文章中，我们学习了如何使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`extends`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword；现在我们还要看一看 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`super`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword。由于 wildcards 与 type bounding 一起使用，它们可以分为三组："
+        },
+        {
+          "kind": "markdown",
+          "value": "*unbounded*"
+        },
+        {
+          "kind": "text",
+          "value": " wildcards、"
+        },
+        {
+          "kind": "markdown",
+          "value": "*upper bounded*"
+        },
+        {
+          "kind": "text",
+          "value": " wildcards 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*lower bounded*"
+        },
+        {
+          "kind": "text",
+          "value": " 的 wildcards。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.15",
+      "parentId": "topic.85",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Upper Bounded Wildcards"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.16",
+      "parentId": "topic.85.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Upper Bounded Wildcards 用于我们想要设置 upper bound 的时候。它用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`extends`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword 设置："
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.17",
+      "parentId": "topic.85.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "? extends ReferenceType"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.18",
+      "parentId": "topic.85.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这段代码可以读作“任何是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReferenceType`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 subtype 的 type”。换句话说，如果 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`S`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 subtype，那么 type "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List<S>`"
+        },
+        {
+          "kind": "text",
+          "value": " 就被认为是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List<? extends T>`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 subtype。这种特性被称为 covariance。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.19",
+      "parentId": "topic.85.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "假设我们的程序表示一个 library，我们只想存储不同类型的 books：normal books、booklets、photo albums 等等。我们如何避免存储其他 media types，比如 audio recordings？假设我们还有两个 classes："
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.20",
+      "parentId": "topic.85.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class Booklet extends Book {}\npublic class AudioFile {}"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.21",
+      "parentId": "topic.85.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们可以使用 wildcards 创建一个只存储不同类型的 books 的 list："
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.22",
+      "parentId": "topic.85.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<? extends Book> storage = new ArrayList<>();\n\nList<Album> albums = new ArrayList<>();\nstorage = albums; // it works, Album is a subtype of Book\n\nList<Booklet> booklets = new ArrayList<>();\nstorage = booklets; // it works, Booklet is a subtype of Book\n\nList<AudioFile> recordings = new ArrayList<>();\nstorage = recordings; // compile-time error, AudioFile is not a subtype of Book"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.23",
+      "parentId": "topic.85.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "通过使用 upper-bounded wildcard，我们确保了 storage variable 只能被设置为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Book`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 subtypes。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.24",
+      "parentId": "topic.85.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在让我们考虑 upper bounding 的另一个限制。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.25",
+      "parentId": "topic.85.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "/**\n* Hierarchy: Book -> Album\n*                 -> Booklet\n* Allowed types: List<Book>, List<Album>, List<Booklet>\n*/\npublic void upperBoundedMethod(List<? extends Book> books) {\n    Book book = books.get(0); // It is fine\n\n    books.add(new Album()); // compile-time error\n    books.add(new Book());  // compile-time error\n    books.add(null); // also fine, because null is a special type-independent value\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.26",
+      "parentId": "topic.85.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "令人惊讶的是，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`upperBoundedMethod`"
+        },
+        {
+          "kind": "text",
+          "value": " 的一些行不会 compile。Upper bounded wildcards 能够以 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Book`"
+        },
+        {
+          "kind": "text",
+          "value": " type 读取内容，但它们不能写入任何内容，除了 null value。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.27",
+      "parentId": "topic.85.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们解释这些 read 和 write permissions 背后的逻辑。因为该 method 接受由 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Book`"
+        },
+        {
+          "kind": "text",
+          "value": " 或其任何 subtypes（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`List<Book>`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`List<Album>`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List<Booklet>`"
+        },
+        {
+          "kind": "text",
+          "value": "）参数化的 lists，任何 argument 都可以作为 type "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Book`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 object 被读取。然而，写入 wildcard argument 是被禁止的，以避免 runtime errors。要明白为什么，假设传入了一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List<Album>`"
+        },
+        {
+          "kind": "text",
+          "value": "，但随后我们尝试向这个 list 添加一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Book`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 instance。这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Book`"
+        },
+        {
+          "kind": "text",
+          "value": " object 将来会被当作一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Album`"
+        },
+        {
+          "kind": "text",
+          "value": " object 对待，这很可能导致 runtime error。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.28",
+      "parentId": "topic.85",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Lower Bounded Wildcards"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.29",
+      "parentId": "topic.85.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Lower bounded Wildcards 通过 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`super`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword 引入，后面跟着 lower bound："
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.30",
+      "parentId": "topic.85.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "? super ReferenceType\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.31",
+      "parentId": "topic.85.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这意味着“任何是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReferenceType`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 supertype 的 type”。例如，如果 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`S`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 supertype，那么 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List<S>`"
+        },
+        {
+          "kind": "text",
+          "value": " 就被认为是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List<? super T>`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 supertype。这个特性叫做 contravariance。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.32",
+      "parentId": "topic.85.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们再想想 books。现在我们想写代码，使一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Albums`"
+        },
+        {
+          "kind": "text",
+          "value": " 及其 superclasses 的 list 能够被添加到一个 general library 中。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.33",
+      "parentId": "topic.85.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "看看下面的代码："
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.34",
+      "parentId": "topic.85.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<? super Album> storage = new ArrayList<>();\n\nList<Album> albums = new ArrayList<>();\nstorage = albums; // it works\n\nList<Book> books = new ArrayList<>();\nstorage = books; // it works, Book is a supertype for Album\n\nList<Booklet> booklets = new ArrayList<>();\nstorage = booklets; // compile-time error, Booklet is not a supertype for Album"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.35",
+      "parentId": "topic.85.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里我们确保只有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Album`"
+        },
+        {
+          "kind": "text",
+          "value": " class 的 supertypes 才能被添加到 storage 中。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.36",
+      "parentId": "topic.85.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在让我们考虑 lower bounding 的一些 limitations。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.37",
+      "parentId": "topic.85.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "/**\n* Hierarchy: Album <- Book <- Object  \n* Allowed types: List<Album>, List<Book>, List<Object>\n*/\npublic void lowerBoundedMethod(List<? super Album> albums) {\n    Object object = albums.get(0); // it is ok. Object is upper bound of Album\n    Book book = albums.get(0);     // compile-time error\n    Album album = albums.get(0);   // compile-time error\n\n    albums.add(new Object()); // compile-time error\n    albums.add(new Book());   // compile-time error\n    albums.add(new Album());  // OK\n    albums.add(null);         // OK, null is type-independent\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.38",
+      "parentId": "topic.85.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "与 upper-bounded wildcards 类似，涉及 lower-bounded wildcards 的某些 actions 会导致 compile-time errors。由于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List<Album>`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`List<Book>`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`List<Object>`"
+        },
+        {
+          "kind": "text",
+          "value": " 中的任何一个都可以被传递给 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`lowerBoundedMethod`"
+        },
+        {
+          "kind": "text",
+          "value": "，我们无法断言被读取的 object 具有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Album`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Book`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 type。我们只能确定它具有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Object`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 type，因为所有 classes 都继承自 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Object`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.39",
+      "parentId": "topic.85.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "虽然 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Object`"
+        },
+        {
+          "kind": "text",
+          "value": " 是唯一能从 albums 中读取的 type，但 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Album`"
+        },
+        {
+          "kind": "text",
+          "value": " 是唯一能被添加的 type。原因是只有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Album`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 instance 才能同时被视为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Book`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Object`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 instance。如果我们试图添加 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Book`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 instance，这个 instance 将来会被当作 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Album`"
+        },
+        {
+          "kind": "text",
+          "value": " 处理。compiler 通过发出 compiler-time warning 来防止此类 errors。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.40",
+      "parentId": "topic.85",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Get and Put Principle"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.41",
+      "parentId": "topic.85.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "要决定应该使用 extends 还是 super，值得记住 Get and Put principle："
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.42",
+      "parentId": "topic.85.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当你只从 structure 中 get values 时（即当你只使用 getters 或类似 methods 时），使用 upper bounded wildcards。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.43",
+      "parentId": "topic.85.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当你只 put values 到 structure 中时（即当你只使用 setters 或类似 methods 时），使用 lower bounded wildcards。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.44",
+      "parentId": "topic.85.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当你既 get 又 put values 时（即当你需要同时使用 getters 和 setters 时），使用 Unbounded Wildcards（简单地 <?>）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.45",
+      "parentId": "topic.85.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Note that putting values may require an extra step to avoid errors — we discuss this in the following section."
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.46",
+      "parentId": "topic.85.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了记住这个 principle，你也可以使用 PECS：Producer Extends, Consumer Super。这意味着如果你从 generic class、method 或任何其他产生你所需内容的 object 中 get 一个 value，你就使用 extends。如果你 put 或 set 一个 value 到 generic class、method 或任何其他消费你所放入内容的 object 中，你就使用 super。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.47",
+      "parentId": "topic.85.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "记住，除了 null value 之外，不可能 put 任何东西到用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`extends`"
+        },
+        {
+          "kind": "text",
+          "value": " wildcard 声明的 type 中，null value 可以表示任何 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[reference type](https://hyperskill.org/learn/step/9455)"
+        },
+        {
+          "kind": "text",
+          "value": "。同样，除了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Object`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 instance（每个 reference type 的 parent）之外，也不可能从用 super wildcard 声明的 type 中 retrieve 任何东西。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.48",
+      "parentId": "topic.85.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": " You cannot use both a lower and an upper bound in wildcards or type bounds."
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.49",
+      "parentId": "topic.85.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "注意，与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`extends`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`super`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword 一起使用的 class 或 interface 本身也包含在 inheritance 中。例如，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Box<T>`"
+        },
+        {
+          "kind": "text",
+          "value": " 与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Box<? extends T>`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Box<? super T>`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 compatible 且 covariant 的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.50",
+      "parentId": "topic.85.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "还要注意，unbounded wildcard "
+        },
+        {
+          "kind": "markdown",
+          "value": "`?`"
+        },
+        {
+          "kind": "text",
+          "value": " 等价于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`? extends Object`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.51",
+      "parentId": "topic.85.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": " Remember that the purpose of inheritance prohibition in generics is to prevent run-time errors; otherwise, generics would lose their type safety."
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.52",
+      "parentId": "topic.85",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Wildcard capture"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.53",
+      "parentId": "topic.85.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们考虑这个 example："
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.54",
+      "parentId": "topic.85.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static void reverse(List<?> list) {\n  List<Object> tmp = new ArrayList<Object>(list);\n  for (int i = 0; i < list.size(); i++) {\n    list.set(i, tmp.get(list.size() - i - 1)); // compile-time error\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.55",
+      "parentId": "topic.85.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "是什么导致了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[compile-time error](https://hyperskill.org/learn/step/9455)"
+        },
+        {
+          "kind": "text",
+          "value": "？回想一下，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`<?> `"
+        },
+        {
+          "kind": "text",
+          "value": "is equivalent to "
+        },
+        {
+          "kind": "markdown",
+          "value": "`<? extends Object>`"
+        },
+        {
+          "kind": "text",
+          "value": "。compiler 发出 error 信号，因为它不知道被写入 list 的 object 的 type。这个 scenario 被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[wildcard capture](https://hyperskill.org/learn/step/9455)"
+        },
+        {
+          "kind": "text",
+          "value": " problem，可以通过这个 trick 解决："
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.56",
+      "parentId": "topic.85.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static void reverse(List<?> list) { \n  reverseCaptured(list); \n}\n\nprivate static <T> void reverseCaptured(List<T> list) {\n  List<T> tmp = new ArrayList<T>(list);\n  for (int i = 0; i < list.size(); i++) {\n    list.set(i, tmp.get(list.size() - i - 1));\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.57",
+      "parentId": "topic.85.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里我们引入了一个 helper method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`reverseCaptured`"
+        },
+        {
+          "kind": "text",
+          "value": "，它有一个 certain type "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 parameter，用于 a list 的所有 elements。这个 method 是 error-free 的，因为它只是一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[generic method](https://hyperskill.org/learn/step/9455)"
+        },
+        {
+          "kind": "text",
+          "value": "；它不会因为 wildcards 而面临任何 restrictions。"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.58",
+      "parentId": "topic.85",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.85.body.59",
+      "parentId": "topic.85.body.58",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Wildcards 是一种方便且安全的方式，用于实现 Generics 中 inheritance 的 equivalent。它们用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`<?>`"
+        },
+        {
+          "kind": "text",
+          "value": " symbol 声明，并被广泛与 upper or lower bounds 一起使用来 restrict type parameters。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/9455",
+    "upstreamTopicId": 85,
+    "originalContentSha256": "9cec5bb7d2b98b3b971879dae3e04a490669c66d7cb9b64fe85a439167ed3671"
+  }
+}

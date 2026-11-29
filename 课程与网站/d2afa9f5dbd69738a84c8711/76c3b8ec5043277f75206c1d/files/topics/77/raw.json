@@ -1,0 +1,108 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3610",
+  "knowledge_graph": {
+    "current_topic_id": 77,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      79,
+      1280,
+      77
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Multithreading / Synchronization / Shared data",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 79,
+        "parent_id": 1215,
+        "title": "Multithreading",
+        "url": "https://hyperskill.org/knowledge-map/79"
+      },
+      {
+        "id": 1280,
+        "parent_id": 79,
+        "title": "Synchronization",
+        "url": "https://hyperskill.org/knowledge-map/1280"
+      }
+    ]
+  },
+  "topic": {
+    "id": 77,
+    "title": "Shared data",
+    "theory": 3610,
+    "parent_id": 1280,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      297
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 3610,
+    "title": "Shared data",
+    "topic": 77,
+    "topic_theory": 3610,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:26:50.306000Z",
+    "content_updated_at": "2025-02-13T11:09:24.583000Z",
+    "block": {
+      "name": "text",
+      "text": "<h5 id=\"sharing-data-between-threads\">Sharing data between threads</h5>\n<p>Threads that belong to the same process share the common memory (that is called <strong>Heap</strong>). They may communicate by using <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3610\" target=\"_blank\" title=\"In Java, shared data refers to the data that is accessible and can be modified by multiple threads within the same application. | This common memory space, called the heap, allows threads to communicate and share data through object references. However, accessing shared data from multiple threads can lead to visibility and atomicity issues. For instance, a thread may not see changes made to shared data by another thread, or it may see an intermediate value during a non-atomic operation. These problems can result in incorrect results, as demonstrated by the example where two threads increment a static field, but the final value is not as expected.\">shared data</a> in memory. To be able to access the same data from multiple threads, each thread must have a reference to this data (by an object). The picture below demonstrates the idea.</p>\n<p style=\"text-align: center;\"> </p>\n<p style=\"text-align: center;\"><strong><picture><img alt=\"Multiple threads\" height=\"285\" src=\"https://ucarecdn.com/b2ad2d24-f178-40de-94df-2d65f09f4215/\" width=\"260\"/></picture></strong></p>\n<p style=\"text-align: center;\"><strong>Multiple threads of  a single process have references to objects in the Heap</strong></p>\n<p>Let's consider an example. Here's a class named <code class=\"language-java\">Counter</code>.</p>\n<pre><code class=\"language-java\">class Counter {\n\n    private int value = 0;\n\n    public void increment() {\n        value++;\n    }\n\n    public int getValue() {\n        return value;\n    }\n}</code></pre>\n<p>The class has two methods: <code class=\"language-java\">increment</code><strong> </strong>and <code class=\"language-java\">getValue</code>. Each invocation of <code class=\"language-java\">increment</code> adds 1 to the field <code class=\"language-java\">value</code> and calling <code class=\"language-java\">getValue</code> returns the current value of the field.</p>\n<p>And here's a class that extends <code class=\"language-java\">Thread</code>:</p>\n<pre><code class=\"language-java\">class MyThread extends Thread {\n\n    private final Counter counter;\n\n    public MyThread(Counter counter) {\n        this.counter = counter;\n    }\n\n    @Override\n    public void run() {\n        counter.increment();\n    }\n}</code></pre>\n<p>The constructor of <code class=\"language-java\">MyThread</code> takes an instance of <code class=\"language-java\">Counter</code> and stores it to the field. The method <code class=\"language-java\">run</code> invokes the method <code class=\"language-java\">increment</code> of the <code class=\"language-java\">counter</code> object.</p>\n<p>Let's now create an instance of <code class=\"language-java\">Counter</code> and two instances of <code class=\"language-java\">MyThread</code>. Both instances of <code class=\"language-java\">MyThread</code> have the same reference to the <code class=\"language-java\">counter</code> object.</p>\n<pre><code class=\"language-java\">Counter counter = new Counter();\n\nMyThread thread1 = new MyThread(counter);\nMyThread thread2 = new MyThread(counter);</code></pre>\n<p>Now let's see what happens when we start both threads one by one and print out the result of <code class=\"language-java\">counter.getValue().</code></p>\n<pre><code class=\"language-java\">thread1.start(); // start the first thread\nthread1.join();  // wait for the first thread\n\nthread2.start(); // start the second thread\nthread2.join();  // wait for the second thread\n\nSystem.out.println(counter.getValue()); // it prints 2</code></pre>\n<p>As you can see if you try it by yourself the result is 2, because both threads work with the same data by using a reference.</p>\n<p>In this example, we started the first thread and waited until it has completed its work (by this time an increment happened), then we started the second thread and waited till it also has completed its work (increment's happened again). The result is exactly as we would've expected.</p>\n<p>When you write your code in different threads that work with the same data concurrently, it is important to understand a few things:</p>\n<ul><li><p>some operations are non-atomic;</p></li><li><p>changes of a variable performed by one thread may be invisible to the other threads;</p></li><li><p>if changes are visible, their order might not be (reordering).</p></li></ul>\n<p>Let's now learn more about those.</p>\n<p> </p>\n<h5 id=\"thread-interference\">Thread interference</h5>\n<p>A <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3610\" target=\"_blank\" title=\"In Java, a non-atomic operation is an operation that consists of multiple steps. | This means that a non-atomic operation is not indivisible and can be broken down into smaller parts. Because of this, a thread may operate on an intermediate value of a non-atomic operation performed by another thread, leading to a problem called thread interference. This occurs when the sequence of steps of a non-atomic operation performed by several threads may overlap. For example, increment is a non-atomic operation, and even the reading and writing of a 64-bit value may not be atomic on some platforms. To make these operations atomic, fields should be declared using the volatile keyword in Java.\">non-atomic operation</a> is an operation that consists of multiple steps. A thread may operate on an intermediate value of non-atomic operation performed by another thread. This leads to a problem called <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/3610\" target=\"_blank\" title=\"In Java, thread interference refers to a situation where two or more threads access shared data concurrently and one thread's execution interferes with another, leading to unexpected results. | This can occur due to visibility and atomicity problems when working with shared data. For instance, if multiple threads increment a value, they may see an intermediate value of the non-atomic operation. To manage concurrent access to shared data, Java uses a mechanism called a monitor. Each object in Java has an associated implicit monitor that controls concurrent access to the object. When a thread acquires a monitor, other threads cannot acquire it simultaneously. They must wait until the owner (the thread that acquired the monitor) releases it. This mechanism ensures that only one thread can access the shared data at a time, preventing thread interference. In summary, thread interference in Java is a situation where shared data is accessed concurrently by multiple threads, leading to unexpected results.\">thread interference</a>:</strong> the sequences of steps of non-atomic operations performed by several threads may overlap.</p>\n<p>Let's start by explaining why <strong>increment</strong> is a non-atomic operation and how exactly it works. As an example, consider the class<strong> </strong><code class=\"language-java\">Counter</code><strong> </strong>again.</p>\n<pre><code class=\"language-java\">class Counter {\n\n    private int value = 0;\n\n    public void increment() {\n        value++; // the same thing as value = value + 1   \n    }\n\n    public int getValue() {\n        return value;\n    }\n}</code></pre>\n<p> </p>\n<p>Note: in the previous example, the two threads did not work with the data at the same time. Before the start of the second thread, the first has already terminated.</p>\n<p> </p>\n<p>The operation <code class=\"language-java\">value++</code> can be decomposed into three steps:</p>\n<ol><li><p>read the current value;</p></li><li><p>increment the value by 1;</p></li><li><p>write the incremented value back in the field;</p></li></ol>\n<p>Since the increment operation is non-atomic and takes 3 steps to work, the<strong> thread interference</strong> may occur in case two threads call the method <code class=\"language-java\">increment</code> of the same instance of <code class=\"language-java\">Counter</code>.</p>\n<p> </p>\n<p>In the same way, the operation <code class=\"language-java\">value--</code> may be decomposed into three steps.</p>\n<p> </p>\n<p>Suppose that we have an instance of the <code class=\"language-java\">Counter</code> class:</p>\n<pre><code class=\"language-java\">Counter counter = new Counter();</code></pre>\n<p>The initial value of the field is 0.</p>\n<p>Now if <code class=\"language-java\">Thread A</code> invokes the method <code class=\"language-java\">increment</code> of this instance and <code class=\"language-java\">Thread B</code> also invokes the method at the same time, the following happens:</p>\n<ol><li><p><strong>Thread A:</strong> read value from the variable.</p></li><li><p><strong>Thread A:</strong> increment the read value by 1.</p></li><li><p><strong>Thread B:</strong> read value from the variable (it reads an intermediate value 0).</p></li><li><p><strong>Thread A: </strong>write the result in the variable (now, the current value of the field is 1).</p></li><li><p><strong>Thread B:</strong> increment the read value by 1.</p></li><li><p><strong>Thread B:</strong> write the result in the variable (now, the current value of the field is 1).</p></li></ol>\n<p>In this case after calling the method <code class=\"language-java\">increment</code> from two threads we may obtain the unexpected result (1 instead of 2). That means that the result of <code class=\"language-java\">Thread A</code> was lost, overwritten by <code class=\"language-java\">Thread B</code>. Although sometimes the result may be correct, this particular interleaving is possible.</p>\n<p>We've just seen how increment and decrement are non-atomic operations. In this topic, we will not discuss how this problem may be solved, just keep it in mind for now.</p>\n<p>Let's consider another case: an assignment of 64-bit values. It may be surprising, but even the reading and writing fields of <code class=\"language-java\">double</code> and<strong> </strong><code class=\"language-java\">long</code> types (64-bits) may not be atomic on some platforms.</p>\n<pre><code class=\"language-java\">class MyClass {\n\n    long longVal; // reading and writing may be not atomic\n\n    double doubleVal; // reading and writing may be not atomic\n}</code></pre>\n<p>It means while a thread writes a value to a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3610\" target=\"_blank\" title=\"In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.\">variable</a>, another thread can access an intermediate result (for example, only 32 written bits). To make these operations atomic, fields should be declared using the <code class=\"language-java\">volatile</code><strong> </strong>keyword.</p>\n<pre><code class=\"language-java\">class MyClass {\n\n    volatile long longVal; // reading and writing are atomic now\n\n    volatile double doubleVal; // reading and writing are atomic now\n}\n</code></pre>\n<p>The reading of and writing to the fields of other <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3610\" target=\"_blank\" title=\"In Java, a primitive type is one of eight built-in data types provided by the language. | They are represented by keywords and are not objects, unlike reference types. Primitive types are divided into groups based on their meaning, and each group operates similarly but has different sizes and ranges of value. The most commonly used primitive type is `int`, which represents an integer number. Java also provides several types for integer and fractional numbers, which are often used in arithmetic expressions. Primitive types store their value directly, unlike reference types that store a reference to an object located elsewhere.\">primitive types</a> (boolean, byte, short, int, char, float) are guaranteed to be <strong>atomic</strong>.</p>\n<p>In large applications, <strong>thread interference</strong> bugs can be difficult to detect.</p>\n<h5 id=\"visibility-between-threads\">Visibility between threads</h5>\n<p>Sometimes, when a thread changes shared data, another thread may not notice these changes or obtain them in a different order. It means different threads may have inconsistent views of the same data.</p>\n<p>The reasons are different, including caching values for threads, compiler optimization, and more. Fortunately, most programmers do not need a detailed understanding of the causes. All that is needed is a strategy for avoiding them in the first place.</p>\n<p><strong>Example.</strong> Here's an <code class=\"language-java\">int</code> field, defined and initialized:</p>\n<pre><code class=\"language-java\">int number = 0;</code></pre>\n<p>The field is shared between two threads: <code class=\"language-java\">Thread A</code> and <code class=\"language-java\">Thread B</code>.</p>\n<p><code class=\"language-java\">Thread A</code> increments the <code class=\"language-java\">number</code> by 5.</p>\n<pre><code class=\"language-java\">number += 5;</code></pre>\n<p>Right after it, <code class=\"language-java\">Thread B</code> prints <code class=\"language-java\">number</code> in the standard output:</p>\n<pre><code class=\"language-java\">System.out.println(number);</code></pre>\n<p>The output may be either 0 or 5, because there is no guarantee that the change performed by <code class=\"language-java\">Thread A</code> is visible to <code class=\"language-java\">Thread B</code><strong>.</strong></p>\n<p>As we've already mentioned, the keyword <code class=\"language-java\">volatile</code> is used for <strong>visibility</strong>. To make visible changes of a value made by one thread to other threads, we should declare the field with the keyword <code class=\"language-java\">volatile</code>.</p>\n<pre><code class=\"language-java\">volatile int number = 0;</code></pre>\n<p>When the field is declared as <strong>volatile </strong>all changes made to this field by a thread are guaranteed to be visible for another thread when it's reading the value from this field.</p>\n<p>The <code class=\"language-java\">volatile</code> keyword may be written in an instance and <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3610\" target=\"_blank\" title=\"In Java, a static field is a field declared with the `static` keyword that is shared by all objects of a class, rather than belonging to an individual instance. | It can hold any primitive or reference type, and all instances of the class share the same value for a static field. Static fields are useful for storing global variables that all instances of a class should share, as they help save memory by not creating separate copies for each instance. However, it's typically not recommended to declare non-final public static fields, as they can be accessed and modified by any code that has access to the class. Additionally, it's important to note that static fields cannot access instance fields or methods, as there is no instance context.\">static fields</a> <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3610\" target=\"_blank\" title=\"In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifiers, return type (for methods), and initial values (for variables). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. Java 10 introduced type inference, which allows developers to use the var keyword instead of a specific type, and the type is automatically inferred based on the assigned value.\">declaration</a>.</p>\n<h5 id=\"other-cases-of-visibility\">Other cases of visibility</h5>\n<p>Sometimes we don't need to write the <code class=\"language-java\">volatile</code> keyword. The following procedures will also guarantee visibility:</p>\n<ul><li><p>changes of variables performed by a thread <strong>before starting</strong> a new thread are always visible to the new thread;</p></li><li><p>changes of variables inside a thread are always visible to any other threads after it successfully returns from a<strong> </strong><code class=\"language-java\">join</code> on the thread (we used this one at the beginning of this topic).</p></li></ul>\n<p>We will not consider all existing ways to guarantee visibility now. They are formalized using a special relationship named <strong>\"Happens-before\"</strong>.  For now, keep in mind the use of the <code class=\"language-java\">volatile</code> and two cases above.</p>\n<h5 id=\"more-on-volatile-keyword\">More on volatile keyword</h5>\n<p>Again, the <code class=\"language-java\">volatile</code> keyword allows us to make visible changes of a field made by one thread to other threads. This keyword also makes writing to <code class=\"language-java\">double</code> and <code class=\"language-java\">long</code> fields atomic. But the keyword doesn't make the increment/decrement and similar operations atomic.</p>\n<p>In fact, there's more abstract and complex things about  <code class=\"language-java\">volatile</code> , but we'll skip this information for now.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "sharing-data-between-threads",
+          "title": "Sharing data between threads"
+        },
+        {
+          "id": "thread-interference",
+          "title": "Thread interference"
+        },
+        {
+          "id": "visibility-between-threads",
+          "title": "Visibility between threads"
+        },
+        {
+          "id": "other-cases-of-visibility",
+          "title": "Other cases of visibility"
+        },
+        {
+          "id": "more-on-volatile-keyword",
+          "title": "More on volatile keyword"
+        }
+      ]
+    }
+  }
+}

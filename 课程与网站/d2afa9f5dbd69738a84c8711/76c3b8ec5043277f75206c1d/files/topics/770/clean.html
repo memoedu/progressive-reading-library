@@ -1,0 +1,92 @@
+<p>通常，每个 program 都会消耗一些 data，作为与外部世界通信的一种方式。它可以是来自 console 的 user input、一个 configuration file，或者别的什么。Java 有一种用于消耗 data 的通用机制，称为 <strong><a class="theory-lookup not-relevant" href="/learn/step/9723" target="_blank" title="In Java, an Input Stream is a component of the Java API that allows reading data from a source, such as a console, standard input, a file, a string, or even a network connection. | Input Streams can be classified into two types: byte and character. Character Input Streams, which are designed for reading text, encode bytes to characters immediately, making them suitable for text-based data. On the other hand, Byte Input Streams are used for reading raw bytes of data, such as audio, video, or zip files.">input streams</a></strong>。我们已经为我们的 programs 提供了一些 text 作为 data，现在是时候更深入地探索整个机制了。</p>
+<h5 id="sources">Sources</h5>
+<p>Data 可以从许多被视为 providers 的点获得。除了 standard input 或 files，这些点还可以是 network connections、in-memory <a class="theory-lookup not-relevant" href="/learn/step/9723" target="_blank" title="In Java, a buffer is a temporary location, typically a byte or character array, used in the process of buffering. | Buffering is an optimization technique that minimizes the number of interactions with a source or destination by accumulating data in a buffer before it is moved to the destination. In the context of output streams, data is written to the stream and stored in a buffer. Once the buffer is full, the stored data is written to the destination.">buffers</a>，甚至 objects。它们全都称为 input streams 的 <strong>sources</strong>。事实上，一个 source 就是任何可以被 program 消耗并处理的 data。处理 data 是一件相当具体的事情，每个 source 都需要一个专门的 class。</p>
+<h5 id="character-streams">Character streams</h5>
+<p>有几个用于读取 text 的 classes。<strong> </strong>它们称为<strong> </strong>character input streams，允许读取 text data：<code class="java">char</code> 或 <code class="java">String</code>。例如，有 <code class="java">FileReader</code>、<code class="java">CharArrayReader</code>、<code class="java">StringReader</code> 等。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p>class 名称表明它使用什么类型的 source 作为 input，并且通常以 <em>Reader 结尾，</em>因为<em>所有</em>这样的 classes 都 extend <code class="java">java.io.Reader</code> class。</p></div>
+<p></p>
+<p> </p>
+<p>每个 class 都提供一组有用的 methods，同时它们也有用于读取 data 的 common methods：</p>
+<ul><li><p><code class="java">int read()</code> reads 单个 character。如果到达 stream 的末尾，该 method returns 值 <code class="java">-1</code>。否则，它 returns 该 character 根据当前 encoding 的数值表示；</p></li><li><p><code class="java">int read(char[] cbuf)</code> reads 一串 characters 到传入的 array 中，最多到其容量，并 returns 实际读取的 characters 数量。如果没有读取到任何 data，它也可以 return <code class="java">-1</code>；</p></li><li><p><code class="java">int read(char[] cbuf, int off, int len)</code> reads characters 到 array 的一部分中。</p></li></ul>
+<p>这些 methods 还会 block 程序运行，直到有一些 input 可用或到达 stream 的末尾。</p>
+<p>另一个重要的 method 是 <code class="java">void close()</code>，它应该在 stream 使用后被 invoke。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p>如果你熟悉 try-with-resources 构造，你就知道它是防止 resource leaks 的更好方式。目前，为了学习目的，我们先跳过它。</p></div>
+<p></p>
+<p> </p>
+<h5 id="example-of-a-character-stream">一个 character stream 的示例</h5>
+<p>让我们以 <code class="java">FileReader</code> 作为 <code class="java">Reader</code> classes 的一个示例。<code class="java">FileReader</code> 有一组 constructors。以下是其中一些：</p>
+<ul><li><p><code class="java">new FileReader(String fileName)</code></p></li><li><p><code class="java">new FileReader(String fileName, Charset charset)</code></p></li><li><p><code class="java">new FileReader(File file)</code></p></li><li><p><code class="java">new FileReader(File file, Charset charset)</code></p></li></ul>
+<p>如你所见，它可以从由路径 <code class="java">String</code> 或作为 <code class="java">File</code> object 指示的 file 中读取 text data。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p><code class="java">Charset</code> 是一个 class，它声明从 byte 序列到 characters 的 encoding。默认情况下，java 使用 UTF-16 encoding，适合大多数任务。然而，有时 file 可能具有另一种 encoding，你将不得不使用不同的 charset 来正确读取 file 的内容。</p></div>
+<p></p>
+<p> </p>
+<p>现在让我们尝试读取一个 file。假设我们有一个 file <code class="java">file.txt</code>，其内容如下：<code class="java">input stream</code>。</p>
+<pre><code class="java">Reader reader = new FileReader("file.txt");
+
+char first = (char) reader.read(); // i
+char second = (char) reader.read(); // n
+
+// These two lines are an example of the mentioned "int read(char[] cbuf)" method 
+char[] others = new char[12];
+int number = reader.read(others); // 10</code></pre>
+<p>运行代码后，<code class="java">others</code> 将包含 <code class="java">['p', 'u', 't', ' ', 's', 't', 'r', 'e', 'a', 'm', '\u0000', '\u0000']</code>。</p>
+<p>让我们解释这个结果。由于我们已经将前两个 letters 读取到其他 variables 中，<code class="java">others</code> 的前 10 个 characters 从第三个 letter 开始填充。当 stream 到达 file 的末尾时它停止读取，因此最后两个 characters 没有被更新。</p>
+<p>当你创建一个 empty array 时，它实际上被填充了 <a class="theory-lookup not-relevant" href="/learn/step/9723" target="_blank" title="In Java, a default value is a value that is automatically assigned to a variable, field, or array element if no explicit initial value is provided. | For example, an array of a primitive type is initialized with default values. Variables of type boolean are initialized to false, while numeric types are initialized to zero. For object reference types, the default value is null. When creating an object of a class, if no constructor is defined, the compiler automatically provides a default no-argument constructor that initializes all fields with their default values. However, if a specific constructor is defined, the default constructor will not be created.">default values</a>，对于 char array 来说它们是 <code class="java">'\u0000'</code>。这就是为什么 <code class="java">others</code> 的最后 2 个 elements 是 <code class="java">'\u0000'</code>。</p>
+<p>这里 tricky 的地方在于，<code class="java">'\u0000'</code> 被解释为一个 empty symbol 并且完全不显示，尽管从技术上来说它是存在的。当你把 data 读入一个 array 时要记住这一点。</p>
+<p>读取 text data stream 的另一种常见方式是逐 char 读取它，直到这个 stream 被 closed：</p>
+<pre><code class="java">FileReader reader = new FileReader("file.txt");
+
+int charAsNumber = reader.read();
+while(charAsNumber != -1) {
+    char character = (char) charAsNumber;
+    System.out.print(character);
+    charAsNumber = reader.read();
+}
+reader.close();</code></pre>
+<p>当返回 <code class="java">-1</code> 时，意味着到达了 end of stream，也就是说没有剩下任何可读的内容。</p>
+<h5 id="byte-streams">Byte streams</h5>
+<p><a class="theory-lookup not-relevant" href="/learn/step/9723" target="_blank" title="In Java, a byte stream is a type of input/output (I/O) stream that handles input and output of bytes, which are the basic units of data in computing. | Byte streams are used for handling binary data, such as image, audio, video, and other types of non-text data. The Java standard library provides a set of classes for byte output streams, which are used for writing bytes. These classes, which extend the abstract class `OutputStream`, contain methods for writing a byte array, a portion of a byte array, or a single byte.">Byte streams</a> 可能看起来更复杂，所以让我们从你已经知道的内容开始。要从 standard input 读取一些 text data，我们可以创建一个 <code class="java">Scanner</code> instance。你对这个过程很熟悉：</p>
+<pre><code class="java">Scanner scanner = new Scanner(System.in);</code></pre>
+<p>这里的 <code class="java">System.in</code> 实际上是一个 byte input stream 的例子。还有其他专门的 byte stream classes：<code class="java">ByteArrayInputStream</code> 用于从 <code class="java">byte[]</code> 读取，<code class="java">FileInputStream</code> 专用于 files，<code class="java">AudioInputStream</code> 是一种消费 audio input 的方式，还有更多。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p>一个 byte stream 的 class name 表明它使用什么类型的 source 作为 input，并且通常以 <em>InputStream, </em> 结尾，因为所有这样的 classes 都 extend <code class="java">java.io.InputStream</code>class。</p></div>
+<p></p>
+<p> </p>
+<p>所有 byte stream classes 都有用于读取的 methods，类似于 character input streams：</p>
+<ul><li><p><code class="java">abstract int read()</code> 读取单个 byte；</p></li><li><p><code class="java">int read(byte[] b)</code> 读取若干 bytes 并把它们存储在一个 byte array 中；</p></li><li><p><code class="java">byte[] readAllBytes()</code> 读取所有 bytes。</p></li></ul>
+<p>把 bytes 读入一个 array 的那个 method 返回一个 <code class="java">int</code> value。它是实际从 source 读取的 bytes 数量。如果返回 <code class="java">-1</code> value，则表明没有读取任何 bytes。</p>
+<p>每个 input stream class 还有一个 <code class="java">void close()</code> method 用来释放 system resources。</p>
+<h5 id="example-of-a-byte-stream">一个 byte stream 的例子</h5>
+<p>假设我们有一个文件 <code class="java">file.txt</code>，它包含以下文本：<code class="java">input stream</code>。让我们使用 <code class="java">FileInputStream</code> class 来读取它。它可以通过使用若干 constructors 来创建，例如：</p>
+<ul><li><p><code class="java">new FileInputStream(String pathToFile)</code></p></li><li><p><code class="java">new FileInputStream(File file)</code></p></li></ul>
+<p>这里我们通过指定文件的名称来创建一个 file input stream：</p>
+<pre><code class="java">FileInputStream inputStream = new FileInputStream("file.txt");</code></pre>
+<p>我们将读取前五个 bytes：</p>
+<pre><code class="java">byte[] bytes = new byte[5];
+int numberOfBytes = inputStream.read(bytes);
+System.out.println(numberOfBytes); // 5
+inputStream.close();</code></pre>
+<p>现在 <code class="java">bytes</code> 包含 <code class="java">['i', 'n', 'p', 'u', 't']</code>。</p>
+<p>逐 byte 的方法在这里也适用，类似于 <a class="theory-lookup not-relevant" href="/learn/step/9723" target="_blank" title="In Java, a character stream is a type of input stream designed to read data that consists of characters. | While character streams operate with characters, they still read data at the byte level under the hood and immediately encode the bytes to characters. Character input streams are suitable for reading text, while byte input streams are more appropriate for reading binary data such as audio, video, or compressed files. Character streams are based on byte streams and are optimized for character input and output.">character streams</a> 的例子。</p>
+<h5 id="testing-input-streams">Testing input streams</h5>
+<p>在之前的例子中，我们考虑的是从 files 中读取 data，以向你展示它是如何完成的。你可以随时自己尝试。然而，在接下来的 coding problems 中，我们会要求你通过其他 input streams classes 从 standard input 读取 data。</p>
+<p>并且有一些事情需要记住。</p>
+<p>在 IDE 中 testing 你的 programs 时，你输入文本，然后按 <strong>Enter</strong> 将输入的文本 push 到 input stream 中，就像你对 <code class="java">Scanner</code> 所做的那样。在这种情况下，<em>end-of-line </em>符号也会作为所输入字符序列的最后一个符号被追加，并且如果你读取到 array 中，它也会被 read 进去。<em> </em></p>
+<p></p>
+<div class="alert alert-warning"><p>按 Enter 并不会 close 这个 input stream<em>。</em>它仍然处于 opened 状态并等待 input。要真正 close 这个 input stream，你需要产生一个 <em>end-of-file</em> 事件。在 IDEA 中，你应该按 <strong>Ctrl+D</strong>（Windows 和 Linux）或 <strong>&lt;command&gt;+D</strong>（MacOS）。</p></div>
+<p></p>
+<p> </p>
+<h5 id="what-type-of-stream-should-i-use">我应该使用哪种类型的 stream？</h5>
+<p>byte 和 character streams 之间的主要区别在于，byte ones 以 bytes 的形式 read input data<em> as bytes</em>，而 character ones 则处理 characters。</p>
+<p>计算机只理解 bytes 的序列。从这个角度来看，任何 data 都是一个 bytes 的集合，而 byte input streams 是读取任何类型 data 的一种常见方式。对计算机而言，characters 仍然是由 charset specification 定义的 bytes 的组合。</p>
+<p>相反，作为人类，我们习惯于处理 characters 的序列。Character input streams 旨在 read 由 characters 组成的 data。在底层，它们仍然 read bytes，但它们会立即将 bytes encode 为 characters。</p>
+<p>如果你需要 read 一段文本，就使用 character input streams。否则，例如在读取 audio、video、zip 等时，就使用 byte input streams。</p>
+<h5 id="conclusion">结论</h5>
+<p>Input streams 提供了一种从 source 读取 data 的方式。这个 source 是一个 data provider，比如 console、standard input、file、string，甚至 network connection。source 有两种类型：byte 和 character。Character input streams 仅用于 read 文本。Byte input streams 允许 read raw bytes 的序列。Character input stream classes 通常以 <em>Reader</em> 结尾。同样，byte input streams 以 <em>InputStream</em> 结尾。</p>

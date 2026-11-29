@@ -1,0 +1,633 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-2041",
+  "title": "Passing arguments to method",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.95",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041",
+      "parentId": "category.95",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Passing arguments to method"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.1",
+      "parentId": "topic.2041",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这个 topic 中，我们将讨论 programming languages 的一个重要 feature，它对每个 programmer 来说都是必须的：你将了解 JVM 如何 passes arguments 给一个 method。这个 topic 将基于 practical examples，我们强烈建议你自己编写并执行所有 code。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.2",
+      "parentId": "topic.2041",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "简要概述"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.3",
+      "parentId": "topic.2041.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在使用 Java 时，你应当了解两种 passing an argument 给一个 method 的 mechanisms。它们是："
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.4",
+      "parentId": "topic.2041.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Pass-by-value。**"
+        },
+        {
+          "kind": "text",
+          "value": " 这种 approach 用于 passing primitive data types。在这种情况下，我们 pass 一个 variable value 的 copy，无论这个 copy 发生什么，都不会影响原来的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[variable](https://hyperskill.org/learn/step/18747)"
+        },
+        {
+          "kind": "text",
+          "value": " value。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.5",
+      "parentId": "topic.2041.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Pass-by-reference**"
+        },
+        {
+          "kind": "text",
+          "value": "。这个稍微复杂一些。事实上，Java 并不以纯粹的形式实现这种 approach。我们不是 passing 一个 reference 给一个 object，而是 pass 一个 reference 的 copy。也就是说，我们"
+        },
+        {
+          "kind": "markdown",
+          "value": "**pass a reference by value**"
+        },
+        {
+          "kind": "text",
+          "value": "。它用于 reference types。在这种 approach 中，一个 method 获得对 object 的访问权，并且可以改变它的 state。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.6",
+      "parentId": "topic.2041.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果这些 approaches 背后的想法对你来说仍然有些模糊，不要担心。我们将在接下来的部分中探讨它们两者。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.7",
+      "parentId": "topic.2041",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Passing primitive types"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.8",
+      "parentId": "topic.2041.body.7",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "正如我们在上一节中提到的，Java 中的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[primitive types](https://hyperskill.org/learn/step/18747)"
+        },
+        {
+          "kind": "text",
+          "value": " 是 passed by value。现在是时候看看它在实践中如何工作了："
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.9",
+      "parentId": "topic.2041.body.7",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class PassArgumentsDemo {\n    public static void main(String[] args) {\n        int javaReleaseYear = 1995;\n\n        // num = copy of javaReleaseYear value\n        increment(javaReleaseYear);\n\n        System.out.println(javaReleaseYear); // 1995\n    }\n\n    public static void increment(int num) {\n        num++;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.10",
+      "parentId": "topic.2041.body.7",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这个简单的 example 中，你可以理解 pass-by-value mechanism 如何工作。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`javaReleaseYear`"
+        },
+        {
+          "kind": "text",
+          "value": " variable value 的一个 copy 被创建并 assigned 给 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`num`"
+        },
+        {
+          "kind": "text",
+          "value": " variable。因此，无论 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`num`"
+        },
+        {
+          "kind": "text",
+          "value": " value 在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`increment(int num)`"
+        },
+        {
+          "kind": "text",
+          "value": " method 内部如何变化，它都不会影响 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`javaReleaseYear`"
+        },
+        {
+          "kind": "text",
+          "value": " value。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.11",
+      "parentId": "topic.2041",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Passing reference types"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.12",
+      "parentId": "topic.2041.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "要理解这种 approach，我们必须更深入地挖掘。首先，让我们理解什么是 reference。当我们创建一个 object 时，它被存储在 heap 中，并在 memory 中有它的 physical address。在某些 languages 中，例如在 C++ 中，可以将这个 address 存储在一个 variable 中。让我们想象这样一个 object："
+        },
+        {
+          "kind": "markdown",
+          "value": "`Object obj = new Object()`"
+        },
+        {
+          "kind": "text",
+          "value": "。在这种情况下，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`obj`"
+        },
+        {
+          "kind": "text",
+          "value": " variable 将存储所创建 object 的 physical address。在 C++ 中，这样的 variables 被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**pointers**"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.13",
+      "parentId": "topic.2041.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 Java 中，我们不会将 object 的 physical address 存储在 variable 中——reference 为我们做这件事。Variables 被 assigned 存储 object addresses 的 references。因此，reference type variables 存储的是 reference 而不是 value，value 被复制并 passed 给 method。这就是为什么当 passing 一个 reference type 时，我们可以访问 object 并可以改变它的 state：我们拥有一个存储 object 的 physical address 的 reference 的 copy。\n 让我们进入实践。首先，我们将创建一个带有单个 field 和必要 class members 的 class。\n "
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.14",
+      "parentId": "topic.2041.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Further in the theory section and in practical tasks, we will use the "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ProgrammingLanguage`"
+        },
+        {
+          "kind": "text",
+          "value": " class from the code below."
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.15",
+      "parentId": "topic.2041.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class ProgrammingLanguage {\n    private int releaseYear;\n\n    public ProgrammingLanguage(int releaseYear) {\n        this.releaseYear= releaseYear;\n    }\n\n    public int getReleaseYear() {\n        return releaseYear;\n    }\n\n    public void setReleaseYear(int releaseYear) {\n        this.releaseYear = releaseYear;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.16",
+      "parentId": "topic.2041.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们将为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`releaseYear`"
+        },
+        {
+          "kind": "text",
+          "value": " field 设置初始值，并在之后改变它："
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.17",
+      "parentId": "topic.2041.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class PassArgumentsDemo {\n    public static void main(String[] args) {\n        ProgrammingLanguage java = new ProgrammingLanguage(1995);\n        System.out.println(java.getReleaseYear()); // 1995\n\n        // language = copy of java reference to the object\n        updateReleaseYear(java, 2011);\n\n        System.out.println(java.getReleaseYear()); // 2011\n    }\n\n    public static void updateReleaseYear(ProgrammingLanguage language, int year) {\n        language.setReleaseYear(year);\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.18",
+      "parentId": "topic.2041.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这个 example 中，我们可以看到上面描述的行为：我们将一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ProgrammingLanguage`"
+        },
+        {
+          "kind": "text",
+          "value": " type variable passed 给 method，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`language`"
+        },
+        {
+          "kind": "text",
+          "value": " variable 收到了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java`"
+        },
+        {
+          "kind": "text",
+          "value": " variable object reference 的一个 copy，并能够改变 instance variable "
+        },
+        {
+          "kind": "markdown",
+          "value": "`releaseYear`"
+        },
+        {
+          "kind": "text",
+          "value": " value。\n \n "
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.19",
+      "parentId": "topic.2041.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`String`"
+        },
+        {
+          "kind": "text",
+          "value": " and all wrapper classes are reference types but passing them as an argument will not change the original value since they are all immutable classes."
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.20",
+      "parentId": "topic.2041.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这样的 examples 中，重要的是要考虑一个细节。当我们 passed 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ProgrammingLanguage`"
+        },
+        {
+          "kind": "text",
+          "value": " type object 时，我们能够改变它的 field 的 value。但是，如果我们把这个 field 单独 passed 给 method 呢？"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.21",
+      "parentId": "topic.2041.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class PassArgumentsDemo {\n    public static void main(String[] args) {\n        ProgrammingLanguage java = new ProgrammingLanguage(1995);\n        System.out.println(java.getReleaseYear()); // 1995\n\n        updateReleaseYear(java.getReleaseYear(), 2011);\n\n        System.out.println(java.getReleaseYear()); // 1995\n    }\n\n    public static void updateReleaseYear(int actualReleaseYear, int year) {\n        System.out.println(actualReleaseYear); // 1995\n\n        actualReleaseYear = year;\n\n        System.out.println(actualReleaseYear); // 2011\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.22",
+      "parentId": "topic.2041.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当然，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`releaseYear`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个 instance variable，但我们不是通过它所在的 object 来 pass 它。相反，我们直接将它作为一个 primitive type variable 来 pass，所以它是使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**pass-by-value**"
+        },
+        {
+          "kind": "text",
+          "value": " mechanism 像 primitive type 一样被 passed 的。\n 请记住，你不能改变或移除 reference 所存储的 physical address。看看这个 code sample："
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.23",
+      "parentId": "topic.2041.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class PassArgumentsDemo {\n    public static void main(String[] args) {\n        ProgrammingLanguage java = new ProgrammingLanguage(1995);\n        System.out.println(java.getReleaseYear()); // 1995\n\n        referenceDemo(java, 2011);\n\n        System.out.println(java.getReleaseYear()); // 1995\n    }\n\n    public static void referenceDemo(ProgrammingLanguage language, int year) {\n        System.out.println(language.getReleaseYear()); // 1995\n\n        language = new ProgrammingLanguage(year);\n\n        System.out.println(language.getReleaseYear()); // 2011\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.24",
+      "parentId": "topic.2041.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 method main 内部，我们创建了一个 object，它的 physical address 存储在一个 reference 中（我们称它为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ref#1`"
+        },
+        {
+          "kind": "text",
+          "value": "），并将它 assigned 给 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java`"
+        },
+        {
+          "kind": "text",
+          "value": " variable。在 method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`referenceDemo`"
+        },
+        {
+          "kind": "text",
+          "value": " 内部，我们创建了一个新的 object，它的 physical address 由另一个相应命名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ref#2`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 reference 存储。我们没有改变 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ref#1`"
+        },
+        {
+          "kind": "text",
+          "value": " 所存储的 address：这是不可能的。因此，在创建新的 object 之后，在该 method 内部，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`language`"
+        },
+        {
+          "kind": "text",
+          "value": " variable 与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java`"
+        },
+        {
+          "kind": "text",
+          "value": " variable 没有任何共同之处。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.25",
+      "parentId": "topic.2041",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结论"
+        }
+      ]
+    },
+    {
+      "id": "topic.2041.body.26",
+      "parentId": "topic.2041.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这个 topic 中，我们讨论了一个每个 developer 都应该知道的非常重要的 mechanism。请注意，在 Java 中我们只使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**pass-by-value**"
+        },
+        {
+          "kind": "text",
+          "value": "，尽管我们有一个为 reference types 提供 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**pass-by-reference**"
+        },
+        {
+          "kind": "text",
+          "value": " 效果的 mechanism。使用我们提供的 samples 进行练习，做一些改变并运行你的 code——它将帮助你掌握这个 topic。\n 如果你对 pointers 感到好奇，我们鼓励你做一些研究。我们建议你搜索关于 C++ 中 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**pointers**"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**references**"
+        },
+        {
+          "kind": "text",
+          "value": " 之间区别以及 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**pass-by-pointer**"
+        },
+        {
+          "kind": "text",
+          "value": " approach 的信息。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/18747",
+    "upstreamTopicId": 2041,
+    "originalContentSha256": "8589bd17e575531f4dbc3b8fa65d90f7d5f3c967f866c4fbbe65ad0ab1ff6053"
+  }
+}

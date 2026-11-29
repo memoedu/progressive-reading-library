@@ -1,0 +1,103 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/12722",
+  "knowledge_graph": {
+    "current_topic_id": 1317,
+    "full_path_ids": [
+      1162,
+      1163,
+      357,
+      1185,
+      498,
+      1317
+    ],
+    "path_text": "Computer science / Software development foundations / Computer science fundamentals / Standards and formats / Data formats / YAML",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1163,
+        "parent_id": 1162,
+        "title": "Software development foundations",
+        "url": "https://hyperskill.org/knowledge-map/1163"
+      },
+      {
+        "id": 357,
+        "parent_id": 1163,
+        "title": "Computer science fundamentals",
+        "url": "https://hyperskill.org/knowledge-map/357"
+      },
+      {
+        "id": 1185,
+        "parent_id": 357,
+        "title": "Standards and formats",
+        "url": "https://hyperskill.org/knowledge-map/1185"
+      },
+      {
+        "id": 498,
+        "parent_id": 1185,
+        "title": "Data formats",
+        "url": "https://hyperskill.org/knowledge-map/498"
+      }
+    ]
+  },
+  "topic": {
+    "id": 1317,
+    "title": "YAML",
+    "theory": 12722,
+    "parent_id": 498,
+    "depth": 5,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Software development foundations",
+    "prerequisites": [],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 12722,
+    "title": "YAML",
+    "topic": 1317,
+    "topic_theory": 12722,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T22:13:41.903000Z",
+    "content_updated_at": "2024-05-21T08:22:19.191000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>Imagine objects with complex structures. For example, you have a large dictionary or a list with a bunch of other values. You need to preserve such an object without losing its structure. In other words, you want to serialize it. It's also good if the format of serialization has a simple syntax and is human-readable. So, let's get acquainted with a famous data format called YAML.</p><p style=\"text-align: center\"><img alt=\"YAML logo\" height=\"161\" src=\"https://ucarecdn.com/58b00b7f-42ac-4a85-8e5b-b30dcb015a8e/-/crop/1024x380/0,306/-/preview/\" width=\"433\"/></p><p><strong>YAML </strong>is a recursive acronym for <em>YAML Ain't Markup Language</em><strong>.</strong> It's a human-readable data serialization standard for all programming languages. It is commonly used for configuration files and for storing and transferring data. It’s difficult to escape YAML if you’re doing anything related to software configuration. The usual extensions for YAML files are <em>.yaml</em> and <em>.yml</em>.</p><p>Let's take a closer look at this language in order to appreciate all its simplicity and functionality. We'll go over basic types, structures, and syntax.</p><h5 id=\"basic-data-types\">Basic data types</h5><p>YAML supports all essential data types like numbers, strings, booleans, etc. It recognizes some language-specific data types, such as dates, timestamps, and special numerical values. So, the list of basic YAML data types includes:</p><ul><li><p><em>integers </em>like 15, 123</p></li><li><p><em>strings</em> like \"15\", 'Hello, YAML!', which may be enclosed either in double or single quotation marks</p></li><li><p><em>floats</em> like 15.033</p></li><li><p><em>booleans</em> (true or false)</p></li><li><p><em>null type</em> (null)</p></li></ul><p>YAML auto-detects the type of data, but users can specify the type they need using <code class=\"language-yaml\">!!</code>. For example, if you need to specify the string <em>yes</em>, you need to write <code class=\"language-yaml\">!!str yes</code>.</p><p>Now you know the basic data types in YAML. Let's figure out the structures and their syntax.</p><h5 id=\"maps\">Maps</h5><p>Mapping consists of key-value pairs. For example:</p><pre><code class=\"language-yaml\">---\nobject: Book\n\nmetadata:  \n  name: Three Men in a Boat\n  author: Jerome K Jerome \n  genre: humorous account\n  \npublished:\n  year: 1889\n  country: United Kingdom</code></pre><p>The first line is a separator. It's optional unless you’re trying to define multiple structures in a single file. Then there is a set of <code class=\"language-yaml\">key: value</code> pairs as a block. Pairs are called <em>scalars</em>. The syntax is clean and simple; the usual format symbols, such as braces, square brackets, closing tags, or quotation marks, are unnecessary. Scalars are colon-separated, and there should be a space between the map elements. Note that in YAML, indentation is always done with spaces, not tabs.</p><h5 id=\"lists\">Lists</h5><p>The lists in YAML are sequences of objects, as the example below shows.</p><pre><code class=\"language-yaml\">animals:\n  - cat\n  - dog\n  - bird</code></pre><p>The number of items on the list is not limited. Each item on the list should start with a hyphen. Elements are separated from the parent with spaces; after a parent name, there should be a colon. The example above represents a block style. In flow style, the list looks like this: <code class=\"language-yaml\">[cat, dog, bird]</code>.</p><p>These are the structures. Next, we'll learn how to combine them.</p><h5 id=\"combination\">Combination</h5><p>Maps and lists can be combined so that one may have maps of maps, or maps of lists, or lists of lists, or lists of maps. Let's consider an example of a to-do map, where keys are weekends and values are lists of things to do during each day:</p><pre><code class=\"language-yaml\">weekend:\n  saturday: \n    - order cleaning\n    - order a pizza\n    - watch new series\n  sunday: \n    - go to yoga \n    - hang out with a friend </code></pre><p>Also, if you need to denote a string that preserves newlines instead of a list, use <code class=\"language-yaml\">|</code> character:</p><pre><code class=\"language-yaml\">saturday: |\n  order cleaning\n  order a pizza\n  watch new series</code></pre><p>Great, now you know how to use structures. The last important thing we should mention here is comments.</p><h5 id=\"comments\">Comments</h5><p>One may add comments to the YAML file. Comments start with <code class=\"language-yaml\">#</code> and go till newline. They can be made anywhere in the line, for example:</p><pre><code class=\"language-yaml\"># The comment\nmetadata:  # this is metadata\n  name: Three Men in a Boat\n  author: Jerome K Jerome\n  genre: humorous account</code></pre><h5 id=\"conclusion\">Conclusion</h5><p>To sum up, we've discussed that:</p><ul><li><p>YAML is a human-readable text-based format that lets you easily specify configuration-type information</p></li><li><p>YAML supports integers, strings, floats, booleans, and null data types</p></li><li><p>there are two data structures in YAML, lists and maps that can also be combined</p></li><li><p>comments can be added to YAML file</p></li></ul><p>Let's get to the tasks!</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "basic-data-types",
+          "title": "Basic data types"
+        },
+        {
+          "id": "maps",
+          "title": "Maps"
+        },
+        {
+          "id": "lists",
+          "title": "Lists"
+        },
+        {
+          "id": "combination",
+          "title": "Combination"
+        },
+        {
+          "id": "comments",
+          "title": "Comments"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,172 @@
+<p>一个 <code class="language-java">SequencedMap&lt;K, V&gt;</code> 是一个 map，它记住其 entries 的 exact order。与不保证任何 specific order 的 <code class="language-java">Map</code> interface 不同，一个 sequenced map 将 standard key-value storage 与 double-ended queue 的特性结合起来。我们可以用它从 sequence 的 beginning 或 end 插入、访问或删除 entries。</p><div class="alert alert-primary"><p><strong>Note:</strong> <code class="language-java">SequencedMap</code> 是在 Java 21 中引入的，作为 <a class="ng-star-inserted" href="https://openjdk.org/jeps/431" rel="noopener noreferrer nofollow" target="_blank">JEP 431</a> 的一部分。</p></div><h5 id="motivation-use-cases">Motivation &amp; use cases</h5><p>在 Java 21 之前，map ordering 仅限于用于 insertion order 的 <code class="language-java">LinkedHashMap</code> 和用于 sorted order 的 <code class="language-java">TreeMap</code>。两者都没有提供用于 front-or-back operations 的 built-in methods。开发者常常不得不编写复杂的 workarounds 来创建诸如 Least Recently Used (LRU) caches、event logs 或 history buffers 之类的东西。</p><p><code class="language-java">SequencedMap</code> 解决了这个问题。它引入了 sequence-sensitive operations，因此你获得 predictable iteration 和 double-ended access，而不会破坏 Java maps 的 standard rules。</p><h5 id="the-sequencedmapkv-interface">SequencedMap&lt;K,V&gt; interface</h5><p>在 Java collection hierarchy 中，<code class="language-java">SequencedMap&lt;K, V&gt;</code> 是 standard <code class="language-java">Map&lt;K, V&gt;</code> interface 的直接 subinterface。</p><p>它充当更具体的 map types 的 parent interface，包括 <code class="language-java">SortedMap</code>、<code class="language-java">NavigableMap</code> 和 <code class="language-java">ConcurrentNavigableMap</code>。你会遇到的一些常见 implementations 是 <code class="language-java">LinkedHashMap</code>、<code class="language-java">TreeMap</code> 和 <code class="language-java">ConcurrentSkipListMap</code>。</p><p>因为它 extends <code class="language-java">Map</code>，一个 <code class="language-java">SequencedMap</code> 遵循 standard <code class="language-java">Map</code> contract。例如，它确保每个 key 都是 unique，并且像 <code class="language-java">equals()</code> 和 <code class="language-java">hashCode()</code> 这样的 methods 行为一致。<code class="language-java">SequencedMap</code> 为这些规则增加了一个主要特性：predictable iteration sequence。像 <code class="language-java">forEach()</code> 或 <code class="language-java">replaceAll()</code> 这样的 inherited methods 以严格的、明确定义的 order 处理 entries。</p><h5 id="key-api-methods">Key API methods</h5><p><code class="language-java">SequencedMap</code> interface 在 standard <code class="language-java">Map</code> API 之上增加了 double-ended capabilities。这些包括：</p><pre><code class="language-java">interface SequencedMap&lt;K, V&gt; extends Map&lt;K, V&gt; {
+    // new methods
+    // Positional insertion
+    V putFirst(K k, V v);
+    V putLast(K k, V v);
+    // Sequenced views
+    SequencedMap&lt;K, V&gt; reversed();
+    SequencedSet&lt;K&gt; sequencedKeySet();
+    SequencedCollection&lt;V&gt; sequencedValues();
+    SequencedSet&lt;Map.Entry&lt;K, V&gt;&gt; sequencedEntrySet();
+
+    // methods promoted from NavigableMap
+    // Positional access and removal
+    Map.Entry&lt;K, V&gt; firstEntry();
+    Map.Entry&lt;K, V&gt; lastEntry();
+    Map.Entry&lt;K, V&gt; pollFirstEntry();
+    Map.Entry&lt;K, V&gt; pollLastEntry();
+}</code></pre><p>以下是关于如何使用这些新 methods 中每一个的详细分解：</p><ul><li><p><code class="language-java">putFirst(K key, V value)</code>：这个 method 在 map 的 front 插入一个新的 key-value mapping。如果 key 已经存在，map 会更新 value 并将整个 entry 移动到 sequence 的 front：</p></li></ul><pre><code class="language-java">SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();
+map.put("a", 1);
+map.put("b", 2);
+
+// Output: {a=1, b=2}
+System.out.println(map);
+
+map.putFirst("b", 3);
+
+// Output: {b=3, a=1}
+System.out.println(map);</code></pre><p><strong>Implementation requirements:</strong> 默认情况下，这个 method 抛出一个 <code class="language-java">UnsupportedOperationException</code>。这是因为并非所有 map implementations 都支持 positional insertion。例如，<code class="language-java">TreeMap</code> 根据 keys 自动 sorts entries，使得无法强制一个 entry 成为 "first"。然而，<code class="language-java">LinkedHashMap</code> 显式 overrides 这个 method 以支持它。</p><p><strong>Returns:</strong> 与该 key 关联的 previous value，如果没有则为 <code class="language-java">null</code>。</p><ul><li><p><code class="language-java">putLast(K key, V value)</code>：这个 method 在 map 的 end 插入一个新的 key-value mapping。如果 key 已经存在，map 会更新 value 并将 entry 移动到 sequence 的 end：</p></li></ul><pre><code class="language-java">SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();
+map.putFirst("first", 1);
+map.putLast("last", 2);
+
+// Output: {first=1, last=2}
+System.out.println(map);
+
+map.putLast("first", 10);
+
+// Output: {last=2, first=10}
+System.out.println(map);</code></pre><p><strong>Implementation requirements:</strong> 与 <code class="language-java">putFirst()</code> 一样，default implementation 抛出一个 <code class="language-java">UnsupportedOperationException</code>，除非某个 class 显式支持 positional insertion。</p><p><strong>Returns:</strong> 与该 key 关联的 previous value，或 <code class="language-java">null</code>。</p><ul><li><p><code class="language-java">firstEntry()</code>：这个 method 根据其 encounter order 返回 map 中的第一个 key-value pair：</p></li></ul><pre><code class="language-java">SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();
+map.putLast("first", 1);
+map.putLast("second", 2);
+
+Map.Entry&lt;String, Integer&gt; first = map.firstEntry();
+
+// Output: first: 1
+System.out.println(first.getKey() + ": " + first.getValue());</code></pre><p><strong>Implementation requirements:</strong> default implementation 从 map 的 <code class="language-java">entrySet()</code> 获取一个 iterator。它返回该 entry 的一个 unmodifiable snapshot。这确保你不能通过返回的对象意外地直接改变 map 的 state。</p><p><strong>Returns:</strong> 第一个 mapping，或者如果这个 map 是 empty，则为 <code class="language-java">null</code>。</p><ul><li><p><code class="language-java">lastEntry()</code>: 这个方法 returns 这个 map 中的最后一个 key-value pair：</p></li></ul><pre><code class="language-java">SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();
+map.putLast("first", 1);
+map.putLast("second", 2);
+
+Map.Entry&lt;String, Integer&gt; last = map.lastEntry();
+
+// Output: second: 2
+System.out.println(last.getKey() + ": " + last.getValue());</code></pre><p><strong>Implementation requirements:</strong> 它从这个 map 的 <code class="language-java">entrySet()</code> 的 reversed view 中 obtains 一个 iterator，并 returns 它所找到的第一个 element 的 unmodifiable snapshot。</p><p><strong>Returns:</strong> 最后一个 mapping，或者如果 empty，则为 <code class="language-java">null</code>。</p><ul><li><p><code class="language-java">pollFirstEntry()</code>: 这个方法 removes 并 returns 这个 map 中的第一个 key-value pair。与 <code class="language-java">firstEntry()</code> 不同，后者只 inspects 这个 element，而这个方法实际上 modifies 这个 map：</p></li></ul><pre><code class="language-java">SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();
+map.putLast("first", 1);
+map.putLast("second", 2);
+
+Map.Entry&lt;String, Integer&gt; removedFirst = map.pollFirstEntry();
+
+// Output: Removed: first=1
+System.out.println("Removed: " + removedFirst);
+
+// Output: Remaining: {second=2}
+System.out.println("Remaining: " + map);</code></pre><p><strong>Implementation requirements:</strong> 它从这个 map 的 <code class="language-java">entrySet()</code> 中 retrieves 一个 iterator，从 underlying map 中 removes 第一个 element，并 returns 它的 unmodifiable snapshot。</p><p><strong>Returns:</strong> 被 removed 的第一个 entry，或者如果 empty，则为 <code class="language-java">null</code>。</p><ul><li><p><code class="language-java">pollLastEntry()</code>: 这个方法 removes 并 returns 这个 map 中的最后一个 key-value pair：</p></li></ul><pre><code class="language-java">SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();
+map.putLast("first", 1);
+map.putLast("last", 2);
+
+Map.Entry&lt;String, Integer&gt; removedLast = map.pollLastEntry();
+
+// Output: Removed: last=2
+System.out.println("Removed: " + removedLast);
+
+// Output: Remaining: {first=1}
+System.out.println("Remaining: " + map);</code></pre><p><strong>Implementation requirements:</strong> 它从这个 map 的 <code class="language-java">entrySet()</code> 的 reversed view 中 retrieves 一个 iterator，removes 这个 element，并 returns 一个 unmodifiable snapshot。</p><p><strong>Returns:</strong> 被 removed 的最后一个 entry，或者如果 empty，则为 <code class="language-java">null</code>。</p><ul><li><p><code class="language-java">sequencedKeySet(), sequencedValues(), sequencedEntrySet()</code>: 这三个方法 returns 这个 map 的 keys（<code class="language-java">SequencedSet&lt;K&gt;</code>）、values（<code class="language-java">SequencedCollection&lt;V&gt;</code>）和 entries（<code class="language-java">SequencedSet&lt;Map.Entry&lt;K,V&gt;&gt;</code>）的 sequenced views：</p></li></ul><pre><code class="language-java">SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();
+map.putLast("first", 1);
+map.putLast("second", 2);
+
+// Output: Keys: first, second
+System.out.print("Keys: ");
+for (String key : map.sequencedKeySet()) {
+    System.out.print(key + ", ");
+}
+
+// Output: Values: 1, 2
+System.out.print("\nValues: ");
+for (Integer val : map.sequencedValues()) {
+    System.out.print(val + ", ");
+}
+
+// Output: Entries: first=1, second=2
+System.out.print("\nEntries: ");
+for (var entry : map.sequencedEntrySet()) {
+    System.out.print(entry.getKey() + "=" + entry.getValue() + ", ");
+}</code></pre><p><strong>Implementation requirements:</strong> 这些 views 是 partially immutable 的。如果你在它们上面 call <code class="language-java">add()</code> 或 <code class="language-java">addAll()</code>，它们会 throw 一个 <code class="language-java">UnsupportedOperationException</code>。这阻止你直接通过这个 view 添加 elements。但是，你可以 remove elements，而这些 changes 会直接 reflect 在 underlying map 上。</p><p><strong>Returns:</strong> 一个与这个 map 的 encounter order 一致的 sequenced view。</p><ul><li><p><code class="language-java">reversed()</code>: 这个方法 returns 这个 map 的一个 reverse-ordered view。encounter order 与原始 map 完全相反：</p></li></ul><pre><code class="language-java">SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();
+map.putLast("first", 1);
+map.putLast("second", 2);
+
+SequencedMap&lt;String, Integer&gt; reverseMap = map.reversed();
+
+// Output: second=2, first=1
+for (var entry : reverseMap.sequencedEntrySet()) {
+    System.out.print(entry.getKey() + "=" + entry.getValue() + ", ");
+}</code></pre><p><strong>Implementation requirements:</strong> 这个方法 returns 一个 live view，而不是一个 copy。如果 implementation 允许通过 reversed view 进行 modifications，那些 changes 会直接 apply 到 underlying map。同样，对原始 map 的 updates 会立即在 reversed view 中 visible。</p><p><strong>Returns:</strong> 这个 map 的一个 reverse-ordered view。</p><ul><li><p><code class="language-java">Collections.unmodifiableSequencedMap(SequencedMap&lt;K,V&gt; map)</code>: 这个 utility method returns 一个特定 <code class="language-java">SequencedMap</code> 的 unmodifiable view：</p></li></ul><pre><code class="language-java">SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();
+map.putLast("A", 1);
+map.putLast("B", 2);
+
+SequencedMap&lt;String, Integer&gt; readOnlyMap = Collections.unmodifiableSequencedMap(map);
+
+// Reading works perfectly
+// Output: A=1
+System.out.println(readOnlyMap.firstEntry());
+
+// This will throw an UnsupportedOperationException
+readOnlyMap.putLast("C", 3);</code></pre><p><strong>Implementation requirements:</strong> 它把提供的 map 包装在一个 view 中，该 view blocks 任何 structural modifications。如果你 call 像 <code class="language-java">put()</code>、<code class="language-java">remove()</code> 或 <code class="language-java">pollFirstEntry()</code> 这样的 mutating methods，程序会 throw 一个 <code class="language-java">UnsupportedOperationException</code>。</p><p><strong>Returns:</strong> 一个 read-only sequenced map view。</p><h5 id="iteration-and-traversal">Iteration 与 traversal</h5><p>按 forward 和 reverse 顺序遍历 elements 是 straightforward 的。你不需要使用 backwards loops 或把 map 转换成 array。</p><p>通过利用 <code class="language-java">sequencedEntrySet()</code>、<code class="language-java">sequencedKeySet()</code> 以及 <code class="language-java">reversed()</code> view，你可以使用标准的 <code class="language-java">for-each</code> loops 来 iterate over 你的数据：</p><pre><code class="language-java">import java.util.SequencedMap;
+import java.util.LinkedHashMap;
+
+public class IterationDemo {
+    public static void main(String[] args) {
+        SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();
+        map.putLast("A", 1);
+        map.putLast("B", 2);
+        map.putLast("C", 3);
+
+        // Output: Forward order: A=1 B=2 C=3 
+        System.out.print("Forward order: ");
+        for (var entry : map.sequencedEntrySet()) {
+            System.out.print(entry.getKey() + "=" + entry.getValue() + " ");
+        }
+
+        // Output: Reverse order: C=3 B=2 A=1 
+        System.out.print("\nReverse order: ");
+        for (var entry : map.reversed().sequencedEntrySet()) {
+            System.out.print(entry.getKey() + "=" + entry.getValue() + " ");
+        }
+
+        // Output: Keys in reverse: C B A 
+        System.out.print("\nKeys in reverse: ");
+        for (var key : map.reversed().sequencedKeySet()) {
+            System.out.print(key + " ");
+        }
+    }
+}</code></pre><h5 id="practical-code-example">Practical code example</h5><p>让我们看看如何用 <code class="language-java">SequencedMap</code> 来管理一个动态任务列表。我们希望根据 urgency 来处理 items。这个 workflow 的运行方式如下：</p><ol><li><p>使用 <code class="language-java">putLast()</code> 把新的 standard tasks 添加到 map 的 back。</p></li><li><p>使用 <code class="language-java">putFirst()</code> 把 highly urgent tasks 直接添加到 map 的 front。</p></li><li><p>使用 <code class="language-java">firstEntry()</code> 检查当前 highest-priority task。</p></li><li><p>使用 <code class="language-java">pollFirstEntry()</code> 从 front 完成并移除该 task。</p></li></ol><pre><code class="language-java">import java.util.SequencedMap;
+import java.util.LinkedHashMap;
+
+public class TaskPriorityExample {
+    public static void main(String[] args) {
+        SequencedMap&lt;String, String&gt; tasks = new LinkedHashMap&lt;&gt;();
+
+        // 1. Add standard tasks to the back
+        tasks.putLast("TASK-1", "Write documentation");
+        tasks.putLast("TASK-2", "Implement new feature");
+        
+        // 2. Add an urgent task to the front
+        tasks.putFirst("BUG-99", "Fix critical production issue");
+
+        System.out.println("Current tasks:");
+        for (var entry : tasks.sequencedEntrySet()) {
+            System.out.println("- " + entry.getKey() + ": " + entry.getValue());
+        }
+
+        // 3. Inspect the highest priority task
+        var currentTask = tasks.firstEntry();
+        System.out.println("\nNext to process: " + currentTask.getKey());
+
+        // 4. Complete and remove the task
+        tasks.pollFirstEntry();
+        System.out.println("Completed: " + currentTask.getKey());
+
+        System.out.println("\nRemaining tasks:");
+        for (var key : tasks.sequencedKeySet()) {
+            System.out.println("- " + key);
+        }
+    }
+}</code></pre><h5 id="performance-characteristics">Performance characteristics</h5><p>由于 <code class="language-java">SequencedMap</code> 是一个 interface，它的 performance 完全取决于 backing implementation。它继承其 underlying class 的 time 和 space complexity。</p><p><strong>Time complexity</strong></p><p>当使用像 <code class="language-java">LinkedHashMap</code> 这样的 linked-entry implementation 时，像 <code class="language-java">putFirst()</code>、<code class="language-java">putLast()</code>、<code class="language-java">firstEntry()</code> 和 <code class="language-java">pollFirstEntry()</code> 这样的 methods 通常以 constant time <span class="math-tex">\(O(1)\)</span> 运行。这些 entries 在内部按顺序链接，从而可以立即访问 head 或 tail。</p><p>然而，在像 <code class="language-java">TreeMap</code> 这样的 tree-based implementations 中，positional operations 需要遍历 tree structure。由于 search 和 re-balancing operations，这导致 logarithmic time complexity <span class="math-tex">\(O(\log n)\)</span>。创建 <code class="language-java">reversed()</code> view 在所有 implementations 中都是 <span class="math-tex">\(O(1)\)</span> operation，不过遍历该 view 仍然需要 <span class="math-tex">\(O(n)\)</span> time。</p><p><strong>Space overhead</strong></p><p>像 <code class="language-java">LinkedHashMap</code> 这样的 classes 中的 space overhead 来自内部维护的额外 pointers，用于跟踪 forward 和 backward encounter order。这通常为每个 entry 增加 <span class="math-tex">\(O(1)\)</span> memory overhead。这种设计与 <code class="language-java">LinkedHashMap</code> 在 Java 21 之前的工作方式相同，因此使用 <code class="language-java">SequencedMap</code> interface 不会引入意外的 memory overhead。</p><h5 id="conclusion">Conclusion</h5><p><code class="language-java">SequencedMap</code> 为 Java maps 带来了实用的、order-sensitive 的 features。通过提供用于 double-ended insertion、retrieval 和 reverse traversal 的 standard methods，它简化了 ordered collections。无论你使用 <code class="language-java">LinkedHashMap</code> 进行快速的 positional updates，还是使用 <code class="language-java">TreeMap</code> 进行 sorted navigation，<code class="language-java">SequencedMap</code> 都能帮助你编写更简洁、更可读的代码，而无需依赖复杂的 workarounds。</p>

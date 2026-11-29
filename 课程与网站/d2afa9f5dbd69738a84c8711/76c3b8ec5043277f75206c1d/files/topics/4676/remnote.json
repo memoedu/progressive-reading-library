@@ -1,0 +1,1432 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-4676",
+  "title": "LinkedList",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.47",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collections"
+        }
+      ]
+    },
+    {
+      "id": "category.1257",
+      "parentId": "category.47",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collection implementations"
+        }
+      ]
+    },
+    {
+      "id": "category.5390",
+      "parentId": "category.1257",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "The Collection hierarchy implementations"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676",
+      "parentId": "category.5390",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "LinkedList"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.1",
+      "parentId": "topic.4676",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当你需要一个允许频繁 insertions 和 deletions 而无需在 memory 中 shifting elements 的 flexible collection 时，linked list 是一个很好的选择。与 arrays 不同，linked list 将 data 存储在彼此 linked 的 nodes 中，从而为 dynamic changes 提供高效的 memory usage。当你不知道需要管理多少 elements，或者当你频繁地从 collection 的开头或结尾 add/remove data 时，这尤其有帮助。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.2",
+      "parentId": "topic.4676",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你可以把 linked list 看作一条 elements（nodes）的链，其中每个 node 都连接到它的 previous 和 next neighbor。所有 elements 并不是顺序地存储在 memory 中，但它们在逻辑上是连接的。在 Java 中，linked list class 被实现为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*doubly linked list*"
+        },
+        {
+          "kind": "text",
+          "value": "，并且属于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.util`"
+        },
+        {
+          "kind": "text",
+          "value": " package。它也是 Java Collections Framework 的一部分。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.3",
+      "parentId": "topic.4676",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "linked list 中的所有 elements 都是具有三个 fields 的 objects：element 本身、previous 和 next node。linked list 的 size 可以根据需要动态地 grow 或 shrink，这使得在涉及频繁 additions 或 removals 的场景中它比 arrays 更灵活。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.4",
+      "parentId": "topic.4676",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Characteristics"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.5",
+      "parentId": "topic.4676.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 Java 中，linked list 具有以下重要的 characteristics："
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.6",
+      "parentId": "topic.4676.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它 implements List、Deque 和 Queue interfaces，允许它被用作 list、stack 或 queue。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.7",
+      "parentId": "topic.4676.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它 maintains elements 被 inserted 的顺序，确保可预测的 iteration。这意味着当你 iterate 一个 linked list 时，你会按照它们被添加的相同 sequence 遇到这些 elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.8",
+      "parentId": "topic.4676.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它允许 duplicate elements，意味着同一个 value 可以出现多次。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.9",
+      "parentId": "topic.4676.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它支持 null values，因此 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " 可以像任何其他有效 data type 一样被存储为有效的 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.10",
+      "parentId": "topic.4676.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它不是 thread-safe 的；它并非被设计为可由多个 threads 同时访问和修改而不导致 data corruption 或意外行为。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.11",
+      "parentId": "topic.4676.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "要在 multi-threaded contexts 中使用 linked list，需要 synchronisation（例如通过 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collections.synchronizedList()`"
+        },
+        {
+          "kind": "text",
+          "value": "）："
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.12",
+      "parentId": "topic.4676.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "  List<String> synchronizedList = Collections.synchronizedList(new LinkedList<>());"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.13",
+      "parentId": "topic.4676.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它的 elements 并不是连续地存储在 memory 中；相反，每个 element 都包含在一个通过 links 连接的单独 node 中。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.14",
+      "parentId": "topic.4676.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Non-contiguous memory allocation 意味着每个 element 占据单独的 blocks 而不是一个单一的 sequence，允许 nodes 驻留在 RAM 中的任何位置，而无需一个大的 free block。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.15",
+      "parentId": "topic.4676.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "每个 node 都维护对 next 和 previous nodes 的 references，支持 bidirectional traversal 以及两端的高效 insertions/removals。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.16",
+      "parentId": "topic.4676.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它没有针对 index-based access 进行优化，因为按 index 访问一个 element 需要从 head 或 tail 进行 linear traversal。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.17",
+      "parentId": "topic.4676",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Node structure"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.18",
+      "parentId": "topic.4676.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在内部，linked list 由称为 nodes 的小 objects 组成，每个 node 持有一份 data（称为 item）和两个 references：一个指向 next node，一个指向 list 中的 previous node。这些 nodes 使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": " class 内部的 private static inner class 定义。下图展示了一个 doubly linked list，其中每个 node 存储 data 以及对 next 和 previous nodes 的 reference，允许 bidirectional traversal。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.19",
+      "parentId": "topic.4676.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "image",
+          "assetId": "image-b999f8930d17e7bc66de40a656586cb6e14401631103b9f761a7a49de20fac37"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.20",
+      "parentId": "topic.4676.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "其结构看起来像这样："
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.21",
+      "parentId": "topic.4676.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "private static class Node<E> {\n    E item;\n    Node<E> next;\n    Node<E> prev;\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.22",
+      "parentId": "topic.4676.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`E item`"
+        },
+        {
+          "kind": "text",
+          "value": " 是存储在 node 中的实际 value。它可以是任何 object 或 data type，取决于为你的 list 指定的 type。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Node<E> next`"
+        },
+        {
+          "kind": "text",
+          "value": " 指代当前 node 之后的 node，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Node<E> prev`"
+        },
+        {
+          "kind": "text",
+          "value": " 指代当前 node 之前的 node。这种设置使它成为 doubly linked list，这意味着你可以沿两个方向遍历 list——从第一个 node 到最后一个（forward），以及从最后一个到第一个（backwards）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.23",
+      "parentId": "topic.4676",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Declaring a LinkedList"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.24",
+      "parentId": "topic.4676.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 Java 中，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个 generic class，这意味着你使用 angle brackets（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`<>`"
+        },
+        {
+          "kind": "text",
+          "value": "）来指定它将存储的 elements 的 type。这确保了 type safety，只允许指定 type 的 elements。下面是一个声明 integers 的 linked list 的简单示例："
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.25",
+      "parentId": "topic.4676.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "LinkedList<Integer> numbers = new LinkedList<>();"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.26",
+      "parentId": "topic.4676",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "从现有 collection 创建 LinkedList"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.27",
+      "parentId": "topic.4676.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "除了创建空的 linked list，你还可以通过将任何实现了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collection<E>`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 的 collection 传递给 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": " constructor，用其中的 elements 来 initialise 一个 linked list。当你已经有数据存储在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ArrayList`"
+        },
+        {
+          "kind": "text",
+          "value": "、来自 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List.of()`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 fixed-size list 或任何其他 type 中时，这种方法尤其有用。新创建的 LinkedList 将自动按 insertion order 包含所提供 collection 中的所有 elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.28",
+      "parentId": "topic.4676.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.LinkedList;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        // Example 1: Copying from an ArrayList\n        ArrayList<String> arrayList = new ArrayList<>(List.of(\"X\", \"Y\", \"Z\"));\n        LinkedList<String> linkedFromArray = new LinkedList<>(arrayList);\n        System.out.print(linkedFromArray);  // Output: [X, Y, Z]\n\n        // Example 2: Using List.of() directly\n        LinkedList<String> linkedFromListOf = new LinkedList<>(List.of(\"A\", \"B\", \"C\"));\n        System.out.print(linkedFromListOf);  // Output: [A, B, C]\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.29",
+      "parentId": "topic.4676.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这种技术让你能够在 collection types 之间无缝转换，或在单一步骤中用已知 values bootstrap 一个 linked list，从而避免多次 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`add()`"
+        },
+        {
+          "kind": "text",
+          "value": " calls。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.30",
+      "parentId": "topic.4676",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.31",
+      "parentId": "topic.4676.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": " 支持多种 core operations——adding、accessing、modifying、removing 和 searching elements。以下是每个类别中最常见的 methods。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.32",
+      "parentId": "topic.4676",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "向 LinkedList 添加 elements"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.33",
+      "parentId": "topic.4676.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们可以使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": " class 提供的多个 methods 将 elements insert 到 list 中："
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.34",
+      "parentId": "topic.4676.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`add(E element)`"
+        },
+        {
+          "kind": "text",
+          "value": "：将 element 添加到 list 的末尾。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.35",
+      "parentId": "topic.4676.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`addFirst(E element)`"
+        },
+        {
+          "kind": "text",
+          "value": "：将 element 添加到 list 的开头。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.36",
+      "parentId": "topic.4676.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`addLast(E element)`"
+        },
+        {
+          "kind": "text",
+          "value": "：将 element 添加到末尾（与 add() 相同）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.37",
+      "parentId": "topic.4676.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`add(int index, E element)`"
+        },
+        {
+          "kind": "text",
+          "value": "：将 element insert 到 list 中的指定 position。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.38",
+      "parentId": "topic.4676.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面是一个使用我们之前声明的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`names`"
+        },
+        {
+          "kind": "text",
+          "value": " linked list 的示例："
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.39",
+      "parentId": "topic.4676.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.LinkedList;\n\npublic class Main {\n    public static void main(String[] args) {\n        LinkedList<String> names = new LinkedList<>();\n        names.add(\"Alice\");  // [Alice]\n        names.addFirst(\"Bob\");  // [Bob, Alice]\n        names.addLast(\"Charlie\");  // [Bob, Alice, Charlie]\n        names.add(1, \"David\");  // [Bob, David, Alice, Charlie]\n        System.out.print(\"After adds: \" + names);\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.40",
+      "parentId": "topic.4676.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "每个 method 都会根据新 element 被 insert 的位置改变 list 中 elements 的 position。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.41",
+      "parentId": "topic.4676",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "访问 LinkedList 中的 elements"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.42",
+      "parentId": "topic.4676.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "与向 list 添加 elements 类似，我们可以使用多个 methods 来获取 elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.43",
+      "parentId": "topic.4676.body.42",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`get(int index)`"
+        },
+        {
+          "kind": "text",
+          "value": "：返回指定 index 处的 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.44",
+      "parentId": "topic.4676.body.42",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`getFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": "：检索 list 中的第一个 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.45",
+      "parentId": "topic.4676.body.42",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`getLast()`"
+        },
+        {
+          "kind": "text",
+          "value": "：检索 list 中的最后一个 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.46",
+      "parentId": "topic.4676.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面是一个使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`names`"
+        },
+        {
+          "kind": "text",
+          "value": " linked list 的示例（假设我们的 list 包含之前添加的 names）："
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.47",
+      "parentId": "topic.4676.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.LinkedList;\n\npublic class Main {\n    public static void main(String[] args) {\n        LinkedList<String> names = new LinkedList<>();\n        names.add(\"Bob\");\n        names.add(\"David\");\n        names.add(\"Alice\");\n        names.add(\"Charlie\");\n        System.out.print(names.get(2));  // Alice\n        System.out.print(names.getFirst());  // Bob\n        System.out.print(names.getLast());  // Charlie\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.48",
+      "parentId": "topic.4676",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 LinkedList 中修改 elements"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.49",
+      "parentId": "topic.4676.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "要修改 linked list 中的一个 element，我们可以使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`set(int index, E element)`"
+        },
+        {
+          "kind": "text",
+          "value": "。它用一个新的 value 替换指定 index 处的 element。下面是一个使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`names`"
+        },
+        {
+          "kind": "text",
+          "value": " linked list 的示例："
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.50",
+      "parentId": "topic.4676.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.LinkedList;\n\npublic class Main {\n    public static void main(String[] args) {\n        LinkedList<String> names = new LinkedList<>();\n        names.add(\"Bob\");\n        names.add(\"David\");\n        names.add(\"Alice\");\n        names.add(\"Charlie\");\n        names.set(1, \"Max\");\n        System.out.print(names);  // [Bob, Max, Alice, Charlie]\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.51",
+      "parentId": "topic.4676.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当你使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`names.set(1, \"Max\");`"
+        },
+        {
+          "kind": "text",
+          "value": " 时，它用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`\"Max\"`"
+        },
+        {
+          "kind": "text",
+          "value": " 替换 index 1 处的 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.52",
+      "parentId": "topic.4676",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 LinkedList 中移除 elements"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.53",
+      "parentId": "topic.4676.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下是我们可用来从 linked list 中 remove 一个 element 的几个 methods："
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.54",
+      "parentId": "topic.4676.body.53",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`remove()`"
+        },
+        {
+          "kind": "text",
+          "value": "：Removes 这个 list 的第一个 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.55",
+      "parentId": "topic.4676.body.53",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`removeFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": "：Removes 并 returns 第一个 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.56",
+      "parentId": "topic.4676.body.53",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`removeLast()`"
+        },
+        {
+          "kind": "text",
+          "value": "：Removes 并 returns 最后一个 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.57",
+      "parentId": "topic.4676.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面是一个 remove methods 实际运用的示例："
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.58",
+      "parentId": "topic.4676.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.LinkedList;\n\npublic class Main {\n    public static void main(String[] args) {\n        LinkedList<String> names = new LinkedList<>();\n        names.add(\"Bob\");\n        names.add(\"Max\");\n        names.add(\"Alice\");\n        names.add(\"Charlie\");\n        names.remove();  // removes first\n        names.removeLast();  // removes last\n        System.out.print(names);  // [Max, Alice]\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.59",
+      "parentId": "topic.4676",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 LinkedList 中搜索 elements"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.60",
+      "parentId": "topic.4676.body.59",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "要 search elements，请使用："
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.61",
+      "parentId": "topic.4676.body.60",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`contains(Object o)`"
+        },
+        {
+          "kind": "text",
+          "value": "：使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals(o)`"
+        },
+        {
+          "kind": "text",
+          "value": " checks 每个 node 的 item，并在找到匹配时立即 returns "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "，如果扫描完整个 list 仍未找到匹配则 returns "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.62",
+      "parentId": "topic.4676.body.60",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`indexOf(Object o)`"
+        },
+        {
+          "kind": "text",
+          "value": "：checks 每个 node 的 item，通过 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals(o)`"
+        },
+        {
+          "kind": "text",
+          "value": " 将每个 node 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`item`"
+        },
+        {
+          "kind": "text",
+          "value": " 与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`o`"
+        },
+        {
+          "kind": "text",
+          "value": " 进行比较。Returns 第一个匹配 element 的 zero-based index，如果不存在则 returns "
+        },
+        {
+          "kind": "markdown",
+          "value": "`-1`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.63",
+      "parentId": "topic.4676.body.59",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.LinkedList;\n\npublic class Main {\n    public static void main(String[] args) {\n        LinkedList<String> names = new LinkedList<>();\n        names.add(\"Alice\");\n        names.add(\"Bob\");\n        names.add(\"Charlie\");\n\n        System.out.print(names.contains(\"Bob\"));  // true\n        System.out.print(names.contains(\"David\"));  // false\n\n        System.out.print(names.indexOf(\"Alice\"));  // 0\n        System.out.print(names.indexOf(\"David\"));  // -1\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.64",
+      "parentId": "topic.4676",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 LinkedList 中遍历"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.65",
+      "parentId": "topic.4676.body.64",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你可以使用简单的 loops、enhanced for-loops，或更强大的工具如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Iterator`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ListIterator`"
+        },
+        {
+          "kind": "text",
+          "value": " 来 traverse 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": "。Forward traversal 通常使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Iterator`"
+        },
+        {
+          "kind": "text",
+          "value": " 完成，它允许从第一个 element 移动到最后一个。在下面的示例中，我们创建一个新的 list，并使用一个 Iterator 遍历它的 elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.66",
+      "parentId": "topic.4676.body.64",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.LinkedList;\nimport java.util.Iterator;\n\npublic class Main {\n    public static void main(String[] args) {\n        LinkedList<String> list = new LinkedList<>();\n        list.add(\"One\");\n        list.add(\"Two\");\n        list.add(\"Three\");\n\n        Iterator<String> it = list.iterator();\n        while (it.hasNext()) {\n            // Output: One Two Three\n            System.out.print(it.next() + \" \");\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.67",
+      "parentId": "topic.4676.body.64",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "类似地，forward 和 backwards traversal 可以使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ListIterator`"
+        },
+        {
+          "kind": "text",
+          "value": " 完成，它支持双向移动。使用上一个示例中声明的 list："
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.68",
+      "parentId": "topic.4676.body.64",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.LinkedList;\nimport java.util.ListIterator;\n\npublic class Main {\n    public static void main(String[] args) {\n        LinkedList<String> list = new LinkedList<>();\n        // Add elements to the list\n        list.add(\"One\");\n        list.add(\"Two\");\n        list.add(\"Three\");\n\n        // Create a ListIterator\n        ListIterator<String> it = list.listIterator();\n\n        // Forward traversal\n        System.out.println(\"Forward traversal:\");\n        while (it.hasNext()) {\n            System.out.print(it.next());\n        }\n\n        // Backward traversal\n        System.out.println(\"Backward traversal:\");\n        while (it.hasPrevious()) {\n            System.out.print(it.previous());\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.69",
+      "parentId": "topic.4676",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "实用总结"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.70",
+      "parentId": "topic.4676.body.69",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "既然我们已经介绍了各个 linked list operations，下面是一个完整的示例，演示如何在一个小型 task manager app 中一起使用它们："
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.71",
+      "parentId": "topic.4676.body.69",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.LinkedList;\n\npublic class LinkedListDemo {\n    public static void main(String[] args) {\n        // Create a LinkedList of Strings\n        LinkedList<String> tasks = new LinkedList<>();\n\n        // Check if the list is empty initially\n        if (tasks.isEmpty()) {\n            System.out.println(\"Task list is empty.\\n\");\n        }\n\n        // Add elements to the LinkedList\n        tasks.add(\"Buy groceries\");\n        tasks.add(\"Pay bills\");\n        tasks.addFirst(\"Check email\");  // Add to the beginning\n        tasks.addLast(\"Read book\");  // Add to the end\n\n        // Print all tasks\n        System.out.println(\"Task List:\");\n        for (String task : tasks) {\n            System.out.println(\"- \" + task);\n        }\n\n        // Access first and last elements\n        System.out.println(\"\\nFirst task: \" + tasks.getFirst());\n        System.out.println(\"Last task: \" + tasks.getLast());\n\n        // Modify a task\n        tasks.set(1, \"Respond to emails\");\n        System.out.println(\"\\nAfter modifying task at index 1: \" + tasks);\n\n        // Check if a task exists\n        if (tasks.contains(\"Pay bills\")) {\n            System.out.println(\"\\nFound task: Pay bills\");\n        } else {\n            System.out.println(\"\\nTask 'Pay bills' not found\");\n        }\n\n        // Remove tasks\n        tasks.remove(\"Pay bills\");  // Remove by value\n        tasks.removeFirst();  // Remove first task (head)\n        System.out.println(\"\\nAfter removing tasks: \" + tasks);\n\n        // Clear all tasks\n        tasks.clear();\n\n        // Confirm the list is now empty\n        System.out.println(\"\\nList cleared.\");\n        if (tasks.isEmpty()) {\n            System.out.println(\"Task list is now empty.\");\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.72",
+      "parentId": "topic.4676.body.69",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个示例演示如何使用各种 Linked list methods 来管理一个 tasks 的 list，包括 adding、modifying、accessing 和 removing tasks。你可以轻松地为其他需要 dynamic data handling 和 sequential operations 的 applications 调整这个结构。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.73",
+      "parentId": "topic.4676",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "何时使用 LinkedList"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.74",
+      "parentId": "topic.4676.body.73",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当你的 application 频繁从 beginning 或 end 添加或移除 elements 时，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": " 是理想的，因为这些 operations 具有 constant-time complexity O(1)，因为它们不需要 shifting elements，不像 arrays 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ArrayList`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.75",
+      "parentId": "topic.4676.body.73",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": " 支持两端的 operations，使其自然适合使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`addFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`addLast()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`removeFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`removeLast()`"
+        },
+        {
+          "kind": "text",
+          "value": " 实现 abstract data types，例如 queues (FIFO)、stacks (LIFO) 和 deques (double-ended queues)。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.76",
+      "parentId": "topic.4676.body.73",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ArrayList`"
+        },
+        {
+          "kind": "text",
+          "value": " 相比，在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": " 中 simple traversal 并不更快。然而，当你需要在用 iterator 遍历 list 时 insert 或 remove elements 时，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": " 更高效。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.77",
+      "parentId": "topic.4676",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "限制与注意事项"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.78",
+      "parentId": "topic.4676.body.77",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "按 index 访问 element 需要从 list 的 beginning 或 end 开始 traversal，直到到达该 index，这使得它对于 random access 频繁的大型 lists 而言效率低下。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.79",
+      "parentId": "topic.4676.body.77",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": " 中的每个 node 存储两个额外的 references（指向 previous node 和 next node），与只存储 values 的 arrays 相比，这增加了 memory footprint。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.80",
+      "parentId": "topic.4676.body.77",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "因为 elements 在 memory 中是分散的，而不是彼此相邻放置，所以与受益于 CPU caching 的 arrays 相比，顺序访问它们更慢。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.81",
+      "parentId": "topic.4676.body.77",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "与 arrays 或 ArrayList 不同——在后者中可以通过 index 即时访问 elements——"
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": " 需要遍历 list 来找到所需的 element，这使得它不适合需要 fast lookups 的 use cases。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.82",
+      "parentId": "topic.4676",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结论"
+        }
+      ]
+    },
+    {
+      "id": "topic.4676.body.83",
+      "parentId": "topic.4676.body.82",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "linked list 是一种 dynamic data structure，在需要频繁、快速 insertions 和 deletions 的场景中表现出色。虽然它可能并不适合所有 use cases——尤其是那些需要基于 index 的 fast access 的场景——但它为 sequential operations 和复杂的数据处理模式提供了极大的灵活性和效率。凭借其对 List、Deque 和 Queue 的实现，它是 Java 的 collection toolbox 中一个强大的 utility。"
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "image-b999f8930d17e7bc66de40a656586cb6e14401631103b9f761a7a49de20fac37": {
+      "mime": "image/png",
+      "base64": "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",
+      "sha256": "b999f8930d17e7bc66de40a656586cb6e14401631103b9f761a7a49de20fac37"
+    }
+  },
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/52408",
+    "upstreamTopicId": 4676,
+    "originalContentSha256": "27b6d2033b4e80cc131586f917510ec68f7cf22ff5f664fcdc1f1c488cbdfee7"
+  }
+}

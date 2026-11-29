@@ -1,0 +1,87 @@
+<p>在大多数情况下，一个 class 不会把它的 fields 暴露给其他 classes。相反，它通过所谓的 <a class="theory-lookup not-relevant" href="/learn/step/3599" target="_blank" title="In Java, an accessor method, also known as a getter, is a method that allows the value of a field to be read without compromising encapsulation. | By using accessor methods, programmers can control how data is accessed, modify the implementation without affecting other parts of the code, and ensure security by hiding implementation details. Accessor methods only expose the state of an object to other classes while maintaining encapsulation. They are typically used in conjunction with mutator methods, also known as setters, which allow the value of a field to be changed.">accessor methods</a> 使其 fields 可访问。它们提供 <a class="theory-lookup not-relevant" href="/learn/step/3599" target="_blank" title="In Java, encapsulation is the practice of wrapping data and the methods that manipulate that data within a single unit, typically a class. | This allows for increased security and control over the data, as well as a more organized code structure. By hiding the implementation details of a class from the outside world, encapsulation promotes modular programming and reduces the risk of data corruption. Additionally, encapsulation can increase code readability and maintainability by providing a clear separation of concerns. Typically, a class does not expose its fields to other classes. Instead, it makes them accessible through special methods called accessor methods, also known as getter and setter methods. These methods provide encapsulation by allowing you to hide implementation details and control data access, ensuring security. According to the data encapsulation principle, a class's fields cannot be directly accessed from other classes. They can be accessed only through the methods of that particular class. To access hidden fields, programmers write special types of methods called getters and setters.">encapsulation</a>，它让你能够隐藏 implementation details 并控制 data access，从而确保 security。在本主题中，你将了解这种方法提供了哪些 advantages，以及如何正确使用它。</p>
+<h5 id="data-encapsulation">Data encapsulation</h5>
+<p>根据 <strong>data encapsulation</strong> 原则，一个 class 的 fields 不能从其他 classes 直接访问。这些 fields 只能通过那个特定 class 的 methods 访问。</p>
+<p>为了访问 hidden fields，程序员编写特殊类型的 methods：<strong><a class="theory-lookup not-relevant" href="/learn/step/3599" target="_blank" title="In Java, getters are methods used to retrieve and return the value of a field in a class. | They are used to protect and hide the data by providing controlled access to the private fields within a class. Getters are important for data encapsulation, which is the practice of wrapping data and methods that manipulate that data within a single unit, typically a class. This allows for increased security and control over the data, a well-organized code structure, and reduced risk of data corruption. Getters usually contain minimal programming logic and may return non-stored values calculated at runtime.">getters</a></strong> 和 <strong>setters</strong>。Getters 只能 read fields，而 setters 只能 write（modify）fields。这两种 methods 都应该是 <code class="language-java">public</code>。</p>
+<p>使用这些 methods 给我们带来了一些 advantages：</p>
+<ul><li><p>一个 class 的 fields 可以被设为 read-only、write-only 或两者兼有；</p></li><li><p>一个 class 可以完全控制 fields 中存储哪些 values；</p></li><li><p>一个 class 的 users 不知道这个 class 如何存储它的 data，也不依赖于这些 fields。</p></li></ul>
+<h5 id="getters-and-setters">Getters and setters</h5>
+<p>Java 不为 getter 和 setter methods 提供任何特殊 keywords。它们与其他 methods 的主要区别在于它们的 names。</p>
+<ul><li><p><strong>getters </strong>以 <strong>get</strong> 开头，后面跟着 variable name，并且 <a class="theory-lookup not-relevant" href="/learn/step/3599" target="_blank" title="In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.">variable</a> name 的首字母大写；</p></li><li><p><strong>setters </strong>以 <strong>set</strong> 开头，后面跟着 variable name，并且 variable name 的首字母大写。</p></li></ul>
+<p>这个 convention 适用于除 <code class="language-java">boolean</code> 之外的任何 type。boolean field 的 <strong>getter</strong> 以 <strong>is</strong> 开头，后面跟着 variable name。</p>
+<p><strong>Example 1.</strong> class <code class="language-java">Account</code> 有四个 fields：<code class="language-java">id</code>、<code class="language-java">code</code>、<code class="language-java">balance</code> 和 <code class="language-java">enabled</code>。每个 field 都有一个 keyword <strong>private</strong>，以隐藏该 field，使其不能被其他 classes 直接访问。此外，这个 class 有 <strong>public</strong> getters 和 setters，用于通过这些 methods 访问 fields。</p>
+<pre><code class="language-java">class Account {
+
+    private long id;
+    private String code;
+    private long balance;
+    private boolean enabled;
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    public long getBalance() {
+        return balance;
+    }
+
+    public void setBalance(long balance) {
+        this.balance = balance;
+    }
+
+    public boolean isEnabled() {
+        return enabled;
+    }
+
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
+}</code></pre>
+<p>在这里你可以看到 class <code class="language-java">Account</code> 的不同 getters 和 setters。正如 convention 所述，boolean field <code class="language-java">enabled</code> 有一个不同的 getter name：它以单词 <code class="language-java">is</code> 开头，而不是 <code class="language-java">get</code>。</p>
+<p>让我们创建这个 class 的一个 instance 并填充 fields，然后从 fields 中读取 values 并输出它们。</p>
+<pre><code class="language-java">Account account = new Account();
+
+account.setId(1000);
+account.setCode("62968503812");
+account.setBalance(100_000_000);
+account.setEnabled(true);
+
+System.out.println(account.getId());      // 1000
+System.out.println(account.getCode());    // 62968503812
+System.out.println(account.getBalance()); // 100000000
+System.out.println(account.isEnabled());  // true</code></pre>
+<p>有时，<strong>getters </strong>或 <strong>setters</strong> 可以包含更复杂的 logic。例如，<strong>getters</strong> 可能返回 non-stored values（在 runtime 计算），或者 <strong>setters</strong> 在某些情况下也可能根据变化 modify 另一个 field 的 value。但通常，getters 和 setters 只有最少的 programming logic。</p>
+<p><strong>Example 2.</strong> 在下面的 class 中，如果传入的 value 是 <code class="language-java">null</code>，setter <code class="language-java">setName</code> 不会 change 当前的 value。</p>
+<pre><code class="language-java">class Patient {
+
+    private String name;
+
+    public Patient(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+    
+    public void setName(String name) {
+        if (name != null) {
+            this.name = name;
+        }
+    }
+}</code></pre>
+<h5 id="conclusion">Conclusion</h5>
+<p>为了限制外部代码对 fields 的访问，把它们设为 <code class="language-java">private</code>，并编写合适的 <strong>getters/setters</strong>，只 <strong>read/change </strong>你需要的 fields。编写它们时不要忘记使用 naming convention。</p>
+<p> </p>
+<p>注意，现代的 IDE（例如 <strong>IntelliJ IDEA</strong>）可以基于 class fields 自动 generate getters and setters。</p>

@@ -1,0 +1,108 @@
+<p>你已经知道如何在 Java 中创建 simple methods。这是一项非常有用的技能，可以帮助你缩短代码、复用一些 operations，并让你的程序更易读。</p>
+<p>一步一步地，你的 programming tasks 变得越来越复杂，你的 methods 也是如此。尽管你可以创建一个被包裹在一个 solid method 甚至一个 <code class="language-java">main</code> method 中的复杂程序，但更好的做法是把程序划分为若干更具体、易于阅读和理解的 methods。把一个复杂程序划分为 subroutines 的方法称为 <strong><a class="theory-lookup not-relevant" href="/learn/step/10570" rel="noopener noreferrer nofollow" target="_blank" title="In Java, functional decomposition is the process of breaking down a complex program into smaller, more manageable subroutines or methods. | Each method performs a specific task, which can then be combined with other methods to achieve the desired result. This approach makes the code easier to read, understand, reuse, test, and debug. Functional decomposition involves identifying the individual steps or actions that can be repeated or performed separately in a program. For example, in a smart home app, the main operations can be separated into three methods: one to control the temperature, one to control the lights, and one to control the music. This way, each method can be tested and debugged individually, making the overall program more reliable and maintainable. The main advantage of functional decomposition is that it allows developers to solve complex tasks by breaking them down into smaller, more manageable pieces. This approach also makes it easier to add new features or modify existing ones, since the code is already organized into logical, self-contained units.">functional decomposition</a></strong>。<br/><br/><br/><br/>在本主题中，我们将看到如何把某个特定问题的 solution decompose 为 methods。</p>
+<h5 id="solving-complex-tasks">解决 complex tasks</h5>
+<p>把一些问题 decompose 为若干 subproblems 的想法本身相当直观。如果你想烤一个披萨，你不会只是把所有食材放进烤箱：相反，你会把这个过程拆分为一个个独立的任务——从制作面团到实际烘烤。<em>Functional</em> decomposition 与烤披萨无关，但它基于同样的原则：把一个 problem 拆分为称为 methods 的小块。</p>
+<p>让我们考虑一个例子。设想一个模拟 Smart home app 的程序。这个 app 用于控制可以远程访问的家用设备：无线音箱系统、灯、家庭安防、门锁，甚至机器人。假设我们有一个简单的 Smart home app，它可以执行三个 actions：打开或关闭音乐、开灯和关灯，以及控制门锁。让我们把这些 actions 视为我们计算机程序的组成部分。</p>
+<p>如果我们 decompose 这个 task，那么它的 algorithm 大体上可以这样描述：</p>
+<ol><li><p>Parse 输入数据（输入的 password）；</p></li><li><p>Check 这个 password 是否正确；</p></li><li><p>询问用户他们想做什么；</p></li><li><p>如果这个 action 受支持，就 perform 它。</p></li></ol>
+<p>设想你把这个程序包裹在代码中，但没有使用任何 method。它的结构会是这样：</p>
+<pre><code class="language-java">        // ...
+        int password = 76543210;
+        String speakersState;
+        String lampState;
+        String doorState;
+
+        // reading the password
+        System.out.println("Enter password: ");
+        int passwordInput = scanner.nextInt();
+
+        // checking if the password is correct
+        if (passwordInput != password) {
+            System.out.println("Incorrect password!");
+        } else {
+            // asking the user what they want to do
+            System.out.println("Choose the object: 1 – speakers, 2 – lamp, 3 – door");
+            String action = scanner.next();
+            
+            switch (action) {
+                case "1":
+                    // asking the user about speakers
+                    
+                    switch (speakersState) {
+                        case "on":
+                            // ...
+                        case "off":
+                            // ...
+                        default:
+                            // ...
+                    }
+                    break;
+                case "2":
+                    // asking the user about lights...
+                case "3":
+                    // asking the user about the door...
+                }
+        }</code></pre>
+<p>尽管你看到的只是一个真实程序的截断版本，这段代码看起来仍然过于臃肿。与此同时，它对我们的问题运行得完全正常，我们本可以就这样保留它。然而，之后我们可能想根据自己的需求调整它或扩展它的 functionality。</p>
+<p>如果我们希望这段代码能为许多用户而不只是一个用户工作，或者扩展 actions 的数量、让它们更复杂，那该怎么办？这段代码的某些部分会有用，而某些部分可能会被删除。为了让这段代码不那么特定、更加灵活，我们可以使用 <em>functional</em> decomposition。</p>
+<h5 id="decomposing-a-program-into-methods">把一个程序 decompose 为 methods</h5>
+<p><strong>Functional decomposition </strong>就是把一个 problem decompose 为若干 functions 或 methods 的过程。每个 method 完成一个特定的 task，这样我们就可以依次 perform 这些 methods 来得到我们需要的结果。当我们看一个 problem 时，我们需要思考哪些 actions 我们可能想重复多次，或者反过来，单独 perform。这就是我们得到所需 methods 的方式。结果是，这些 methods 更易于阅读、理解、复用、测试和调试。</p>
+<p>让我们再次看看我们的 Smart home app，弄清楚哪些步骤可以转化为独立的 methods。首先，我们可以把主要的 operations 分成三个 methods：一个 method 控制音乐，另一个开灯和关灯，第三个操作门锁。看看控制音乐的 method <code class="language-java">controlMusic()</code>。</p>
+<p>Methods <code class="language-java">controlLight()</code> 和 <code class="language-java">controlDoor()</code> 遵循相同的 algorithm。</p>
+<pre><code class="language-java">// method that turns the music on and off
+
+public static void controlMusic() {
+    Scanner scanner = new Scanner(System.in);
+    System.out.println("on/off?");
+    String tumbler = scanner.next();
+    if (tumbler.equals("on")) {
+        System.out.println("The music is on");
+    } else if (tumbler.equals("off")) {
+        System.out.println("The music is off");
+    } else {
+        System.out.println("Invalid operation");
+    }
+}</code></pre>
+<p>这些 controlling methods perform 我们 app 提供的主要 actions。当然，这些 actions 被大大简化了，但这里的主要目标是展示修改我们程序 functionality 的过程。</p>
+<p>为了让一切正常工作，我们需要创建一个检查 password 的 method。</p>
+<pre><code class="language-java">// method that verifies the password and gives access to Smart home actions if the password is correct
+public static void accessSmartHome() {
+    Scanner scanner = new Scanner(System.in);
+    final int password = 76543210;
+    System.out.println("Enter password: ");
+    int passwordInput = scanner.nextInt();
+    if (passwordInput == password) {
+        chooseAction();
+    } else {
+        System.out.println("Incorrect password!");
+    }
+}</code></pre>
+<p>此外，我们需要一个带有主菜单的 method，你可以在其中选择 action，因此我们创建了一个 method <code class="language-java">chooseAction()</code>。这个 method 询问用户他们想 perform 哪个 action，并把控制权交给 perform 所选 action 的 method。</p>
+<p>最后，我们可以在 <code class="language-java">main</code> method 中运行我们 decomposed 的 program，这个 method 在我们的 program 启动时被调用一次：</p>
+<pre><code class="language-java">public static void main(String[] args) {
+    accessSmartHome();
+}</code></pre>
+<p>这个 method 调用 <code class="language-java">accessSmartHome</code>，它要求输入 password，并且如果它正确，就允许我们 manage 这个 Smart home。</p>
+<h5 id="adding-new-features">添加 new features</h5>
+<p>现在，如果我们想添加另一个 action，我们所要做的就是定义带有这个 action 的 method。例如，我们有了一个新的 Smart device，一个 electric kettle。我们创建一个 method，它将它 switches on and off。为了获得对新 method 的访问，我们需要通过添加一个新的 case statement 来修改 <code class="language-java">chooseAction()</code> method：</p>
+<pre><code class="language-java">// method that controls electric kettle
+public static void controlKettle() {
+    // ...
+}
+
+// method with the main menu for choosing the action
+public static void chooseAction() {
+    Scanner scanner = new Scanner(System.in);
+// adding case 4
+    System.out.println("Choose the object: 1 – speakers, 2 – lamp, 3 – door, 4 – kettle");
+    // ...
+        case 4:
+            controlKettle();
+            break;
+    // ...
+    }</code></pre>
+<p>如你所见，我们现在有了一个真正 functioning 的 program，如果我们决定稍微改变它，它不会 fall apart。我们可以轻松地 test 单独的 components，因为它们被定义在单独的 methods 中。这也使得将来 support 这个 program 更容易。</p>
+<h5 id="conclusion">结论</h5>
+<p>在本主题中，我们学习了 functional decomposition 的重要性。它被用来将一个 program 划分为若干个 methods。这种方法有很多优点。它帮助我们：</p>
+<ul><li><p>structure 这个 code；</p></li><li><p>遵循这个 program 的 general logic；</p></li><li><p>轻松地 make changes；</p></li><li><p>test 单独的 methods。</p></li></ul>
+<p>Functional decomposition 并不是一切的关键，但使用这种方法将帮助你创建整洁且易于理解的 programs，这些 programs 易于 work with。</p>

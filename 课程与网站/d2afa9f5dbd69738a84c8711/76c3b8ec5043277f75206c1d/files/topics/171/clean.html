@@ -1,0 +1,82 @@
+<p>Java 提供了 <strong>collections framework</strong>，它由用于 commonly reused data structures 的 classes 和 interfaces 组成，例如 lists、dynamic arrays、<a class="theory-lookup not-relevant" href="/learn/step/3624" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a set is a collection of unique elements, similar to a mathematical set. | It is fundamentally different from arrays or lists because it is not possible to access an element by its index. Sets are used when you need to keep only unique elements within a collection, get rid of duplicates in a sequence, or perform mathematical operations. The Java Collection Framework provides the Set interface to represent a set as an abstract data type. Some commonly used set implementations include HashSet, LinkedHashSet, and TreeSet, which are mutable and have different rules for ordering elements and are optimized for different types of operations. Immutable sets, whose names are not important for programmers, also implement the Set interface.">sets</a> 等等。这个 framework 具有用于 representing 和 manipulating collections 的 unified architecture，使得 collections 可以通过它们的 interfaces 独立于 implementation details 使用。</p>
+<p>这个 framework 包括：</p>
+<ul><li><p>represent 不同类型 collections 的 interfaces；</p></li><li><p>这些 interfaces 的 primary implementations；</p></li><li><p>来自更早 releases 的 legacy implementations（称为 "old collections"）；</p></li><li><p>special-purpose implementations（例如 immutable collections）；</p></li><li><p>由 <a class="theory-lookup not-relevant" href="/learn/step/3624" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.">static methods</a> 表示的 algorithms，它们对 collections 执行有用的 operations。</p></li></ul>
+<p>在本主题中，我们只考虑来自<em> </em>collections framework 的 basic interfaces，它们位于 <code class="language-java">java.util</code> package 中。</p>
+<h5 id="commonly-used-interfaces">常用的 interfaces</h5>
+<p>有两个 root generic interfaces <code class="language-java">Collection&lt;E&gt;</code> 和 <code class="language-java">Map&lt;K,V&gt;</code>，以及一些更具体的 interfaces 用于 represent 不同类型的 collections。</p>
+<p style="text-align: center;"><strong><picture><img alt="The collections framework hierarchy" height="414" src="https://ucarecdn.com/7592c5a5-1adb-4f91-8a83-15e0c6dfbe4b/" width="746"/></picture></strong></p>
+<p>interface <code class="language-java">Collection&lt;E&gt;</code> represents 一个 abstract collection，它是用于同一类型 objects 的 container。它为所有其他类型的 collections 提供一些 common methods。</p>
+<p>interfaces <code class="language-java">List&lt;E&gt;</code>、<code class="language-java">Set&lt;E&gt;</code>、<code class="language-java">Queue&lt;E&gt;</code>、<code class="language-java">SortedSet&lt;E&gt;</code> 和 <code class="language-java">Deque&lt;E&gt;</code> represent 不同类型的 collections。你不能直接创建它们的 object，因为它们只是 interfaces。但它们每一个都有若干 implementations。例如，<code class="language-java">ArrayList</code> class 表示一个 <a class="theory-lookup not-relevant" href="/learn/step/3624" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a resizable array is represented by the ArrayList class in the Java class library. | Unlike a standard array, it can dynamically grow or shrink after the addition or removal of elements. This behavior is useful when the size of the array is not known in advance or if it needs to change size over the course of a program. The ArrayList class is built on top of a standard Java array, extending it with convenient operations while still allowing for getting the current number of elements (its size) and accessing elements by their index.">resizable array</a>，它是 <code class="language-java">List&lt;E&gt;</code> interface 的 primary representation。其他 interfaces 以及它们的 implementations 将在后续主题中考虑。</p>
+<p>另一个 root interface 是 <code class="language-java">Map&lt;K,V&gt;</code>，它 represents 一个用于存储 <em><a class="theory-lookup not-relevant" href="/learn/step/3624" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a key-value pair is a data structure that stores a unique key and a value associated with that key. | It is a fundamental part of the Map interface, which is a collection of such key-value pairs. The key is similar to an index in an array, and the value is the data that is retrieved when the key is used to access it. Key-value pairs are useful in situations where you need to store and retrieve data using a unique identifier. For example, in a phone book, the unique identifier (key) is the name of the contact, and the value associated with that key is the phone number.">key-value pairs</a></em> 的 map（或 dictionary），其中 <code class="language-java">K</code> 是 keys 的类型，<code class="language-java">V</code> 是 stored values 的类型。在现实世界中，map 的一个好例子是电话簿，其中 keys 是你朋友的名字，values 是他们的电话。<code class="language-java">Map&lt;K,V&gt;</code> interface <strong>不是 </strong><code class="language-java">Collection</code> interface 的 subtype，但 maps 通常被视为 collections，因为它们是 collections framework 的一部分并且具有相似的方法。</p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p></p><p> </p><p>注意，<code class="language-java">Collection</code> 和 <code class="language-java">Map</code> interfaces 不互相 extend。</p><p> </p><p></p></div>
+<p></p>
+<p> </p>
+<p> </p>
+<p> </p>
+<h5 id="the-collection-interface">Collection interface</h5>
+<p>以下是 <code class="language-java">Collection</code> interface 提供的 common methods。</p>
+<ul><li><p><code class="language-java">int size()</code> 返回这个 collection 中 elements 的数量；</p></li><li><p>如果这个 collection 不包含任何 elements，<code class="language-java">boolean isEmpty()</code> 返回 <code class="language-java">true</code>；</p></li><li><p>如果这个 collection 包含指定的 element，<code class="language-java">boolean contains(Object o)</code> 返回 <code class="language-java">true</code>；</p></li><li><p><code class="language-java">boolean add(E e)</code> 向 collection 添加一个 element。如果该 element 被添加，则返回 <code class="language-java">true</code>，否则返回 <code class="language-java">false</code>；</p></li><li><p><code class="language-java">boolean remove(Object o)</code> removes 指定 element 的单个 instance；</p></li><li><p><code class="language-java">boolean removeAll(Collection&lt;?&gt; collection)</code> 从 this collection 中 removes 那些也包含在指定 collection 中的 elements；</p></li><li><p><code class="language-java">void clear()</code> 从 this collection 中 removes 所有 elements。</p></li></ul>
+<p>通过这个 base interface 可以 refer to 任何特定的 collection，因为如你所知，superclass 可以用来 refer to 从该 superclass 派生出的任何 subclass object。</p>
+<p>让我们创建一个 collection <code class="language-java">languages</code> 并向其中 add 三个 elements：</p>
+<pre><code class="language-java">Collection&lt;String&gt; languages = new ArrayList&lt;&gt;();
+
+languages.add("English");
+languages.add("Deutsch");
+languages.add("Français");
+
+System.out.println(languages.size()); // 3</code></pre>
+<p>这种方法允许你在任何时候 replace 具体的 collection，而无需更改使用它的代码。它还通过为 collections 和用于 manipulate 它们的 algorithms 提供标准 interface 来促进 software reuse。现在听起来可能很复杂，但你越多地使用 collections，它就会变得越容易理解。</p>
+<p>通过 <code class="language-java">Collection</code> interface 无法按 index get 一个 element，因为它非常抽象，不提供这样的 method。但如果你不关心使用哪个特定的 collection，你可以通过这个 interface 来工作。</p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p></p>
+<div class="alert alert-warning"><p></p><p> </p><p>重要的是要理解，<code class="language-java">ArrayList</code> 中 elements 的 order 仍然被 preserved。我们只是无法通过 <code class="language-java">Collection</code> interface 调用 <code class="language-java">get</code> method。</p><p> </p><p></p></div>
+<p></p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p>每个 collection 都可以通过使用 <code class="language-java">toString</code> 被 cast 为 string，并使用 <code class="language-java">equals</code> method 与另一个 collection 进行比较。这些 methods 来自 <code class="language-java">Object</code>，它们的行为取决于存储在 collection 中的 elements 以及 collection 本身的 type。</p>
+<h5 id="mutable-and-immutable-collections">Mutable 和 Immutable collections</h5>
+<p>所有 collections 可以分为两大类：mutable 和 immutable。它们都 implement <code class="language-java">Collection&lt;E&gt;</code> interface，但 immutable collections 在你尝试 invoke 某些改变它们的 methods 时会 throw 一个 <code class="language-java">UnsupportedOperationException</code>：例如，<code class="language-java">add</code>、<code class="language-java">remove</code>、<code class="language-java">clear</code>。</p>
+<p>在接下来的主题中，我们将考虑如何创建 immutable collections 以及何时使用它们。现在只需记住它们存在。</p>
+<h5 id="iterating-over-collections">Iterating over collections</h5>
+<p>如果你想 iterate over <em>任何</em> collection 的所有 elements，你可以使用 <em>for-each</em> 风格的 loop。让我们回到我们的 <code class="language-java">languages</code> collection：</p>
+<pre><code class="language-java">for (String lang : languages) {
+    System.out.println(lang);
+}</code></pre>
+<p>这段代码 prints 这个 collection 的所有 elements。</p>
+<pre><code class="language-no-highlight">English
+Deutsch
+Français</code></pre>
+<p>iterating 时 elements 的 order 取决于实际使用的 collection 的特定 type。</p>
+<p>如果你已经熟悉 <a class="theory-lookup not-relevant" href="/learn/step/3624" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a method reference is a way to refer to a specific method by its name, which can be invoked at any time it is needed. | It is a more readable and easier to test alternative to lambda expressions. Method references can refer to both standard and custom methods. There are four kinds of method references: reference to a static method, reference to an instance method of an existing object, reference to an instance method of an object of a particular type, and reference to a constructor. For example, a reference to a static method can be created using the following general form: `ContainingClass::staticMethodName`.">method references</a> 或<em> </em>lambda expressions，你可以使用另一种风格的 iterations，使用 <code class="language-java">forEach(Consumer&lt;T&gt; consumer)</code> method：</p>
+<pre><code class="language-java">languages.forEach(System.out::println); // with method reference
+languages.forEach(elem -&gt; System.out.println(elem)); // with lambda expression</code></pre>
+<p>这看起来非常易读，但是可选的用法。</p>
+<h5 id="removing-elements">Removing elements</h5>
+<p>也可以从 mutable collection（如 <code class="language-java">ArrayList</code>）中 remove elements。</p>
+<pre><code class="language-java">languages.remove("Deutsch");
+
+System.out.println(languages.size()); // 2</code></pre>
+<p> </p>
+<p> </p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p></p><p> </p><p>注意，<code class="language-java">remove</code> 以及 <code class="language-java">contains</code> 这两个 methods 都依赖 elements 的 <code class="language-java">equals</code> method。如果你在 collection 中存储 non-standard classes，那么 <code class="language-java">equals</code> 和 <code class="language-java">hashCode</code> 应该被 overridden。</p><p> </p><p></p></div>
+<p></p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p>同样，如果你已经熟悉 lambda expressions，你可以 invoke <code class="language-java">removeIf</code> method 来 remove 所有满足给定 predicate 的 elements：</p>
+<pre><code class="language-java">languages.removeIf(lang -&gt; lang.startsWith("E")); // it removes English
+
+System.out.println(languages.size()); // 1</code></pre>
+<p>用任何你喜欢的方式。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>Java collections framework<strong> </strong>提供了一组 interfaces，它们带有用于不同类型 collections 的 common methods。我们已经考虑过 <code class="language-java">Collection&lt;E&gt;</code> interface，它是一个用于存储相同类型 values 的 abstract container。任何特定的 collection（不包括 maps）都可以在程序中使用，并通过 <em>for-each</em> loop 或 <code class="language-java">forEach</code> method 进行 iterated。</p>
+<p>目前，我们只限于这么多。包括 <code class="language-java">Map&lt;K,V&gt;</code> 在内的所有其他 interfaces 将在后续 topics 中考虑。</p>

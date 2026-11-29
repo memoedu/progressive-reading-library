@@ -1,0 +1,584 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-55",
+  "title": "Currying",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.950",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functional programming"
+        }
+      ]
+    },
+    {
+      "id": "category.951",
+      "parentId": "category.950",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functions"
+        }
+      ]
+    },
+    {
+      "id": "topic.55",
+      "parentId": "category.951",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Currying"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.1",
+      "parentId": "topic.55",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "既然 functions 可以被视为 objects，它们就可以作为 results 从其他 functions 中 returned。这让我们可以使用一种特殊的 programming 风格，在这种风格中我们逐个向一个 function 传递 arguments，并获得 functions 作为 intermediate results。这是一项相当 advanced 的 technique，所以你不必在每次可以的时候都使用它，但了解这样一个 option 是有用的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.2",
+      "parentId": "topic.55",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Returning functions"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.3",
+      "parentId": "topic.55.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当我们将一个 function 视为一个 object 时，我们可以接受它作为一个 argument，并将它作为一个 value 返回。"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.4",
+      "parentId": "topic.55.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里有一个 example："
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.5",
+      "parentId": "topic.55.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static IntBinaryOperator sumF(IntUnaryOperator f) {\n    return (a, b) -> f.applyAsInt(a) + f.applyAsInt(b);\n} "
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.6",
+      "parentId": "topic.55.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`sumF`"
+        },
+        {
+          "kind": "text",
+          "value": " method 接受一个带 integer argument 的 operator "
+        },
+        {
+          "kind": "markdown",
+          "value": "`f`"
+        },
+        {
+          "kind": "text",
+          "value": "，并返回另一个带两个 integer arguments 的 operator。在 method body 中，构造并返回一个接受两个 arguments 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[anonymous function](https://hyperskill.org/learn/step/3579)"
+        },
+        {
+          "kind": "text",
+          "value": "。这个 function 将 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`f`"
+        },
+        {
+          "kind": "text",
+          "value": " 应用于它的每个 arguments，并对 results 进行汇总。"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.7",
+      "parentId": "topic.55.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在我们可以做什么？我们只需从 method 中返回这个 function，将它保存到 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`sumOfSquares`"
+        },
+        {
+          "kind": "text",
+          "value": " variable，并向它应用一些 values："
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.8",
+      "parentId": "topic.55.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "// build a new sumOfSquares operator\nIntBinaryOperator sumOfSquares = sumF(x -> x * x);\n\n// the sum is equal to 125 (5 * 5 + 10 * 10)\nlong sum = sumOfSquares.applyAsInt(5, 10);"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.9",
+      "parentId": "topic.55.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里还有一些 examples："
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.10",
+      "parentId": "topic.55.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "// sum of two identities: 0 + 10 = 10\nlong sumOfIdentities = sumF(x -> x).applyAsInt(0, 10);\n\n// sum with coefficients: 10 * 2 + 11 * 2 = 42\nlong sumWithCoefficient = sumF(x -> x * 2).applyAsInt(10, 11);\n\n// sum of two cubes: 3 * 3 * 3 + 8 * 8 * 8 = 539\nlong sumOfCubes = sumF(x -> x * x * x).applyAsInt(3, 8);"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.11",
+      "parentId": "topic.55.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，返回 functions 的可能性提供了一种构建复杂且通用 functions 的简便方式。"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.12",
+      "parentId": "topic.55",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Currying functions"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.13",
+      "parentId": "topic.55.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Currying**"
+        },
+        {
+          "kind": "text",
+          "value": " 是一种 technique，用于将一个接受多个 parameters 的 function 的 evaluation 转换为对一系列 functions 的 evaluating，每个 function 只有一个 argument。这项 technique 以最初开发它的数学家 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[Haskell Curry](https://en.wikipedia.org/wiki/Haskell_Curry)"
+        },
+        {
+          "kind": "text",
+          "value": " 命名。让我们看看如何在 Java 中使用它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.14",
+      "parentId": "topic.55.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "首先，让我们比较一个 regular function 和一个 curried function："
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.15",
+      "parentId": "topic.55.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "IntBinaryOperator notCurriedFun = (x, y) -> x + y; // not a curried function\n\nIntFunction<IntUnaryOperator> curriedFun = x -> y -> x + y; // a curried function\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.16",
+      "parentId": "topic.55.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们可以定义一个带三个 arguments 的 curried function，然后逐个应用 arguments："
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.17",
+      "parentId": "topic.55.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "// curried function\nIntFunction<IntFunction<IntFunction<Integer>>> fff = x -> y -> z -> x * y + z;\n\n// fff returns a curried function y -> z -> 2 * y + z\nIntFunction<IntFunction<Integer>> ff = fff.apply(2);\n\n// ff returns a curried function z -> 2 * 3 + z\nIntFunction<Integer> f = ff.apply(3);\n\n// f returns 7\nint result = f.apply(1);\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.18",
+      "parentId": "topic.55.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个更短的 example："
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.19",
+      "parentId": "topic.55.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "// here the result is equal to 153\nint anotherResult = fff.apply(10).apply(15).apply(3);"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.20",
+      "parentId": "topic.55.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们重写前面 example 中的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`sumF`"
+        },
+        {
+          "kind": "text",
+          "value": " method。与其从中返回一个 function，我们可以编写一个 curried function，然后以同样的方式使用它："
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.21",
+      "parentId": "topic.55.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Function<IntUnaryOperator, IntBinaryOperator> sumF = \n        (f) -> (a, b) -> f.applyAsInt(a) + f.applyAsInt(b);\n\n// build a new sumOfSquares operator in terms of sumF\nIntBinaryOperator sumOfSquares = sumF.apply(x -> x * x);\n\n// the sum is equal to 125 again\nlong sum = sumOfSquares.applyAsInt(5, 10);\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.22",
+      "parentId": "topic.55.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，"
+        },
+        {
+          "kind": "markdown",
+          "value": "**returning functions**"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**currying**"
+        },
+        {
+          "kind": "text",
+          "value": " 是非常接近的概念，两者都基于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**closures**"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.23",
+      "parentId": "topic.55",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 currying 的 example"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.24",
+      "parentId": "topic.55.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "假设我们想对我们的朋友们说 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`\"Hi\"`"
+        },
+        {
+          "kind": "text",
+          "value": "，对我们的 business partners 说 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`\"Hello\"`"
+        },
+        {
+          "kind": "text",
+          "value": "。我们可以创建一个带两个 arguments 的 function："
+        },
+        {
+          "kind": "markdown",
+          "value": "`what`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`who`"
+        },
+        {
+          "kind": "text",
+          "value": "。这个 function 将根据 context 应用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`what`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.25",
+      "parentId": "topic.55.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Function<String, Consumer<String>> say = what -> who -> System.out.println(what + \", \" + who);"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.26",
+      "parentId": "topic.55.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "朋友们这一 context："
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.27",
+      "parentId": "topic.55.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<String> friends = Arrays.asList(\"John\", \"Neal\", \"Natasha\");\nConsumer<String> sayHi = say.apply(\"Hi\");\n\n// many lines of code...\n\nfriends.forEach(sayHi);\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.28",
+      "parentId": "topic.55.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "partners 这一 context："
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.29",
+      "parentId": "topic.55.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<String> partners = Arrays.asList(\"Randolph Singleton\", \"Jessie James\");\nConsumer<String> sayHello = say.apply(\"Hello\");\n\n// many lines of code...\n\npartners.forEach(sayHello);"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.30",
+      "parentId": "topic.55.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "result："
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.31",
+      "parentId": "topic.55.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Hi, John\nHi, Neal\nHi, Natasha\nHello, Randolph Singleton\nHello, Jessie James"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.32",
+      "parentId": "topic.55.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在真实情况下，我们可以从 database 中获取 persons 的 list，并从我们程序的另一部分将 consumer 作为 argument 传入。"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.33",
+      "parentId": "topic.55",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.55.body.34",
+      "parentId": "topic.55.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们学习了如何从其他 functions 中 return functions，以及什么是 currying。你可以运用这些知识来创建 general functions，并根据你的需求对它们进行 detail。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3579",
+    "upstreamTopicId": 55,
+    "originalContentSha256": "df2888f92b41c340153e87c1b102638bdaa446d7a52c6ee6d8600e21939e2874"
+  }
+}

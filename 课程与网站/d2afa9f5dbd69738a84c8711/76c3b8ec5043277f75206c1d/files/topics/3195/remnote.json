@@ -1,0 +1,1315 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-3195",
+  "title": "Convert text input",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.251",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Object-oriented programming"
+        }
+      ]
+    },
+    {
+      "id": "category.13",
+      "parentId": "category.251",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Classes and objects"
+        }
+      ]
+    },
+    {
+      "id": "category.1261",
+      "parentId": "category.13",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Objects"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195",
+      "parentId": "category.1261",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Convert text input"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.1",
+      "parentId": "topic.3195",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当处理 numerical input values 时，有时 plain text 是所提供的 representation。这些 text values 属于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`String`"
+        },
+        {
+          "kind": "text",
+          "value": " type，而不是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Integer`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`float`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`boolean`"
+        },
+        {
+          "kind": "text",
+          "value": "，并且需要 conversion 为 Java 可以处理的 appropriate value。Java 的 built-in arithmetic 和 higher-level math operations 需要 values 作为 primitives 或它们对应的 wrapper types 才能 perform mathematical functions。否则，我们会因为 wrong operand types 而遇到 errors。因此，我们需要将我们的 text representations "
+        },
+        {
+          "kind": "markdown",
+          "value": "**convert**"
+        },
+        {
+          "kind": "text",
+          "value": " 为最合适的 primitive 或 reference type。本主题向你展示如何将 text representation 转换为可在各种 operations 中使用的 usable Java types。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.2",
+      "parentId": "topic.3195",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Converting text representations"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.3",
+      "parentId": "topic.3195.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "来自 command-line arguments 的 text input 是 text conversion requirements 的一个好例子。让我们看一个名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ConvertText`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 code snippet。需要两个 parameters 作为 input 以避免 exception "
+        },
+        {
+          "kind": "markdown",
+          "value": "`(ArrayIndexOutOfBoundsException)`"
+        },
+        {
+          "kind": "text",
+          "value": "。Arguments "
+        },
+        {
+          "kind": "markdown",
+          "value": "`20`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`5.5`"
+        },
+        {
+          "kind": "text",
+          "value": " 在启动 application 时于 runtime 传入；这些就是我们要 convert 的 values。我们引入两个没有 type designation 的 values，将它们 parse 为所需的 types，然后 perform 一个 numerical calculation。运行时，程序会将 values "
+        },
+        {
+          "kind": "markdown",
+          "value": "`20`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`5.5`"
+        },
+        {
+          "kind": "text",
+          "value": " 赋给 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`String`"
+        },
+        {
+          "kind": "text",
+          "value": " reference values "
+        },
+        {
+          "kind": "markdown",
+          "value": "`a`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`b`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Integer.parseInt(a)`"
+        },
+        {
+          "kind": "text",
+          "value": " 将 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`String`"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "`20`"
+        },
+        {
+          "kind": "text",
+          "value": " convert 为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`int`"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "`20`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`String`"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "`5.5`"
+        },
+        {
+          "kind": "text",
+          "value": " 也是如此，它由 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Float.parseFloat(b)`"
+        },
+        {
+          "kind": "text",
+          "value": " convert 为 type "
+        },
+        {
+          "kind": "markdown",
+          "value": "`float`"
+        },
+        {
+          "kind": "text",
+          "value": "。最终的 calculation 使用 integer 和 floating-point arithmetic，给出 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`float`"
+        },
+        {
+          "kind": "text",
+          "value": " total value。这个程序展示了使用 wrapper classes 的 text conversion："
+        },
+        {
+          "kind": "markdown",
+          "value": "`Integer`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Float`"
+        },
+        {
+          "kind": "text",
+          "value": "。最终的 calculation 使用两个 strings，将它们 parse 为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`int`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`float`"
+        },
+        {
+          "kind": "text",
+          "value": "，然后返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`float`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.4",
+      "parentId": "topic.3195.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "// ConvertText 20 5.5\npublic class ConvertText {\n    public static void main(String[] args) {\n        //args values: 20 5.5\n        String a = args[0]; // 20\n        String b = args[1]; // 5.5\n\n        int aInt = Integer.parseInt(a);     // 20 converted to int\n        float bFloat = Float.parseFloat(b); // 5.5 converted to float\n\n        float total = aInt * bFloat; //\n        System.out.println(\"total \" + total);\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.5",
+      "parentId": "topic.3195.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`float`"
+        },
+        {
+          "kind": "text",
+          "value": " value "
+        },
+        {
+          "kind": "markdown",
+          "value": "`total`"
+        },
+        {
+          "kind": "text",
+          "value": " 是使用两个 converted arguments 计算出来的："
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.6",
+      "parentId": "topic.3195.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "float total = aInt * bFloat; // float total = 110.0"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.7",
+      "parentId": "topic.3195.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "注意：如果你直接将 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`args[0]`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`args[1]`"
+        },
+        {
+          "kind": "text",
+          "value": " substitute 到 parse methods 中，就可以消除 reference values "
+        },
+        {
+          "kind": "markdown",
+          "value": "`a`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`b`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`String[] args`"
+        },
+        {
+          "kind": "text",
+          "value": " 无论如何都会先将 input arguments convert 为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`String`"
+        },
+        {
+          "kind": "text",
+          "value": " type，从而不再需要 reference values "
+        },
+        {
+          "kind": "markdown",
+          "value": "`a`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`b`"
+        },
+        {
+          "kind": "text",
+          "value": "。如下所示："
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.8",
+      "parentId": "topic.3195.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "int aInt = Integer.parseInt(args[0]);     // 20 converted to int\nfloat bFloat = Float.parseFloat(args[1]); // 5.5 converted to float"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.9",
+      "parentId": "topic.3195.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`boolean`"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "[primitive type](https://hyperskill.org/learn/step/32343)"
+        },
+        {
+          "kind": "text",
+          "value": " 也有一个对应的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[wrapper class](https://hyperskill.org/learn/step/32343)"
+        },
+        {
+          "kind": "text",
+          "value": "，名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Boolean`"
+        },
+        {
+          "kind": "text",
+          "value": "。这个 type 只有两个 values："
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "。这个 special method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Boolean.parseBoolean`"
+        },
+        {
+          "kind": "text",
+          "value": " 可以将 text input——作为 string argument——convert 为 boolean。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`String`"
+        },
+        {
+          "kind": "text",
+          "value": " 必须在忽略大小写（case-insensitive）的情况下等于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "。任何其他 value——包括 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "——都会被 evaluate 为 boolean value "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "。现在让我们看一个使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`boolean`"
+        },
+        {
+          "kind": "text",
+          "value": " data type 的例子。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.10",
+      "parentId": "topic.3195.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个例子将四个 values 放入 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`booleanArray`"
+        },
+        {
+          "kind": "text",
+          "value": "。第一个 array entry 在使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`parseBoolean`"
+        },
+        {
+          "kind": "text",
+          "value": " 后 evaluate 为 true；其余三个 entries 都 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[evaluate](https://hyperskill.org/learn/step/32343)"
+        },
+        {
+          "kind": "text",
+          "value": " 为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.11",
+      "parentId": "topic.3195.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class ConvertBoolean {\n    public static void main(String[] args) {\n        boolean[] booleanArray = {\n            Boolean.parseBoolean(\"true\"),       // true\n            Boolean.parseBoolean(\"false\"),      // false\n            Boolean.parseBoolean(\"anything\"),   // false\n            Boolean.parseBoolean(null)          // false\n        };\n\n        for (boolean ba : booleanArray) {\n            System.out.println(ba);\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.12",
+      "parentId": "topic.3195",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Parse any type"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.13",
+      "parentId": "topic.3195.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在上一节中，我们看到了如何使用 wrapper parse methods 从 strings 获取 values 到 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`float`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`int`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`boolean`"
+        },
+        {
+          "kind": "text",
+          "value": "。值得了解的是，string argument 会 parse 为 signed integer；string 可以包含加号 \"+\" 或减号 \"-\" 来表示 positive 或 negative value。显式的 positive sign，或完全没有 sign，都被视为 positive values。你可以在下面找到 parsing signed values 的例子："
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.14",
+      "parentId": "topic.3195.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "double d = Double.parseDouble(\"-1.5\"); // returns: -1.5\ndouble d = Double.parseDouble(\"+1.5\"); // returns: 1.5\ndouble d = Double.parseDouble(\"1.5\"); // returns: 1.5\n2 * Double.parseDouble(\"-1.5\"); // returns: -3.0\n\nbyte b = Byte.parseByte(\"-7\"); // returns: -7\nbyte b = Byte.parseByte(\"+7\"); // returns: 7\nbyte b = Byte.parseByte(\"7\"); // returns: 7\n3 * Byte.parseByte(\"-7\"); // returns: -21"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.15",
+      "parentId": "topic.3195.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下表展示了所有其余可按需应用的 parse methods。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.16",
+      "parentId": "topic.3195.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "latex",
+          "value": "\\begin{array}{|l|}\\hline\n\\text{\\textbf{Table 1. Parse methods for primitive wrapper classes}} \\\\ \\hline\n\\text{\\texttt{boolean bl = Boolean.parseBoolean(\"true\");}}\\text{\\texttt{byte b = Byte.parseByte(\"7\");}}\\text{\\texttt{short s = Short.parseShort(\"101\");}}\\text{\\texttt{int i = Integer.parseInt(\"25\");}}\\text{\\texttt{long l = Long.parseLong(\"5012345678\");}}\\text{\\texttt{float f = Float.parseFloat(\"9.205\");}}\\text{\\texttt{double d = Double.parseDouble(\"77.8989898989\");}} \\\\ \\hline\n\\end{array}",
+          "block": true
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.17",
+      "parentId": "topic.3195.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Assignment 可以应用于 object 或 primitive type（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Integer`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`int`"
+        },
+        {
+          "kind": "text",
+          "value": "），如下所示："
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.18",
+      "parentId": "topic.3195.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "int imPrimitive = Integer.parseInt(\"25\");\nInteger imObject = Integer.parseInt(\"25\");"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.19",
+      "parentId": "topic.3195.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 converting text 时，我们可以按需选择正确的 type value。在需要时你会传入 object value，例如使用 Collections API 或 generic classes。另一方面，convert 为 primitive 可以避免与 autoboxing 相关的所有 overhead。在 computation-intensive tasks 中始终推荐使用 primitives。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.20",
+      "parentId": "topic.3195",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Radix argument"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.21",
+      "parentId": "topic.3195.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Radix**"
+        },
+        {
+          "kind": "text",
+          "value": " 表示使用哪个 number system。到目前为止，我们只看了使用 default radix——decimal（base 10）——的 parse method。下面是一些最常用的 number systems："
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.22",
+      "parentId": "topic.3195.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "binary — base 2（0、1）；"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.23",
+      "parentId": "topic.3195.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "octal — base 8（0、1、2、3、4、5、6、7）；"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.24",
+      "parentId": "topic.3195.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "decimal — base 10（0、1、2、3、4、5、6、7、8、9）；"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.25",
+      "parentId": "topic.3195.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "[hexadecimal](https://hyperskill.org/learn/step/32343)"
+        },
+        {
+          "kind": "text",
+          "value": " — base 16（0、1、2、3、4、5、6、7、8、9、A、B、C、D、E、F）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.26",
+      "parentId": "topic.3195.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在让我们看 parse method 的另一种形式，它需要 radix（base）作为第二个 argument。在下面的例子中，number system 是 base 10。双参数 method 有一个显式的 radix 10，可以按需改为任何 base。单参数 method 默认使用 radix 10。两种情况下 return value 都是 25 decimal（base 10）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.27",
+      "parentId": "topic.3195.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "int i = Integer.parseInt(\"25\", 10); // return: 25 decimal\nint i = Integer.parseInt(\"25\"); // return: 25 decimal"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.28",
+      "parentId": "topic.3195.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "将 radix 改为 octal（base 8），如下所示，这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[return value](https://hyperskill.org/learn/step/32343)"
+        },
+        {
+          "kind": "text",
+          "value": " 现在是 21 decimal（base 10）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.29",
+      "parentId": "topic.3195.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "int i = Integer.parseInt(\"25\", 8); // return: decimal 21"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.30",
+      "parentId": "topic.3195.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "再次，将 radix 改为 hexadecimal（base 16），这个 return value 是 37 decimal。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.31",
+      "parentId": "topic.3195.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "int i = Integer.parseInt(\"25\", 16); // return: decimal 37"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.32",
+      "parentId": "topic.3195.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下 numerical wrapper classes（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Byte`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Short`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Integer`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Long`"
+        },
+        {
+          "kind": "text",
+          "value": "）有一个带 radix 的 parse method。第一个 string argument 按第二个 argument 指定的 radix 进行 parsed。在前面的例子中，16 是必须应用于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`\"25\"`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 number system，以便正确 interpret 我们想要 convert 为 decimal 37 的 value。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.33",
+      "parentId": "topic.3195",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "NumberFormatException"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.34",
+      "parentId": "topic.3195.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 parsing methods 时，我们必须小心不要 throw 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NumberFormatException`"
+        },
+        {
+          "kind": "text",
+          "value": "。当我们尝试 convert 一个 improperly formatted 或 illegal 的 string value 时，这个 exception 就会发生。以下列表提供了会 throw 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NumberFormatException`"
+        },
+        {
+          "kind": "text",
+          "value": " 的条件："
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.35",
+      "parentId": "topic.3195.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 null 的 first argument；"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.36",
+      "parentId": "topic.3195.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "zero-length string；"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.37",
+      "parentId": "topic.3195.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "radix 小于或大于 permitted；"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.38",
+      "parentId": "topic.3195.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "string argument 中的 characters 不是 radix 中存在的 digits —— 例外：\"+\"、\"-\"；"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.39",
+      "parentId": "topic.3195.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 string argument 不是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`int`"
+        },
+        {
+          "kind": "text",
+          "value": " 类型。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.40",
+      "parentId": "topic.3195.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们应用这些条件看看会发生什么。下面是一个使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " 的例子："
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.41",
+      "parentId": "topic.3195.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Long.parseLong(null, 10) // NumberFormatException: null"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.42",
+      "parentId": "topic.3195.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "接下来，我们由于 empty string 而 throw："
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.43",
+      "parentId": "topic.3195.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Long.parseLong(\"\", 10) // NumberFormatException: For input string: \"\""
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.44",
+      "parentId": "topic.3195.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里不允许 1 的 Radix，因为它小于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Character.MIN_RADIX`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.45",
+      "parentId": "topic.3195.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Integer.parseInt(\"21\", 1) // NumberFormatException: radix 1 less than Character.MIN_RADIX"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.46",
+      "parentId": "topic.3195.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在 radix 太大了 —— 大于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Character.MAX_RADIX`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.47",
+      "parentId": "topic.3195.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Integer.parseInt(\"21\", 37) // NumberFormatException: radix 37 greater than Character.MAX_RADIX"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.48",
+      "parentId": "topic.3195.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "String \"82\" 有一个在 base 8 中不存在的 character。base 8 中仅有的 characters 是 0、1、2、3、4、5、6 和 7。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.49",
+      "parentId": "topic.3195.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": " Integer.parseInt(\"82\", 8) // NumberFormatException: For input string: \"82\""
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.50",
+      "parentId": "topic.3195.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这种情况下，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`\"two\"`"
+        },
+        {
+          "kind": "text",
+          "value": " 不会 convert 为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`int`"
+        },
+        {
+          "kind": "text",
+          "value": " 类型。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.51",
+      "parentId": "topic.3195.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Integer.parseInt(\"two\", 10) // NumberFormatException: For input string: \"two\""
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.52",
+      "parentId": "topic.3195.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在应该清楚了：每当你尝试 convert 一个 improper format 的 string 时，你的 application 都会 throw 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NumberFormatException`"
+        },
+        {
+          "kind": "text",
+          "value": "。现在，让我们看一个 code example，说明这里涵盖的 parse methods 的用法。由于 throw 一个 exception 是可能的，对包含 parse methods 的 code 使用 try-catch block 是 good practice。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.53",
+      "parentId": "topic.3195.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class RadixArgument {\n    public static void main(String[] args) {\n\n        try {\n            int[] parsedArray = {\n                    Integer.parseInt(\"11\", 2),    // decimal 3\n                    Integer.parseInt(\"13\", 4),    // decimal 7\n                    Integer.parseInt(\"11\", 8),    // decimal 9\n                    Integer.parseInt(\"-201\", 10), // decimal -201\n                    Integer.parseInt(\"1F\", 16),   // decimal 31\n                    Integer.parseInt(\"1N\", 24)    // decimal 47\n            };\n\n            for (int i : parsedArray) {\n                System.out.println(i);\n            }\n\n        } catch (NumberFormatException e) {\n            System.err.println(e);\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.54",
+      "parentId": "topic.3195",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.3195.body.55",
+      "parentId": "topic.3195.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当将 text input（string）convert 为 primitive value 或其 respective object type 时，我们可以使用 wrapper classes 提供的 special methods；我们使用 parse methods 从 strings 获取各个 respective type。所有 numerical types 和 boolean 都有单独的 parse methods。此外，我们查看了每种 primitive type 的 overloaded parse method；单 argument（\"string\"）和双 arguments（\"string\", radix）。Radix 是 number system 的关键；它对 correct outcome 至关重要。最后，我们看到，尝试 convert improperly formatted 的 string values 会导致一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NumberFormatException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/32343",
+    "upstreamTopicId": 3195,
+    "originalContentSha256": "3aa482cab87c171ece37a9edf95083c1f37556136a2820784069f539a11a5591"
+  }
+}

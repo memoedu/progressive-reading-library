@@ -1,0 +1,108 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/23984",
+  "knowledge_graph": {
+    "current_topic_id": 2509,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      79,
+      1280,
+      2509
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Multithreading / Synchronization / ThreadLocal",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 79,
+        "parent_id": 1215,
+        "title": "Multithreading",
+        "url": "https://hyperskill.org/knowledge-map/79"
+      },
+      {
+        "id": 1280,
+        "parent_id": 79,
+        "title": "Synchronization",
+        "url": "https://hyperskill.org/knowledge-map/1280"
+      }
+    ]
+  },
+  "topic": {
+    "id": 2509,
+    "title": "ThreadLocal",
+    "theory": 23984,
+    "parent_id": 1280,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      77
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 23984,
+    "title": "ThreadLocal",
+    "topic": 2509,
+    "topic_theory": 23984,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-23T00:07:27.415000Z",
+    "content_updated_at": "2025-01-16T11:16:22.075000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>The more you study, the more you understand that every new step opens more room for discovery. And multithreading is not an exception. The possibility of creating several threads comes with the problem of needing individual data for each of them. The <code class=\"language-java\">ThreadLocal</code> class is the solution to this problem that we will consider in this topic.</p>\n<h5 id=\"getting-started-with-threadlocal\">Getting started with ThreadLocal</h5>\n<p>The first thing you need to remember is that <code class=\"language-java\">ThreadLocal</code> allows the creation of variables that will only be accessible by a specific thread. So, every thread will have its own, independently initialized copy of the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/23984\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.\">variable</a>.  </p>\n<pre><code class=\"language-java\">ThreadLocal&lt;Integer&gt; threadLocalValue = new ThreadLocal&lt;&gt;();</code></pre>\n<p>And yes, as you can see, it is generic. </p>\n<p>There are two main methods that define the logic of <code class=\"language-java\">ThreadLocal</code> : <code class=\"language-java\">get</code> and <code class=\"language-java\">set</code>.</p>\n<pre><code class=\"language-java\">threadLocalValue.set(123); // every thread sets its value, isolated from other threads\nint result = threadLocalValue.get(); // every thread gets its value, isolated from other threads</code></pre>\n<p>Before you set the value, it equals <code class=\"language-java\">null</code>. </p>\n<p>If you are wondering how this thread-association thing works, first think about how you would implement it. The answer to this question is not too complicated: inside the <code class=\"language-java\">ThreadLocal</code> class, there is a <code class=\"language-java\">ThreadLocalMap</code> with the key <code class=\"language-java\">threadLocalHashCode</code> and the value that you set. </p>\n<h5 id=\"threadlocal-in-action\">ThreadLocal in action</h5>\n<p>Now it's time to see what <code class=\"language-java\">ThreadLocal</code> is capable of!</p>\n<pre><code class=\"language-java\">class MyRunnable implements Runnable {\n    private static final ThreadLocal&lt;Integer&gt; threadLocalCounter = new ThreadLocal&lt;&gt;();\n\n    public void run() {\n\n        if (threadLocalCounter.get() != null) {\n            threadLocalCounter.set(threadLocalCounter.get() + 1);\n        } else {\n            threadLocalCounter.set(0);\n        }\n\n        System.out.println(\"threadLocalCounter of \" + Thread.currentThread().getName() + \": \" + threadLocalCounter.get());\n    }\n}</code></pre>\n<p></p>\n<div class=\"alert alert-primary\"><code class=\"language-java\">ThreadLocal</code> instances are typically private static fields because it allows classes to associate their states with a thread.</div>\n<p>Let's start our threads:</p>\n<pre><code class=\"language-java\">MyRunnable commonRunnable = new MyRunnable();\n\nThread t1 = new Thread(commonRunnable, \"first thread\");\nThread t2 = new Thread(commonRunnable, \"second thread\");\nThread t3 = new Thread(commonRunnable, \"third thread\");\n\n// start all threads\nt1.start();\nt2.start();\nt3.start();\n\n// wait for threads to end\nt1.join();\nt2.join();\nt3.join();</code></pre>\n<p>The output will look like this:</p>\n<pre><code class=\"language-java\">threadLocalCounter of second thread: 0\nthreadLocalCounter of third thread: 0\nthreadLocalCounter of first thread: 0</code></pre>\n<p>In every thread, <code class=\"language-java\">threadLocalCounter</code> is equal to zero because the value of <code class=\"language-java\">ThreadLocal</code> is accessible only by a specific thread, so incrementing by one never happens.</p>\n<p></p>\n<div class=\"alert alert-primary\"> As you already know we can't predict the order of the output. </div>\n<h5 id=\"more-details\">More details</h5>\n<p>You can think of the <code class=\"language-java\">ThreadLocal</code> class as a grandpa — it was created in Java 2. But, since time leaves its mark, the appearance of functional programming in Java 8 brought slight changes to our class: the new method <code class=\"language-java\">withInitial</code> was added.</p>\n<p>It creates a new instance of <code class=\"language-java\">ThreadLocal</code> and sets its initial value by taking <code class=\"language-java\">Supplier</code> as a parameter:</p>\n<pre><code class=\"language-java\">ThreadLocal&lt;Integer&gt; threadLocalA = ThreadLocal.withInitial(() -&gt; 1);\nThreadLocal&lt;List&lt;String&gt;&gt; threadLocalB = ThreadLocal.withInitial(ArrayList::new);\n</code></pre>\n<p>Another commonly used method is a simple <code class=\"language-java\">remove</code>:  </p>\n<pre><code class=\"language-java\">threadLocalValue.remove(); // removes value of ThreadLocal for the current thread\n</code></pre>\n<h5 id=\"to-use-or-not-to-use\">To use... or not to use?</h5>\n<p>There's one last thing we need to discuss: when do you use this class? There are two main cases:</p>\n<ul>\n<li>storing thread-specific data (something like <code class=\"language-java\">UserInfo</code>, <code class=\"language-java\">TransactionInfo</code>)</li>\n</ul>\n<p>Imagine you have a web server that receives requests and has many threads. Every thread makes transactions to a database (sounds like a common situation, don't you think?). It would be convenient to store transaction data in <code class=\"language-java\">ThreadLocal</code>. Every thread would have its own copy of <code class=\"language-java\">ThreadLocal</code> with transaction data received from the request. While processing the request, the thread will get transaction data or modify it if necessary. Transaction data will be stored until your thread receives a new request and updates it. </p>\n<ul>\n<li>working with non-thread-safe classes (creating an instance of the class for each thread)</li>\n</ul>\n<p>Let's consider an example for the second clause. <code class=\"language-java\">SimpleDateFormat</code> is a class for formatting and parsing dates:</p>\n<pre><code class=\"language-java\">public class MyRunnable implements Runnable {\n\n    // SimpleDateFormat is not thread-safe, so we have separate format instance for each thread\n    ThreadLocal&lt;SimpleDateFormat&gt; threadLocal = ThreadLocal.withInitial(() -&gt; new SimpleDateFormat(\"yyyy/MM/dd HH:mm\"));\n\n    @Override\n    public void run() {\n        System.out.println(Thread.currentThread().getName() + \" default format = \" + threadLocal.get().toPattern());\n\n        // change for specific thread\n        threadLocal.set(new SimpleDateFormat());\n\n        System.out.println(Thread.currentThread().getName() + \" format = \" + threadLocal.get().toPattern());\n    }\n}</code></pre>\n<p>Now, let's run it:</p>\n<pre><code class=\"language-java\">MyRunnable commonRunnable = new MyRunnable();\n\nThread t1 = new Thread(commonRunnable, \"first thread\");\nThread t2 = new Thread(commonRunnable, \"second thread\");\nThread t3 = new Thread(commonRunnable, \"third thread\");\n\n// start all threads\n\n// wait for threads to end</code></pre>\n<p>Our output will be:</p>\n<pre><code class=\"language-java\">second thread default format = yyyy/MM/dd HH:mm\nthird thread default format = yyyy/MM/dd HH:mm\nfirst thread default format = yyyy/MM/dd HH:mm\nfirst thread format = M/d/yy, h:mm a\nthird thread format = M/d/yy, h:mm a\nsecond thread format = M/d/yy, h:mm a</code></pre>\n<p>As you can see, every thread's format has changed its value from default to the standard one.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>Rumor has it that <code class=\"language-java\">ThreadLocal</code> is a popular topic of discussion in interviews about multithreading. So, let's be prepared for it:</p>\n<ul>\n<li><code class=\"language-java\">ThreadLocal</code> value is accessible only by a specific thread.</li>\n<li>Usually, <code class=\"language-java\">ThreadLocal</code> instances are private static fields (the class associates its state with a thread).</li>\n<li>Use it to store thread-specific data and to work with non-thread-safe classes.</li>\n</ul>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "getting-started-with-threadlocal",
+          "title": "Getting started with ThreadLocal"
+        },
+        {
+          "id": "threadlocal-in-action",
+          "title": "ThreadLocal in action"
+        },
+        {
+          "id": "more-details",
+          "title": "More details"
+        },
+        {
+          "id": "to-use-or-not-to-use",
+          "title": "To use... or not to use?"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

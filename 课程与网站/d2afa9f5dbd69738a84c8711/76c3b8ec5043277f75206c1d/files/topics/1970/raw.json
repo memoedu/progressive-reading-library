@@ -1,0 +1,105 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/18021",
+  "knowledge_graph": {
+    "current_topic_id": 1970,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      158,
+      1764,
+      1970
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Design patterns / Behavioral patterns / Iterator",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 158,
+        "parent_id": 1258,
+        "title": "Design patterns",
+        "url": "https://hyperskill.org/knowledge-map/158"
+      },
+      {
+        "id": 1764,
+        "parent_id": 158,
+        "title": "Behavioral patterns",
+        "url": "https://hyperskill.org/knowledge-map/1764"
+      }
+    ]
+  },
+  "topic": {
+    "id": 1970,
+    "title": "Iterator",
+    "theory": 18021,
+    "parent_id": 1764,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      1086,
+      166
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 18021,
+    "title": "Iterator",
+    "topic": 1970,
+    "topic_theory": 18021,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T23:05:42.171000Z",
+    "content_updated_at": "2025-02-13T11:10:15.914000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>When we write programs, we often create classes that contain collections of various types, such as arrays, lists, hashmaps, and so on. We often need to access those collections from other parts of our code and iterate over them, for example, to modify them, calculate the sum of their values or apply some other methods to them. Wouldn't it be great if we could have a universal interface to access elements of any collection contained in a Java class? Luckily, the <strong>Iterator <a class=\"theory-lookup not-relevant\" href=\"/learn/step/18021\" target=\"_blank\" title=\"In Java, a design pattern is a reusable solution to a common problem that occurs in software design. | It provides a general template for how to solve a problem, rather than a specific implementation. The Strategy pattern, for example, is a behavioral design pattern that defines a family of algorithms, encapsulates each one in a separate class, and makes them interchangeable within that family. This allows for easier addition of new algorithms and more concise code, by moving algorithm execution into their own classes. The Command pattern, another behavioral design pattern, decouples the logic between a command and its consumer by encapsulating all the data related to a command in one object.\">design pattern</a></strong> provides such an interface, and we are going to investigate it in detail in this topic.</p>\n<h5 id=\"simple-problem\">Simple problem</h5>\n<p>First of all, let us imagine a class that represents a range of dates.</p>\n<pre><code class=\"language-java\">import java.time.LocalDate;\n\nclass DateRange {\n    private final LocalDate from;\n    private final LocalDate to;\n\n    DateRange(String from, String to) {\n        this.from = LocalDate.parse(from);\n        this.to = LocalDate.parse(to);\n    }\n}</code></pre>\n<p>Now let's think about how we can access that range, for example, to print it to the console. For instance, we could simply make an array containing all the dates within the range and expose it so that we could access it from other classes. So we just add the following method to <code class=\"language-java\">DateRange</code>:</p>\n<pre><code class=\"language-java\">import java.time.temporal.ChronoUnit;\nimport java.time.LocalDate;\n\nclass DateRange {\n\n    // fields, constructor\n\n    public LocalDate[] getRange() {\n        int length = (int) ChronoUnit.DAYS.between(from, to);\n        LocalDate[] range = new LocalDate[length];\n        \n        LocalDate start = from;\n        for (int i = 0; i &lt; length; i++) {\n            range[i] = start;\n            start = start.plusDays(1);\n        }\n\n        return range;\n    }\n}</code></pre>\n<p>Once it's done, let's create a special class that will be responsible for printing the range of dates exposed as an array:</p>\n<pre><code class=\"language-java\">class DatePrinter {\n\n    public static void print(LocalDate[] array) {\n        for (int i = 0; i &lt; array.length; i++) {\n            System.out.println(array[i]);\n        }\n    }\n}</code></pre>\n<p>If we test this implementation, we'll see that it works as intended:</p>\n<pre><code class=\"language-java\">DateRange range = new DateRange(\"2022-01-01\", \"2022-01-05\");\nDatePrinter.print(range.getRange());</code></pre>\n<p>Here is what it will print:</p>\n<pre><code class=\"language-no-highlight\">2022-01-01\n2022-01-02\n2022-01-03\n2022-01-04</code></pre>\n<p>Looks fine and doesn't promise any trouble, right? But what if after a while we are not satisfied with the current implementation of <code class=\"language-java\">DateRange</code> and decide that exposing the range as <code class=\"language-java\">List&lt;LocalDate&gt;</code> is more convenient? If we change the implementation detail of the <code class=\"language-java\">getRange</code> method, it will break the client code: currently, it consumes an array but the range is going to be exposed as a <code class=\"language-java\">List</code>. In our example, we have only one method that consumes the range but imagine what will happen if we have multiple consumers in different parts of our program!</p>\n<p>Do we have a better option? Fortunately, yes.</p>\n<h5 id=\"clever-design\">Clever design</h5>\n<p>We can use Iterator, a behavioral design pattern invented to overcome all the difficulties we discussed above. The idea of this pattern is very simple. We can define a universal interface called Iterator to describe the capabilities we need from concrete iterators. We can implement this interface in different classes where we can put all iteration-related logic. On top of it, we can add a new method to any classes whose data we want to iterate, and that method will have the <code class=\"language-java\">Iterator</code> return type but will return instances of concrete implementations of the Iterator interface.</p>\n<p>You can see how all the components come together in this diagram:</p>\n<p style=\"text-align: center;\"><picture><img alt=\"Iterator diagram\" height=\"369\" name=\"Iterator.svg\" src=\"https://ucarecdn.com/d2b7d089-cf07-40a7-b603-1d8046fef037/\" width=\"555\"/></picture></p>\n<p>Here, the <strong>Iterator</strong> is the iterator interface and the <strong>ConcreteIterator</strong> is a class representing its concrete implementation. The <strong>Aggregate</strong> is an interface that gives us a hint that any class implementing it can produce an iterator. The <strong>ConcreteAggregate</strong> is a class that implements the <code class=\"language-java\">createIterator</code> method of the Aggregate interface to return a certain ConcreteIterator. Finally, the <strong>Client</strong> is the code where the Aggregate and the Iterator are called.</p>\n<p>Let's try to reproduce this diagram in practice.</p>\n<h5 id=\"practical-solution\">Practical solution</h5>\n<p>Let's return to our <code class=\"language-java\">DateRange</code> class. First of all, we don't really need to create a collection of all dates in the range. Instead, we can keep just the <code class=\"language-java\">start</code> and the <code class=\"language-java\">end</code> values of the range and move all the logic related to iteration over the range to a separate class implementing the <code class=\"language-java\">DateIterator</code> interface.</p>\n<pre><code class=\"language-java\">interface DateIterator {\n\n    boolean hasNext();\n\n    LocalDate next();\n}</code></pre>\n<p>Now, let's create a class implementing <code class=\"language-java\">DateIterator</code> and make it an <a class=\"theory-lookup not-relevant\" href=\"/learn/step/18021\" target=\"_blank\" title=\"In Java, an inner class is a class that is defined within another class or interface. | They are non-static nested classes, which means they have access to the members (variables and methods) of the outer class, including private ones. This increases encapsulation as the inner class can hide some code from other classes. Inner classes can be of two types: local and member. Local inner classes are defined within a block and have a scope restricted to that block. They are used when you need a class for a specific task within a method. Member inner classes are defined within a class but outside any method.\">inner class</a> of <code class=\"language-java\">DateRange</code>. Also, we are going to add a new method to <code class=\"language-java\">DataRange</code>, which will return an instance of <code class=\"language-java\">DateIterator</code>:</p>\n<pre><code class=\"language-java\">class DateRange {\n    // fields, constructor, getters and setters\n\n    public DateIterator iterator() {\n        return new DateIteratorImpl();\n    }\n\n    private class DateIteratorImpl implements DateIterator {\n        private LocalDate current;\n\n        private DateIteratorImpl() {\n            current = from;\n        }\n\n        @Override\n        public boolean hasNext() {\n            return current.isBefore(to);\n        }\n\n        @Override\n        public LocalDate next() {\n            LocalDate prev = current;\n            current = current.plusDays(1);\n            return prev;\n        }\n    }\n}</code></pre>\n<p>It doesn't mean that the whole iteration logic now resides in a dedicated class. This way we will respect the single responsibility principle, and any breaking changes in the implementation of the <code class=\"language-java\">DateRange</code> class will affect only the implementation of the associated iterator class but not the client code. In fact, users of the <code class=\"language-java\">DateRange</code> class won't be able to notice any changes until they peek into the source code.</p>\n<p>We will have to modify the <code class=\"language-java\">print</code> method to accept <code class=\"language-java\">DateIterator</code>:</p>\n<pre><code class=\"language-java\">public static void print(DateIterator iterator) {\n    while (iterator.hasNext()) {\n        System.out.println(iterator.next());\n    }\n}</code></pre>\n<p>Note that we can have multiple implementations of <code class=\"language-java\">DateIterator</code> in the <code class=\"language-java\">DateRange</code> class. For example, we can have a specialized iterator that exposes only weekends and a specialized iterator that exposes only national holidays within the range. From the client's point of view, they will behave in the same way, and the complex logic of identifying specific days will be hidden inside these iterator implementations.</p>\n<p> </p>\n<p></p>\n<div class=\"alert alert-primary\">In Java, we have <code class=\"language-java\">Iterator&lt;E&gt;</code>, a generic interface in the <code class=\"language-java\">java.util</code> package, which is commonly used for working with collections. If you are going to implement the Iterator pattern, we recommend using the available Java interface because it will allow for easy integration with other Java libraries and frameworks. </div>\n<p> </p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>In this topic, you learned how to implement and use one of the most popular design patterns in Java. Of course, if you have a simple collection without any complex iteration logic, you can easily go without the Iterator pattern. However, if you need to implement a complex iteration logic or a special data structure, you might want to use this pattern to make working with your code simple and predictable.</p>\n<p>Don't be surprised if you find the Iterator pattern familiar — it is widely used, for instance, in the Collections framework, and it's likely you have already encountered it many times.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "simple-problem",
+          "title": "Simple problem"
+        },
+        {
+          "id": "clever-design",
+          "title": "Clever design"
+        },
+        {
+          "id": "practical-solution",
+          "title": "Practical solution"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-99",
+  "title": "Arrays as parameters",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.95",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.99",
+      "parentId": "category.95",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Arrays as parameters"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.1",
+      "parentId": "topic.99",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "将 arrays 传递给 methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.2",
+      "parentId": "topic.99.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 method 可以拥有任何类型的 parameters，包括 arrays、strings、"
+        },
+        {
+          "kind": "markdown",
+          "value": "[primitive types](https://hyperskill.org/learn/step/3594)"
+        },
+        {
+          "kind": "text",
+          "value": " 等等。"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.3",
+      "parentId": "topic.99.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在下面的例子中，这个 method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`processArray`"
+        },
+        {
+          "kind": "text",
+          "value": " 有一个类型为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`int[]`"
+        },
+        {
+          "kind": "text",
+          "value": " 的单个 parameter："
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.4",
+      "parentId": "topic.99.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static void processArray(int[] array) { /* do something */ }\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.5",
+      "parentId": "topic.99.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这个 method 的 body 中"
+        },
+        {
+          "kind": "markdown",
+          "value": "**，**"
+        },
+        {
+          "kind": "text",
+          "value": "我们可以以任何方式处理这个 input array。"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.6",
+      "parentId": "topic.99.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 array type 的 parameter 看起来像一个 primitive "
+        },
+        {
+          "kind": "markdown",
+          "value": "[type parameter](https://hyperskill.org/learn/step/3594)"
+        },
+        {
+          "kind": "text",
+          "value": "。但有一个重要的区别，这与一个 array 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[reference type](https://hyperskill.org/learn/step/3594)"
+        },
+        {
+          "kind": "text",
+          "value": " 这一事实有关。"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.7",
+      "parentId": "topic.99.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当你将一个 primitive type 的 value 传递给一个 method 时，会创建这个 value 的一个 copy。当你将一个 array 传递给一个 method 时，会创建这个 reference 的一个 copy，但 value 是相同的。这意味着，如果你在一个 method 的 body 中改变实际的 value（一个 array 的 elements），你将在该 method 之外看到这些 changes。"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.8",
+      "parentId": "topic.99.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面的 method swaps 它的 parameter（array）的第一个和最后一个 elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.9",
+      "parentId": "topic.99.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static void swapFirstAndLastElements(int[] nums) { // nums is an array\n    if (nums.length < 1) {\n        return; // it returns nothing, i.e. just exits the method\n    }\n\n    int temp = nums[nums.length - 1]; // save the last element in a temporary local variable\n    nums[nums.length - 1] = nums[0];  // now, the last element becomes the first\n    nums[0] = temp;                   // now, the first element becomes the former last\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.10",
+      "parentId": "topic.99.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "从 main method 中调用这个 method："
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.11",
+      "parentId": "topic.99.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static void main(String[] args) {\n\n    int[] numbers = { 1, 2, 3, 4, 5 }; // numbers\n\n    System.out.println(Arrays.toString(numbers)); // before swapping\n\n    swapFirstAndLastElements(numbers); // swapping\n\n    System.out.println(Arrays.toString(numbers)); // after swapping\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.12",
+      "parentId": "topic.99.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "输出是："
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.13",
+      "parentId": "topic.99.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "[1, 2, 3, 4, 5]\n[5, 2, 3, 4, 1] "
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.14",
+      "parentId": "topic.99.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "因此，在 main method 的 body 中，一个 array 显示为 modified。"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.15",
+      "parentId": "topic.99",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Varargs"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.16",
+      "parentId": "topic.99.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "可以使用一种名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**[varargs](https://hyperskill.org/learn/step/3594)**"
+        },
+        {
+          "kind": "markdown",
+          "value": "**（variable-length arguments）**"
+        },
+        {
+          "kind": "text",
+          "value": "的特殊 syntax 向一个 method 传递任意数量的相同类型的 arguments。这些 arguments 由 type 后面的三个点指定。在这个 method 的 body 中，你可以将这个 parameter 作为指定 type 的一个 regular array 来处理。"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.17",
+      "parentId": "topic.99.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面的 method 接受一个 integer "
+        },
+        {
+          "kind": "markdown",
+          "value": "**vararg**"
+        },
+        {
+          "kind": "text",
+          "value": " parameter，并使用 arrays 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**length**"
+        },
+        {
+          "kind": "text",
+          "value": " property 在标准输出中输出 arguments 的数量。"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.18",
+      "parentId": "topic.99.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static void printNumberOfArguments(int... numbers) {\n    System.out.println(numbers.length);\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.19",
+      "parentId": "topic.99.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，这里使用了一个特殊的 syntax "
+        },
+        {
+          "kind": "markdown",
+          "value": "`...`"
+        },
+        {
+          "kind": "text",
+          "value": " 来指定一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**vararg**"
+        },
+        {
+          "kind": "text",
+          "value": " parameter。"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.20",
+      "parentId": "topic.99.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在，你可以通过传递几个 integer numbers 或一个 ints 的 array 来 invoke 这个 method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.21",
+      "parentId": "topic.99.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "printNumberOfArguments(1);\nprintNumberOfArguments(1, 2);\nprintNumberOfArguments(1, 2, 3);\nprintNumberOfArguments(new int[] { }); // no arguments here\nprintNumberOfArguments(new int[] { 1, 2 });"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.22",
+      "parentId": "topic.99.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这段代码输出："
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.23",
+      "parentId": "topic.99.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "1\n2\n3\n0\n2"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.24",
+      "parentId": "topic.99.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个例子还演示了一个 method 的 arguments 和 parameters 之间的区别。这个 method 只有一个 parameter，但可以用几个 arguments 来调用它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.25",
+      "parentId": "topic.99",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Varargs 和其他 parameters"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.26",
+      "parentId": "topic.99.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果一个 method 有不止一个 parameter，那么 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`vararg`"
+        },
+        {
+          "kind": "text",
+          "value": " parameter 必须是这个 method 的 declaration 中的最后一个。"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.27",
+      "parentId": "topic.99.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里有一个不正确的例子："
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.28",
+      "parentId": "topic.99.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static void method(double... varargs, int a) { /* do something */ }\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.29",
+      "parentId": "topic.99.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 method 的 correct version 是："
+        }
+      ]
+    },
+    {
+      "id": "topic.99.body.30",
+      "parentId": "topic.99.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static void method(int a, double... varargs) { /* do something */ }"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3594",
+    "upstreamTopicId": 99,
+    "originalContentSha256": "12e6adedf2b8f1acc84e99641e68f98492ae3edd316e98201742630194f0b0f0"
+  }
+}

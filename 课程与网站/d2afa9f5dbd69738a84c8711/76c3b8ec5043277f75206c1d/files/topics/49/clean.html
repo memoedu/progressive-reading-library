@@ -1,0 +1,82 @@
+<p>如你所知，<a class="theory-lookup not-relevant" href="/learn/step/3620" target="_blank" title="In Java, a lambda expression is a function that is not bound to a name (an anonymous function) and can be assigned to a variable. | It consists of a list of parameters followed by the body that can return a value. Lambda expressions are often used to pass a block of code as data to a method. They allow for more readable and concise code, and can be used in place of method references. Lambda expressions have a special type, and there are several types of lambda expressions defined in the Java standard library, such as Function and Predicate, both located in the java.util.function package.">lambda expressions</a> 允许你将 code 作为 data 使用，并把它作为 method 的 arguments 传递。另一种做法是使用 <a class="theory-lookup not-relevant" href="/learn/step/3620" target="_blank" title="In Java, a method reference is a way to refer to a specific method by its name, which can be invoked at any time it is needed. | It is a more readable and easier to test alternative to lambda expressions. Method references can refer to both standard and custom methods. There are four kinds of method references: reference to a static method, reference to an instance method of an existing object, reference to an instance method of an object of a particular type, and reference to a constructor. For example, a reference to a static method can be created using the following general form: `ContainingClass::staticMethodName`.">method references</a>。它们通常比对应的 lambda expressions 更具可读性。此外，method references 迫使开发者将程序分解为一组职责范围清晰的短方法。</p>
+<h5 id="make-code-clearer-with-method-references">用 method references 让代码更清晰</h5>
+<p>所谓 method reference，我们指的是一个通过其名称引用某个特定 method、并且可以在我们需要时随时被调用的 function。method reference 的基本语法如下：</p>
+<pre><code class="language-java">objectOrClass :: methodName</code></pre>
+<p>其中 <code class="language-java">objectOrClass</code> 可以是一个 <strong>class name</strong> 或某个类的 <strong>particular instance</strong>。</p>
+<p>下面是一个例子，我们创建对 <code class="language-java">Integer</code> 类的标准 <a class="theory-lookup not-relevant" href="/learn/step/3620" target="_blank" title="In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.">static method</a> <code class="language-java">max</code> 的引用。</p>
+<pre><code class="language-java">BiFunction&lt;Integer, Integer, Integer&gt; max = Integer::max;</code></pre>
+<p>这里，<code class="language-java">Integer::max</code> 是对一个 static method 的 method reference。</p>
+<p>这段代码能工作，是因为 method <code class="language-java">int max(int a, int b)</code> 的定义符合类型 <code class="language-java">BiFunction&lt;Integer, Integer, Integer&gt;</code>：它们都表示接收两个 integer arguments 并返回一个 integer value。</p>
+<p></p>
+<div class="alert alert-primary"><p>你可能已经知道，在这种情况下 <code class="language-java">BiFunction&lt;Integer, Integer, Integer&gt;</code> 并不是创建合适对象的唯一方式。也可以使用 <code class="language-java">IntBinaryOperator</code> 以及其他一些类。我们将在其他主题中讨论它们。</p></div>
+<p></p>
+<p>现在我们有了 <code class="language-java">max</code> 对象，可以通过调用 <code class="language-java">apply</code> method 将其作为 function 使用。让我们调用它！</p>
+<pre><code class="language-java">System.out.println(max.apply(50, 70)); // 70</code></pre>
+<p>因此，一旦赋值给一个对象，method reference 的工作方式就与 lambda expression 相同。</p>
+<p>下面是使用 lambda expression 创建同一对象的另一种方式：</p>
+<pre><code class="language-java">BiFunction&lt;Integer, Integer, Integer&gt; max = (x, y) -&gt; Integer.max(x, y);</code></pre>
+<p>如果你只需要调用一个标准 method 而不进行其他操作，建议使用 method references 而不是 lambda expressions。你的代码会更短、更具可读性，也更容易测试。</p>
+<p></p>
+<div class="alert alert-primary"><p>注意，我们可以使用 method references 引用标准 methods 和我们自定义的 methods。</p></div>
+<p></p>
+<h5 id="kinds-of-method-references">method references 的种类</h5>
+<p>可以编写对 static methods 和 instance（non-static）methods 的 method references。</p>
+<p>一般来说，method references 有四种：</p>
+<ul><li><p>对 static method 的 reference；</p></li><li><p>对现有对象的 <a class="theory-lookup not-relevant" href="/learn/step/3620" target="_blank" title="In Java, an instance method is a method that belongs to each object created of a particular class. | It can access fields of the specific object of the class. For example, if we have a class with two instance methods: method1() and method2(), and two objects: object1 and object2, the output of these methods will be different for each object because they have different values for the fields. To use an instance method, you must first create an object.">instance method</a> 的 reference；</p></li><li><p>对特定类型的对象的 instance method 的 reference；</p></li><li><p>对 constructor 的 reference。</p></li></ul>
+<p><strong>1) Reference to a static method</strong></p>
+<p>一般形式如下：</p>
+<pre><code class="language-java">ClassName :: staticMethodName</code></pre>
+<p>让我们看一下对类 <code class="language-java">Math</code> 的 static method <code class="language-java">sqrt</code><strong> </strong>的 reference：</p>
+<pre><code class="language-java">Function&lt;Double, Double&gt; sqrt = Math::sqrt;</code></pre>
+<p>现在我们可以对 double values 调用 <code class="language-java">sqrt</code> method：</p>
+<pre><code class="language-java">sqrt.apply(100.0d); // the result is 10.0d</code></pre>
+<p><code class="language-java">sqrt</code> method 也可以使用以下 lambda expression 来写：</p>
+<pre><code class="language-java">Function&lt;Double, Double&gt; sqrt = x -&gt; Math.sqrt(x);</code></pre>
+<p><strong>2) Reference to an instance method of an object</strong></p>
+<p>一般形式看起来像这样：</p>
+<pre><code class="language-java">objectName :: instanceMethodName</code></pre>
+<p>让我们看看对某个特定 string 的 <code class="language-java">indexOf</code> method 的 reference 的示例。</p>
+<pre><code class="language-java">String whatsGoingOnText = "What's going on here?";
+
+Function&lt;String, Integer&gt; indexWithinWhatsGoingOnText = whatsGoingOnText::indexOf;</code></pre>
+<p>以下是将其应用于不同 arguments 的结果：</p>
+<pre><code class="language-java">System.out.println(indexWithinWhatsGoingOnText.apply("going")); // 7
+System.out.println(indexWithinWhatsGoingOnText.apply("Hi"));    // -1</code></pre>
+<p>如你所见，实际上我们始终处理的是从 context 中捕获的 <code class="language-java">whatsGoingOnText</code> object。</p>
+<p>以下 lambda expression 的示例与上面的 reference 完全等价，可以让你更好地理解这种情况：</p>
+<pre><code class="language-java">Function&lt;String, Integer&gt; indexWithinWhatsGoingOnText = string -&gt; whatsGoingOnText.indexOf(string);
+</code></pre>
+<p><strong>3) Reference to an instance method of an object of a particular type</strong></p>
+<p>以下是 reference 的一般形式：</p>
+<pre><code class="language-java">ClassName :: instanceMethodName</code></pre>
+<p>在这种情况下，你需要将类的 instance 作为 function argument 传入。</p>
+<p>让我们关注以下对类 <code class="language-java">Long</code> 的 method <code class="language-java">doubleValue</code> 的 instance 的 reference：</p>
+<pre><code class="language-java">Function&lt;Long, Double&gt; converter = Long::doubleValue;</code></pre>
+<p>现在我们可以对 long values 调用 <code class="language-java">converter</code>：</p>
+<pre><code class="language-java">converter.apply(100L); // the result is 100.0d
+converter.apply(200L); // the result is 200.0d</code></pre>
+<p>此外，我们可以使用以下 lambda expression 编写相同的 converter：</p>
+<pre><code class="language-java">Function&lt;Long, Double&gt; converter = val -&gt; val.doubleValue();</code></pre>
+<p><strong>4) Reference to a constructor</strong></p>
+<p>这个 reference 有以下 <a class="theory-lookup not-relevant" href="/learn/step/3620" target="_blank" title="In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifiers, return type (for methods), and initial values (for variables). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. Java 10 introduced type inference, which allows developers to use the var keyword instead of a specific type, and the type is automatically inferred based on the assigned value.">declaration</a>：</p>
+<pre><code class="language-java">ClassName :: new</code></pre>
+<p>例如，让我们考虑我们的自定义类 <code class="language-java">Person</code>，它有一个 field <code class="language-java">name</code>。</p>
+<pre><code class="language-java">class Person {
+    String name;
+
+    public Person(String name) {
+        this.name = name;
+    }
+}</code></pre>
+<p>这里有一个指向这个 class 的 constructor 的 reference：</p>
+<pre><code class="language-java">Function&lt;String, Person&gt; personGenerator = Person::new;</code></pre>
+<p>这个 function 根据它们的 names 产生新的 <code class="language-java">Person</code> objects。</p>
+<pre><code class="language-java">Person johnFoster = personGenerator.apply("John Foster"); // we have a John Foster object</code></pre>
+<p>这里是做同样事情的对应的 lambda expression。</p>
+<pre><code class="language-java">Function&lt;String, Person&gt; personGenerator = name -&gt; new Person(name);</code></pre>
+<p>此外，我们将一起使用 lambda expressions 和 method references。</p>
+<p></p>
+<div class="alert alert-primary"><p>更多实际的 examples 将在接下来的 topics 中探讨。目前，掌握 method references 的 general idea 和 syntax 就足够了。</p></div>
+<p></p>
+<h5 id="conclusion">Conclusion</h5>
+<p>你已经学会了通过使用 method references 创建 function objects 的一种新方式。它与 lambda expressions 有很多共同之处，但允许编写更具可读性和分解性的 code。在本 topic 结束时，你应该记住所有四种 types of method references，并准备好在你需要将一段 code 传递到某个 method 中时在你的 programs 中使用它们。</p>

@@ -1,0 +1,1060 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-3350",
+  "title": "Reentrant lock",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.79",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Multithreading"
+        }
+      ]
+    },
+    {
+      "id": "category.1280",
+      "parentId": "category.79",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Synchronization"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350",
+      "parentId": "category.1280",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Reentrant lock"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.1",
+      "parentId": "topic.3350",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 concurrent programming 的领域中，多个 threads 同时 execute，synchronize 对 shared resources 的 access 对于确保 data integrity 和防止 race conditions 是至关重要的。Java 为此提供了强大的工具，例如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReentrantLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReentrantReadWriteLock`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.2",
+      "parentId": "topic.3350",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Main concept"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.3",
+      "parentId": "topic.3350.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 concurrent programming 中，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReentrantLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 作为 synchronization 的强大工具。超越了传统 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`synchronized`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword 的能力，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReentrantLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 提供了一种健壮的机制来控制对 shared resources 的 access。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.4",
+      "parentId": "topic.3350.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "其效用的核心是 \"reentrancy\" 这一特性，它允许一个 thread 多次 acquire 同一个 lock。这一特性支持安全的 nested synchronization，并有助于规避 deadlocks，从而增强代码的灵活性。显式的 lock acquisition 和 release 提供了 fine-grained synchronization，允许 threads 在 shared resource 的不同部分上并发 operate，同时保持顺序和完整性。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.5",
+      "parentId": "topic.3350.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "ReentrantLock reentrantLock = new ReentrantLock();"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.6",
+      "parentId": "topic.3350.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "虽然 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReentrantLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 在提供对 critical sections 的 exclusive access 方面表现出色，但 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReentrantReadWriteLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 将 synchronization 推进了一步。它认识到并非所有 thread 交互都需要相同程度的 exclusivity。通过实现 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReadWriteLock`"
+        },
+        {
+          "kind": "text",
+          "value": " interface，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReentrantReadWriteLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 允许多个 threads 并发 read 一个 shared resource，同时在任何给定时刻只允许一个 thread write 该 resource。这个 lock 对于在 reader threads 多于 writer threads 的情况下提高 concurrency 和 performance 特别有用。此外，你还可以选择使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReentrantLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 来满足其他 synchronization 需求。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.7",
+      "parentId": "topic.3350.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "ReentrantReadWriteLock reentrantReadWriteLock = new ReentrantReadWriteLock();"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.8",
+      "parentId": "topic.3350.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "将 locks 划分为 read locks 和 write locks 是 multithreaded programming 中的一个重要概念，尤其是在处理被频繁 read 但很少 update 的数据时。考虑这样一种情况：你有一个充当 cache 的 data structure。如果你通过 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`synchronized`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword 使用 full synchronization，那么在任何时刻只有一个 thread 能够 read 或 write 数据。这可能导致显著的延迟，尤其是当你有许多频繁 read 数据的 threads 时。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.9",
+      "parentId": "topic.3350.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在让我们考虑同样的情况，但使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReentrantReadWriteLock`"
+        },
+        {
+          "kind": "text",
+          "value": "。在这种情况下，如果一个 thread 想要 write 数据，它会 acquire write lock。在此期间，没有其他 thread 能够 read 或 write 数据。然而，如果一个 thread 想要 read 数据，它会 acquire read lock。如果另一个 thread 也想要 read 数据，它同样可以 acquire read lock，即使该 lock 已被另一个 thread 持有。这允许多个 threads 同时 read 数据，在 read operations 远比 write operations 频繁的场景中极大地提高 performance。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.10",
+      "parentId": "topic.3350",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Fair 或 non-fair threads"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.11",
+      "parentId": "topic.3350.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`ReentrantLock`"
+        },
+        {
+          "kind": "text",
+          "value": " class 提供了一个带有单个 boolean parameter 的 constructor，通常称为 \"fair flag\"。这个 flag 决定该 lock 应以 fair 还是 non-fair mode 运行。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.12",
+      "parentId": "topic.3350.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`fair=true`"
+        },
+        {
+          "kind": "text",
+          "value": "：当你用这个 flag 设为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": " 来 instantiate 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReentrantLock`"
+        },
+        {
+          "kind": "text",
+          "value": " constructor 时，该 lock 以 fair mode 运行。在这种 mode 下，当多个 threads 等待 acquire 该 lock 时，它们按照请求的顺序被授予 access。Fair mode 在你希望确保 threads 不会经历无限期等待、并以 first-come, first-served 的方式获得 acquire 该 lock 的机会的场景中很有用。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.13",
+      "parentId": "topic.3350.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`fair=false(default)`"
+        },
+        {
+          "kind": "text",
+          "value": "：当你创建一个 fair flag 设为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReentrantLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 时，该 lock 以 non-fair mode 运行。在这种 mode 下，thread access 没有保证的顺序；threads 被允许以更任意的方式 acquire 该 lock。这可能导致某些 threads 经历更长的等待或被不成比例地偏向。与 fair mode 相比，non-fair mode 可以提供更好的 performance 和 throughput，但它可能导致 thread scheduling 的可预测性和公平性降低。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.14",
+      "parentId": "topic.3350.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.concurrent.locks.ReentrantLock;\n\npublic class FairnessExample {\n    public static void main(String[] args) {\n        ReentrantLock fairLock = new ReentrantLock(true); // Creating a fair lock\n        ReentrantLock nonFairLock = new ReentrantLock(); // Creating a non-fair lock\n\n        ReentrantReadWriteLock reentrantReadWriteLock = new ReentrantReadWriteLock(true);\n        ReentrantReadWriteLock reentrantReadWriteLock = new ReentrantReadWriteLock();\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.15",
+      "parentId": "topic.3350",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Class 的 methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.16",
+      "parentId": "topic.3350.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`ReentrantLock`"
+        },
+        {
+          "kind": "text",
+          "value": " class 提供了用于 acquire 该 lock 以及在不 blocking 的情况下 attempt 去 acquire 该 lock 的 methods。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.17",
+      "parentId": "topic.3350.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`lock()`"
+        },
+        {
+          "kind": "text",
+          "value": "：Acquires 该 lock，如果该 lock 不可用则 blocking 当前 thread。这个方法应在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`try`"
+        },
+        {
+          "kind": "text",
+          "value": " block 内使用，以确保在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`finally`"
+        },
+        {
+          "kind": "text",
+          "value": " block 中正确 unlocking。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.18",
+      "parentId": "topic.3350.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`tryLock()`"
+        },
+        {
+          "kind": "text",
+          "value": "：在不 blocking 的情况下 attempts 去 acquire 该 lock。如果成功 acquire 了该 lock 则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "，否则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "。当你希望尝试 acquire 一个 lock 并在该 lock 不能立即获得时继续执行替代操作时，这很有用。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.19",
+      "parentId": "topic.3350.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`unlock()`"
+        },
+        {
+          "kind": "text",
+          "value": "：Releases 之前由某个 thread 使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`lock()`"
+        },
+        {
+          "kind": "text",
+          "value": " method acquire 的该 lock。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.20",
+      "parentId": "topic.3350.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`getHoldCount()`"
+        },
+        {
+          "kind": "text",
+          "value": "：Queries 当前 thread 对该 lock 的 holds 数量。对于每一个未被 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`unlock()`"
+        },
+        {
+          "kind": "text",
+          "value": " action 平衡的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`lock()`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`lockInterruptibly()`"
+        },
+        {
+          "kind": "text",
+          "value": " action，thread 对该 lock 都有一个 hold"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.21",
+      "parentId": "topic.3350.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`getQueueLength()`"
+        },
+        {
+          "kind": "text",
+          "value": "：Returns 等待 acquire 该 lock 的 threads 数量。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.22",
+      "parentId": "topic.3350.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 locks 时的一个推荐做法是将 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`lock()`"
+        },
+        {
+          "kind": "text",
+          "value": " call 包含在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`try`"
+        },
+        {
+          "kind": "text",
+          "value": " block 中，并将 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`unlock()`"
+        },
+        {
+          "kind": "text",
+          "value": " call 包含在相应的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`finally`"
+        },
+        {
+          "kind": "text",
+          "value": " block 中。这确保该 lock 总是被 release，即使 critical section 内发生 exception。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`finally`"
+        },
+        {
+          "kind": "text",
+          "value": " block 中的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`unlock()`"
+        },
+        {
+          "kind": "text",
+          "value": " call 确保正确的 resource management 并防止 deadlocks。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.23",
+      "parentId": "topic.3350.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "ReentrantLock lock = new ReentrantLock();\nlock.lock();  // Acquire the lock (within a try block)\ntry {\n    // Critical section\n} finally {\n    lock.unlock();  // Release the lock (within a finally block)\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.24",
+      "parentId": "topic.3350.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你也可以使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`tryLock()`"
+        },
+        {
+          "kind": "text",
+          "value": " 来 attempt 去 acquire 一个 lock 而不 blocking 当前 thread："
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.25",
+      "parentId": "topic.3350.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "if (lock.tryLock()) {\n    try {\n        // Critical section\n    } finally {\n        lock.unlock();\n    }\n} else {\n    // Handle alternative action if lock is not available\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.26",
+      "parentId": "topic.3350.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`ReentrantReadWriteLock`"
+        },
+        {
+          "kind": "text",
+          "value": " offers 与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReentrantLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 相同的方法，但也包含额外的方法："
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.27",
+      "parentId": "topic.3350.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`readLock()`"
+        },
+        {
+          "kind": "text",
+          "value": "：充当一种特殊的通行证，允许多个 threads 同时 read 一个 shared resource。当一个 thread 持有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`readLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 时，它表明自己只是在 reading 而并未 modifying 该 resource。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.28",
+      "parentId": "topic.3350.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`writeLock()`"
+        },
+        {
+          "kind": "text",
+          "value": "：专用于 exclusive 用途。它类似于被授予 author 的角色，author 可以 add、modify 或 rewrite 一本书的内容。同一时间只允许一个 thread 持有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`writeLock`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.29",
+      "parentId": "topic.3350.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`getReadLockCount()`"
+        },
+        {
+          "kind": "text",
+          "value": "：返回当前持有的 read locks 数量。这不仅包括已 acquire read lock 的 threads 数量，还包括这些 acquisitions 的总数。单个 thread 可以多次 acquire read lock，且每次 acquisition 都会被计数。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.30",
+      "parentId": "topic.3350.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`getWriteHoldCount()`"
+        },
+        {
+          "kind": "text",
+          "value": "：查询当前 thread 在此 lock 上的 reentrant write holds 数量。对于每个未被 unlock action 匹配的 lock action，writer thread 都会在该 lock 上持有一个 hold。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.31",
+      "parentId": "topic.3350.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "ReentrantReadWriteLock rwLock = new ReentrantReadWriteLock();\nReentrantLock readLock = rwLock.readLock();\nReentrantLock writeLock = rwLock.writeLock();"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.32",
+      "parentId": "topic.3350.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果一个 thread 已 acquire "
+        },
+        {
+          "kind": "markdown",
+          "value": "`writeLock`"
+        },
+        {
+          "kind": "text",
+          "value": "，那么在该 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`writeLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 被 released 之前，其他任何 thread 都无法 acquire 它或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`readLock`"
+        },
+        {
+          "kind": "text",
+          "value": "。这是因为同一时间只允许一个 thread 持有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`writeLock`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.33",
+      "parentId": "topic.3350.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "另一方面，如果一个 thread 已 acquire "
+        },
+        {
+          "kind": "markdown",
+          "value": "`readLock`"
+        },
+        {
+          "kind": "text",
+          "value": "，其他 threads 仍然可以 acquire "
+        },
+        {
+          "kind": "markdown",
+          "value": "`readLock`"
+        },
+        {
+          "kind": "text",
+          "value": "，即使它正被第一个 thread 持有。然而，在所有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`readLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 的实例都被 released 之前，任何 thread 都无法 acquire "
+        },
+        {
+          "kind": "markdown",
+          "value": "`writeLock`"
+        },
+        {
+          "kind": "text",
+          "value": "。这使得多个 threads 能够同时 read 数据，同时确保 writes 是 exclusive 的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.34",
+      "parentId": "topic.3350",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "用法示例"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.35",
+      "parentId": "topic.3350.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们将展示一个示例，演示 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReentrantLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReentrantReadWriteLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 中 lock reentrancy 的概念。在实践中，应谨慎使用 recursive locking，以避免代码中出现潜在的 deadlocks 或不必要的复杂性。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.36",
+      "parentId": "topic.3350.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class RecursiveLockExample {\n    private static final Lock lock = new ReentrantLock();\n\n    public static void main(String[] args) {\n        recursiveMethod(5);\n    }\n\n    private static void recursiveMethod(int count) {\n        lock.lock();\n        try {\n            if (count > 0) {\n                System.out.println(\"Count: \" + count);\n                recursiveMethod(count - 1); // Recursive call\n            }\n        } finally {\n            lock.unlock();\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.37",
+      "parentId": "topic.3350.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这个示例中，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`recursiveMethod`"
+        },
+        {
+          "kind": "text",
+          "value": " 在执行其操作之前 acquire 该 lock，然后在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`finally`"
+        },
+        {
+          "kind": "text",
+          "value": " 块中 release 该 lock。该方法在持有 lock 的同时递归地调用自身。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.38",
+      "parentId": "topic.3350.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "接下来，我们将展示一个涉及 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReentrantReadWriteLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 的示例："
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.39",
+      "parentId": "topic.3350.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.concurrent.locks.ReentrantReadWriteLock;\n\npublic class Cache {\n    private Map<String, String> cache = new HashMap<>();\n    private ReentrantReadWriteLock lock = new ReentrantReadWriteLock();\n\n    public String readFromCache(String key) {\n        lock.readLock().lock();\n        try {\n            return cache.get(key);\n        } finally {\n            lock.readLock().unlock();\n        }\n    }\n\n    public void writeToCache(String key, String value) {\n        lock.writeLock().lock();\n        try {\n            cache.put(key, value);\n        } finally {\n            lock.writeLock().unlock();\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.40",
+      "parentId": "topic.3350.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这个示例中，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`readFromCache`"
+        },
+        {
+          "kind": "text",
+          "value": " 方法在访问 cache 之前 acquire read lock。这允许多个 threads 同时从 cache 中 read。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`writeToCache`"
+        },
+        {
+          "kind": "text",
+          "value": " 方法在 modifying cache 之前 acquire write lock。这确保在 cache 被更新期间，没有其他 threads 能够 read 或 write。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.41",
+      "parentId": "topic.3350",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结论"
+        }
+      ]
+    },
+    {
+      "id": "topic.3350.body.42",
+      "parentId": "topic.3350.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`ReentrantLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReentrantReadWriteLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 都提供了 \"fairness\" 这一宝贵特性，允许 threads 按照请求的顺序 acquire locks。这些 locks 提供了诸如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`lock`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`unlock`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`tryLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 等必要方法，以确保对 shared resources 的 concurrent access 进行精确控制。此外，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`ReentrantReadWriteLock`"
+        },
+        {
+          "kind": "text",
+          "value": " 通过引入 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`readLock()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`writeLock()`"
+        },
+        {
+          "kind": "text",
+          "value": " 方法扩展了这一功能，巧妙地满足了在 reading 与 writing 操作之间取得平衡至关重要的场景。作为维护 synchronization integrity 的最佳实践，强烈推荐使用久经考验的 try-finally 块方法，以确保 locks 被一致且负责任地 released。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/35013",
+    "upstreamTopicId": 3350,
+    "originalContentSha256": "a5a4dd3b9eba9bf572c9b225ba12e2d82647dd79cb85c5574bfb6922cf3510df"
+  }
+}

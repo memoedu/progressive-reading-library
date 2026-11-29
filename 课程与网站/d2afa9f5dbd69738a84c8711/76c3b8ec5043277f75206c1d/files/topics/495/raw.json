@@ -1,0 +1,94 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/6752",
+  "knowledge_graph": {
+    "current_topic_id": 495,
+    "full_path_ids": [
+      1162,
+      1163,
+      357,
+      468,
+      495
+    ],
+    "path_text": "Computer science / Software development foundations / Computer science fundamentals / Web technologies / HTTP messages",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1163,
+        "parent_id": 1162,
+        "title": "Software development foundations",
+        "url": "https://hyperskill.org/knowledge-map/1163"
+      },
+      {
+        "id": 357,
+        "parent_id": 1163,
+        "title": "Computer science fundamentals",
+        "url": "https://hyperskill.org/knowledge-map/357"
+      },
+      {
+        "id": 468,
+        "parent_id": 357,
+        "title": "Web technologies",
+        "url": "https://hyperskill.org/knowledge-map/468"
+      }
+    ]
+  },
+  "topic": {
+    "id": 495,
+    "title": "HTTP messages",
+    "theory": 6752,
+    "parent_id": 468,
+    "depth": 4,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Software development foundations",
+    "prerequisites": [
+      494
+    ],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 6752,
+    "title": "HTTP messages",
+    "topic": 495,
+    "topic_theory": 6752,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T21:06:04.661000Z",
+    "content_updated_at": "2023-06-06T20:31:36.547000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>The HTTP relies on the \"client-server\" architecture that is built on the basis of messaging. HTTP messages are a way to exchange data between clients and servers on the Web. There are two types of messages: <strong>requests</strong> and <strong>responses</strong>.</p><p>A <strong>request</strong> is an operation that a client wants to perform on the server, and a <strong>response</strong> is an answer from the server to an incoming request. Usually, programmers do not need to worry about creating HTTP messages since they are produced by browsers, applications, and web servers.</p><h5 id=\"the-format-of-messages\">The format of messages</h5><p>In the HTTP protocol, all messages consist of text strings. Both requests and responses have roughly the same standardized format:</p><ol><li><p><strong>Start line</strong> which may vary:</p><ul><li><p>for requests, it indicates the type of request (<strong>method</strong>) and the URL where to send it (<strong>target</strong>);</p></li><li><p>for responses, it contains a status code to determine the success of the operation.</p></li></ul></li><li><p><strong>Headers</strong> that describe the message and convey various parameters.</p></li><li><p><strong>Body</strong> in which the message data is located.</p></li></ol><p>The <strong>start line</strong> and the <strong>header</strong> are required attributes, so the other parts may be empty.</p><p>The full format can be quite complicated for beginners, so we have considered only its part which is the most important for understanding the general principles.</p><h5 id=\"the-simplified-http-interaction\">The simplified HTTP interaction</h5><p>Here is a simplified HTTP interaction between a browser client and a server. The client and the server interact through requests and responses which follow the studied format:</p><p style=\"text-align: center;\"><picture><img alt=\"simplified HTTP client-server interaction\" height=\"280\" src=\"https://ucarecdn.com/2db1fbaa-3aa7-4117-acd9-5f1c7f01bd10/\" width=\"628\"/></picture></p><p> </p><p></p><div class=\"alert alert-primary\"><p>Note that there are other possible types of client programs, not just a browser. You can even write your own HTTP client and interact with servers. The only requirement is that such a program should always follow the message format.</p></div><p></p><p> </p><h5 id=\"methods\">Methods</h5><p>HTTP defines a set of request methods that specify what the desired action will be for a given resource. Despite the fact that their names can be nouns, these query methods are sometimes referred to as <em>HTTP verbs</em>.</p><p>Let's look at the most commonly used query methods:</p><ul><li><p><code class=\"java\">GET</code> method is only used to retrieve data from the server;</p></li><li><p><code class=\"java\">POST</code> method is used to send data to the server;</p></li><li><p><code class=\"java\">HEAD</code> requests data from the server in the same way as the <code class=\"java\">GET</code> method, but without a response body.</p></li></ul><p>Every time you click on a link, you basically communicate to your browser that you want to <code class=\"java\">GET</code> this page. When you want to log in to your favorite site, you <code class=\"java\">POST</code> your login and password to receive access to it.</p><p>There are <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">more available verbs to learn</a>. You don't need to memorize them all right now.</p><h5 id=\"status-codes\">Status codes</h5><p>For normal operation of computer programs and web pages that work via HTTP, besides the content of the page, the server returns a three-digit code, which specifies the response for the request. With the help of this code, it is possible to redirect the client to another site or to indicate the change of the page, as well as detect an error in the data processing.</p><p>Currently, the standards define five classes of status codes:</p><table align=\"center\" border=\"1\" cellpadding=\"1\" cellspacing=\"1\"><tbody><tr><td style=\"width: 200px;\"><p><strong>1xx: Informational</strong></p></td><td><p>Codes beginning with \"1\" are called information codes. They report on how client requests are processed.</p></td></tr><tr><td><p><strong>2xx: Success</strong></p></td><td><p>Messages of this class inform that the action requested by the client has been successfully accepted for processing.</p></td></tr><tr><td><p><strong>3xx: Redirection</strong></p></td><td><p>It means further action must be taken in order to complete the request.</p></td></tr><tr><td><p><strong>4xx: Client Error</strong></p></td><td><p>It reports errors on the client's side.</p></td></tr><tr><td><p><strong>5xx: Server Error</strong></p></td><td><p>The code indicates that the operation was unsuccessful due to the fault of the server.</p></td></tr></tbody></table><p>As an example, if you have successfully loaded a website, the response you received has code <code class=\"java\">200</code>. You can check this by opening the developer tools of your browser, and clicking on the Networking tab. Then try reloading the web page and you will see the status codes. The combination of keys to open the developer tools can vary. To give you an example, this might be <code class=\"java\">Ctrl + Shift + I</code> or <code class=\"java\">F12</code> on Windows and Linux, or <code class=\"java\">Cmd + Opt + I</code> on macOS.</p><p>You have also probably been in a situation where your browser displays the <strong>\"404 Not Found\"</strong> message when you input the address of a page that does not exist. This is how these failure messages usually look:</p><p style=\"text-align: center;\"><picture><source media=\"(max-width: 480px)\" srcset=\"https://ucarecdn.com/946f2b2d-b1fb-4c42-84cb-e36fa29b8117/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/946f2b2d-b1fb-4c42-84cb-e36fa29b8117/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/946f2b2d-b1fb-4c42-84cb-e36fa29b8117/-/stretch/off/-/resize/1440x/-/format/webp/ 3x\" type=\"image/webp\"/><source media=\"(max-width: 800px)\" srcset=\"https://ucarecdn.com/946f2b2d-b1fb-4c42-84cb-e36fa29b8117/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/946f2b2d-b1fb-4c42-84cb-e36fa29b8117/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/946f2b2d-b1fb-4c42-84cb-e36fa29b8117/-/stretch/off/-/resize/2400x/-/format/webp/ 3x\" type=\"image/webp\"/><source srcset=\"https://ucarecdn.com/946f2b2d-b1fb-4c42-84cb-e36fa29b8117/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/946f2b2d-b1fb-4c42-84cb-e36fa29b8117/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/946f2b2d-b1fb-4c42-84cb-e36fa29b8117/-/stretch/off/-/resize/3000x/-/format/webp/ 3x\" type=\"image/webp\"/><img alt=\"browser displaying 404 Not Found error page\" height=\"407\" src=\"https://ucarecdn.com/946f2b2d-b1fb-4c42-84cb-e36fa29b8117/\" width=\"761\"/></picture></p><p>Browsers display error messages so that users can understand that something has gone wrong, rather than continuing to look at the blank page while waiting for the content to be downloaded.</p><h5 id=\"conclusion\">Conclusion</h5><p>Let's highlight the main points we've just discussed here:</p><ul><li><p>HTTP messages can be of two types: requests and responses.</p></li><li><p>They are composed of the start line, headers, and body. The start line in requests includes method and target, while in responses it includes status code.</p></li><li><p>The commonly used methods in request messages are <code class=\"java\">GET</code>, <code class=\"java\">POST</code>, and <code class=\"java\">HEAD</code>.</p></li><li><p>Status code indicates the response from the server as a three-digit number. It can be one of 5 classes: Informational, Success, Redirection, Client Error, and Server Error.</p></li></ul><p>Now, when you've finished reading the topic, you can visit various sites in a browser and try to guess what your actions look like from a technical point of view.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "the-format-of-messages",
+          "title": "The format of messages"
+        },
+        {
+          "id": "the-simplified-http-interaction",
+          "title": "The simplified HTTP interaction"
+        },
+        {
+          "id": "methods",
+          "title": "Methods"
+        },
+        {
+          "id": "status-codes",
+          "title": "Status codes"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

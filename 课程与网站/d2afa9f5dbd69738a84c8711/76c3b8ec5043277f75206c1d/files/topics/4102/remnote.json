@@ -1,0 +1,826 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-4102",
+  "title": "Fundamentals of interfaces in Java",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.251",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Object-oriented programming"
+        }
+      ]
+    },
+    {
+      "id": "category.195",
+      "parentId": "category.251",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Class hierarchies"
+        }
+      ]
+    },
+    {
+      "id": "category.1267",
+      "parentId": "category.195",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Interfaces and abstract classes"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102",
+      "parentId": "category.1267",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Fundamentals of interfaces in Java"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.1",
+      "parentId": "topic.4102",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在之前的主题中，我们学习了 interfaces 的 usage 以及一个 class 如何 implement 一个 interface 及其中的 methods。我们几乎没有提到 access modifications 和不同的 method types。现在让我们谈谈它们的 rules 以及它们揭示的可能性。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.2",
+      "parentId": "topic.4102",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Multiple inheritance"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.3",
+      "parentId": "topic.4102.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "但如果我们想让一个 class 从多个 interfaces inherit 呢。这个 use case 很简单：class amphibians 的 animals 既能生活在水中也能生活在陆地上，所以它们都必须具有来自这些种类的某些 characteristics。这被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[**multiple inheritance**](https://hyperskill.org/learn/step/43830)"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.4",
+      "parentId": "topic.4102.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "interface Fish { }\ninterface Terrestrial { }\n    \nclass Amphibian implements Fish, Terrestrial { }"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.5",
+      "parentId": "topic.4102.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "或者如果我们事先知道我们将需要从一个具有 multiple inheritance 的 class 创建多个 classes，我们可以创建一个新的 interface，它将使用关键字 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`extends`"
+        },
+        {
+          "kind": "text",
+          "value": " extend 一个或多个其他 interfaces："
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.6",
+      "parentId": "topic.4102.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "interface Fish { }\ninterface Terrestrial { }\n\ninterface Amphibian extends Fish, Terrestrial { }"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.7",
+      "parentId": "topic.4102.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你需要组合一些 properties，一个 class 也可以 extend 另一个 class 并 implement 多个 interfaces，像这样："
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.8",
+      "parentId": "topic.4102.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class A { }\n\ninterface B { }\ninterface C { }\n    \nclass D extends A implements B, C { }"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.9",
+      "parentId": "topic.4102.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "interfaces 的 multiple inheritances 也经常用于 Java standard class library 中。例如，class String 同时 implements 三个 interfaces："
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.10",
+      "parentId": "topic.4102.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public final class String \n    implements java.io.Serializable, Comparable<String>, CharSequence {\n// ...\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.11",
+      "parentId": "topic.4102.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在让我们讨论 method types。有三种："
+        },
+        {
+          "kind": "markdown",
+          "value": "**abstract**"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "**default**"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**static。**"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.12",
+      "parentId": "topic.4102",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Abstract methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.13",
+      "parentId": "topic.4102.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "所以默认情况下，如果我们不提供一个带有 body 的 method，它将是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**abstract**"
+        },
+        {
+          "kind": "text",
+          "value": "。这意味着它只能有一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[declaration](https://hyperskill.org/learn/step/43830)"
+        },
+        {
+          "kind": "text",
+          "value": "，而不是一个 definition。不过它们必须在 implementing classes 中稍后 define。这里是一个简单的 interface 示例，带有一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[abstract method](https://hyperskill.org/learn/step/43830)"
+        },
+        {
+          "kind": "text",
+          "value": " breathe："
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.14",
+      "parentId": "topic.4102.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "interface Fish {\n    abstract void breathe();\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.15",
+      "parentId": "topic.4102.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你可以省略 abstract 关键字。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.16",
+      "parentId": "topic.4102",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Default methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.17",
+      "parentId": "topic.4102.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "[Default methods](https://hyperskill.org/learn/step/43830)"
+        },
+        {
+          "kind": "text",
+          "value": " 使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`default`"
+        },
+        {
+          "kind": "text",
+          "value": " modifier 定义，意味着这些 methods 可以从 implementing 该 interface 的 classes 中 accessible："
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.18",
+      "parentId": "topic.4102.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "interface Fish {\n    default void breathe(){\n        System.out.println(\"A breath was taken!\");\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.19",
+      "parentId": "topic.4102",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Static methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.20",
+      "parentId": "topic.4102.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "除了 default methods 之外，你还可以通过 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`static`"
+        },
+        {
+          "kind": "text",
+          "value": " 关键字在 interface 中 declare 并 implement 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**static**"
+        },
+        {
+          "kind": "text",
+          "value": " method。\n这些 methods 你可以通过直接从 interface 中 invoke 它来使用："
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.21",
+      "parentId": "topic.4102.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "interface Car {\n    static double convertToMilesPerHour(double kmh) {\n        return 0.62 * kmh;\n    }\n}\n\nCar.convertToMilesPerHour(4.5);"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.22",
+      "parentId": "topic.4102.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "[static methods](https://hyperskill.org/learn/step/43830)"
+        },
+        {
+          "kind": "text",
+          "value": " 的主要目的是定义对所有 implementing 该 interface 的 classes 都通用的 utility functionality。它们有助于避免 code duplication 并创建额外的 utility classes。例如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`System.out.println`"
+        },
+        {
+          "kind": "text",
+          "value": " 也是一个 static method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.23",
+      "parentId": "topic.4102",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Marker interfaces"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.24",
+      "parentId": "topic.4102.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在某些情况下，一个 interface 完全没有 members。这样的 interfaces 被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**marker**"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**tagged interfaces**"
+        },
+        {
+          "kind": "text",
+          "value": "。例如，一个众所周知的 interface "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Serializable`"
+        },
+        {
+          "kind": "text",
+          "value": " 就是一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[marker interface](https://hyperskill.org/learn/step/43830)"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.25",
+      "parentId": "topic.4102.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public interface Serializable { \n}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.26",
+      "parentId": "topic.4102.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "marker interfaces 的其他例子有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Cloneable`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Remote`"
+        },
+        {
+          "kind": "text",
+          "value": " 等。它们用于向 JVM 提供 essential information。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.27",
+      "parentId": "topic.4102",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functional interfaces"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.28",
+      "parentId": "topic.4102.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在上面所有其余的 interfaces 中，我们暗示了 methods implementation。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.29",
+      "parentId": "topic.4102.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "那些只有一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**abstract**"
+        },
+        {
+          "kind": "text",
+          "value": " method 以及任意数量 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**static**"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "**default,**"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**public**"
+        },
+        {
+          "kind": "text",
+          "value": " 的 interfaces 被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**functional**"
+        },
+        {
+          "kind": "text",
+          "value": " ，否则我们把具有多个 abstract methods 的 interfaces 称为 normal。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.30",
+      "parentId": "topic.4102.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "还有一个 annotation "
+        },
+        {
+          "kind": "markdown",
+          "value": "*@FunctionalInterface*"
+        },
+        {
+          "kind": "text",
+          "value": " ，它确保这个 interface 只有一个 abstract method，尽管使用那个 annotation 不是 mandatory。为了 lambda functions 正常工作，需要遵守这个 restriction。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.31",
+      "parentId": "topic.4102.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "interface Fish {\n    void breathe();\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.32",
+      "parentId": "topic.4102.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "来自 default library 的一个典型 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[functional interface](https://hyperskill.org/learn/step/43830)"
+        },
+        {
+          "kind": "text",
+          "value": " example 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**ActionListener**"
+        },
+        {
+          "kind": "text",
+          "value": " ，它只包含 actionPerformed() method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.33",
+      "parentId": "topic.4102",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Access modifiers"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.34",
+      "parentId": "topic.4102.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在上一部分，我们简要地使用了带有 interface methods 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[**access modifiers**](https://hyperskill.org/learn/step/43830)"
+        },
+        {
+          "kind": "text",
+          "value": "。让我们讨论一个 method 在 interface 中能拥有的所有可能的 modifiers。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.35",
+      "parentId": "topic.4102.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在最新的 Java versions 中，我们可以定义："
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.36",
+      "parentId": "topic.4102.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**public**"
+        },
+        {
+          "kind": "text",
+          "value": "——一个我们可以从任何 class 或 package 使用的 method；"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.37",
+      "parentId": "topic.4102.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**private**"
+        },
+        {
+          "kind": "text",
+          "value": "——一个我们只能从"
+        },
+        {
+          "kind": "markdown",
+          "value": "<u>同一个</u>"
+        },
+        {
+          "kind": "text",
+          "value": " interface 访问的 method。我们也可以把它与 static 一起使用。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.38",
+      "parentId": "topic.4102.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "注意，所有 methods 默认都是 public。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.39",
+      "parentId": "topic.4102.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在，让我们在这个 example 中总结 interface contents 的所有选项："
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.40",
+      "parentId": "topic.4102.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 interface 不能包含 constructors、non-public abstract methods，或除 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`public static final`"
+        },
+        {
+          "kind": "text",
+          "value": "（"
+        },
+        {
+          "kind": "markdown",
+          "value": "**constants**"
+        },
+        {
+          "kind": "text",
+          "value": "）以外的任何 fields。以下是我们如何声明一个包含所有可能 members 的 interface："
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.41",
+      "parentId": "topic.4102.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "interface Interface {\n        \n    int INT_CONSTANT = 0; // it's a constant, the same as public static final int INT_CONSTANT = 0\n        \n    void instanceMethod();  // An abstract method \n        \n    static void staticMethod() {\n        System.out.println(\"Interface: static method\");\n    }\n\n    private static void staticPrivateMethod() {\n        System.out.println(\"Interface: private static method\");\n    }\n        \n    default void defaultMethod() {\n        System.out.println(\"Interface: default method. It can be overridden\");\n    }\n\n    private void privateMethod() {\n        System.out.println(\"Interface: private methods in interfaces are acceptable but should have a body\");\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.42",
+      "parentId": "topic.4102",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.4102.body.43",
+      "parentId": "topic.4102.body.42",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在本主题中，我们学习了 class 实现多个 interfaces 以及 interface 扩展多个 interfaces 的方式。了解了 interface 中所有类型的 methods 以及它们的 access modifications，这样我们就可以 predefined overriding strategies 并限制对某些 methods 的访问。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/43830",
+    "upstreamTopicId": 4102,
+    "originalContentSha256": "ed85967041a5a61aee51f09a719ae74d37724e7073bc39001d368ef9bfada98a"
+  }
+}

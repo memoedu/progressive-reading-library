@@ -1,0 +1,264 @@
+<p>Asynchronous programming 是现代软件开发中一个 essential 的部分。它允许 applications 并发地 execute tasks，提升 backend services 的 throughput、speed 和 scalability 及其 resource consumption。考虑以下 examples：</p>
+<ul><li><p>I/O-bound operations；</p></li><li><p>到 third-party network services 的 Connections；</p></li><li><p>File operations 等等。</p></li></ul>
+<p>在系统必须继续 processing 其他 tasks 而等待 time-consuming operations 结束的情况下，它证明是 invaluable 的。</p>
+<p>在本主题中，我们将更深入地探讨 asynchronous programming，并探索 <code class="language-java">CompletableFuture</code> class，它提供了一个用于在 Java 中 crafting asynchronous code 的当代 API。</p>
+<h5 id="challenges-in-asynchronous-programming">asynchronous programming 中的 Challenges</h5>
+<p>伴随着 asynchronous programming 的巨大潜力而来的是其实现的 complexity。以下是遇到的一些 challenges：</p>
+<ul><li><p><strong><a class="theory-lookup not-relevant" href="/learn/step/36674" target="_blank" title="In Java, concurrency control refers to the mechanisms that control the access of multiple threads to a shared resource, preventing unexpected or erroneous behavior. | A critical section is a region of code that accesses a shared resource and should not be executed by more than one thread at the same time. The monitor is a special mechanism that controls concurrent access to an object, and in Java, each object has an associated implicit monitor. A thread can acquire a monitor, and then other threads cannot acquire this monitor at the same time. They will wait until the owner (the thread that acquired the monitor) releases it. This way, a thread can be locked on a monitor, ensuring that only one thread can access the critical section at a time. Concurrent collections, such as a concurrent queue, are often used to organize communication between multiple threads within an application by exchanging data.">Concurrency control</a></strong>：管理多个 execution threads 可能很复杂，尤其是在 sharing resources 或 data 时。proper synchronization 至关重要，以防止 race conditions、deadlocks 或 data inconsistencies 等问题。</p></li><li><p><strong><a class="theory-lookup not-relevant" href="/learn/step/36674" target="_blank" title="In Java, error handling refers to the method used to manage and respond to unexpected conditions, or exceptions, that occur during program execution. | It allows the program to continue running instead of abruptly stopping. Java has a hierarchy of exception classes that can be caught and handled using the try-catch block, with the finally block ensuring that certain code runs regardless of exception occurrence. Error handling is used to handle exceptional events such as division by zero, file not found, and other unexpected cases. It is also capable of highlighting warnings about complex errors and weak points in your code, as well as providing tips on how to improve it.">Error handling</a></strong>：asynchronous code 的 errors 可能比 synchronous code 中的更难管理。异步抛出的 exceptions 可能不会传播到 main execution thread，使它们难以捉摸且更难处理。</p></li><li><p><strong>Debugging</strong>：由于非线性的 execution flow，Debugging asynchronous operations 可能带来挑战。conventional debugging tools 通常是为 synchronous、sequential code 设计的，可能无法全面呈现 asynchronous application 的活动。</p></li><li><p><strong>Code complexity</strong>：asynchronous code 可能迅速变得复杂且难以解读，尤其是在处理 nested callbacks 时，俗称 "callback hell"。这种 complexity 会使 code 更难维护和理解。</p></li></ul>
+<h5 id="limitations-of-the-future-class">"Future" class 的 Limitations</h5>
+<p>Java 中 asynchronous programming 的初始方法是通过 <code class="language-java">Future</code> class 引入的。虽然它作为管理 asynchronous operations 的机制，但它具有若干限制，妨碍了它的便利性。以下是更仔细的观察：</p>
+<ol><li><p><strong>Inability to manually complete</strong>：<strong> </strong><code class="language-java">Future</code> class 不允许手动 complete 一个 <code class="language-java">Future</code>。一旦你 instantiate 一个 <code class="language-java">Future</code> task，它的 execution 就超出你的控制。</p><pre><code class="language-java">ExecutorService executorService = Executors.newSingleThreadExecutor(); // creates a single thread
+Callable&lt;String&gt; asyncTask = () -&gt; { //  task returns the string "Hello world" after 1 minute
+   int ONE_MINUTE = 60000;   
+   Thread.sleep(ONE_MINUTE);
+   return "Hello from future!";
+};
+Future&lt;String&gt; future = executorService.submit(asyncTask); // hope that future will be complete
+</code></pre><p>例如，没有机制为 <code class="language-java">Future</code> set 一个 <a class="theory-lookup not-relevant" href="/learn/step/36674" target="_blank" title="In Java, a default value is a value that is automatically assigned to a variable, field, or array element if no explicit initial value is provided. | For example, an array of a primitive type is initialized with default values. Variables of type boolean are initialized to false, while numeric types are initialized to zero. For object reference types, the default value is null. When creating an object of a class, if no constructor is defined, the compiler automatically provides a default no-argument constructor that initializes all fields with their default values. However, if a specific constructor is defined, the default constructor will not be created.">default value</a>，或根据特定条件 complete 它。你不会找到类似 <code class="language-java">future.complete("default string value")</code> 的方法。<br/> </p></li><li><p><strong>No notification upon completion</strong>：<code class="language-java">Future</code> class 在 task completion 时不提供 notifications。虽然你可以使用 <code class="language-java">Future.get()</code> 来 retrieve result，但这个方法会 halt 你程序的 execution。</p><pre><code class="language-java">ExecutorService executorService = Executors.newSingleThreadExecutor(); // creates a single thread
+Callable&lt;String&gt; asyncTask = () -&gt; { //  task returns the string "Hello from future" after 10 minutes
+    int TEN_MINUTES = 600000;
+    Thread.sleep(TEN_MINUTES);
+    return "Hello from future!";
+};
+Future&lt;String&gt; future = executorService.submit(asyncTask);
+
+try {
+    String result = future.get(); // this will block until the result is available
+} catch (InterruptedException | ExecutionException e) {
+    // Handle exception
+}
+</code></pre><p>此外，你无法向 <code class="language-java">Future</code> attach 一个 callback function，以在 asynchronous task 完成后 trigger。<br/> </p></li><li><p><strong>缺少 <a class="theory-lookup not-relevant" href="/learn/step/36674" target="_blank" title="In Java, exception handling is a method to manage and respond to unexpected conditions, or exceptions, that occur during program execution, allowing the program to continue running instead of abruptly stopping. | Java has a hierarchy of exception classes that can be caught and handled using the try-catch block, with the finally block ensuring certain code runs regardless of exception occurrence. When a line of code throws an exception, the Java runtime system attempts to find a suitable handler for it. Handlers can be located in the same method where the exception occurred or in the calling method. The order of exception handling is important, with more specific handlers written before more general ones.">exception handling</a></strong>：当一个 <code class="language-java">Future</code> task 遇到 exception 时，它被封装在一个 <code class="language-java">ExecutionException</code> 中，并通过 <code class="language-java">get()</code> method 表现出来。唯一的 error mitigation 方法是将 <code class="language-java">get()</code> 包含在一个 <code class="language-java">try-catch</code> block 中并管理常见的 <code class="language-java">ExecutionException</code>。</p><pre><code class="language-java">// FutureTaskExample.java
+Future&lt;String&gt; futureWithException = executorService.submit(() -&gt; {
+    throw new RuntimeException("Exception while some operations!");
+});
+
+try {
+    String result = futureWithException.get(); // Throws ExecutionException
+} catch (InterruptedException | ExecutionException e) {
+    // Handle exception
+}
+</code></pre></li><li><p><strong>Lack of support for merging futures</strong>：<code class="language-java">Future</code> class 不提供将多个 <code class="language-java">Futures</code> amalgamate 为一个统一实体的 utilities。如果你正在处理各种 <code class="language-java">Futures</code>，并希望在所有原始 tasks 完成时 generate 一个新的 <code class="language-java">Future</code>，则必须手动 orchestration。</p></li></ol>
+<h5 id="completablefuture-api">CompletableFuture API</h5>
+<p><code class="language-java">CompletableFuture</code> 是一个 Java class，它 simplifies 编写 asynchronous、non-blocking 和 multi-threaded code 的过程。</p>
+<p>在 Java 8 的 <code class="language-java">java.util.concurrent</code> package 中引入，<code class="language-java">CompletableFuture</code> enhances 原来的 <code class="language-java">Future</code> class，addressing 我们之前讨论过的许多 limitations。</p>
+<p>让我们来 explore <code class="language-java">CompletableFuture</code> API 提供的一些 key methods。</p>
+<ul><li><p><code class="language-java">get()</code>, <code class="language-java">getNow()</code>, <code class="language-java">complete()</code></p><p>这里有一个从 <code class="language-java">CompletableFuture</code> object 中 retrieving results 的基本示例。</p><pre><code class="language-java">CompletableFuture&lt;String&gt; completableFuture = new CompletableFuture&lt;&gt;(); // create CompletableFuture
+
+try {
+    // block the main thread, due to no value in completableFuture
+    // completableFuture.get();
+
+    // default value, when completableFuture is not completed
+    String defaultValue = completableFuture.getNow("value before complete future");
+
+    completableFuture.complete("value from future");
+    String valueAfterComplete = completableFuture.get(); // get value future was completed
+
+    System.out.println(defaultValue);
+    System.out.println(valueAfterComplete);
+} catch (InterruptedException | ExecutionException e) {
+    e.printStackTrace();
+}</code></pre><p>输出将会是：</p><pre><code class="language-java">value before complete future
+value from future</code></pre></li><li><p><code class="language-java">supplyAsync()</code>, <code class="language-java">runAsync()</code></p><p><code class="language-java">CompletableFuture</code> 的一个主要特性是它能够 run asynchronous operations。<code class="language-java">supplyAsync()</code> 和 <code class="language-java">runAsync()</code> 这两个 methods 允许 operations 在一个单独的 thread 中 execute，而不会 blocking 主线程。为了说明这一点，我们还会 display 正在执行代码的 thread：</p><pre><code class="language-java">System.out.println("Main thread: " + Thread.currentThread().getName());
+CompletableFuture&lt;Void&gt; voidFuture = CompletableFuture.runAsync(() -&gt; {
+    try {
+        int ONE_SECOND = 1000;
+        Thread.sleep(ONE_SECOND);
+        System.out.println("Void future thread: " + Thread.currentThread().getName());
+    } catch (InterruptedException e) {
+        throw new RuntimeException(e);
+    }
+});
+
+CompletableFuture&lt;String&gt; futureWithValue = CompletableFuture.supplyAsync(() -&gt; {
+    try {
+        int ONE_SECOND = 1000;
+        Thread.sleep(ONE_SECOND);
+        System.out.println("Future with value thread: " + Thread.currentThread().getName());
+        return "Value from future after 1 second";
+    } catch (InterruptedException e) {
+        throw new RuntimeException(e);
+    }
+});
+
+System.out.println("Some info from main thread");
+voidFuture.get();
+String valueFromFuture = futureWithValue.get();
+System.out.println(valueFromFuture);</code></pre><p>输出将会是：</p><pre><code class="language-java">Main thread: main
+Some info from main thread
+Void future thread: ForkJoinPool.commonPool-worker-1
+Future with value thread: ForkJoinPool.commonPool-worker-2
+Value from future after 1 second</code></pre><p> </p></li><li><p><code class="language-java">join()</code>, <code class="language-java">isCancelled()</code>, <code class="language-java">isDone()</code></p><p>接下来，我们将 examine 那些 check 一个 <code class="language-java">CompletableFuture</code> object 状态的 methods。<code class="language-java">join()</code> 这个 method 的功能与 <code class="language-java">get()</code> 类似，但如果存在 underlying exception，它会 throws 一个 <code class="language-java">CompletionException</code>。<code class="language-java">isCancelled()</code> 和 <code class="language-java">isDone()</code> 这两个 methods 指示这个 future 是否已经被 completed 或 canceled。下面是一个模拟 delayed operation 并使用这些 methods 的示例：</p><pre><code class="language-java">CompletableFuture&lt;String&gt; future = CompletableFuture.supplyAsync(() -&gt; {
+    try {
+        int ONE_SECOND = 1000;
+        Thread.sleep(ONE_SECOND); // simulate some delay
+    } catch (InterruptedException e) {
+        e.printStackTrace();
+    }
+    return "Hello from future after 1 second";
+});
+
+// check if task is done or canceled
+System.out.println("Future done      -&gt; " + future.isDone());
+System.out.println("Future canceled -&gt; " + future.isCancelled());
+
+// use join() to wait when the CompletableFuture will be finished and get the result
+String result = future.join();
+System.out.println("Join result      -&gt; " + result);
+
+// check again if task is done or canceled
+System.out.println("Future done      -&gt; " + future.isDone());
+System.out.println("Future canceled -&gt; " + future.isCancelled());</code></pre><p>输出将会是：</p><pre><code class="language-java">Future done      -&gt; false
+Future canceled -&gt; false
+Join result      -&gt; Hello from future after 1 second
+Future done      -&gt; true
+Future canceled -&gt; false</code></pre><p> </p></li><li><p><code class="language-java">thenSupply()</code>, <code class="language-java">thenApply()</code>, <code class="language-java">thenRun()</code>, <code class="language-java">thenAccept()</code></p><p>以 "then" 为前缀的 methods<em> </em>通过 attaching callback functions 来 facilitate chaining operations。当 <code class="language-java">CompletableFuture</code> completes 时，这些 functions 会被自动 invoked。</p><pre><code class="language-java">CompletableFuture&lt;String&gt; completableFuture = CompletableFuture
+        .supplyAsync(() -&gt; "thenApply(): First supply, ") // creates first supply
+        .thenApply(supplyResult -&gt; supplyResult + "then first callback") //apply as many callback as you need
+        .thenApply(thenApplyResult -&gt; thenApplyResult + "and second callback");
+
+System.out.println(completableFuture.get());
+
+CompletableFuture
+        .supplyAsync(() -&gt; "thenAccept(): First supply, ")
+        .thenApply(supplyResult -&gt; supplyResult + "then first callback")
+        .thenAccept(thenAcceptResult -&gt; System.out.println(thenAcceptResult + " and accept the result"))
+        .get(); // return void CompletableFuture and apply the function with value from previous chain
+
+CompletableFuture
+        .supplyAsync(() -&gt; "First supply, ")
+        .thenApply(supplyResult -&gt; supplyResult + "then first callback")
+        .thenRun(() -&gt; System.out.println("thenRun(): Just run separate function"))
+        .get(); // return void CompletableFuture and apply the function</code></pre><p>输出将会是：</p><pre><code class="language-java">thenApply(): First supply, then first callbackand second callback
+thenAccept(): First supply, then first callback and accept the result
+thenRun(): Just run separate function</code></pre><p> </p></li><li><p><code class="language-java">thenApplyAsync()</code>, <code class="language-java">thenAcceptAsync()</code></p><p>虽然前面讨论的 methods 能够 attachment 大量都在一个 thread 中 execute 的 callbacks，但有时 callbacks 需要在不同的 threads 中 run。对于这样的场景，以 "async" 为后缀的 methods 就派上用场了<em>。</em></p><p>这里是对比与 <code class="language-java">thenApply()</code> 一起使用的 threads 和与 <code class="language-java">thenApplyAsync()</code> 一起使用的 threads：</p><pre><code class="language-java">System.out.println("Main thread: " + Thread.currentThread().getName());
+CompletableFuture
+        .supplyAsync(() -&gt; Thread.currentThread().getName() + " | ")
+        .thenApply(supplyResult -&gt; supplyResult + Thread.currentThread().getName() + " | ")
+        .thenAccept(thenApplyResult -&gt; System.out.println(thenApplyResult + Thread.currentThread().getName()))
+        .get();</code></pre><p>我们观察到，在第一个示例中，所有 callbacks 都是使用同一个单独的 thread 来 executed 的：</p><pre><code class="language-java">Main thread: main
+ForkJoinPool.commonPool-worker-1 | ForkJoinPool.commonPool-worker-1 | ForkJoinPool.commonPool-worker-1</code></pre><p>在第二个示例中，我们 employ <code class="language-java">thenApplyAsync()</code> 和 <code class="language-java">thenAcceptAsync()</code> 这两个 methods：</p><pre><code class="language-java">System.out.println("Main thread: " + Thread.currentThread().getName());
+CompletableFuture
+        .supplyAsync(() -&gt; Thread.currentThread().getName() + " | ")
+        .thenApplyAsync(supplyResult -&gt; supplyResult + Thread.currentThread().getName() + " | ")
+        .thenAcceptAsync(thenApplyResult -&gt; System.out.println(thenApplyResult + Thread.currentThread().getName()))
+        .get();</code></pre><p>在第二个示例的输出中，我们注意到 callback functions 使用了不同的 threads：</p><pre><code class="language-java">Main thread: main
+ForkJoinPool.commonPool-worker-1 | ForkJoinPool.commonPool-worker-1 | ForkJoinPool.commonPool-worker-2</code></pre></li></ul>
+<h5 id="error-handling">Error handling</h5>
+<p>有两个 methods 可用于 handling 在 asynchronous chain operations 期间的 exceptions。下面提供的示例详细说明了它们的用法。</p>
+<pre><code class="language-java">int negativeNumber = -1;
+
+// example with exceptionally()
+CompletableFuture&lt;String&gt; future1 = CompletableFuture.supplyAsync(() -&gt; {
+    if (negativeNumber &lt; 0) {
+        throw new IllegalArgumentException("Number in future1 is negative!");
+    } else {
+        return "Integer is positive!";
+    }
+}).exceptionally(e -&gt; { // catch only exception
+    System.out.println("Exception message: " + e.getMessage());
+    return "Exceptionally: Exception is caught";
+});
+System.out.println("Future1 response: " + future1.get());
+
+// example with handle()
+CompletableFuture&lt;String&gt; future2 = CompletableFuture.supplyAsync(() -&gt; {
+    if (negativeNumber &lt; 0) {
+        throw new IllegalArgumentException("Number in future2 is negative!");
+    } else {
+        return "Integer is positive!";
+    }
+}).handle((response, e) -&gt; { // catch the response and the exception
+    if(e == null) return response; // if there is no exception, then just return response
+    System.out.println("Exception message: " + e.getMessage());
+    return "Handle: Exception is caught";
+});
+System.out.println("Future2 response: " + future2.get()); </code></pre>
+<p>在输出中，所有 exceptions 都被 caught：</p>
+<pre><code class="language-java">Exception message: java.lang.IllegalArgumentException: Number in future1 is negative!
+Future1 response: Exceptionally: Exception is caught
+Exception message: java.lang.IllegalArgumentException: Number in future2 is negative!
+Future2 response: Handle: Exception is caught</code></pre>
+<h5 id="practical-examples-with-multiple-completablefuture">带有多个 CompletableFuture 的 practical examples</h5>
+<p>让我们深入探讨使用 <code class="language-java">CompletableFuture</code> 的 practical examples。想象我们正在开发一个 food delivery service。我们将处理两个 scenarios：sequential asynchronous invocation 和 joining multiple instances。<br/><br/>在第一个例子中，我们有 <a class="theory-lookup not-relevant" href="/learn/step/36674" target="_blank" title="In Java, the main method is a special method that serves as the entry point for any application and the starting point for program execution. | It is declared with the keyword public static void main(String[] args), where:
+
+- public indicates that the method can be accessed from outside the class. - static means that the method can be called without creating an instance of the class. - void indicates that the method does not return any value. - main is the name of the method, which should always be the same. - String[] args represents a sequence of arguments passed to the program from the outside world. The main method must be contained within a class, and its name is predefined and case-sensitive.">main method</a> <code class="language-java">createOrder()</code>。在其中，我们创建一个 <code class="language-java">CompletableFuture</code> object，以及其他模拟各个 processes 的 methods。</p>
+<pre><code class="language-java">public static void main(String[] args) {
+    var futureOrder = createOrder("Pizza");
+
+    System.out.println("Waiting for Pizza...");
+    futureOrder.get();
+    System.out.println("Thread Main: " + Thread.currentThread().getName());
+    System.out.println("Order is done: " + futureOrder.isDone());
+}
+
+public static CompletableFuture createOrder(String product) {
+    return CompletableFuture
+            .supplyAsync(() -&gt; placeOrder(product))
+            .thenApply(order -&gt; sendConfirmation(order))
+            .thenAccept(confirmation -&gt; setForDelivery(confirmation));
+}
+
+public static String placeOrder(String product) {
+    System.out.println("Thread place order: " + Thread.currentThread().getName());
+    Thread.sleep(500);
+    System.out.println("Order placed for " + product);
+    return product;
+}
+
+public static boolean sendConfirmation(String orderConfirmation) {
+    System.out.println("Thread Confirmation: " + Thread.currentThread().getName());
+    Thread.sleep(500);
+    System.out.println("Confirmation was sent for order " + orderConfirmation);
+    return Objects.equals(orderConfirmation, "Pizza");
+}
+
+public static void setForDelivery(boolean isConfirmed) {
+    System.out.println("Thread Delivery: " + Thread.currentThread().getName());
+    Thread.sleep(500);
+    if (isConfirmed){
+        System.out.println("Order is ready for delivery!");
+   }
+}</code></pre>
+<p>输出呈现来自 methods 的 messages，并以订单被 fulfilled 时的最终 notification 结束：</p>
+<pre><code class="language-java">Waiting for Pizza...
+
+Thread place order: ForkJoinPool.commonPool-worker-1
+Order placed for Pizza
+
+Thread Confirmation: ForkJoinPool.commonPool-worker-1
+Confirmation was sent for order Pizza
+
+Thread Delivery: ForkJoinPool.commonPool-worker-1
+Order is ready for delivery!
+
+Thread Main: main
+Order is done: true</code></pre>
+<p> </p>
+<p>在第二个例子中，假设已经下了几个 orders。你需要在它们全部 ready 时显示一条 message。我们将利用上一个例子中的 <code class="language-java">placeOrder()</code> method：</p>
+<pre><code class="language-java">public static void placeAllOrders() {
+    var pizza = CompletableFuture.supplyAsync(() -&gt; placeOrder("Pizza"));
+    var burger = CompletableFuture.supplyAsync(() -&gt; placeOrder("Burger"));
+    var pasta = CompletableFuture.supplyAsync(() -&gt; placeOrder("Pasta"));
+
+    var allOrders = CompletableFuture.allOf(pizza, burger, pasta);
+
+    // execute something when all "CompletableFuture" object will be completed
+    allOrders.thenRun(() -&gt; System.out.println("All orders placed!"));
+    allOrders.join(); // get result of combined CompletableFuture
+} </code></pre>
+<p>结果，我们观察到每个 <code class="language-java">CompletableFuture</code> 都有自己的 dedicated thread，并且它们可能以不同的 sequence 结束。然而，最终的 message 只有在所有 <code class="language-java">CompletableFuture</code> objects 都结束之后才会显示。</p>
+<pre><code class="language-java">Thread place order: ForkJoinPool.commonPool-worker-2
+Order placed for Burger
+
+Thread place order: ForkJoinPool.commonPool-worker-3
+Order placed for Pasta
+
+Thread place order: ForkJoinPool.commonPool-worker-1
+Order placed for Pizza
+
+All orders placed!</code></pre>
+<h5 id="conclusion">Conclusion</h5>
+<p><code class="language-java">CompletableFuture</code> class 提供了一个强大的 tool，用于在 Java 中管理 asynchronous programming。<br/>它超越了 <code class="language-java">Future</code> class 的 limitations，并为各种 operations 提供了一个 versatile API，例如：</p>
+<ul><li><p>使用 <code class="language-java">thenApply</code>、<code class="language-java">thenAccept</code>、<code class="language-java">thenCompose</code> 等 methods 创建一个 pipeline 来 chain operations。</p></li><li><p>使用 <code class="language-java">allOf</code> 组合来自不同 futures 的 results。</p></li><li><p>使用 <code class="language-java">exceptionally</code> 和 <code class="language-java">handle</code> 处理 errors。</p></li></ul>
+<p>通过掌握 <code class="language-java">CompletableFuture</code>，你可以通过优化应用程序 resources 的 utilization 来显著提升 performance。</p>

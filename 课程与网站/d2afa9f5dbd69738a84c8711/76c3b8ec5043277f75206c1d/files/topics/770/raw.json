@@ -1,0 +1,116 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/9723",
+  "knowledge_graph": {
+    "current_topic_id": 770,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      355,
+      770
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / IO streams / Input streams",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 355,
+        "parent_id": 1215,
+        "title": "IO streams",
+        "url": "https://hyperskill.org/knowledge-map/355"
+      }
+    ]
+  },
+  "topic": {
+    "id": 770,
+    "title": "Input streams",
+    "theory": 9723,
+    "parent_id": 355,
+    "depth": 5,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      4,
+      173,
+      177,
+      356
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 9723,
+    "title": "Input streams",
+    "topic": 770,
+    "topic_theory": 9723,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T21:40:06.018000Z",
+    "content_updated_at": "2025-02-13T11:14:16.934000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>As a rule, every program consumes some data as a way to communicate with the outer world. It can be user input from the console, a configuration file, or something else. Java has a common mechanism for consuming data called <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/9723\" target=\"_blank\" title=\"In Java, an Input Stream is a component of the Java API that allows reading data from a source, such as a console, standard input, a file, a string, or even a network connection. | Input Streams can be classified into two types: byte and character. Character Input Streams, which are designed for reading text, encode bytes to characters immediately, making them suitable for text-based data. On the other hand, Byte Input Streams are used for reading raw bytes of data, such as audio, video, or zip files.\">input streams</a></strong>. We have already provided some text as data for our programs, and now it is time to dive deeper and explore the whole mechanism.</p>\n<h5 id=\"sources\">Sources</h5>\n<p>Data can be obtained from many points considered as providers. Besides standard input or files, those can be network connections, in-memory <a class=\"theory-lookup not-relevant\" href=\"/learn/step/9723\" target=\"_blank\" title=\"In Java, a buffer is a temporary location, typically a byte or character array, used in the process of buffering. | Buffering is an optimization technique that minimizes the number of interactions with a source or destination by accumulating data in a buffer before it is moved to the destination. In the context of output streams, data is written to the stream and stored in a buffer. Once the buffer is full, the stored data is written to the destination.\">buffers</a>, or even objects. All of them are called <strong>sources</strong> for input streams. In fact, a source is any data that can be consumed and processed by a program. Working with data is quite a specific thing, and each source needs a specialized class.</p>\n<h5 id=\"character-streams\">Character streams</h5>\n<p>There are several classes for reading text.<strong> </strong>They are called<strong> </strong>character input streams and allow reading text data: <code class=\"java\">char</code> or <code class=\"java\">String</code>. For instance, there are <code class=\"java\">FileReader</code>, <code class=\"java\">CharArrayReader</code>, <code class=\"java\">StringReader</code>, etc.</p>\n<p> </p>\n<p></p>\n<div class=\"alert alert-primary\"><p>The class name indicates what type of source it uses as input and usually ends with <em>Reader, </em>since <em>all </em>such classes extend the <code class=\"java\">java.io.Reader</code> class.</p></div>\n<p></p>\n<p> </p>\n<p>Each class provides a set of useful methods while they also have common methods for reading data:</p>\n<ul><li><p><code class=\"java\">int read()</code> reads a single character.  If the end of the stream is reached, the method returns the value <code class=\"java\">-1</code>. Otherwise, it returns the numerical representation of the character according to the current encoding;</p></li><li><p><code class=\"java\">int read(char[] cbuf)</code> reads a sequence of characters into the passed array up to its capacity and returns the number of characters that were actually read. It can also return <code class=\"java\">-1</code> in case no data was read;</p></li><li><p><code class=\"java\">int read(char[] cbuf, int off, int len)</code> reads characters into a portion of an array.</p></li></ul>\n<p>These methods also block the program from running until some input is available or the end of the stream is reached. </p>\n<p>Another important method is <code class=\"java\">void close()</code> that should be invoked after a stream was used.</p>\n<p> </p>\n<p></p>\n<div class=\"alert alert-primary\"><p>If you're familiar with the try-with-resources construction, you know it is a better way to prevent resource leaks. For now, we're skipping it for learning purposes.</p></div>\n<p></p>\n<p> </p>\n<h5 id=\"example-of-a-character-stream\">Example of a character stream</h5>\n<p>Let's consider <code class=\"java\">FileReader</code> as an example of the <code class=\"java\">Reader</code> classes. <code class=\"java\">FileReader</code> has a set of constructors. Here are some of them:</p>\n<ul><li><p><code class=\"java\">new FileReader(String fileName)</code></p></li><li><p><code class=\"java\">new FileReader(String fileName, Charset charset)</code></p></li><li><p><code class=\"java\">new FileReader(File file)</code></p></li><li><p><code class=\"java\">new FileReader(File file, Charset charset)</code></p></li></ul>\n<p>As you can see, it can read text data from the file indicated either by a path <code class=\"java\">String</code> or as a <code class=\"java\">File</code> object.</p>\n<p> </p>\n<p></p>\n<div class=\"alert alert-primary\"><p>A <code class=\"java\">Charset</code> is a class that declares the encoding from sequences of bytes to characters. By default, java uses the UTF-16 encoding, suitable for most tasks. However, sometimes the file may have another encoding and you'll have to use a different charset to read the content of the file properly.</p></div>\n<p></p>\n<p> </p>\n<p>Now let's try to read a file. Say we have a file <code class=\"java\">file.txt</code> with the following content: <code class=\"java\">input stream</code>.</p>\n<pre><code class=\"java\">Reader reader = new FileReader(\"file.txt\");\n\nchar first = (char) reader.read(); // i\nchar second = (char) reader.read(); // n\n\n// These two lines are an example of the mentioned \"int read(char[] cbuf)\" method \nchar[] others = new char[12];\nint number = reader.read(others); // 10</code></pre>\n<p>After running the code, <code class=\"java\">others</code> will contain <code class=\"java\">['p', 'u', 't', ' ', 's', 't', 'r', 'e', 'a', 'm', '\\u0000', '\\u0000']</code>.</p>\n<p>Let's explain the result. Since we've read the first two letters into other variables, the first 10 characters of <code class=\"java\">others</code> are filled starting from the third letter. When the stream reached the end of the file it stopped reading, so the last two characters are not updated.</p>\n<p>When you create an empty array it is actually filled with <a class=\"theory-lookup not-relevant\" href=\"/learn/step/9723\" target=\"_blank\" title=\"In Java, a default value is a value that is automatically assigned to a variable, field, or array element if no explicit initial value is provided. | For example, an array of a primitive type is initialized with default values. Variables of type boolean are initialized to false, while numeric types are initialized to zero. For object reference types, the default value is null. When creating an object of a class, if no constructor is defined, the compiler automatically provides a default no-argument constructor that initializes all fields with their default values. However, if a specific constructor is defined, the default constructor will not be created.\">default values</a>, which are <code class=\"java\">'\\u0000'</code> for a char array. This is the reason why the last 2 elements of <code class=\"java\">others</code> are <code class=\"java\">'\\u0000'</code>.</p>\n<p>The tricky thing here is that <code class=\"java\">'\\u0000'</code> is interpreted as an empty symbol and not displayed at all, although technically it is present. Remember that when you read data into an array.</p>\n<p>Another common way of reading a text data stream is to read it char by char until the stream is closed:</p>\n<pre><code class=\"java\">FileReader reader = new FileReader(\"file.txt\");\n\nint charAsNumber = reader.read();\nwhile(charAsNumber != -1) {\n    char character = (char) charAsNumber;\n    System.out.print(character);\n    charAsNumber = reader.read();\n}\nreader.close();</code></pre>\n<p>When <code class=\"java\">-1</code> is returned, it means the end of stream was reached, so that is there's nothing left to read.</p>\n<h5 id=\"byte-streams\">Byte streams</h5>\n<p><a class=\"theory-lookup not-relevant\" href=\"/learn/step/9723\" target=\"_blank\" title=\"In Java, a byte stream is a type of input/output (I/O) stream that handles input and output of bytes, which are the basic units of data in computing. | Byte streams are used for handling binary data, such as image, audio, video, and other types of non-text data. The Java standard library provides a set of classes for byte output streams, which are used for writing bytes. These classes, which extend the abstract class `OutputStream`, contain methods for writing a byte array, a portion of a byte array, or a single byte.\">Byte streams</a> may seem more complicated so let's start with something you already know. To read some text data from the standard input we may create a <code class=\"java\">Scanner</code> instance. You are familiar with the process:</p>\n<pre><code class=\"java\">Scanner scanner = new Scanner(System.in);</code></pre>\n<p><code class=\"java\">System.in</code> here is actually an example of a byte input stream. There are other specialized byte stream classes: <code class=\"java\">ByteArrayInputStream</code> is used for reading from <code class=\"java\">byte[]</code>, <code class=\"java\">FileInputStream</code> is dedicated for files, <code class=\"java\">AudioInputStream</code> is a way of consuming audio input and there's more.</p>\n<p> </p>\n<p></p>\n<div class=\"alert alert-primary\"><p>The class name of a byte stream indicates what type of source it uses as input and usually ends with <em>InputStream, </em>since all such classes extend the <code class=\"java\">java.io.InputStream</code>class.</p></div>\n<p></p>\n<p> </p>\n<p>All byte stream classes have methods for reading similar to character input streams:</p>\n<ul><li><p><code class=\"java\">abstract int read()</code> reads a single byte;</p></li><li><p><code class=\"java\">int read(byte[] b)</code> reads a number of bytes and stores them in a byte array;</p></li><li><p><code class=\"java\">byte[] readAllBytes()</code> reads all bytes.</p></li></ul>\n<p>The method that reads bytes into an array, returns an <code class=\"java\">int</code> value. It is the number of bytes that were actually read from the source. If <code class=\"java\">-1</code> value is returned it is a sign that no bytes were read.</p>\n<p>Each input stream class also has a <code class=\"java\">void close()</code> method to release system resources.</p>\n<h5 id=\"example-of-a-byte-stream\">Example of a byte stream</h5>\n<p>Suppose we have a file <code class=\"java\">file.txt</code> that contains the following text: <code class=\"java\">input stream</code>.  Let's read it using the <code class=\"java\">FileInputStream</code> class. It can be created by using several constructors, such as:</p>\n<ul><li><p><code class=\"java\">new FileInputStream(String pathToFile)</code></p></li><li><p><code class=\"java\">new FileInputStream(File file)</code></p></li></ul>\n<p>Here we create a file input stream by specifying the name of the file:</p>\n<pre><code class=\"java\">FileInputStream inputStream = new FileInputStream(\"file.txt\");</code></pre>\n<p>We are going to read the first five bytes:</p>\n<pre><code class=\"java\">byte[] bytes = new byte[5];\nint numberOfBytes = inputStream.read(bytes);\nSystem.out.println(numberOfBytes); // 5\ninputStream.close();</code></pre>\n<p>Now <code class=\"java\">bytes</code>contains <code class=\"java\">['i', 'n', 'p', 'u', 't']</code>. </p>\n<p>The byte-by-byte approach also works here, similar to the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/9723\" target=\"_blank\" title=\"In Java, a character stream is a type of input stream designed to read data that consists of characters. | While character streams operate with characters, they still read data at the byte level under the hood and immediately encode the bytes to characters. Character input streams are suitable for reading text, while byte input streams are more appropriate for reading binary data such as audio, video, or compressed files. Character streams are based on byte streams and are optimized for character input and output.\">character streams</a> example.</p>\n<h5 id=\"testing-input-streams\">Testing input streams</h5>\n<p>In previous examples, we were considering reading data from files to show you how it is done. You can try it yourself at any moment. However, in the following coding problems, we are going to ask you to read data from standard input by other input streams classes.</p>\n<p>And there are some things to keep in mind.</p>\n<p>When testing your programs in IDE, you type the text and then press <strong>Enter</strong> to push the typed text into the input stream, like when you did with <code class=\"java\">Scanner</code>. In this case, the <em>end-of-line </em>symbol is also appended as the last symbol of the typed sequence of characters and will be read into an array if that's what you do.<em> </em></p>\n<p></p>\n<div class=\"alert alert-warning\"><p>Pressing Enter doesn't close the input stream<em>.</em> It is still opened and waits for input. To actually close the input stream you need to produce an <em>end-of-file</em> event. In IDEA, you should press <strong>Ctrl+D</strong> (Windows and Linux) or <strong>&lt;command&gt;+D</strong> (MacOS).</p></div>\n<p></p>\n<p> </p>\n<h5 id=\"what-type-of-stream-should-i-use\">What type of stream should I use?</h5>\n<p>The main difference between byte and character streams is that byte ones read input data<em> as bytes</em> while character ones work with characters. </p>\n<p>A computer understands only sequences of bytes. From this perspective, any data is a set of bytes and byte input streams are a common way of reading any kind of data. For computers, characters are still combinations of bytes defined by a charset specification.</p>\n<p>On the contrary, as human beings, we are used to dealing with sequences of characters. Character input streams are aimed to read data which consists of characters. Under the hood, they still read bytes, but they immediately encode bytes to characters.</p>\n<p>If you need to read a text, use character input streams. Otherwise, for example, while reading audio, video, zip, etc., use byte input streams.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>Input streams provide a way to read data from a source. The source is a data provider like a console, standard input, a file, a string, or even a network connection. There are two types of sources: byte and character. Character input streams are intended for reading text only. Byte input streams allow reading sequences of raw bytes. Character input stream classes usually end with <em>Reader</em>. Similarly, byte input streams end with <em>InputStream</em>.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "sources",
+          "title": "Sources"
+        },
+        {
+          "id": "character-streams",
+          "title": "Character streams"
+        },
+        {
+          "id": "example-of-a-character-stream",
+          "title": "Example of a character stream"
+        },
+        {
+          "id": "byte-streams",
+          "title": "Byte streams"
+        },
+        {
+          "id": "example-of-a-byte-stream",
+          "title": "Example of a byte stream"
+        },
+        {
+          "id": "testing-input-streams",
+          "title": "Testing input streams"
+        },
+        {
+          "id": "what-type-of-stream-should-i-use",
+          "title": "What type of stream should I use?"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+<p>你已经知道如何使用 <a class="theory-lookup not-relevant" href="/learn/step/3504" rel="noopener noreferrer nofollow" target="_blank" title="In Java, control flow refers to the order in which various parts of a program are executed. | It is often discussed in the context of control flow statements, which determine the order of execution based on certain conditions. For example, a loop is a control flow statement that allows for the repeated execution of a block of code a specified number of times. The while loop is a type of pre-test loop that repeatedly executes a block of code as long as a certain condition is true. The loop's body can contain any valid Java statement, including conditional statements and even other loops (known as nested loops).">control flow</a> 来塑造一个 program，使用 <a class="theory-lookup not-relevant" href="/learn/step/3504" rel="noopener noreferrer nofollow" target="_blank" title="In Java, an if-else statement is a conditional statement that allows a program to make a decision between two courses of action based on whether a certain condition is true or false. | It consists of an if keyword followed by a boolean expression in parentheses, and two bodies enclosed in curly braces - one for the if case and one for the else case. If the expression is true, the code inside the first set of curly braces is executed, and if it's false, the code inside the second set of curly braces is executed.">if-else statements</a>。也许，你曾遇到过不得不堆叠和嵌套多个 if-else statements 才能得到期望结果的情况。在本主题中，你将学习一种处理 multiple choices 的替代方式：<strong>the </strong><a class="theory-lookup not-relevant" href="/learn/step/3504" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a switch statement is a control flow statement used to evaluate an expression against multiple cases. | It serves as an alternative to long chains of if-else statements, enhancing code readability. A switch statement consists of the keywords switch, case, and default. The general form of a switch statement involves evaluating a given expression against several case constants. If a match is found, the corresponding code block is executed. However, switch statements can be verbose and prone to errors due to strict requirements for placing statements. Java 12 introduced switch expressions as a more concise and less error-prone alternative."><strong>switch statement</strong></a>。与冗长的 <code class="language-java">if-else</code> chains 相比，它增强了 code readability、efficiency 和 organization，使其在处理 multiple conditions 时很有价值。</p><h5 id="when-a-conditional-statement-is-not-so-good">当 conditional statement 不那么好时</h5><p>假设你需要编写一个 program，根据一个 variable 的 value 执行不同的 actions。例如，从游戏的 menu 中选择一个 action。要做到这一点，你可以使用带有多个 <a class="theory-lookup not-relevant" href="/learn/step/3504" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a branch is a part of a conditional statement or a control flow mechanism that allows for a departure from the standard sequence of statement execution. | It enables the program to alter the flow of a loop or conditional statement based on a specific condition. The two main branching statements in Java are 'break' and 'continue'. The 'break' statement terminates the current loop or switch case, while the 'continue' statement skips the current iteration of a loop. Proper use of branching statements can make your code more efficient and readable.">branches</a> 的 conditional statement，如下所示。</p><pre><code class="language-java">int action = ...; // a certain value from 1 to 4
+        
+if (action == 1) {
+    System.out.println("Starting a new game...");
+} else if (action == 2) {
+    System.out.println("Loading a saved game");
+} else if (action == 3) {
+    System.out.println("Displaying help...");
+} else if (action == 4) {
+    System.out.println("Exiting...");
+} else {
+    System.out.println("Unsuitable action, please, try again");
+}</code></pre><p>当然，这段代码完成了任务。但如果你的 conditional statement 有很多 branches，它可能难以让人理解。</p><h5 id="three-keywords-switch-case-and-default">三个 keywords：switch、case 和 default</h5><p><strong>The switch statement</strong> 提供了一种方式，根据单个 variable 的 value 在多个 cases 之间进行选择（而不是一个 <a class="theory-lookup not-relevant" href="/learn/step/3504" rel="noopener noreferrer nofollow" target="_blank" title="In Java, an expression is a construct that can be evaluated to a value. | This value can then be used in further computations or assigned to a variable. A lambda expression, specifically, is an anonymous function that can be assigned to a variable. Its general form consists of a list of parameters followed by the body of the function. The body can return a value. Lambda expressions are particularly useful when you want to pass a small function as a parameter to a method, or when you want to create a function on the fly, without having to define a separate method for it. Unlike a switch statement, which can update the value of a predefined variable, a switch expression evaluates to a specific value and is assigned to a variable.">expression</a>！）。这个 <a class="theory-lookup not-relevant" href="/learn/step/3504" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.">variable</a> 可以是一个 integer number、character、string 或 enumeration。最后两种类型将在后续主题中进一步探讨。</p><p>使用 switch statement，之前的代码将如下所示：</p><pre><code class="language-java">switch (action) {
+    case 1:
+        System.out.println("Starting a new game...");
+        break;
+    case 2:
+        System.out.println("Loading a saved game");
+        break;
+    case 3:
+        System.out.println("Displaying help...");
+        break;
+    case 4:
+        System.out.println("Exiting...");
+        break;
+    default:
+        System.out.println("Unsuitable action, please, try again");
+}</code></pre><p>如你所见，这段代码结构良好，比等价的 <a class="theory-lookup not-relevant" href="/learn/step/3504" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a conditional statement is a construction that allows a program to perform different computations depending on the value of a boolean expression. | If the expression is true, the program performs one computation; otherwise, if it is false, the program performs another computation. The simplest form of the conditional statement consists of the keyword `if`, a boolean expression enclosed in parentheses, and a body enclosed in curly braces. If the expression is true, the statement inside the code block is executed; otherwise, the program skips it.">conditional statement</a> 更易读。我们还没有解释 keywords <code class="language-java">switch</code>、<code class="language-java">case</code>、<code class="language-java">default</code> 和 <code class="language-java">break</code>，但你已经可以猜到它们的意思。</p><h5 id="the-general-form-of-the-switch-statement">switch statement 的一般形式</h5><p>switch statement 最一般的形式如下</p><pre><code class="language-java">switch (variable) {
+    case value1:
+        // do something here
+        break;
+    case value2:
+        // do something here
+        break;
+    
+    //... other cases
+    
+    case valueN:
+        // do something here
+        break;
+    default:
+        // do something by default
+        break; // it can be omitted
+}</code></pre><p>这里 <code class="language-java">switch</code> 和 <code class="language-java">case</code> keywords 总是必需的。<code class="language-java">break</code> 和 <code class="language-java">default</code> keywords 是可选的。<code class="language-java">break</code> keyword 会停止整个 switch statement 的执行，而不仅仅是一个 case。</p><p>如果一个 <code class="language-java">case</code> 没有 <code class="language-java">break</code> keyword，那么后面的 <code class="language-java">case</code> 也会被执行，包括 <code class="language-java">default</code> case。如果没有其他 <code class="language-java">case</code> 匹配 variable value，<code class="language-java">default</code> case 也会被执行。<code class="language-java">default</code> branch 中的 <code class="language-java">break</code> keyword 是可选的，可以省略。</p><p>一个 <code class="language-java">case</code> section 可以包含任何 code block，甚至一个嵌套的 <code class="language-java">switch</code> statement，不过，建议尽可能避免深度嵌套的代码结构。</p><h5 id="an-example-with-zero-one-and-two">一个带有 "zero"、"one" 和 "two" 的示例</h5><p>让我们考虑另一个示例。以下代码输出 integer numbers 的名称或一个 default text。这个 switch statement 有三个 base cases 和一个 default case。</p><pre><code class="language-java">int val = ...;
+switch (val) {
+     case 0:
+         System.out.println("zero");
+         break;
+     case 1:
+         System.out.println("one");
+         break;
+     case 2:
+         System.out.println("two");
+         break;
+     default:
+         System.out.println("The value is less than zero or greater than two");
+} </code></pre><p>如果 <code class="language-java">val</code> 是 0，代码打印：</p><pre><code class="language-java">zero</code></pre><p>如果 <code class="language-java">val</code> 是 1，代码打印：</p><pre><code class="language-java">one</code></pre><p>如果 <code class="language-java">val</code> 是 10，代码打印：</p><pre><code class="language-java">The value is less than zero or greater than two</code></pre><p>如果你在一个 case 中忘记 <code class="language-java">break</code> keyword，编译器不会认为这是错误。让我们从第二个 case（case 1）中移除它，并将 1 赋给 <code class="language-java">val</code>。程序打印：</p><pre><code class="language-java">one
+two</code></pre><p>省略 <code class="language-java">break</code> keyword 不是好做法。尽量避免这样做。</p><p>Java 12 引入了一些新特性，允许将 <strong>switch</strong> 用作 <a href="https://hyperskill.org/learn/step/16036" rel="noopener noreferrer nofollow" target="_blank">expression</a>。</p><h5 id="conclusion">Conclusion</h5><p>当你有有限数量的 cases 可供选择时，switch statements 可以帮助你避免大量的 if-else constructions。为此，你需要 <code class="language-java">switch</code> keyword 来引入要 <a class="theory-lookup not-relevant" href="/learn/step/3504" rel="noopener noreferrer nofollow" target="_blank" title="In Java, evaluate refers to the process of determining the value of an expression or a variable. | This is particularly useful in the context of debugging, where you can use the debugger's evaluate expression tool to adjust variable values and re-run sections of code. Additionally, Java uses a concept called short-circuit evaluation in which the JVM will not evaluate certain expressions if the outcome can be determined by evaluating only a subset of it. This can help save time and resources, especially in cases where evaluating one of the expressions has a side effect or is computationally expensive.">evaluate</a> 的值，并为每个可能的值使用 <code class="language-java">case</code>。不要忘记还要使用 <code class="language-java">break</code> keyword 以避免执行额外的 cases，并使用 <code class="language-java">default</code> branch 来指示 default behavior。</p>

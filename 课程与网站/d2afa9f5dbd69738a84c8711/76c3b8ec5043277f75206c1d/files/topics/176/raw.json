@@ -1,0 +1,102 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3648",
+  "knowledge_graph": {
+    "current_topic_id": 176,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      174,
+      176
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / File processing / Managing files",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 174,
+        "parent_id": 1215,
+        "title": "File processing",
+        "url": "https://hyperskill.org/knowledge-map/174"
+      }
+    ]
+  },
+  "topic": {
+    "id": 176,
+    "title": "Managing files",
+    "theory": 3648,
+    "parent_id": 174,
+    "depth": 5,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      65,
+      172
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 3648,
+    "title": "Managing files",
+    "topic": 176,
+    "topic_theory": 3648,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:38:27.588000Z",
+    "content_updated_at": "2025-02-06T11:15:40.047000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>As you already know, the <code class=\"language-java\">java.io.File</code> represents an abstract path to a file or a directory that may not even exist. Apart from just traversing the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3648\" target=\"_blank\" title=\"In Java, a file hierarchy refers to the organization of files and directories in a hierarchical structure, where directories can contain other directories (also known as subdirectories) or files. | This hierarchy allows for a logical and structured way to store and access files within an application. For instance, in a Linux file system, there is a root directory that includes all other files and directories, even if they are stored on different physical devices. In Java, you can iterate through a file hierarchy using various methods provided by the File class, such as getting the parent directory or subdirectories of a file.\">file hierarchy</a>, we are also able to manage files and directories by creating, deleting and renaming them. Let's consider several methods for doing it. You are able to use considered methods in different operating systems, but in the following example, we work with UNIX-like OS.</p>\n<h5 id=\"creating-files\">Creating files</h5>\n<p>To create a file in the file system, we'll have to do the following:</p>\n<ol><li><p>Create an instance of <code class=\"language-java\">java.io.File</code> with the specified abstract path.</p></li><li><p>Invoke the <code class=\"language-java\">createNewFile</code> method of this instance.</p></li></ol>\n<p>After creating an <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3648\" target=\"_blank\" title=\"In Java, an instance refers to an object that is created from a class blueprint. | It represents a specific entity with its own set of attributes and behaviors. For example, in the context of comparing two instances of the class, it means comparing two objects created from the same class but possibly with different values. Instances have access to instance methods, which are methods that belong to each object created from the class. This means that each instance can have its own unique state, and the instance method can access and manipulate this state. To create an instance of a class, you can either call the constructor directly or use the `new` keyword. Additionally, you can obtain an instance of a class by having a reference to a class, such as through an object or a class literal.\">instance of</a> <code class=\"language-java\">File</code> we should invoke the method <code class=\"language-java\">createNewFile</code>. The method returns <code class=\"language-java\">true</code> if the file was successfully created and <code class=\"language-java\">false</code> if it already exists. It does not erase the content of an existing file.</p>\n<pre><code class=\"language-java\">File file = new File(\"/home/username/Documents/file.txt\");\ntry {\n    boolean createdNew = file.createNewFile();\n    if (createdNew) {\n        System.out.println(\"The file was successfully created.\");\n    } else {\n        System.out.println(\"The file already exists.\");\n    }\n} catch (IOException e) {\n    System.out.println(\"Cannot create the file: \" + file.getPath());\n} </code></pre>\n<p>Try to play with this code yourself for better understanding.</p>\n<p>You may ask: \"why does the method return false instead of throwing an exception when the file already exists\"? The answer is that sometimes it does not matter for the program if the file was created right now or already existed.</p>\n<h5 id=\"creating-directories\">Creating directories</h5>\n<p>To create a directory we also need to start by creating an instance of <code class=\"language-java\">java.io.File</code>. After that, we should call one of the two methods of this instance:</p>\n<ul><li><p><code class=\"language-java\">boolean mkdir</code> creates the directory; it returns <code class=\"language-java\">true</code> only if the directory was created, otherwise, it returns <code class=\"language-java\">false</code>.</p></li><li><p><code class=\"language-java\">boolean mkdirs</code> creates the directory including all necessary non-existing parent directories; it returns <code class=\"language-java\">true</code> only if the directory was created along with all of the specified parent directories.</p></li></ul>\n<p>Both methods do not throw <code class=\"language-java\">IOException</code>, unlike the <code class=\"language-java\">createNewFile</code> method.</p>\n<p>The following example demonstrates the <code class=\"language-java\">mkdir</code> method.</p>\n<pre><code class=\"language-java\">File file = new File(\"/home/art/Documents/dir\");\n\nboolean createdNewDirectory = file.mkdir();\nif (createdNewDirectory) {\n    System.out.println(\"It was successfully created.\");\n} else {\n    System.out.println(\"It was not created.\");\n}</code></pre>\n<p>We recommend you try this code on your computer specifying different paths to the file.</p>\n<p>Generally, the code works as follows: if the directory does not exist, this code creates it. If the directory exists, the code will not create it. If there is a non-existing parent directory in the path, the directory also will not be created. No exceptions occur in any case.</p>\n<p>Here is another example, demonstrating the <code class=\"language-java\">mkdirs</code> method. It creates the target directory and all parent directories if they do not exist.</p>\n<pre><code class=\"language-java\">File file = new File(\"/home/art/Documents/dir/dir/dir\");\n\nboolean createdNewDirectory = file.mkdirs();\nif (createdNewDirectory) {\n    System.out.println(\"It was successfully created.\");\n} else {\n    System.out.println(\"It was not created.\");\n}</code></pre>\n<p>The boolean variable is <code class=\"language-java\">true</code>, if the target directory was created, regardless of the existence of the parent directories.</p>\n<h5 id=\"removing-files-and-directories\">Removing files and directories</h5>\n<p>Now that we know how to create a directory, let's find out how to get rid of one. There is a method named <code class=\"language-java\">delete</code> to remove a file or a directory. It returns <code class=\"language-java\">true</code> if and only if the file or directory is successfully deleted, otherwise, it returns <code class=\"language-java\">false</code>. The method returns <code class=\"language-java\">false</code> if the file or directory does not exist. It is important to remember that it also returns <code class=\"language-java\">false</code> if the directory contains subdirectories or files. It means that the method will not remove a hierarchy, only a particular file or an empty directory.</p>\n<pre><code class=\"language-java\">File file = new File(\"/home/art/Documents/dir/dir/dir\");\n        \nif (file.delete()) {\n    System.out.println(\"It was successfully removed.\");\n} else {\n    System.out.println(\"It was not removed.\");\n}</code></pre>\n<p>To delete a directory that is not empty, at first you have to delete all the nested files and directories. Take a look at the code below. It recursively deletes directories with their content. Note that the method assumes that the passed directory <code class=\"language-java\">dir</code> does exist. Otherwise, <code class=\"language-java\">children == null</code> and <code class=\"language-java\">NullPointerException</code> will be thrown.</p>\n<pre><code class=\"language-java\">public void deleteDirRecursively(File dir) {\n    File[] children = dir.listFiles();\n    for (File child : children) {\n        if (child.isDirectory()) {\n            deleteDirRecursively(child);\n        } else {\n            child.delete();\n        }\n    }\n\n    dir.delete();\n}</code></pre>\n<p>The method <code class=\"language-java\">delete</code> never throws an <code class=\"language-java\">IOException</code>.</p>\n<p>There's also another method for removing files. It is called <code class=\"language-java\">deleteOnExit</code> and it removes a file or a directory when your program stops. Note that once deletion has been requested, there is no way to cancel it.</p>\n<h5 id=\"renaming-and-moving-files-and-directories\">Renaming and moving files and directories</h5>\n<p>Now, let's take a look at renaming files and directories.</p>\n<p>The method <code class=\"language-java\">renameTo</code> changes the name of the file by editing it in the abstract path. It returns <code class=\"language-java\">true</code> if and only if the renaming succeeded, otherwise, <code class=\"language-java\">false</code>.</p>\n<pre><code class=\"language-java\">File file = new File(\"/home/art/Documents/dir/filename.txt\");\n\nboolean renamed = file.renameTo(new File(\"/home/art/Documents/dir/newname.txt\"));</code></pre>\n<p>The same method can be used to move the file or directory from the current location to another one:</p>\n<pre><code class=\"language-java\">File file = new File(\"/home/art/Documents/dir/file.txt\");\n\nboolean renamed = file.renameTo(new File(\"/home/art/Documents/another/file.txt\"));</code></pre>\n<p>Many aspects of this method's behavior remain platform-dependent. It might not be able to move a file from one filesystem to another and it might not succeed if a file with the same destination already exists. The return value should always be checked to make sure that the operation was successful.</p>\n<pre><code class=\"language-java\">File file = new File(\"/home/art/Documents/dir/filename.txt\");\nFile renamedFile = new File(\"/home/art/Documents/dir/newname.txt\");\n\nboolean renamed = file.renameTo(renamedFile);\nif (renamed) {\n    System.out.println(\"It was successfully renamed.\");\n} else {\n    System.out.println(\"It was not renamed.\");\n}</code></pre>\n<p>The method <code class=\"language-java\">renameTo</code> throws <code class=\"language-java\">NullPointerException</code> in a case when a destination file is null.</p>\n<p>Most of the considered methods return false in case you don't have the permission to perform a corresponding operation: rename, move or remove files and directories. However, create method throws the java.io.IOException in similar cases.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>We have considered a set of methods to manage files and directories: creating, deleting and renaming. These methods return a boolean value that depends on the success of the operation. Now you can manage files in the file system using Java programs!</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "creating-files",
+          "title": "Creating files"
+        },
+        {
+          "id": "creating-directories",
+          "title": "Creating directories"
+        },
+        {
+          "id": "removing-files-and-directories",
+          "title": "Removing files and directories"
+        },
+        {
+          "id": "renaming-and-moving-files-and-directories",
+          "title": "Renaming and moving files and directories"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

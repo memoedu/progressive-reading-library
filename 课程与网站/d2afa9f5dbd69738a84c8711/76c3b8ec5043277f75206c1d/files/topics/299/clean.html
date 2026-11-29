@@ -1,0 +1,120 @@
+<p>我们已经学习了如何通过扩展 <code class="language-java">Thread</code> class 或实现 <code class="language-java">Runnable</code> interface 来创建 threads。这两种方式都允许你创建一个表示 thread 的对象，并 start 它，以便在一个分离的 thread 中 perform 一段代码。虽然创建几个 threads 并 start 它们很容易，但当你的 application 有数百甚至数千个 threads 并发运行时，这就成了一个问题。</p>
+<p>此外，<code class="language-java">Thread</code> 是一个相当 low-level 的 class，将它与你 application 的 high-level 代码混合，将来可能导致不可读的代码和糟糕的架构。它还可能产生一些众所周知的错误，例如 invoking <code class="language-java">run()</code> 而不是 <code class="language-java">start()</code>。</p>
+<h5 id="tasks-and-executors">Tasks 与 executors</h5>
+<p>为了简化 multi-threaded applications 的开发，Java 提供了一个称为 <code class="language-java">ExecutorService</code>（或简称为 <strong>executor</strong>）的 abstraction。它将一个或多个 threads 封装到一个单一的 pool 中，并将 submitted tasks 放入一个内部 queue，通过使用这些 threads 来 execute 它们。</p>
+<p style="text-align: center;"><picture><img alt="ExecutorService diagram" height="637" src="https://ucarecdn.com/f77a4b54-a7b0-43f1-bd0a-d8693a72a4bd/" width="1600"/></picture></p>
+<p>这种方法清楚地将 tasks 与 threads 隔离开来，并让你能够专注于 tasks。你不需要担心创建和管理 threads，因为 executor 会为你做这件事。</p>
+<h5 id="creating-executors">创建 executors</h5>
+<p>所有类型的 executors 都位于 <code class="language-java">java.util.concurrent</code> package 中。你需要先 import 它。这个 package 还包含一个方便的 utility class <code class="language-java">Executors</code>，用于创建不同类型的 <code class="language-java">ExecutorService</code>s。</p>
+<p>首先，让我们创建一个 pool 中恰好有四个 threads 的 executor：</p>
+<pre><code class="language-java">ExecutorService executor = Executors.newFixedThreadPool(4);</code></pre>
+<p>它可以并发地 execute 多个 tasks，并通过执行某种程度的 parallel computations 来加速你的程序。如果其中一个 threads dies，executor 会创建一个新的。我们稍后会考虑如何确定所需的 threads 数量。</p>
+<h5 id="submitting-tasks">Submitting tasks</h5>
+<p>一个 executor 有 <code class="language-java">submit</code> method，它接受一个要 execute 的 <code class="language-java">Runnable</code> task。由于 <code class="language-java">Runnable</code> 是一个 functional interface，因此可以使用 <a class="theory-lookup not-relevant" href="/learn/step/4895" target="_blank" title="In Java, a lambda expression is a function that is not bound to a name (an anonymous function) and can be assigned to a variable. | It consists of a list of parameters followed by the body that can return a value. Lambda expressions are often used to pass a block of code as data to a method. They allow for more readable and concise code, and can be used in place of method references. Lambda expressions have a special type, and there are several types of lambda expressions defined in the Java standard library, such as Function and Predicate, both located in the java.util.function package.">lambda expression</a> 作为一个 task。</p>
+<p>作为一个例子，这里我们 submit 一个 task，它向 <a class="theory-lookup not-relevant" href="/learn/step/4895" target="_blank" title="In Java, a standard output is a receiver to which a program can send information in the form of text. | It is supported by all common operating systems and Java provides a special object, `System.out`, to work with the standard output. This object is often used to print data, with the `println()` method displaying the passed string followed by a new line on the screen. Standard output is a way for a program to write data to a destination, which can be a console, a file, or even a web socket. It is important to note that there are two types of streams: byte and character.">standard output</a> 打印 <strong>"Hello!"</strong>。</p>
+<pre><code class="language-java">executor.submit(() -&gt; System.out.println("Hello!"));</code></pre>
+<p>当然，我们可以声明一个为我们的 task 实现 <code class="language-java">Runnable</code> 的 class，然后 submit 这个 class 的一个对象。但对于短小的 tasks，将 lambda expressions 与 <strong>executors</strong> 一起使用非常方便。</p>
+<p>在 invoking <code class="language-java">submit</code> 之后，当前 thread 不会等待 task 完成。它只是将 task 添加到 executor 的内部 queue 中，以便由其中一个 threads 异步地 execute。</p>
+<p>这个 method 还有几个 overloads，我们将在接下来的主题中考虑。</p>
+<h5 id="stopping-executors">Stopping executors</h5>
+<p>一个 executor 在 task 完成后会继续工作，因为 pool 中的 threads 正在等待新到来的 tasks。只要至少有一个 executor 仍在工作，你的程序就永远不会停止。</p>
+<p>有两种用于 stopping executors 的 methods：</p>
+<ul><li><p><code class="language-java">void shutdown()</code> 会等待所有 running tasks 完成，并禁止 submitting 新的 tasks；</p></li><li><p><code class="language-java">List&lt;Runnable&gt; shutdownNow()</code> 会立即停止所有 running tasks，并返回一个等待执行的 tasks 的 list。</p></li></ul>
+<p><strong>Note</strong> 一下，<code class="language-java">shutdown()</code> 不会 block 当前 thread，这一点与 <code class="language-java">Thread</code> 的 <code class="language-java">join()</code> 不同。如果你需要 wait 直到 execution 完成，你可以用指定的 waiting time 来 invoke <code class="language-java">awaitTermination(...)</code>。</p>
+<pre><code class="language-java">ExecutorService executor = Executors.newFixedThreadPool(4);
+
+// submitting tasks
+
+executor.shutdown();
+
+boolean terminated = executor.awaitTermination(60, TimeUnit.MILLISECONDS);
+
+if (terminated) {
+    System.out.println("The executor was successfully stopped");
+} else {
+    System.out.println("Timeout elapsed before termination");
+}</code></pre>
+<p> </p>
+<h5 id="an-example-names-of-threads-and-tasks">一个例子：threads 和 tasks 的 names</h5>
+<p>在下面的例子中，我们创建一个 executor，它的 pool 由四个 threads 组成。我们向它 submit 十个 tasks，然后分析 results。每个 task 会打印执行它的 thread 的 name，以及这个 task 的 name。</p>
+<pre><code class="language-java">import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public class ExecutorDemo {
+    private final static int POOL_SIZE = 4;
+    private final static int NUMBER_OF_TASKS = 10;
+    
+    public static void main(String[] args) {
+        ExecutorService executor = Executors.newFixedThreadPool(POOL_SIZE);
+
+        for (int i = 0; i &lt; NUMBER_OF_TASKS; i++) {
+            int taskNumber = i;
+            executor.submit(() -&gt; {
+                String taskName = "task-" + taskNumber;
+                String threadName = Thread.currentThread().getName();
+                System.out.printf("%s executes %s\n", threadName, taskName);
+            });
+        }
+
+        executor.shutdown();
+    }
+}</code></pre>
+<p>如果你多次 launch 这个 program，你会得到不同的 output。下面是可能的 outputs 之一：</p>
+<pre><code class="language-java">pool-1-thread-1 executes task-0
+pool-1-thread-2 executes task-1
+pool-1-thread-4 executes task-3
+pool-1-thread-3 executes task-2
+pool-1-thread-3 executes task-7
+pool-1-thread-3 executes task-8
+pool-1-thread-3 executes task-9
+pool-1-thread-1 executes task-6
+pool-1-thread-4 executes task-5
+pool-1-thread-2 executes task-4</code></pre>
+<p>它清楚地表明这个 executor 使用全部四个 threads 来 solve 这些 tasks。每个 thread 所 solved 的 tasks 数量可能不同。我们无法保证会得到什么。</p>
+<p>如果你不知道你的 pool 中需要多少个 threads，你可以把 available processors 的数量作为 pool size。</p>
+<pre><code class="language-java">int poolSize = Runtime.getRuntime().availableProcessors();
+ExecutorService executor = Executors.newFixedThreadPool(poolSize);
+</code></pre>
+<p> </p>
+<h5 id="types-of-executors">executors 的类型</h5>
+<p>我们已经考虑了最常用的、pool 大小固定的 executor。这里还有几种类型：</p>
+<ul><li><p><strong>一个只有单个 thread 的 executor</strong></p></li></ul>
+<p>最简单的 executor 在 pool 中只有一个 thread。对于很少提交的小 tasks 的 async execution 来说，它可能就足够了。</p>
+<pre><code class="language-java">ExecutorService executor = Executors.newSingleThreadExecutor();</code></pre>
+<p><strong>Important:</strong> 一个 thread 可能来不及 process 所有 incoming tasks，于是 queue 会显著增长，消耗掉所有 memory。</p>
+<ul><li><p><strong>一个 pool 会增长的 executor</strong></p></li></ul>
+<p>还有一种 executor，它会按需自动增加 threads 的数量，并 reuse 之前构造的 threads。</p>
+<pre><code class="language-java">ExecutorService executor = Executors.newCachedThreadPool();</code></pre>
+<p>它通常可以 improve 那些执行许多 short-lived asynchronous tasks 的 programs 的 performance。但当 threads 数量增长过多时，它也可能导致问题。只要有可能，最好选择 fixed thread-pool executor。</p>
+<ul><li><p><strong>一个会 schedule task 的 executor</strong></p></li></ul>
+<p>如果你需要周期性地 perform 同一个 task，或者只在给定的 delay 之后 perform 一次，就使用下面的 executor：</p>
+<pre><code class="language-java">ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
+</code></pre>
+<p>方法 <code class="language-java">scheduleAtFixedRate</code> submits 一个 periodic <code class="language-java">Runnable</code> task，它首先在给定的 <code class="language-java">initDelay</code> 之后变为 enabled，随后以给定的 <code class="language-java">period</code> 进行。</p>
+<p>这里有一个关于 scheduling 的快速例子：</p>
+<pre><code class="language-java">ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
+executor.scheduleAtFixedRate(() -&gt; 
+        System.out.println(LocalTime.now() + ": Hello!"), 1000, 1000, TimeUnit.MILLISECONDS);</code></pre>
+<p>下面是 output 的一个片段：</p>
+<pre><code class="language-java">02:30:06.375392: Hello!
+02:30:07.375356: Hello!
+02:30:08.375376: Hello!
+...and even more...</code></pre>
+<p>它可以像我们之前那样被 stopped。</p>
+<p>这种 executor 还有一个名为 <code class="language-java">schedule</code> 的 method，它只在给定的 delay 之后启动一次 task，以及另一个 method <code class="language-java">scheduleWithFixedDelay</code>，它在 previous one 完成后以固定的 wait 启动 task。</p>
+<h5 id="exception-handling">Exception handling</h5>
+<p>在我们的 examples 中，我们经常忽略 error handling 以简化 code。这里我们演示一个与 executors 中 exceptions 的 handling 相关的 feature（即 <a class="theory-lookup not-relevant" href="/learn/step/4895" target="_blank" title="In Java, an unchecked exception refers to an exception that is not checked at compile-time. | They are also known as runtime exceptions and are not explicitly declared in a method's throw clause. Examples of unchecked exceptions include NullPointerException, ArithmeticException, and ArrayIndexOutOfBoundsException. Unchecked exceptions are typically caused by programming errors and do not need to be handled or declared. They are represented by the subclass of the java.lang.RuntimeException class. In contrast, checked exceptions are represented by the class java.lang.Exception and its subclasses, excluding the subclass of java.lang.RuntimeException.">unchecked</a>）。</p>
+<p>你认为下面的 code 会 print 什么？</p>
+<pre><code class="language-java">ExecutorService executor = Executors.newSingleThreadExecutor();
+executor.submit(() -&gt; System.out.println(2 / 0));</code></pre>
+<p>它完全不 print 任何东西，包括 exception！这就是为什么常见做法是将 task 包裹在 <code class="language-java">try-catch</code> block 中，以免丢失 exception。</p>
+<pre><code class="language-java">ExecutorService executor = Executors.newSingleThreadExecutor();
+executor.submit(() -&gt; {
+    try {
+        System.out.println(2 / 0);
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+});
+</code></pre>
+<p>现在你会看到 exception。在真实的 applications 中，最好使用某种 logging 来输出它。注意，executor 在 exception 之后仍会工作，因为它会动态创建一个新的 thread。</p>

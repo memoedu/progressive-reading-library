@@ -1,0 +1,104 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3579",
+  "knowledge_graph": {
+    "current_topic_id": 55,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      950,
+      951,
+      55
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Functional programming / Functions / Currying",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 950,
+        "parent_id": 1258,
+        "title": "Functional programming",
+        "url": "https://hyperskill.org/knowledge-map/950"
+      },
+      {
+        "id": 951,
+        "parent_id": 950,
+        "title": "Functions",
+        "url": "https://hyperskill.org/knowledge-map/951"
+      }
+    ]
+  },
+  "topic": {
+    "id": 55,
+    "title": "Currying",
+    "theory": 3579,
+    "parent_id": 951,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      51
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 3579,
+    "title": "Currying",
+    "topic": 55,
+    "topic_theory": 3579,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:24:53.699000Z",
+    "content_updated_at": "2025-02-13T11:10:07.924000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>Since functions can be considered as<strong> </strong>objects, they can be returned as results from other functions. It allows us to use a special style of programming where we convey arguments to a function one by one and obtain functions as intermediate results. This is a fairly advanced technique, so you won't have to use it every time you can, but it is useful to be aware of such an option.</p>\n<h5 id=\"returning-functions\">Returning functions</h5>\n<p>When we consider a function as an object we can accept it as an argument and return it as a value.</p>\n<p>Here's an example:</p>\n<pre><code class=\"language-java\">public static IntBinaryOperator sumF(IntUnaryOperator f) {\n    return (a, b) -&gt; f.applyAsInt(a) + f.applyAsInt(b);\n} </code></pre>\n<p>The <code class=\"language-java\">sumF</code> method accepts an operator <code class=\"language-java\">f</code> with an integer argument and returns another operator with two integer arguments. In the method body, an <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3579\" target=\"_blank\" title=\"In Java, an anonymous function is also known as an anonymous class. | It is a class without a name identifier and is declared and instantiated in a single statement. Anonymous classes enable you to override methods of another class or interface only once, and they are useful when a class is needed for a single use. The syntax of an anonymous class is similar to a constructor call, and it always implements an interface or extends another class (concrete or abstract). Anonymous classes are declared and instantiated at the same time, and they can override methods of the interface.\">anonymous function</a> that takes two arguments is constructed and returned. This function applies <code class=\"language-java\">f</code> to each of its arguments and summarizes the results.</p>\n<p>What can we do now? Let's just return the function from the method, save it to the <code class=\"language-java\">sumOfSquares</code> variable and apply some values to it:</p>\n<pre><code class=\"language-java\">// build a new sumOfSquares operator\nIntBinaryOperator sumOfSquares = sumF(x -&gt; x * x);\n\n// the sum is equal to 125 (5 * 5 + 10 * 10)\nlong sum = sumOfSquares.applyAsInt(5, 10);</code></pre>\n<p>Here are some more examples:</p>\n<pre><code class=\"language-java\">// sum of two identities: 0 + 10 = 10\nlong sumOfIdentities = sumF(x -&gt; x).applyAsInt(0, 10);\n\n// sum with coefficients: 10 * 2 + 11 * 2 = 42\nlong sumWithCoefficient = sumF(x -&gt; x * 2).applyAsInt(10, 11);\n\n// sum of two cubes: 3 * 3 * 3 + 8 * 8 * 8 = 539\nlong sumOfCubes = sumF(x -&gt; x * x * x).applyAsInt(3, 8);</code></pre>\n<p>As you can see, the possibility of returning functions provides an easy way to build complex and generalized functions.</p>\n<h5 id=\"currying-functions\">Currying functions</h5>\n<p><strong>Currying</strong> is a technique for translating the evaluation of a function that takes multiple parameters into evaluating a sequence of functions, each with a single argument. The technique is named after mathematician <a href=\"https://en.wikipedia.org/wiki/Haskell_Curry\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Haskell Curry</a> who originally developed it. Let's see how to use it in Java.</p>\n<p>First, let's compare a regular function and a curried function:</p>\n<pre><code class=\"language-java\">IntBinaryOperator notCurriedFun = (x, y) -&gt; x + y; // not a curried function\n\nIntFunction&lt;IntUnaryOperator&gt; curriedFun = x -&gt; y -&gt; x + y; // a curried function\n</code></pre>\n<p>We can define a curried function with three arguments and then apply arguments one by one:</p>\n<pre><code class=\"language-java\">// curried function\nIntFunction&lt;IntFunction&lt;IntFunction&lt;Integer&gt;&gt;&gt; fff = x -&gt; y -&gt; z -&gt; x * y + z;\n\n// fff returns a curried function y -&gt; z -&gt; 2 * y + z\nIntFunction&lt;IntFunction&lt;Integer&gt;&gt; ff = fff.apply(2);\n\n// ff returns a curried function z -&gt; 2 * 3 + z\nIntFunction&lt;Integer&gt; f = ff.apply(3);\n\n// f returns 7\nint result = f.apply(1);\n</code></pre>\n<p>A shorter example:</p>\n<pre><code class=\"language-java\">// here the result is equal to 153\nint anotherResult = fff.apply(10).apply(15).apply(3);</code></pre>\n<p>Let's rewrite the <code class=\"language-java\">sumF</code> method from the earlier example. Instead of returning a function from it, we can write a curried function and then use it in the same way:</p>\n<pre><code class=\"language-java\">Function&lt;IntUnaryOperator, IntBinaryOperator&gt; sumF = \n        (f) -&gt; (a, b) -&gt; f.applyAsInt(a) + f.applyAsInt(b);\n\n// build a new sumOfSquares operator in terms of sumF\nIntBinaryOperator sumOfSquares = sumF.apply(x -&gt; x * x);\n\n// the sum is equal to 125 again\nlong sum = sumOfSquares.applyAsInt(5, 10);\n</code></pre>\n<p>As you see, <strong>returning functions</strong> and <strong>currying</strong> are very close concepts and both are based on <strong>closures</strong>.</p>\n<h5 id=\"an-example-of-currying\">An example of currying</h5>\n<p>Suppose we would like to say <code class=\"language-java\">\"Hi\"</code> to our friends and <code class=\"language-java\">\"Hello\"</code> to our business partners. We can create a function that has two arguments: <code class=\"language-java\">what</code><strong> </strong>and <code class=\"language-java\">who</code>. The function will apply <code class=\"language-java\">what</code> depending on the context.</p>\n<pre><code class=\"language-java\">Function&lt;String, Consumer&lt;String&gt;&gt; say = what -&gt; who -&gt; System.out.println(what + \", \" + who);</code></pre>\n<p>The friends' context:</p>\n<pre><code class=\"language-java\">List&lt;String&gt; friends = Arrays.asList(\"John\", \"Neal\", \"Natasha\");\nConsumer&lt;String&gt; sayHi = say.apply(\"Hi\");\n\n// many lines of code...\n\nfriends.forEach(sayHi);\n</code></pre>\n<p>The partner's context:</p>\n<pre><code class=\"language-java\">List&lt;String&gt; partners = Arrays.asList(\"Randolph Singleton\", \"Jessie James\");\nConsumer&lt;String&gt; sayHello = say.apply(\"Hello\");\n\n// many lines of code...\n\npartners.forEach(sayHello);</code></pre>\n<p>The result:</p>\n<pre><code class=\"language-java\">Hi, John\nHi, Neal\nHi, Natasha\nHello, Randolph Singleton\nHello, Jessie James</code></pre>\n<p>In the real situation, we can get the list of persons from a database and pass the consumer as an argument from another part of our program.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>We learned how to return functions from other functions and what currying is. You can use this knowledge to create general functions and detail them depending on your needs.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "returning-functions",
+          "title": "Returning functions"
+        },
+        {
+          "id": "currying-functions",
+          "title": "Currying functions"
+        },
+        {
+          "id": "an-example-of-currying",
+          "title": "An example of currying"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

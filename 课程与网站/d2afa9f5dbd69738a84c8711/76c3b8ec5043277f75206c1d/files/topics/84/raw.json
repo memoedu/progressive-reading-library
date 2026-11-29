@@ -1,0 +1,101 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/10086",
+  "knowledge_graph": {
+    "current_topic_id": 84,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      76,
+      1273,
+      84
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Generic programming / Generics internals / Type Erasure",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 76,
+        "parent_id": 1258,
+        "title": "Generic programming",
+        "url": "https://hyperskill.org/knowledge-map/76"
+      },
+      {
+        "id": 1273,
+        "parent_id": 76,
+        "title": "Generics internals",
+        "url": "https://hyperskill.org/knowledge-map/1273"
+      }
+    ]
+  },
+  "topic": {
+    "id": 84,
+    "title": "Type Erasure",
+    "theory": 10086,
+    "parent_id": 1273,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      83,
+      85
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 10086,
+    "title": "Type Erasure",
+    "topic": 84,
+    "topic_theory": 10086,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T21:42:33.966000Z",
+    "content_updated_at": "2025-02-13T11:12:17.475000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>Generics were introduced to implement <a class=\"theory-lookup not-relevant\" href=\"/learn/step/10086\" target=\"_blank\" title=\"In Java, generic programming is a programming paradigm that allows for the creation of reusable code that can work with different data types. | It was introduced in Java 5 to implement generic programming and control type-safety at compile-time. The feature includes the use of type parameters, which are represented by a single uppercase letter, such as T, E, or K. When a program is translated into bytecode, the compiler erases the type information of the generic type, replacing it with its bound. This process, called type erasure, ensures that all objects of a generic class have the same type at runtime. Generic programming enables the parameterization of types when defining classes or interfaces and methods, allowing for the reuse of the same code while processing different concrete types.\">generic programming</a> and control type-safety at compile-time. The feature has been available since Java 5. To support backward compatibility with previous Java versions, information about generic types is erased by the compiler. We will cover exactly which types are erased in future topics.</p>\n<p>This means that at runtime all these objects will have the same type:</p>\n<pre><code class=\"language-java\">// Generic types\nList&lt;Integer&gt; integers = new List&lt;&gt;();\nList&lt;String&gt; strings = new List&lt;&gt;();\n\n// Raw type\nList objects = new List();</code></pre>\n<p>The transformation process is called <a class=\"theory-lookup not-relevant\" href=\"/learn/step/10086\" target=\"_blank\" title=\"In Java, type erasure is the process of replacing generic type parameters with their bounds or Object if the type parameters are unbounded. | This means that information about the generic type is erased during the compilation process, resulting in bytecode that contains only ordinary non-generic classes and interfaces. For example, a generic class like `Box&lt;T&gt;` would be replaced by `Box` during type erasure. This is because `T` is an unbounded type. If `Box` were parameterized by a bounded type like `&lt;T extends Number&gt;`, then `T` would be replaced by `Number` during type erasure. This process can affect the accuracy of operations that depend on the generic type. Type parameters that are replaced during type erasure are called non-reifiable, while types that are available at runtime and compile-time are called reifiable.\">type erasure</a>. Let's take a closer look at what it actually does.</p>\n<h5 id=\"generics-replacement\">Generics replacement</h5>\n<p>First of all, type erasure replaces parameters of generic types with their bounds. Unbounded types are replaced by <code class=\"language-java\">Object</code>. This means that information about types is erased when a program is translated into byte code. As a result, byte code contains only ordinary non-<a class=\"theory-lookup not-relevant\" href=\"/learn/step/10086\" target=\"_blank\" title=\"In Java, a generic class is a class that is parameterized over a type, allowing it to handle different data types in a uniform manner. | The type parameter is specified within angle brackets following the class name, and it can be used within the class body for fields, method arguments, return values, and local variables. The concrete type is determined when an object of the class is created or a method is invoked. Only reference types, such as arrays, standard classes, or custom classes, can be used as concrete types for generic classes. This approach enables the writing of more abstract and reusable code, as the same class or method can process multiple types in the same way.\">generic classes</a> and interfaces.</p>\n<p>Let's consider the generic class <code class=\"language-java\">Data</code>:</p>\n<pre><code class=\"language-java\">class Data&lt;T&gt; {\n    private T data;\n\n    public T get() {\n        return data;\n    }\n\n    public void set(T data) {\n        this.data = data;\n    }\n}\n</code></pre>\n<p>The Java compiler will replace the parameter <code class=\"language-java\">T</code> with <code class=\"language-java\">Object</code>, because <code class=\"language-java\">T</code> is unbounded. Below is code that is effectively the same as <code class=\"language-java\">Data&lt;T&gt;</code> after compilation:</p>\n<pre><code class=\"language-java\">class Data {\n    private Object data;\n\n    public Object get() {\n        return data;\n    }\n\n    public void set(Object data) {\n        this.data = data;\n    }\n}</code></pre>\n<p>Now suppose <code class=\"language-java\">Data</code> is parameterized by <code class=\"language-java\">&lt;T extends Number&gt;</code>. In this case, the transformed code will look similar to the last code snippet with one difference: <code class=\"language-java\">Object</code> will be replaced by <code class=\"language-java\">Number</code>.</p>\n<p>If a value is assigned, a generic replacement can affect the accuracy of the program. If it is necessary to preserve type safety, the compiler inserts <a class=\"theory-lookup not-relevant\" href=\"/learn/step/10086\" target=\"_blank\" title=\"In Java, type casting is the process of converting a value from one data type to another. | This can be done explicitly, which means the programmer manually specifies the conversion using parentheses, or implicitly, where the conversion is automatically done by the compiler. Explicit casting is used when converting to a narrower type, which can result in loss of information or precision. Implicit casting, on the other hand, occurs when the target type is wider than the source type, such as converting a smaller integer type to a larger integer type.\">type casting</a>. Let's look at the code:</p>\n<pre><code class=\"language-java\">Data&lt;String&gt; data = new Data(\"stored value\");\nString stored = data.get();</code></pre>\n<p>After type erasure is performed the code above is equivalent to:</p>\n<pre><code class=\"language-java\">Data data = new Data(\"stored value\");\nString stored = (String) data.get();</code></pre>\n<h5 id=\"bridge-methods\">Bridge methods</h5>\n<p>In order to preserve polymorphism through type casting, sometimes the compiler has to generate synthetic methods. Let's consider an extension of the <code class=\"language-java\">Data</code> class:</p>\n<pre><code class=\"language-java\">public class NumberData extends Data&lt;Number&gt; {\n    public void set(Number number) {\n        System.out.println(\"NumberData set\");\n        super.set(number);\n    }\n}</code></pre>\n<p>After type erasure, the <code class=\"language-java\">NumberData</code> method remains <code class=\"language-java\">set(Number number)</code>, while the original <code class=\"language-java\">Data</code> method is <code class=\"language-java\">set(Object obj)</code>. Because <code class=\"language-java\">NumberData extends Data</code>, it is possible to invoke <code class=\"language-java\">set(Object obj)</code> from an instance of <code class=\"language-java\">NumberData</code> and set objects of arbitrary type. But we only want to set objects of the <code class=\"language-java\">Number</code> type. To solve this problem and preserve the polymorphism of generic types after type erasure, the Java compiler generates a so-called <em><a class=\"theory-lookup not-relevant\" href=\"/learn/step/10086\" target=\"_blank\" title=\"In Java, a bridge method is a synthetic method created by the compiler as a part of the type erasure process. | It exists in byte code only and is not available for direct usage from Java code. Type erasure is a process where the Java Virtual Machine (JVM) replaces generic type parameters with their upper bound during the compilation of source code to byte code. It also inserts type casting and generates bridge methods to preserve type safety. Bridge methods are generated to solve problems that may arise due to type erasure, such as invoking a method from an instance of a class with arbitrary type.\">bridge method</a></em> in the <code class=\"language-java\">NumberData</code> class. It overrides parameterized parent methods and provides type casting to specific parameters:</p>\n<pre><code class=\"language-java\">public class NumberData extends Data {\n    // Bridge method generated by the compiler\n    public void set(Object object) {\n        set((Number) object);\n    }\n\n    public void set(Number number) {\n        super.set(number);\n    }\n\n    ...\n}</code></pre>\n<p>A bridge method is a synthetic method created by the compiler as part of the type erasure process. It exists in byte code only and not available for direct usage from Java code. Normally you don't directly encounter bridge methods, although sometimes they might appear in a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/10086\" target=\"_blank\" title=\"In Java, a stack trace is a feature that helps you understand the sequence of method calls during program execution, and can be useful for debugging applications. | It represents the call stack in the application at the point where the stack trace message was generated, and appears as a message in your Integrated Development Environment (IDE) when the application throws an error. The call stack is a Last-In-First-Out (LIFO) data structure, where the method that was called when the application was launched is at the bottom and will be the last printed element of the stack trace.\">stack trace</a>.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>Type erasure is an operation that the Java Virtual Machine (JVM) runs during the compilation of source code to byte code. It replaces generic <a class=\"theory-lookup not-relevant\" href=\"/learn/step/10086\" target=\"_blank\" title=\"In Java, a type parameter is a placeholder for a specific type used in a class or method declaration. | It is defined within angle brackets following the class or method name. Once declared, a type parameter can be used within the class or method body as an ordinary type. The advantage of using type parameters is that they enable you to write more abstract code and develop reusable software libraries. At the time of creating an object of the class or invoking the method, a concrete type is determined for the type parameter.\">type parameters</a> with their upper bounds. It also inserts type casting and generates bridge methods to preserve type safety. Type erasure plays an important role in Java's implementation of generics.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "generics-replacement",
+          "title": "Generics replacement"
+        },
+        {
+          "id": "bridge-methods",
+          "title": "Bridge methods"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

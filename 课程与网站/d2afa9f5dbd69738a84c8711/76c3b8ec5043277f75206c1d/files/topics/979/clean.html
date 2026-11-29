@@ -1,0 +1,99 @@
+<p>我们已经学习了如何通过使用 <code class="language-java">collect</code> operation 和 <code class="language-java">Collectors</code> class 将 stream elements 累积到一个 collection 或一个 single value 中。然而，除此之外，<code class="language-java">collect</code> 还可以提供其他有用的 operations，例如将 stream elements 划分为两个或更多 <a class="theory-lookup not-relevant" href="/learn/step/10512" target="_blank" title="In Java, a grouping is referred to as a collection, which is used to gather elements into a single unit. | They are utilized for storing, retrieving, manipulating, and communicating aggregated data. Collections are more advanced and versatile than arrays because they can be resized, allowing you to add any number of elements to a collection. A collection will automatically manage the deletion of an element from any position. Additionally, collections offer a rich set of pre-implemented methods, making them more convenient and efficient for specific operations.">groups</a>，或者将一个 collector 应用于另一个 collector 的结果。在本主题中，我们将看到如何使用 <code class="language-java">Collectors.partitioningBy</code> 和 <code class="language-java">Collectors.groupingBy</code> methods 对 stream 的 elements 进行 sort。我们还将学习什么是 downstream collector 以及如何使用它。</p>
+<h5 id="partitioning">Partitioning</h5>
+<p>设想我们想将一个 accounts 的 collection 划分为两个 groups：balance 大于或等于 10000 的 accounts，以及 balance 低于 10000 的 accounts。换句话说，我们需要基于一个指定的 condition 将 accounts 划分为两个 groups。通过使用 <em>a partitioning</em> operation，这成为可能。</p>
+<p>partitioning operation 由接受一个 predicate 的 <code class="language-java">Collectors.partitioningBy</code> method 呈现。它将 input elements 拆分为一个包含两个 lists 的 <code class="language-java">Map</code>：一个 list 包含 predicate 为 true 的 elements，另一个包含 predicate 为 false 的 elements。这个 <code class="language-java">Map</code> 的 keys 具有 <code class="language-java">Boolean</code> type。</p>
+<p>为了说明这个想法，让我们创建以下 accounts 的 list：</p>
+<pre><code class="language-java">List&lt;Account&gt; accounts = List.of(
+        new Account(3333, "530012"),
+        new Account(15000, "771843"),
+        new Account(0, "681891")
+);</code></pre>
+<p>并通过一个 <code class="language-java">balance &gt;= 10000</code> predicate 将它们 partition 到两个 lists 中：</p>
+<pre><code class="language-java">Map&lt;Boolean, List&lt;Account&gt;&gt; accountsByBalance = accounts.stream()
+        .collect(Collectors.partitioningBy(account -&gt; account.getBalance() &gt;= 10000));</code></pre>
+<p>这个 <code class="language-java">accountsByBalance</code> map 包含以下 entries：</p>
+<pre><code class="language-java">{
+    false=[Account{balance=3333, number='530012'}, Account{balance=0, number='681891'}], 
+    true=[Account{balance=15000, number='771843'}]
+}</code></pre>
+<p></p>
+<div class="alert alert-warning"><p>partitioning operation 可以产生一个带有 empty lists 的 <code class="language-java">Map</code>，但它们将始终存在。</p></div>
+<p></p>
+<h5 id="grouping">Grouping</h5>
+<p>grouping operation 与 partitioning 类似。然而，grouping operation 不是基于一个 predicate 将 data 拆分为两个 groups，而是可以基于一个将 elements 映射到某个 key 的 <em>classification function</em> 产生任意数量的 groups。</p>
+<p>grouping operation 由接受一个 classification function 的 <code class="language-java">Collectors.groupingBy</code> method 呈现。collector <code class="language-java">groupingBy</code> 也产生一个 <code class="language-java">Map</code>。这个 <code class="language-java">Map</code> 的 keys 是将 classification function 应用于 input elements 所产生的 values。这个 <code class="language-java">Map</code> 的对应 values 是包含由 classification function 映射的 elements 的 lists。</p>
+<p>让我们创建 <code class="language-java">Status</code> enum 并向 <code class="language-java">Account</code> class 添加 field <code class="language-java">status</code>：</p>
+<pre><code class="language-java">enum Status {
+    ACTIVE,
+    BLOCKED,
+    REMOVED
+}
+
+public class Account {
+    private long balance;
+    private String number;
+    private Status status;
+    
+    // constructors
+    // getters and setters
+}</code></pre>
+<p>另外，让我们更新 accounts 的 list：</p>
+<pre><code class="language-java">List&lt;Account&gt; accounts = List.of(
+        new Account(3333L, "530012", Status.REMOVED),
+        new Account(15000L, "771843", Status.ACTIVE),
+        new Account(0L, "681891", Status.BLOCKED)
+);</code></pre>
+<p>现在，我们可以按它们的 <code class="language-java">status</code> 将所有 accounts 划分为 groups：</p>
+<pre><code class="language-java">Map&lt;Status, List&lt;Account&gt;&gt; accountsByStatus = accounts.stream()
+        .collect(Collectors.groupingBy(Account::getStatus));</code></pre>
+<p>这个 <code class="language-java">accountsByStatus</code> map 包含以下 entries：</p>
+<pre><code class="language-java">{
+    BLOCKED=[Account{balance=0, number='681891'}], 
+    REMOVED=[Account{balance=3333, number='530012'}], 
+    ACTIVE=[Account{balance=15000, number='771843'}]
+}</code></pre>
+<p></p>
+<div class="alert alert-warning"><p>grouping operation 在需要时产生 entries，这意味着结果 <code class="language-java">Map</code> 可能包含任意数量的 entries。例如，如果 input 是一个 empty stream，结果 <code class="language-java">Map</code> 将不包含任何 entries。</p></div>
+<p></p>
+<h5 id="downstream-collectors">Downstream collectors</h5>
+<p>除了一个 predicate 或一个 classification function 之外，<code class="language-java">partitioningBy</code> 和 <code class="language-java">groupingBy</code> collectors 还可以接受一个 <strong>downstream</strong> collector。这样的 collector 被应用于另一个 collector 的结果。例如，<code class="language-java">groupingBy</code> collector 接受一个 classification function 和一个 downstream collector，根据一个 classification function 对 elements 进行 group，然后将一个指定的 downstream collector 应用于与给定 key 关联的 values。</p>
+<p>为了说明它如何工作，让我们创建以下 accounts 的 list：</p>
+<pre><code class="language-java">List&lt;Account&gt; accounts = List.of(
+        new Account(3333L, "530012", Status.ACTIVE),
+        new Account(15000L, "771843", Status.BLOCKED),
+        new Account(15000L, "234465", Status.ACTIVE),
+        new Account(8800L, "110011", Status.ACTIVE),
+        new Account(45000L, "462181", Status.BLOCKED),
+        new Account(0L, "681891", Status.REMOVED)
+);</code></pre>
+<p>并使用一个 downstream collector 计算 <code class="language-java">blocked</code>、<code class="language-java">active</code> 和 <code class="language-java">removed</code> accounts 的 total balances：</p>
+<pre><code class="language-java">Map&lt;Status, Long&gt; sumByStatuses = accounts.stream()
+        .collect(Collectors.groupingBy(
+                Account::getStatus, 
+                Collectors.summingLong(Account::getBalance))
+         );</code></pre>
+<p>上面的 code 按 <code class="language-java">status</code> field 对 accounts 进行 groups，并对由 <code class="language-java">groupingBy</code> operator 创建的 <code class="language-java">List</code> values 应用一个下游的 <code class="language-java">summingLong</code> collector。得到的 map 包含以下 entries：</p>
+<pre><code class="language-java">{ REMOVED=0, ACTIVE=27133, BLOCKED=60000 }</code></pre>
+<p>groupingBy method 还可以接受一个 supplier，用来提供一个空 map，结果将被插入其中。如果你想指定 Map interface 的确切 implementation，它很有用，例如：</p>
+<pre><code class="language-java">Map&lt;Status, Long&gt; sumByStatuses = accounts.stream()
+        .collect(Collectors.groupingBy(
+                Account::getStatus,
+                LinkedHashMap::new,
+                Collectors.summingLong(Account::getBalance))
+         );</code></pre>
+<h5 id="teeing-collector">Teeing collector</h5>
+<p>Java 12 引入了 <code class="language-java">teeing</code> collector，它接受两个 downstream collectors 和一个 merger function 作为 arguments，并使用提供的 merger function 将 downstream collectors 的结果合并为最终结果。让我们看一个例子，它使用与上一段相同的 accounts list。</p>
+<p>假设我们想从 accounts 的 collection 中提取以下信息：blocked accounts 的数量以及 blocked accounts 的 balances 总额。</p>
+<p>这就是我们如何使用 <a class="theory-lookup not-relevant" href="/learn/step/10512" target="_blank" title="In Java, a teeing collector is a collector that combines the results of two other collectors applied to the same stream of data. | It is called a teeing collector because it takes the output of two downstream collectors and merges them together, similar to how a T shaped plumbing fitting (tee) combines the flow of water from two pipes into a single pipe.">teeing collector</a> 来解决我们的任务：</p>
+<pre><code class="language-java">long[] countAndSum = accounts
+        .stream()
+        .filter(account -&gt; account.getStatus() == Status.BLOCKED)
+        .collect(Collectors.teeing(
+                Collectors.counting(),
+                Collectors.summingLong(Account::getBalance),
+                (count, sum) -&gt; new long[]{count, sum})
+        );</code></pre>
+<p>首先，我们对 stream 进行 filter，以得到具有 <code class="language-java">BLOCKED</code> status 的 accounts。然后我们使用 <code class="language-java">teeing</code> collector，并将 <code class="language-java">counting</code> collector 和 <code class="language-java">summingLong</code> collector 传给它，以得到 filtered items 的 count 及其 balances 的 sum。之后，我们将 downstream collectors 的结果放入一个 array，在 stream 被处理后，该 array 将包含以下 values：<code class="language-java">[2, 60000].</code></p>
+<p>以类似的方式，我们可以使用 teeing collector 从单个 stream 返回任意两个 values。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>要根据指定 condition 将 stream elements 恰好分成两个 groups，我们可以使用 <code class="language-java">Collectors.partitioningBy</code> collector。它接受一个 predicate 并产生一个 <code class="language-java">Map</code>，其 keys 为 <code class="language-java">Boolean</code>，values 为 <code class="language-java">List</code>。如果我们需要将 stream elements 分成多于两个 groups，我们可以使用 <code class="language-java">Collectors.groupingBy</code> collector。它接受一个 classification function 并根据它来 groups elements。<code class="language-java">groupingBy</code> 也产生一个 <code class="language-java">Map</code>，其 values 为 <code class="language-java">Lists</code>，keys 的类型是 classification function 的返回类型。两个 collectors 都可以相应地接受一个 predicate 或一个 classification function，以及一个应用于 partitioning 或 grouping 结果的 downstream collector。</p>

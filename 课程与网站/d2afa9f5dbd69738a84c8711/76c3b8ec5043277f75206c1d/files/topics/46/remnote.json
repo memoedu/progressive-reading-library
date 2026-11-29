@@ -1,0 +1,1256 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-46",
+  "title": "The Map interface",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.47",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collections"
+        }
+      ]
+    },
+    {
+      "id": "category.1257",
+      "parentId": "category.47",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collection implementations"
+        }
+      ]
+    },
+    {
+      "id": "topic.46",
+      "parentId": "category.1257",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "The Map interface"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.1",
+      "parentId": "topic.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在某些情况下，你需要存储成对的关联对象。例如，在统计文本中单词的数量时，第一个是单词，第二个是它在文本中出现的次数。有一种特殊类型的集合叫做 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**map**"
+        },
+        {
+          "kind": "text",
+          "value": "，用于有效地存储这样的成对对象。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.2",
+      "parentId": "topic.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**map**"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "<u>[key-value pairs](https://hyperskill.org/learn/step/3558)</u>"
+        },
+        {
+          "kind": "text",
+          "value": " 的 collection。Keys 总是 unique，而 values 可以重复。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.3",
+      "parentId": "topic.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现实世界中 map 的一个好例子是电话簿，其中 keys 是你朋友的名字，values 是与它们关联的电话号码。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.4",
+      "parentId": "topic.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Keys  : Values\n-----------------------\nBob   : +1-202-555-0118\nJames : +1-202-555-0220\nKaty  : +1-202-555-0175\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.5",
+      "parentId": "topic.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Maps 与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[sets](https://hyperskill.org/learn/step/3558)"
+        },
+        {
+          "kind": "text",
+          "value": " 和 arrays 有一些相似之处；"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.6",
+      "parentId": "topic.46.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 map 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**keys**"
+        },
+        {
+          "kind": "text",
+          "value": " 构成一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**set**"
+        },
+        {
+          "kind": "text",
+          "value": "，但每个 key 都有一个关联的 value；"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.7",
+      "parentId": "topic.46.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 map 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**keys**"
+        },
+        {
+          "kind": "text",
+          "value": " 类似于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**indexes of an array**"
+        },
+        {
+          "kind": "text",
+          "value": "，但 keys 可以是任何类型，包括整数、字符串等等。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.8",
+      "parentId": "topic.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "由于这些原因，在学习 maps 时你可能会遇到某种 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*deja vu*"
+        },
+        {
+          "kind": "text",
+          "value": " 效应。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.9",
+      "parentId": "topic.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "接下来，我们所有的示例都将使用字符串和数字作为 keys，因为使用自定义类作为 keys 的类型有一些与 sets 相同的重要要点。这将在其他主题中考虑。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.10",
+      "parentId": "topic.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Map interface"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.11",
+      "parentId": "topic.46.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "***The Collections Framework***"
+        },
+        {
+          "kind": "text",
+          "value": " 提供 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map<K,V>`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 来将 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**map**"
+        },
+        {
+          "kind": "text",
+          "value": " 表示为 abstract data type。这里，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`K`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 keys 的类型，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`V`"
+        },
+        {
+          "kind": "text",
+          "value": " 是关联 values 的类型。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 不是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collection`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 的 subtype，但 maps 通常被视为 collections，因为它们是 framework 的一部分。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.12",
+      "parentId": "topic.46.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "该 interface 声明了许多用于处理 maps 的 methods。其中一些 methods 类似于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collection`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 methods，而另一些则是 maps 独有的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.13",
+      "parentId": "topic.46.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**1) Collection-like methods\\:**"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.14",
+      "parentId": "topic.46.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`int size()`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回 map 中 elements 的数量；"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.15",
+      "parentId": "topic.46.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 map 不包含 elements，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`boolean isEmpty()`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "，否则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "；"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.16",
+      "parentId": "topic.46.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`void clear()`"
+        },
+        {
+          "kind": "text",
+          "value": " 从 map 中移除所有 elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.17",
+      "parentId": "topic.46.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们希望这些 methods 不需要任何注释。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.18",
+      "parentId": "topic.46.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**2) Keys and values processing\\:**"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.19",
+      "parentId": "topic.46.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`V put(K key, V value)`"
+        },
+        {
+          "kind": "text",
+          "value": " 将指定的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`value`"
+        },
+        {
+          "kind": "text",
+          "value": " 与指定的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`key`"
+        },
+        {
+          "kind": "text",
+          "value": " 关联，并返回此前与该 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`key`"
+        },
+        {
+          "kind": "text",
+          "value": " 关联的 value 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "；"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.20",
+      "parentId": "topic.46.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`V get(Object key)`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回与该 key 关联的 value，否则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "；"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.21",
+      "parentId": "topic.46.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`V remove(Object key)`"
+        },
+        {
+          "kind": "text",
+          "value": " 从 map 中移除某个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`key`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 mapping；"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.22",
+      "parentId": "topic.46.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`boolean containsKey(Object key)`"
+        },
+        {
+          "kind": "text",
+          "value": " returns "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "，如果这个 map contains 指定的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`key`"
+        },
+        {
+          "kind": "text",
+          "value": "；"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.23",
+      "parentId": "topic.46.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`boolean containsValue(Object value)`"
+        },
+        {
+          "kind": "text",
+          "value": " returns "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "，如果这个 map contains 指定的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`value`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.24",
+      "parentId": "topic.46.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这些 methods 与 collections 的 methods 类似，只是它们 process key-value pairs。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.25",
+      "parentId": "topic.46.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**3) Advanced methods：**"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.26",
+      "parentId": "topic.46.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`V putIfAbsent(K key, V value)`"
+        },
+        {
+          "kind": "text",
+          "value": " puts 一个 pair，如果指定的 key 尚未 associated with 一个 value（或 is mapped to "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "）并 return "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "，否则，returns 当前的 value；"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.27",
+      "parentId": "topic.46.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`V getOrDefault(Object key, V defaultValue)`"
+        },
+        {
+          "kind": "text",
+          "value": " returns 指定的 key is mapped to 的 value，或者 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`defaultValue`"
+        },
+        {
+          "kind": "text",
+          "value": "，如果这个 map contains no mapping for 这个 key。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.28",
+      "parentId": "topic.46.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这些 methods 连同其他一些，经常用于实际项目中。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.29",
+      "parentId": "topic.46.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**4) 返回其他 collections 的 methods：**"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.30",
+      "parentId": "topic.46.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Set<K> keySet()`"
+        },
+        {
+          "kind": "text",
+          "value": " Returns 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Set`"
+        },
+        {
+          "kind": "text",
+          "value": " view，of 这个 map 中包含的 keys；"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.31",
+      "parentId": "topic.46.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Collection<V> values() `"
+        },
+        {
+          "kind": "text",
+          "value": "returns 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collection`"
+        },
+        {
+          "kind": "text",
+          "value": " view，of 这个 map 中包含的 values；"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.32",
+      "parentId": "topic.46.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Set<Map.Entry<K, V>> entrySet()`"
+        },
+        {
+          "kind": "text",
+          "value": " returns 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Set`"
+        },
+        {
+          "kind": "text",
+          "value": " view，of 这个 map 中包含的 entries（associations）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.33",
+      "parentId": "topic.46.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这甚至不是 methods 的完整列表，因为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个真正巨大的 interface。使用 maps 时 documentation 确实有帮助。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.34",
+      "parentId": "topic.46.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "要开始使用 map，你需要 instantiate 它的一个 implementations："
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashMap`"
+        },
+        {
+          "kind": "text",
+          "value": "。它们使用不同的规则来 ordering elements，并有一些额外的 methods。还有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**immutable**"
+        },
+        {
+          "kind": "text",
+          "value": " maps。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.35",
+      "parentId": "topic.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Immutable maps"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.36",
+      "parentId": "topic.46.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "创建 a "
+        },
+        {
+          "kind": "markdown",
+          "value": "**map**"
+        },
+        {
+          "kind": "text",
+          "value": " 的最简单方式是 invoke "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`of`"
+        },
+        {
+          "kind": "text",
+          "value": " method。这个 method 接受零个或任意偶数个 arguments，格式为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`key1, value1, key2, value2, ...`"
+        },
+        {
+          "kind": "text",
+          "value": "，并 returns 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**immutable**"
+        },
+        {
+          "kind": "text",
+          "value": " map。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.37",
+      "parentId": "topic.46.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Map<String, String> emptyMap = Map.of();\n\nMap<String, String> friendPhones = Map.of(\n        \"Bob\", \"+1-202-555-0118\",\n        \"James\", \"+1-202-555-0220\",\n        \"Katy\", \"+1-202-555-0175\"\n);"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.38",
+      "parentId": "topic.46.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在让我们考虑一些可以 applied to "
+        },
+        {
+          "kind": "markdown",
+          "value": "**immutable**"
+        },
+        {
+          "kind": "text",
+          "value": " maps 的 operations，使用我们关于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`friendPhones`"
+        },
+        {
+          "kind": "text",
+          "value": " 的示例。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.39",
+      "parentId": "topic.46.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 map 的 size 等于其中包含的 pairs 的数量。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.40",
+      "parentId": "topic.46.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "System.out.println(emptyMap.size());     // 0\nSystem.out.println(friendPhones.size()); // 3"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.41",
+      "parentId": "topic.46.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "可以通过 key 从 map 中 get 一个 value："
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.42",
+      "parentId": "topic.46.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "String bobPhone = friendPhones.get(\"Bob\"); // +1-202-555-0118\nString alicePhone = friendPhones.get(\"Alice\"); // null\nString phone = friendPhones.getOrDefault(\"Alex\", \"Unknown phone\"); // Unknown phone"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.43",
+      "parentId": "topic.46.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "注意，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`getOrDefault`"
+        },
+        {
+          "kind": "text",
+          "value": " method 提供了一种简单方式来 prevent "
+        },
+        {
+          "kind": "markdown",
+          "value": "**NullPointerException**"
+        },
+        {
+          "kind": "text",
+          "value": "，因为它 avoids "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "'s。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.44",
+      "parentId": "topic.46.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "还可以通过使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`containsKey`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`containsValue`"
+        },
+        {
+          "kind": "text",
+          "value": " methods 来 check 一个 map 是否 contains 特定的 key 或 value。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.45",
+      "parentId": "topic.46.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们可以直接从 map 中访问 keys 的 set 和 values 的 collection："
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.46",
+      "parentId": "topic.46.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "System.out.println(friendPhones.keySet()); // [James, Bob, Katy]\nSystem.out.println(friendPhones.values()); // [+1-202-555-0220, +1-202-555-0118, +1-202-555-0175]"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.47",
+      "parentId": "topic.46.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "由于它是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**immutable，**"
+        },
+        {
+          "kind": "text",
+          "value": " 只有不改变这个 map 的 elements 的 methods 才会 work。其他的会 throw 一个 exception "
+        },
+        {
+          "kind": "markdown",
+          "value": "`UnsupportedOperationException`"
+        },
+        {
+          "kind": "text",
+          "value": "。如果你想 put 或 remove elements，请使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 中的一个。我们将在下一个 topic 中考虑它们。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.48",
+      "parentId": "topic.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "HashMap"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.49",
+      "parentId": "topic.46.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " class 表示一个由 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**[hash table](https://hyperskill.org/learn/step/3558)**"
+        },
+        {
+          "kind": "text",
+          "value": " 支持的 map。这个 implementation 为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`get`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`put`"
+        },
+        {
+          "kind": "text",
+          "value": " methods 提供 constant-time performance，假设 hash function 在 buckets 之间均匀地 distributes 这些 elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.50",
+      "parentId": "topic.46.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面的 example 演示了一个 products 的 map，其中 key 是 product code，而 value 是 name。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.51",
+      "parentId": "topic.46.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Map<Integer, String> products = new HashMap<>();\n\nproducts.put(1000, \"Notebook\");\nproducts.put(2000, \"Phone\");\nproducts.put(3000, \"Keyboard\");\n\nSystem.out.println(products); // {2000=Phone, 1000=Notebook, 3000=Keyboard}\nSystem.out.println(products.get(1000)); // Notebook\n\nproducts.remove(1000);\nSystem.out.println(products.get(1000)); // null\n\nproducts.putIfAbsent(3000, \"Mouse\"); // it does not change the current element\nSystem.out.println(products.get(3000)); // Keyboard"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.52",
+      "parentId": "topic.46.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 implementation 在实践中经常被使用，因为它针对 putting 和 getting pairs 进行了高度优化。"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.53",
+      "parentId": "topic.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.46.body.54",
+      "parentId": "topic.46.body.53",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 是 Java 中最有用和最流行的 features 之一。它实现了 associative array 的思想。现实世界中有许多类似物，例如 phone books、dictionaries 等。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": " 通常被视为 collection 的一部分，尽管它不继承 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collection`"
+        },
+        {
+          "kind": "text",
+          "value": " interface。创建 map 的最简单方式是使用 Map.of(..) construct，它创建一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[immutable map](https://hyperskill.org/learn/step/3558)"
+        },
+        {
+          "kind": "text",
+          "value": "，其中 entries 在 initialization 之后不能被 changed。mutable map 最流行的 implementations 之一是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3558",
+    "upstreamTopicId": 46,
+    "originalContentSha256": "cf7db1ec09dab9e5da7355c1ef1371d744b5954a2a5e69d8315359adba3fccc0"
+  }
+}

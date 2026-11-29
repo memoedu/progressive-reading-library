@@ -1,0 +1,48 @@
+<p>一个典型的 <a class="theory-lookup not-relevant" href="/learn/step/4727" target="_blank" title="In Java, object-oriented programming (OOP) is a programming paradigm that revolves around the concept of objects, which can represent real-world entities or abstract concepts. | Each object has its own state, which is stored in fields, and behavior, which is defined by methods. Objects are instances of classes, which serve as blueprints that define the properties and methods of their corresponding objects. OOP emphasizes encapsulation, inheritance, and polymorphism, making software design more reusable and maintainable. It is a good practice to use interface-oriented design, which means relying on interfaces instead of concrete implementations. Interfaces define a contract that classes must adhere to, allowing for greater flexibility and modularity in programming. Java is primarily an object-oriented programming language, but it also supports other programming paradigms, such as functional programming. OOP provides a way to create well-structured and readable programs by allowing developers to define the behavior of objects and classes using methods.">object-oriented</a> program 由一组相互交互的 <strong>objects</strong> 组成。每个 object 都有自己与其他 object 分离的 state。每个 object 都是某个特定 class (type) 的 instance，这个 class 为其 objects 定义了 common properties 和 possible behavior。</p>
+<p>来自标准库的所有 classes（<strong><code class="language-java">String</code></strong>、<strong><code class="language-java">Date</code></strong>）以及由程序员定义的 classes 都是 <strong>reference</strong><strong> types</strong>，这意味着这些类型的 <a class="theory-lookup not-relevant" href="/learn/step/4727" target="_blank" title="In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.">variables</a> 存储的是实际 objects 所在位置的 addresses。在这方面，comparison 和 assignment operations 对 objects 的工作方式与对 primitive types 不同。</p>
+<h5 id="creating-objects" style="text-align: center;">创建 objects</h5>
+<p>关键字 <strong>new</strong> 创建一个特定 class 的 object。这里我们创建一个标准 string 并将其赋值给 variable <strong><code class="language-java">str</code></strong>：</p>
+<pre><code class="language-java">String str = new String("hello");</code></pre>
+<p>variable <strong><code class="language-java">str</code></strong> 存储一个指向 object <strong>"hello"</strong> 的 reference，该 object 位于 heap memory 中的某个位置。</p>
+<p>以同样的方式，我们可以创建我们所知道的任何 class 的 object。</p>
+<p>这里是一个描述医院信息系统中 patient 的 class：</p>
+<pre><code class="language-java">class Patient {
+    String name;
+    int age;
+}</code></pre>
+<p>这里是这个 class 的一个 instance：</p>
+<pre><code class="language-java">Patient patient = new Patient();</code></pre>
+<p>尽管 <strong><code class="language-java">String</code></strong> 是一个标准 class 而 <strong><code class="language-java">Patient</code></strong> 是我们自己的 class，这两个 classes 都是常规的 <a class="theory-lookup not-relevant" href="/learn/step/4727" target="_blank" title="In Java, a reference type is a type of variable that stores a reference to an object located elsewhere in memory, rather than storing the object's value directly. | When an object is created using the new operator, it returns a reference to the location of the object in memory, allowing access to its fields and methods. Reference types can be assigned to variables, passed as arguments to methods, and returned as values from methods. They are important for creating complex, object-oriented programs in Java. Unlike primitive types, which store their values directly, reference types store a reference to an object. When comparing reference types using the == operator, it compares the references (memory addresses) rather than the actual values. Additionally, assigning one value of a reference variable to another creates a copy of the reference, rather than the value itself. Reference types can also refer to a special value that represents the fact that it is not initialized yet or does not have a value. It is important to note that in Java, the heap is the region of memory where objects are stored and allocated dynamically during runtime.">reference types</a>。然而，这些 classes 之间存在很大的差异，我们将在下面讨论它。</p>
+<h5 id="immutability-of-objects" style="text-align: center;">objects 的 Immutability</h5>
+<p>编程中有一个重要的概念叫做 <strong><a class="theory-lookup not-relevant" href="/learn/step/4727" target="_blank" title="In Java, immutability is a concept that refers to an object's ability to always store the same value. | Once created, an immutable object cannot be changed. If we need to modify the value of an immutable object, we should create a new object instead. A common example of an immutable object is the String class, where all string operations produce a new string. This is because strings in Java are immutable, meaning they cannot be changed once created. Immutable objects help to write programs with fewer errors as they cannot be modified once created, ensuring the data remains consistent.">immutability</a></strong>。Immutability 意味着一个 object 总是存储相同的 values。如果我们需要修改这些 values，我们应该创建一个新的 object。一个常见的例子是标准 <strong><code class="language-java">String</code></strong> class。Strings 是 <a class="theory-lookup not-relevant" href="/learn/step/4727" target="_blank" title="In Java, an immutable object is an object that, once created, cannot be changed. | If we need to modify the value of an immutable object, we should create a new object instead. This is because the state of an immutable object is constant and cannot be modified after it is created. A common example of an immutable object is the string class in Java, where all string operations produce a new string. This is because strings in Java are immutable, meaning they cannot be changed once created. Immutable objects provide several benefits, including thread safety, prevention of unintended modification, and the ability to cache frequently used instances.">immutable objects</a>，因此所有 string operations 都会产生一个新的 string。<a class="theory-lookup not-relevant" href="/learn/step/4727" target="_blank" title="In Java, an immutable type is a type of object that, once created, cannot be changed. | This is achieved by making all fields of the class final and ensuring that any method that appears to modify the object actually creates and returns a new instance with the desired changes. Immutable types provide several benefits, including thread safety, prevention of unintended modification, and the ability to cache frequently used instances. A common example of an immutable type is the string class, where all string operations produce a new string. This is because strings in Java are immutable, meaning they cannot be changed once created.">Immutable types</a> 让你能够编写错误更少的程序。</p>
+<p>class <strong><code class="language-java">Patient</code></strong> 不是 immutable 的，因为可以更改 object 的任何 field。</p>
+<pre><code class="language-java">Patient patient = new Patient();
+
+patient.name = "Mary";
+patient.name = "Alice";</code></pre>
+<p>在接下来的主题中，我们将了解现有的 immutable classes，并学习如何创建新的 immutable classes 以及何时使用它们。</p>
+<h5 id="sharing-references" style="text-align: center;">共享 references</h5>
+<p>多个 variables 可以 refer 到同一个 object。</p>
+<pre><code class="language-java">Patient patient = new Patient();
+
+patient.name = "Mary";
+patient.age = 24;
+
+System.out.println(patient.name + " " + patient.age); // Mary 24
+
+Patient p = patient;
+
+System.out.println(p.name + " " + p.age); // Mary 24
+</code></pre>
+<p>重要的是要理解，两个 variables refer 到内存中的同一份 data，而不是两个独立的 copies。由于我们的 class 是 mutable 的，我们可以使用这两个 references 来修改这个 object。</p>
+<pre><code class="language-java">patient.age = 25;
+System.out.println(p.age); // 25</code></pre>
+<h5 id="nullability" style="text-align: center;">Nullability</h5>
+<p>与任何 reference type 一样，class type 的 variable 可以是 <strong>null</strong>，这意味着它尚未被 initialized。</p>
+<pre><code class="language-java">Patient patient = null;</code></pre>
+<p>这是 Java 中 classes 可用的一项常见特性，因为它们是 reference types。</p>
+<p></p>
+<div class="alert alert-primary">Attempting to access a reference that points to <strong>null</strong> will result in an <strong>exception</strong>. It indicates that you're trying to perform an operation on a non-existent object. We'll deal with this topic in the following topics.</div>
+<h5 id="conclusion" style="text-align: center;">结论</h5>
+<p>到目前为止，我们不仅已经使用过 standard library 中的一些 classes，还学习了 Java 如何允许我们创建自己的 classes。在本主题中，我们讨论了 custom classes 的 objects 与 standard library 的 objects 在本质上基于相同的 principles。</p>
+<p>请记住，由程序员定义的 classes 是 <strong>reference types</strong>。当 objects 由 <strong>new</strong> operator 创建时，它返回一个指向内存中已创建 objects 所在位置的 reference。借助这个 reference，我们可以访问 fields 并修改它们。多个 variables 可以通过一个 reference 指向同一个 object。也可以创建两个具有相同 field 内容的独立 objects。重要的是要理解，指向这类 objects 的 references 是不同的。然而，并非所有 objects 都允许在创建后改变其 state。这样的特性称为 <strong>immutability</strong>。</p>

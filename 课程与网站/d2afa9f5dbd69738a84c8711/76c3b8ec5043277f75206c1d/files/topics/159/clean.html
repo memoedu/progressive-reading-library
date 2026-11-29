@@ -1,0 +1,106 @@
+<p>想象以下情况：存在大量 monstrous conditionals 或 <a class="theory-lookup not-relevant" href="/learn/step/3556" target="_blank" title="In Java, a switch statement is a control flow statement used to evaluate an expression against multiple cases. | It serves as an alternative to long chains of if-else statements, enhancing code readability. A switch statement consists of the keywords switch, case, and default. The general form of a switch statement involves evaluating a given expression against several case constants. If a match is found, the corresponding code block is executed. However, switch statements can be verbose and prone to errors due to strict requirements for placing statements. Java 12 introduced switch expressions as a more concise and less error-prone alternative.">switch statements</a> 用于 select 一个 algorithm 来 execution。有时你必须向这个已经复杂的 structure 添加新的 algorithms。还有一个问题是，code 开始在不同上下文中被 duplicated。怎样才能更容易地添加新的 algorithms 并写出更 concise 的 code？</p>
+<p>有一个特殊的 pattern 名为 <strong>Strategy</strong>。它是最常用的 patterns 之一，位于 <a class="theory-lookup not-relevant" href="/learn/step/3556" target="_blank" title="In Java, object-oriented design is a programming approach that focuses on the design of software using objects, which are instances of a particular class that defines their properties and behaviors. | Each object has its own state, separated from other objects, and they interact with each other to form a typical object-oriented program. The keyword new is used to create an object of a particular class. Object-oriented design emphasizes functionality, making software design more reusable and clean. It is a good practice to rely on interfaces instead of concrete implementations in object-oriented design.">object-oriented design</a> 中。它 defines 一个 algorithms 的 family，将每个 encapsulates 在一个单独的 class 中，并使它们在该 family 内 interchangeable。</p>
+<h5 id="introducing-the-strategy-pattern">介绍 strategy pattern</h5>
+<p>在 <strong>Strategy</strong> pattern 中，在不同 <a class="theory-lookup not-relevant" href="/learn/step/3556" target="_blank" title="In Java, a branch is a part of a conditional statement or a control flow mechanism that allows for a departure from the standard sequence of statement execution. | It enables the program to alter the flow of a loop or conditional statement based on a specific condition. The two main branching statements in Java are 'break' and 'continue'. The 'break' statement terminates the current loop or switch case, while the 'continue' statement skips the current iteration of a loop. Proper use of branching statements can make your code more efficient and readable.">branches</a> 中执行的 algorithms 被 moved 到它们自己的 classes 中，称为 strategies，它们都 implement 一个 common interface。Strategies 代表 behavior，而不是 domain entities。</p>
+<p>这个 pattern 有几个 advantages：</p>
+<ul><li><p>它允许你在 runtime 选择一个 algorithm（behavior）；</p></li><li><p>它将 algorithms 的 code 与其他 classes 隔离开来，从而简化新 algorithms 的添加；</p></li><li><p>它让 algorithm 独立于使用它的 clients 而变化。</p></li></ul>
+<p>要使用这个 pattern，你应该采取以下步骤：</p>
+<ol><li><p>确定一个 algorithms family 的 common <code class="language-java">Strategy</code> interface。它应该包含一个或多个 <a class="theory-lookup not-relevant" href="/learn/step/3556" target="_blank" title="In Java, an abstract method is a method that is declared in an abstract class but does not contain an implementation. | It only includes a method signature, return type, and modifiers. The abstract keyword is used to declare an abstract method. Concrete subclasses of the abstract class must provide an implementation for these abstract methods. Since an abstract class cannot be instantiated, the purpose of an abstract method is to provide a common interface for its subclasses. If a class contains an abstract method, the class must be declared abstract as well.">abstract methods</a>。</p></li><li><p>将所有 algorithms 提取到它们自己的 classes 中（concrete strategies）。它们应该遵循 <code class="language-java">Strategy</code> interface。</p></li><li><p>声明一个特殊的 class，名为 <code class="language-java">Context</code>，用于存储对 strategy 的 reference。context 通过其 interface 将 execution 委托给一个 concrete strategy 的 instance，而不是自己 implement 该 behavior。</p></li></ol>
+<p><strong>Note</strong> 这里的 interface 不一定是 java 中的 interface。它可以是一个简单的或 <a class="theory-lookup not-relevant" href="/learn/step/3556" target="_blank" title="In Java, an abstract class is a class declared with the keyword abstract that represents an abstract concept and is used as a base class for subclasses. | It can have fields, constructors, and abstract methods, which are declared by adding the keyword abstract and have a declaration (modifier, a return type, and a signature) but don't have an implementation. Each concrete (non-abstract) subclass must implement these abstract methods. An abstract class cannot be instantiated, and its abstract method's implementation is provided by concrete subclasses.">abstract class</a>。主要的一点是，它代表一个 abstract strategy，由 concrete strategies 继承。</p>
+<p>下图说明了这个 pattern 的所有 elements 及其 relations：</p>
+<p style="text-align: center;"><picture><img alt="Strategy pattern" height="328" src="https://ucarecdn.com/4d19108f-6789-4d7c-967a-5be842df103f/" width="652"/></picture></p>
+<p style="text-align: center;"><strong>The Strategy pattern</strong></p>
+<p>client code 应该创建一个 <code class="language-java">Context</code> 的 instance，设置一个 strategy，并 invoke 一个特殊 method 来开始 execution。该 invocation 将被委托给由 <code class="language-java">strategy</code> field 引用的一个 concrete strategy。</p>
+<p>在某些情况下，strategy 的 <code class="language-java">execute</code> method implements 整个 algorithm。在其他情况下，它只 implements algorithm 的一部分，而其基本部分位于 <code class="language-java">Context</code> 的 <code class="language-java">invoke</code> method 中。当 <code class="language-java">Strategy</code> interface 提供多个 methods 来实现 general algorithm 的独立部分时，这可能有用。</p>
+<p>也许现在这个 pattern 看起来有点复杂和抽象，所以让我们考虑一个具体的例子。</p>
+<h5 id="an-example-sending-messages">一个例子：发送消息</h5>
+<p>假设有一个 application 需要向 customers 发送消息。有不同的方式联系他们：通过 SMS 或 e-mail。此外，将来还会添加新的 sending methods（例如 push notifications）。在添加新 strategies 时，尽可能少地更改现有 code 会很好。</p>
+<p>根据 strategy pattern，我们需要 define 一个 algorithms（sending methods）的 family。每个 algorithm 必须 encapsulate 使用一个 concrete transport（SMS/email）来 send 一条 message 的 logic。</p>
+<p>这里是我们的 sending methods 的 hierarchy：</p>
+<pre><code class="language-java">interface SendingMethod {
+
+    void send(String from, String to, String msg);
+}
+
+class SmsSendingMethod implements SendingMethod {
+
+    @Override
+    public void send(String from, String to, String msg) {
+        System.out.println(String.format("send SMS from '%s' to '%s'", from, to));
+    }
+}
+
+class EmailSendingMethod implements SendingMethod {
+
+    @Override
+    public void send(String from, String to, String msg) {
+        System.out.println(String.format("Email from '%s' to '%s'", from, to));
+    }
+}
+</code></pre>
+<p>我们的 <code class="language-java">Context</code> 是 <code class="language-java">MessageSender</code>，它 references 一个 sending method，并允许我们 change 当前使用的 method：</p>
+<pre><code class="language-java">class MessageSender {
+
+    private SendingMethod method;
+    
+    // it may contain additional fields as well
+
+    public void setMethod(SendingMethod method) {
+        this.method = method;
+    }
+
+    public void send(String from, String to, String msg) {
+        this.method.send(from, to, msg);
+    }
+}</code></pre>
+<p>在 client code 中，我们应该 create 一个 <code class="language-java">MessageSender</code> 的 instance，set 一个 sending method，并用三个 string arguments invoke <em>send</em> 这个 method。此外，我们可以把 sending method change 成另一个。</p>
+<pre><code class="language-java">MessageSender sender = new MessageSender(); // create a message sender
+
+sender.setMethod(new EmailSendingMethod()); // set a concrete sending method
+
+sender.send("alice@gmail.com", "bob@gmail.com", "Hello!");
+
+sender.setMethod(new SmsSendingMethod()); // set another sending method
+
+sender.send("1-541-444-3333", "1-541-555-2222", "Hello!");</code></pre>
+<p>启动后，它 outputs：</p>
+<pre><code class="language-java">Email from 'alice@gmail.com' to 'bob@gmail.com'
+send SMS from '1-541-444-3333' to '1-541-555-2222'</code></pre>
+<p>当然，这个 example 被大大简化了。在真实的 application 中，你需要使用更复杂的 logic 来 send messages。但它很好地演示了 strategy pattern 的主要 idea。</p>
+<h5 id="complicating-the-strategy-pattern">让 strategy pattern 更复杂</h5>
+<p>由于不同的原因，你可能会遇到 strategy pattern 更复杂的 implementations。</p>
+<p><strong>1) Field 和 constructors。</strong>一个 concrete strategy 可能需要它自己的 settings 存储在 fields 中。这里是一个 class <code class="language-java">PushSendingMethod</code>，带有一个 setting field，我们在 constructor 中填充它：</p>
+<pre><code class="language-java">class PushSendingMethod implements SendingMethod {
+    
+    private final boolean magicFlag;
+    
+    public PushSendingMethod(boolean magicFlag) {
+        this.magicFlag = magicFlag;
+    }
+
+    @Override
+    public void send(String from, String to, String msg) {
+        System.out.println(String.format("Send push from '%s' to '%s'", from, to));
+    }
+}</code></pre>
+<p>我们可以在 create 这个 method 的 instance 时 set 这个 value：</p>
+<pre><code class="language-java">sender.setMethod(new PushSendingMethod(true));</code></pre>
+<p><strong>2) 不同且未使用的 arguments。</strong>不同的 strategies 可能需要不同的 arguments，或者并不使用 overridden method 中定义的所有 arguments。此外，新的 strategies 可能需要其他 arguments，这将需要在整个 hierarchy 中做出 change。</p>
+<p>解决这个问题最简单的方式是 pass 一个包含必要 parameters 的 aggregate type。每个 strategy 只会使用这个 aggregate 中所需的 fields。</p>
+<p>这里是一个重写后的 interface<code class="language-java">SendingMethod</code>。method <em>send</em> 接收一个 Message 的 instance，其中包含不同的 fields。Fields 是 public 的，只是为了简短。</p>
+<pre><code class="language-java">interface SendingMethod {
+
+    void send(Message message);
+}
+
+class Message {
+
+    public String from;
+    public String to;
+    public String title;
+    public String text;
+    public byte[] attachment; // attachment data just like an image or something else
+}</code></pre>
+<p><strong>3) 多个 methods。</strong>一个 strategy 可能有多个 methods。例如，<code class="language-java">PaymentStrategy</code> 可以包含为 order 付款以及退款的 methods。可以把 strategy 分成两个独立的。但有时，拥有一个带多个 methods 的 strategy 更好。</p>
+<h5 id="conclusion">结论</h5>
+<p>当我们有多个 algorithms 来执行一个 task，并且我们想在 runtime 选择其中任何一个 algorithm 时，<strong>Strategy</strong> pattern 很有用。当 algorithms 的数量增加时，这个 pattern 尤其好，因为它把 algorithms 与 client code 隔离开来。然而，这个 <a class="theory-lookup not-relevant" href="/learn/step/3556" target="_blank" title="In Java, a design pattern is a reusable solution to a common problem that occurs in software design. | It provides a general template for how to solve a problem, rather than a specific implementation. The Strategy pattern, for example, is a behavioral design pattern that defines a family of algorithms, encapsulates each one in a separate class, and makes them interchangeable within that family. This allows for easier addition of new algorithms and more concise code, by moving algorithm execution into their own classes. The Command pattern, another behavioral design pattern, decouples the logic between a command and its consumer by encapsulating all the data related to a command in one object.">design pattern</a> 通过添加多个额外的 classes 使系统变得复杂。</p>

@@ -1,0 +1,80 @@
+<p>有时你会在项目中遇到专门用于存储数据的类。对于这些类，布局总是相同的：你有你的 variables、<a class="theory-lookup not-relevant" href="/learn/step/18329" rel="noopener noreferrer nofollow" target="_blank" title="In Java, getters are methods used to retrieve and return the value of a field in a class. | They are used to protect and hide the data by providing controlled access to the private fields within a class. Getters are important for data encapsulation, which is the practice of wrapping data and methods that manipulate that data within a single unit, typically a class. This allows for increased security and control over the data, a well-organized code structure, and reduced risk of data corruption. Getters usually contain minimal programming logic and may return non-stored values calculated at runtime.">getters</a>，以及一个接收创建对象所需全部信息的 constructor，而且在大多数情况下，你还会想要 override <code class="language-java">toString()</code>、<code class="language-java">equals()</code> 和 <code class="language-java">hashCode()</code> 方法。这正是 <strong>Records</strong> 来拯救你的地方。</p><h5 id="records">Records</h5><p>一个 <strong>record</strong> 和类一样，是在 Java 中 <a class="theory-lookup not-relevant" href="/learn/step/18329" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifier, return type (for method), and initial value (for variable). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. In the context of variables, a declaration specifies the type, name, and initial value of a variable. The type of a variable determines what possible operations can be performed on the variable and which value can be stored in it. Every variable has a name (also known as an identifier) to distinguish it from others. Before using a variable, it must be declared. The general form of a variable declaration is: `type identifier = value;`
+
+It's important to note that a declaration is not the same as an assignment.">declare</a> 一个新类型的方式。现在你可能会想，既然我们已经有类来做同样的工作，为什么还需要 records。答案是 boilerplate code，或者更准确地说，是 boilerplate reduction。与 Lombok 之类的东西最大的区别在于，Records 有语言级别的支持，这意味着你不需要任何第三方依赖，因此它们用起来更有吸引力。它们基本上开箱即用就是 value objects，因为它们是 immutable 的：一旦创建，它们的状态就无法被修改。</p><h5 id="defining-records">定义 records</h5><p>一个新的 Java Record 用 <code class="language-java">record</code> 关键字声明，后面跟着 record 的名称，并以括号结尾。现在让我们创建一个名为 <code class="language-java">User</code> 的空 record。它看起来会是这样：</p><pre><code class="language-java">record User() {
+    // empty body
+}</code></pre><p>好，现在我们创建了第一个 record，但它目前还不是特别有用。让我们给 User 一个 username 和一个 password。我们通过在括号内写 variables 来实现这一点：</p><pre><code class="language-java">record User(String username, String password) {
+    // empty body
+}</code></pre><p>现在我们的 <code class="language-java">User</code> record 有了一个 username 和一个 password variable，但 getters 和 constructor 在哪里呢？它们由 Java Compiler 自动生成。</p><p>现在让我们看看这段代码的 <code class="language-java">class</code> 实现：</p><pre><code class="language-java">public final class User {
+
+    private final String username;
+    private final String password;
+
+    public User(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
+
+    public String username() {
+        return username;
+    }
+
+    public String password() {
+        return password;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this)
+            return true;
+        if (obj == null || obj.getClass() != this.getClass())
+            return false;
+        var that = (User) obj;
+        return Objects.equals(this.username, that.username) &amp;&amp;
+                Objects.equals(this.password, that.password);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(username, password);
+    }
+
+    @Override
+    public String toString() {
+        return "User[" +
+                "username=" + username + ", " +
+                "password=" + password + ']';
+    }
+
+
+}</code></pre><p>在这里我们可以看到 records 的优势：它们大大减少了编写 boilerplate code 的需要。</p><h5 id="custom-constructors">自定义 constructors</h5><p>虽然 constructor 是自动为我们生成的，但我们仍然可以自定义它的实现：</p><pre><code class="language-java">public record User(String username, String password) {
+    public User {
+        if (username == null || password == null) {
+            throw new IllegalArgumentException("Username and password must not be null");
+        }
+    }
+}</code></pre><p>注意 constructor 的写法。与类 constructor 不同，record constructor 没有 formal parameter list：相反，它只是 access modifier，后面跟着 record 的名称，并以花括号结尾。这种 constructor 类型被称为 <strong>compact constructor。</strong></p><h5 id="custom-getters">自定义 getters</h5><p>records 中的 getters 以它们返回的 variable 命名。在上面的例子中，<code class="language-java">username</code> 的 getter 名称会是 <code class="language-java">username()</code>。现在我们可以通过简单地重复相同的方法签名并在花括号中插入我们的代码来自定义这些 getters：</p><pre><code class="language-java">public record User(String username, String password) {
+
+  public String username() {
+    return username.toUpperCase(Locale.ENGLISH);
+  }
+}</code></pre><h5 id="record-patterns">Record Patterns</h5><p>Java 21 引入了 <strong>Record Patterns</strong>，这是一个强大的增强功能，允许你在 pattern matching 中直接 deconstruct record values。Record patterns 可以用类似 destructuring 的语法从 record 中 extract values。它与 <code class="language-java">instanceof</code> 无缝配合：</p><pre><code class="language-java">Object obj = new User("alice", "secret");
+
+if (obj instanceof User(String username, String password)) {
+    System.out.println("Username: " + username);
+    System.out.println("Password: " + password);
+}</code></pre><p>Records 也与 <code class="language-java">switch</code> 无缝配合：</p><pre><code class="language-java">static void printUser(Object obj) {
+    switch (obj) {
+        case User(String username, String password) -&gt; 
+            System.out.println("User: " + username);
+        default -&gt; 
+            System.out.println("Not a User");
+    }
+}</code></pre><p>这种无缝集成允许在单一步骤中同时进行 type checking 和 data extraction。除此之外，record patterns 还支持 nesting，允许你在单行中 deconstruct 深度结构化的数据。</p><pre><code class="language-java">record Name(String first, String last) {}
+record User(Name name, String password) {}
+
+Object obj = new User(new Name("Alice", "Smith"), "secret");
+
+if (obj instanceof User(Name(String first, String last), String password)) {
+    System.out.println("First name: " + first);
+    System.out.println("Last name: " + last);
+}</code></pre><p>这在解析 JSON、处理 ASTs 或浏览 domain models 等应用中特别有用，因为这些场景中你经常要处理 nested data。</p><h5 id="features-and-limitations">特性与限制</h5><p>那么 records 的 limitations 是什么？首先，它们不能 extend 一个 class。不过，你仍然可以在另一个 class 内部 declare 它们。它们也是 implicitly final，这意味着它们不能是 abstract，也不能被任何其他 class extended，但你仍然可以用它们 implement interfaces。下一个 restriction 是，除了 record signature 中的那些之外，你不能 declare instance fields，而这些也是 immutable，所以一旦它们被创建，你就不能 change 一个 record 的 values。它们仍然可以是 generic，并且拥有 static components（methods、fields 和 initializers）以及 constructors 和 <a class="theory-lookup not-relevant" href="/learn/step/18329" rel="noopener noreferrer nofollow" target="_blank" title="In Java, an instance method is a method that belongs to each object created of a particular class. | It can access fields of the specific object of the class. For example, if we have a class with two instance methods: method1() and method2(), and two objects: object1 and object2, the output of these methods will be different for each object because they have different values for the fields. To use an instance method, you must first create an object.">instance methods</a>。它们也与 annotations 兼容。</p><p>让我们再总结一下。Records <strong>cannot</strong>：</p><ul><li><p>be abstract；</p></li><li><p>extend classes；</p></li><li><p>declare <a class="theory-lookup not-relevant" href="/learn/step/18329" rel="noopener noreferrer nofollow" target="_blank" title="In Java, an instance field is a field declared with the keyword instance variable that is associated with an object (instance) of a class, rather than the class itself. | It can hold any primitive or reference type, and each object of the class has its own unique instance field value, which can be different from other objects of the same class. Instance fields can be accessed within the class using the this keyword. They are often used to store and manipulate the state of an object, and provide more functionality compared to static fields.">instance fields</a>；</p></li><li><p>be extended by classes。</p></li></ul><p>另一方面，records <strong>can</strong>：</p><ul><li><p>be declared inside a class；</p></li><li><p>implement interfaces；</p></li><li><p>be generic；</p></li><li><p>be compatible with annotations；</p></li><li><p>have static components；</p></li><li><p>have constructors；</p></li><li><p>have instance methods。</p></li></ul><h5 id="conclusion">Conclusion</h5><p>Records 是在 Java 中 declare 一个 type 的新方式，类似于 classes。使用 records，我们可以减少 immutable data classes 的 boilerplate code，因为大部分代码由 compiler 生成。它们在语言层面受到支持，因此不需要任何 third-party dependencies 就能工作。</p>

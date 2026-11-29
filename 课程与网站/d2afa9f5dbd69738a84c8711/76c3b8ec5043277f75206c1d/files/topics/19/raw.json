@@ -1,0 +1,94 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3507",
+  "knowledge_graph": {
+    "current_topic_id": 19,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      252,
+      3,
+      19
+    ],
+    "path_text": "Computer science / Programming languages / Java / Basics / Control flow statements / Break and continue. Branching",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 252,
+        "parent_id": 73,
+        "title": "Basics",
+        "url": "https://hyperskill.org/knowledge-map/252"
+      },
+      {
+        "id": 3,
+        "parent_id": 252,
+        "title": "Control flow statements",
+        "url": "https://hyperskill.org/knowledge-map/3"
+      }
+    ]
+  },
+  "topic": {
+    "id": 19,
+    "title": "Break and continue. Branching",
+    "theory": 3507,
+    "parent_id": 3,
+    "depth": 5,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      89,
+      90
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 3507,
+    "title": "Break and continue. Branching",
+    "topic": 19,
+    "topic_theory": 3507,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:21:31.075000Z",
+    "content_updated_at": "2025-02-13T11:12:59.507000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>In certain cases, you may want to alter the standard behavior of a loop. The Java programming language provides <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/3507\" target=\"_blank\" title=\"In Java, a branching statement is a control flow mechanism that allows for a departure from the standard sequence of statement execution. | It enables the program to alter the flow of a loop or conditional statement based on a specific condition. The two main branching statements in Java are 'break' and 'continue'. The 'break' statement terminates the current loop or switch case, while the 'continue' statement skips the current iteration of a loop. Proper use of branching statements can add complexity and decision-making capabilities to a Java program.\">branching statements</a></strong> for this purpose that can terminate a loop or skip some of its iterations. Proper use of these statements is essential for writing clear, organized, and efficient code.</p>\n<h5 id=\"the-break-statement\">The break statement</h5>\n<p>The <strong>break</strong> statement has two uses:</p>\n<ul><li><p>it terminates the current loop of any type (<strong>for</strong>, <strong>while</strong>, <strong>do-while</strong>);</p></li><li><p>it terminates a case in the <strong>switch</strong> statement;</p></li></ul>\n<p>In this topic, we will learn how to use it to terminate loops.</p>\n<p>The following example demonstrates a loop that includes one <code class=\"language-java\">break</code>.</p>\n<pre><code class=\"language-java\">int i = 10;\nwhile (true) { // the condition to continue the loop\n    if (i == 0) { // the condition to perform the break that stops this loop \n        break;\n    }\n    i--;\n}</code></pre>\n<p>In the code above, the condition to continue the loop is always <code class=\"language-java\">true</code>, but it will be successfully stopped when the variable <code class=\"language-java\">i</code> becomes <code class=\"language-java\">0</code> through the use of <code class=\"language-java\">break</code> inside the conditional statement.</p>\n<p>The <strong>break</strong> statement terminates only the loop in which it is currently located. If this loop is performed inside another loop, the outer loop won't be stopped.</p>\n<p>The following code prints a ladder of numbers.</p>\n<pre><code class=\"language-java\">for (int i = 0; i &lt; 10; i++) {\n    for (int j = 0; j &lt; 10; j++) {\n        System.out.print(j + \" \");\n        if (i == j) {\n            break;\n        }\n    }\n    System.out.println();\n}</code></pre>\n<p>The break statement can't stop the outer loop (with variable <code class=\"language-java\">i</code>) and the code prints:</p>\n<pre><code class=\"language-java\">0 \n0 1 \n0 1 2 \n0 1 2 3 \n0 1 2 3 4 \n0 1 2 3 4 5 \n0 1 2 3 4 5 6 \n0 1 2 3 4 5 6 7 \n0 1 2 3 4 5 6 7 8 \n0 1 2 3 4 5 6 7 8 9 </code></pre>\n<p>To stop the outer loop we could declare a Boolean variable <code class=\"language-java\">stopped</code> and use it as a special Boolean flag.</p>\n<pre><code class=\"language-java\">boolean stopped = false;\nfor (int i = 0; i &lt; 10 &amp;&amp; !stopped; i++) {\n    for (int j = 0; j &lt; 10; j++) {\n        System.out.print(j + \" \");\n        if (i == j) {\n            stopped = true;\n            break;\n        }\n     }\n    System.out.println();\n}</code></pre>\n<p>Now, the program's output is not the same:</p>\n<pre><code class=\"language-java\">0</code></pre>\n<p>There is another way to stop the outer loop: the labeled break operator. However, it's not good practice to use it. Google it if you are really interested.</p>\n<p> Here's an example demonstrating the use of <code class=\"language-java\">break</code> with a label:</p>\n<pre><code class=\"language-java\">outerLoop:\nfor (int i = 0; i &lt; 10; i++) {\n    for (int j = 0; j &lt; 10; j++) {\n        System.out.print(j + \" \");\n        if (i == j) {\n            break outerLoop; // Break out of both loops.\n        }\n    }\n    System.out.println();\n}</code></pre>\n<p> </p>\n<h5 id=\"the-continue-statement\">The continue statement</h5>\n<p>It causes a loop to skip the current iteration and go to the next one.</p>\n<p>This statement can be used inside any kind of loop.</p>\n<ul><li><p>inside the <strong>for-loop</strong>, the continue statement causes control to immediately move to the increment/decrement statement;</p></li><li><p>inside the <strong>while</strong> or<strong> <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3507\" target=\"_blank\" title=\"In Java, a do-while loop is a type of control structure that executes a block of code at least once before checking the condition. | It is also known as a post-test loop or an exit-condition loop. The do-while loop consists of three parts: the keyword do, a body, and a condition. The body of the loop is always executed at least once, and then the condition is evaluated. If the condition is true, the loop repeats; if it is false, the loop terminates. A good example of using a do-while loop is a program that reads data from the standard input until a user enters a certain number or string.\">do-while loop</a></strong>, control immediately moves to the condition.</p></li></ul>\n<p>In the following example, a sequence of numbers is output. Odd numbers are skipped.</p>\n<pre><code class=\"language-java\">int n = 10;\nfor (int i = 0; i &lt; n; i++) {\n    if (i % 2 != 0) {\n        continue;\n    }\n    System.out.print(i + \" \");\n}</code></pre>\n<p>The output:</p>\n<pre><code class=\"language-java\">0 2 4 6 8</code></pre>\n<p>The <strong>continue </strong>statement and the <strong>break </strong>statement only affect the loop in which they are located. The <strong>continue </strong>statement cannot skip the current iteration of the outer loop.</p>\n<p>Often, we can rewrite our loop without using the continue statement. Here is an example:</p>\n<pre><code class=\"language-java\">int n = 10;\nfor (int i = 0; i &lt; n; i++) { \n    if (i % 2 == 0) {\n        System.out.print(i + \" \");\n    } \n}</code></pre>\n<p>The result is the same as above, but the code became shorter and more readable.</p>\n<p>It is important to note that the widespread use of branching statements leads to poorly-structured code because conditions in your loops are not actually what you need to do. So, use them wisely — only when it helps to make code shorter and easier to understand for humans.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>The <strong>break </strong>statement allows for the termination of loops or switch cases based on certain conditions. It can be a valuable tool for controlling the flow of your program, especially when you need to exit loops prematurely. On the other hand, the continue statement is used to skip the current iteration of a loop and proceed to the next one. It is useful for situations where you want to skip specific iterations based on certain conditions. However, it's essential to exercise caution when using these statements. Overuse of branching statements can lead to code that is challenging to read and maintain. Therefore, it's recommended to employ them sparingly, primarily when it enhances code clarity and conciseness.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "the-break-statement",
+          "title": "The break statement"
+        },
+        {
+          "id": "the-continue-statement",
+          "title": "The continue statement"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

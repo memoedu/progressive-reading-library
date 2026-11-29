@@ -1,0 +1,80 @@
+<p>在某些情况下，你需要存储成对的关联对象。例如，在统计文本中单词的数量时，第一个是单词，第二个是它在文本中出现的次数。有一种特殊类型的集合叫做 <strong>map</strong>，用于有效地存储这样的成对对象。</p>
+<p></p>
+<div class="alert alert-primary"><p></p><p>一个 <strong>map</strong> 是一个 <u><a class="theory-lookup not-relevant" href="/learn/step/3558" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a key-value pair is a data structure that stores a unique key and a value associated with that key. | It is a fundamental part of the Map interface, which is a collection of such key-value pairs. The key is similar to an index in an array, and the value is the data that is retrieved when the key is used to access it. Key-value pairs are useful in situations where you need to store and retrieve data using a unique identifier. For example, in a phone book, the unique identifier (key) is the name of the contact, and the value associated with that key is the phone number.">key-value pairs</a></u> 的 collection。Keys 总是 unique，而 values 可以重复。</p><p></p></div>
+<p></p>
+<p>现实世界中 map 的一个好例子是电话簿，其中 keys 是你朋友的名字，values 是与它们关联的电话号码。</p>
+<pre><code class="language-java">Keys  : Values
+-----------------------
+Bob   : +1-202-555-0118
+James : +1-202-555-0220
+Katy  : +1-202-555-0175
+</code></pre>
+<p>Maps 与 <a class="theory-lookup not-relevant" href="/learn/step/3558" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a set is a collection of unique elements, similar to a mathematical set. | It is fundamentally different from arrays or lists because it is not possible to access an element by its index. Sets are used when you need to keep only unique elements within a collection, get rid of duplicates in a sequence, or perform mathematical operations. The Java Collection Framework provides the Set interface to represent a set as an abstract data type. Some commonly used set implementations include HashSet, LinkedHashSet, and TreeSet, which are mutable and have different rules for ordering elements and are optimized for different types of operations. Immutable sets, whose names are not important for programmers, also implement the Set interface.">sets</a> 和 arrays 有一些相似之处；</p>
+<ul><li><p>一个 map 的 <strong>keys</strong> 构成一个 <strong>set</strong>，但每个 key 都有一个关联的 value；</p></li><li><p>一个 map 的 <strong>keys</strong> 类似于 <strong>indexes of an array</strong>，但 keys 可以是任何类型，包括整数、字符串等等。</p></li></ul>
+<p>由于这些原因，在学习 maps 时你可能会遇到某种 <em>deja vu</em> 效应。</p>
+<p>接下来，我们所有的示例都将使用字符串和数字作为 keys，因为使用自定义类作为 keys 的类型有一些与 sets 相同的重要要点。这将在其他主题中考虑。</p>
+<h5 id="the-map-interface">Map interface</h5>
+<p><strong><em>The Collections Framework</em></strong> 提供 <code class="language-java">Map&lt;K,V&gt;</code> interface 来将 <strong>map</strong> 表示为 abstract data type。这里，<code class="language-java">K</code> 是 keys 的类型，<code class="language-java">V</code> 是关联 values 的类型。<code class="language-java">Map</code> interface 不是 <code class="language-java">Collection</code> interface 的 subtype，但 maps 通常被视为 collections，因为它们是 framework 的一部分。</p>
+<p>该 interface 声明了许多用于处理 maps 的 methods。其中一些 methods 类似于 <code class="language-java">Collection</code> 的 methods，而另一些则是 maps 独有的。</p>
+<p><strong>1) Collection-like methods:</strong></p>
+<ul><li><p><code class="language-java">int size()</code> 返回 map 中 elements 的数量；</p></li><li><p>如果 map 不包含 elements，<code class="language-java">boolean isEmpty()</code> 返回 <code class="language-java">true</code>，否则返回 <code class="language-java">false</code>；</p></li><li><p><code class="language-java">void clear()</code> 从 map 中移除所有 elements。</p></li></ul>
+<p>我们希望这些 methods 不需要任何注释。</p>
+<p><strong>2) Keys and values processing:</strong></p>
+<ul><li><p><code class="language-java">V put(K key, V value)</code> 将指定的 <code class="language-java">value</code> 与指定的 <code class="language-java">key</code> 关联，并返回此前与该 <code class="language-java">key</code> 关联的 value 或 <code class="language-java">null</code>；</p></li><li><p><code class="language-java">V get(Object key)</code> 返回与该 key 关联的 value，否则返回 <code class="language-java">null</code>；</p></li><li><p><code class="language-java">V remove(Object key)</code> 从 map 中移除某个 <code class="language-java">key</code> 的 mapping；</p></li><li><p><code class="language-java">boolean containsKey(Object key)</code> returns <code class="language-java">true</code>，如果这个 map contains 指定的 <code class="language-java">key</code>；</p></li><li><p><code class="language-java">boolean containsValue(Object value)</code> returns <code class="language-java">true</code>，如果这个 map contains 指定的 <code class="language-java">value</code>。</p></li></ul>
+<p>这些 methods 与 collections 的 methods 类似，只是它们 process key-value pairs。</p>
+<p><strong>3) Advanced methods：</strong></p>
+<ul><li><p><code class="language-java">V putIfAbsent(K key, V value)</code> puts 一个 pair，如果指定的 key 尚未 associated with 一个 value（或 is mapped to <code class="language-java">null</code>）并 return <code class="language-java">null</code>，否则，returns 当前的 value；</p></li><li><p><code class="language-java">V getOrDefault(Object key, V defaultValue)</code> returns 指定的 key is mapped to 的 value，或者 <code class="language-java">defaultValue</code>，如果这个 map contains no mapping for 这个 key。</p></li></ul>
+<p>这些 methods 连同其他一些，经常用于实际项目中。</p>
+<p><strong>4) 返回其他 collections 的 methods：</strong></p>
+<ul><li><p><code class="language-java">Set&lt;K&gt; keySet()</code> Returns 一个 <code class="language-java">Set</code> view，of 这个 map 中包含的 keys；</p></li><li><p><code class="language-java">Collection&lt;V&gt; values() </code>returns 一个 <code class="language-java">Collection</code> view，of 这个 map 中包含的 values；</p></li><li><p><code class="language-java">Set&lt;Map.Entry&lt;K, V&gt;&gt; entrySet()</code> returns 一个 <code class="language-java">Set</code> view，of 这个 map 中包含的 entries（associations）。</p></li></ul>
+<p>这甚至不是 methods 的完整列表，因为 <code class="language-java">Map</code> 是一个真正巨大的 interface。使用 maps 时 documentation 确实有帮助。</p>
+<p>要开始使用 map，你需要 instantiate 它的一个 implementations：<code class="language-java">HashMap</code>、<code class="language-java">TreeMap</code> 和 <code class="language-java">LinkedHashMap</code>。它们使用不同的规则来 ordering elements，并有一些额外的 methods。还有 <strong>immutable</strong> maps。</p>
+<h5 id="immutable-maps">Immutable maps</h5>
+<p>创建 a<strong> map</strong> 的最简单方式是 invoke <code class="language-java">Map</code> interface 的 <code class="language-java">of</code> method。这个 method 接受零个或任意偶数个 arguments，格式为 <code class="language-java">key1, value1, key2, value2, ...</code>，并 returns 一个 <strong>immutable</strong> map。</p>
+<pre><code class="language-java">Map&lt;String, String&gt; emptyMap = Map.of();
+
+Map&lt;String, String&gt; friendPhones = Map.of(
+        "Bob", "+1-202-555-0118",
+        "James", "+1-202-555-0220",
+        "Katy", "+1-202-555-0175"
+);</code></pre>
+<p>现在让我们考虑一些可以 applied to <strong>immutable</strong> maps 的 operations，使用我们关于 <code class="language-java">friendPhones</code> 的示例。</p>
+<p>一个 map 的 size 等于其中包含的 pairs 的数量。</p>
+<pre><code class="language-java">System.out.println(emptyMap.size());     // 0
+System.out.println(friendPhones.size()); // 3</code></pre>
+<p>可以通过 key 从 map 中 get 一个 value：</p>
+<pre><code class="language-java">String bobPhone = friendPhones.get("Bob"); // +1-202-555-0118
+String alicePhone = friendPhones.get("Alice"); // null
+String phone = friendPhones.getOrDefault("Alex", "Unknown phone"); // Unknown phone</code></pre>
+<p></p>
+<div class="alert alert-primary"><p></p><p>注意，<code class="language-java">getOrDefault</code> method 提供了一种简单方式来 prevent <strong>NullPointerException</strong>，因为它 avoids <code class="language-java">null</code>'s。</p><p></p></div>
+<p></p>
+<p>还可以通过使用 <code class="language-java">containsKey</code> 和 <code class="language-java">containsValue</code> methods 来 check 一个 map 是否 contains 特定的 key 或 value。</p>
+<p>我们可以直接从 map 中访问 keys 的 set 和 values 的 collection：</p>
+<pre><code class="language-java">System.out.println(friendPhones.keySet()); // [James, Bob, Katy]
+System.out.println(friendPhones.values()); // [+1-202-555-0220, +1-202-555-0118, +1-202-555-0175]</code></pre>
+<p></p>
+<div class="alert alert-warning"><p></p><p>由于它是 <strong>immutable，</strong> 只有不改变这个 map 的 elements 的 methods 才会 work。其他的会 throw 一个 exception <code class="language-java">UnsupportedOperationException</code>。如果你想 put 或 remove elements，请使用 <code class="language-java">HashMap</code>、<code class="language-java">TreeMap</code> 或 <code class="language-java">LinkedHashMap</code> 中的一个。我们将在下一个 topic 中考虑它们。</p><p></p></div>
+<p></p>
+<h5 id="hashmap">HashMap</h5>
+<p><code class="language-java">HashMap</code> class 表示一个由 <strong><a class="theory-lookup not-relevant" href="/learn/step/3558" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a hash table is an implementation of the Map interface that provides fast access to its elements. | It is represented by the HashMap class. Internally, a hash table is organized as an array of buckets, where each bucket is a linked list. Each bucket can hold multiple key-value pairs that have the same hash code. When a key-value pair is added to a hash table, a hash function is applied to the key to determine the index of the bucket where the pair should be stored. If there are no collisions, the time complexity of basic operations such as insertion, retrieval, deletion, and search is constant, i.e., O(1). However, as the table fills up, collisions increase, leading to more table look-ups and lower performance, which can degrade to O(n). To prevent this, the load factor is used to trigger a resizing of the table.">hash table</a></strong> 支持的 map。这个 implementation 为 <code class="language-java">get</code> 和 <code class="language-java">put</code> methods 提供 constant-time performance，假设 hash function 在 buckets 之间均匀地 distributes 这些 elements。</p>
+<p>下面的 example 演示了一个 products 的 map，其中 key 是 product code，而 value 是 name。</p>
+<pre><code class="language-java">Map&lt;Integer, String&gt; products = new HashMap&lt;&gt;();
+
+products.put(1000, "Notebook");
+products.put(2000, "Phone");
+products.put(3000, "Keyboard");
+
+System.out.println(products); // {2000=Phone, 1000=Notebook, 3000=Keyboard}
+System.out.println(products.get(1000)); // Notebook
+
+products.remove(1000);
+System.out.println(products.get(1000)); // null
+
+products.putIfAbsent(3000, "Mouse"); // it does not change the current element
+System.out.println(products.get(3000)); // Keyboard</code></pre>
+<p></p>
+<div class="alert alert-primary"><p></p><p>这个 implementation 在实践中经常被使用，因为它针对 putting 和 getting pairs 进行了高度优化。</p><p></p></div>
+<p></p>
+<h5 id="conclusion">Conclusion</h5>
+<p><code class="language-java">Map</code> interface 是 Java 中最有用和最流行的 features 之一。它实现了 associative array 的思想。现实世界中有许多类似物，例如 phone books、dictionaries 等。<code class="language-java">Map</code> 通常被视为 collection 的一部分，尽管它不继承 <code class="language-java">Collection</code> interface。创建 map 的最简单方式是使用 Map.of(..) construct，它创建一个 <a class="theory-lookup not-relevant" href="/learn/step/3558" rel="noopener noreferrer nofollow" target="_blank" title="In Java, an immutable map is a type of map that, once initialized, cannot have its entries changed. | It is a part of the collection framework, but it does not inherit the interface. The easiest way to create an immutable map is by using the `Map.of(...)` construct, which creates an immutable map where entries cannot be modified after initialization. This is different from other mutable map implementations such as `HashMap`, `LinkedHashMap`, or `TreeMap`, which allow for modification of entries after creation. It is important to note that attempting to modify an immutable map will result in a `NullPointerException`.">immutable map</a>，其中 entries 在 initialization 之后不能被 changed。mutable map 最流行的 implementations 之一是 <code class="language-java">HashMap</code>。</p>

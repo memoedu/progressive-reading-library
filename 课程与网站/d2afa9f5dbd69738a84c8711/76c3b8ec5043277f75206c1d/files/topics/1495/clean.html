@@ -1,0 +1,171 @@
+<p>在处理 data 时，你很可能需要以方便的方式对它进行 order。例如，你可能需要将 numbers 按 ascending order 排列、将 lines 按 alphabetical order 分组，并按 date、按 price 或按其他 custom characteristics 来 organize 你所处理的任何内容。</p>
+<p>在 Java 中，可以为任何类型的 data implement 各种 sorting algorithms。如果你必须处理 custom types、对 collection 的 elements 进行 sort，并尝试 compare 那些并非直接 comparable 的 objects，该怎么办？这正是 <code class="language-java">Comparable</code> interface 派上用场的地方。在本主题中，我们将全面学习这个 interface 及其 <code class="language-java">compareTo()</code> method。</p>
+<h5 id="preparing-to-compare">为 compare 做准备</h5>
+<p>让我们看一个例子。我们创建了一个 <code class="language-java">Integer</code> 的 <a class="theory-lookup not-relevant" href="/learn/step/14456" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a list is an ordered collection of elements, where each element has a position specified by an integer index. | The size of a list can be changed dynamically, unlike arrays. Lists provide more advanced behavior than arrays and are part of the Java Collection Framework. The List interface represents a list as an abstract data type and extends the Collection interface, acquiring its methods and adding new ones such as replace( ) and get( ). Unlike arrays, which store data in a contiguous block of memory, lists can store data in different locations and have the flexibility to resize dynamically. There are two types of lists: mutable and immutable.">list</a>，添加了一些 elements，然后对它们进行了 sort。</p>
+<pre><code class="language-java">public static void main(String[] args) {
+    List&lt;Integer&gt; list = new ArrayList&lt;&gt;();
+    list.add(55);
+    list.add(13);
+    list.add(47);
+
+    Collections.sort(list);
+    System.out.println(list);
+}</code></pre>
+<p>正如预期的那样，我们得到：</p>
+<pre><code class="language-java">[13, 47, 55]</code></pre>
+<p>现在，让我们创建一个简单的 class <code class="language-java">Car </code>，在其中我们想按 cars 的 numbers 对它们进行 sort。</p>
+<pre><code class="language-java">public class Car {
+    private int number;
+    private String model;
+    private String color;
+    private int weight;
+
+    // constructor
+
+    // getters, setters
+}</code></pre>
+<p>现在我们尝试为 <code class="language-java">main</code> method 编写一些代码，创建我们的 collection 并使用 <code class="language-java">Collections.sort()</code> method 对它进行 sort。</p>
+<pre><code class="language-java">public static void main(String[] args) {
+    List&lt;Car&gt; cars = new ArrayList&lt;&gt;();
+    Car car1 = new Car(876, "BMW", "white", 1400);
+    Car car2 = new Car(345, "Mercedes", "black", 2000);
+    Car car3 = new Car(470, "Volvo", "blue", 1800);
+    cars.add(car1);
+    cars.add(car2);
+    cars.add(car3);
+
+    Collections.sort(cars);
+    System.out.println(cars);
+}</code></pre>
+<p>结果，我们得到一个 compilation error：</p>
+<pre><code class="language-no-highlight">The method sort(List&lt;T&gt;) in the type Collections 
+  is not applicable for the arguments (ArrayList&lt;Car&gt;)</code></pre>
+<p>原因在于，像 <code class="language-java">Integer</code>、<code class="language-java">String</code> 等标准 classes 实现了一个特殊的 interface，因此我们可以毫无问题地 compare 它们。至于我们的 custom class <code class="language-java">Car</code>，它并非如此工作。让我们看看如何修复这一点。</p>
+<h5 id="comparable-interface">Comparable interface</h5>
+<p><code class="language-java">Comparable</code> 提供了 <code class="language-java">compareTo()</code> method，它允许将一个 object 与同类型的其他 objects 进行 compare。同样重要的是遵守这些条件：所有 objects 都能以最广泛使用的方式与同类型的其他 objects 进行 compare，这意味着 <code class="language-java">compareTo()</code> 应当与 <code class="language-java">equals</code> method 保持一致。一个 data 序列具有 <strong><a class="theory-lookup not-relevant" href="/learn/step/14456" rel="noopener noreferrer nofollow" target="_blank" title="In Java, natural ordering is the order defined by the compareTo() method of the Comparable interface. | It is used to sort objects of a class that has a natural or inherent order, such as numbers or dates. When a class has an obvious natural ordering, implementing the Comparable interface is a suitable choice. However, if a class has multiple properties and it's not possible to define a natural order for such objects, or if a class doesn't implement the Comparable interface and cannot be modified, then using other methods for comparison may be necessary.">natural ordering</a></strong>，如果对于每对 2 elements <code class="language-java">a</code> 和 <code class="language-java">b</code>，其中 <code class="language-java">a</code> 位于 <code class="language-java">b</code> 的左侧，该条件为真：<code class="language-java">a.compareTo(b) &lt;= 0</code></p>
+<p>理解如何 compare 一个 <code class="language-java">Integer</code> 或 <code class="language-java">String</code> 很容易，因为它们已经实现了 <code class="language-java">Comparable</code> interface，但我们如何 compare 我们 custom type 的 objects 呢？我们可以根据任务以不同方式进行。我们可以按任意单个 field 或多个 fields 对它们进行 compare。</p>
+<p>为了能够进行 sort，我们必须使用 <code class="language-java">Comparable</code> interface 重写我们的 <code class="language-java">Car</code> class。例如，我们可以按 <code class="language-java">Car</code> objects 的 <code class="language-java">number</code> 对它们进行 compare。以下是你如何 implement 它：</p>
+<pre><code class="language-java">public class Car implements Comparable&lt;Car&gt; {
+
+    private int number;
+    private String model;
+    private String color;
+    private int weight;
+
+    // constructor
+
+    // getters, setters
+
+    @Override
+    public int compareTo(Car otherCar) {
+        return Integer.valueOf(getNumber()).compareTo(otherCar.getNumber());
+    }
+
+}</code></pre>
+<p>现在如果我们运行我们的新代码，就会得到正确的结果。</p>
+<h5 id="implementing-the-compareto-method">Implementing the compareTo method</h5>
+<p>让我们谈谈 <code class="language-java">compareTo()</code> method。它将当前 object 与作为 parameter 传入的 object 进行 compare。为了正确地 implement 它，我们需要确保该 method 返回：</p>
+<ul>
+<li>一个正整数（例如 1），如果当前 object 更大；</li>
+<li>一个负整数（例如 -1），如果当前 object 更小；</li>
+<li>零，如果它们相等。</li>
+</ul>
+<p>下面你可以看到一个示例，展示 <code class="language-java">compareTo()</code> method 在 <code class="language-java">Integer</code> class 中是如何 implement 的。</p>
+<pre><code class="language-java">@Override
+public int compareTo(Integer anotherInteger) {
+    return compare(this.value, anotherInteger.value);
+}
+
+public static int compare (int x, int y) {
+    return (x &lt; y) ? -1 : ((x == y) ? 0 : 1);
+}</code></pre>
+<p>对于实现 <code class="language-java">compareTo()</code> method，还有一些其他规则。为了演示它们，设想我们有一个名为 <code class="language-java">Coin:</code> 的 class</p>
+<pre><code class="language-java">class Coin implements Comparable&lt;Coin&gt; {
+    private final int nominalValue;    // nominal value
+    private final int mintYear;        // the year the coin was minted
+
+    Coin(int nominalValue, int mintYear) {
+        this.nominalValue = nominalValue;
+        this.mintYear = mintYear;
+    }
+
+    @Override
+    public int compareTo(Coin other) {
+        // This method we have to implement
+    }
+
+    // We consider two coins equal if they have the same nominal value
+    @Override
+    public boolean equals(Object that) {
+        if (this == that) return true;
+        if (that == null || getClass() != that.getClass()) return false;
+        Coin coin = (Coin) that;
+        return nominalValue == coin.nominalValue;
+    }
+
+    // getters, setters, hashCode and toString
+}
+</code></pre>
+<p>让我们创建一些 <code class="language-java">Coin</code> 的 objects。</p>
+<pre><code class="language-java">public static void main(String[] args) {
+
+    Coin big = new Coin(25, 2006);
+    Coin medium1 = new Coin(10, 2016);
+    Coin medium2 = new Coin(10, 2001);
+    Coin small = new Coin(2, 2000);
+}</code></pre>
+<p>其中一条规则是让 <code class="language-java">compareTo()</code> implementation 与 <code class="language-java">equals()</code> method 的 implementation 保持一致。例如：</p>
+<ul>
+<li><code class="language-java">medium1.compareTo(medium2) == 0</code> 应当具有与 <code class="language-java">medium2.equals(medium1)</code> 相同的 boolean value</li>
+</ul>
+<p>如果我们 compare 我们的 coins，并且 <code class="language-java">big</code> is bigger than <code class="language-java">medium1</code> 且 <code class="language-java">medium1</code> is bigger than <code class="language-java">small</code>，那么 <code class="language-java">big</code> is bigger than <code class="language-java">small</code>：</p>
+<ul>
+<li><code class="language-java">(big.compareTo(medium1) &gt; 0 &amp;&amp; medium1.compareTo(small) &gt; 0)</code> implies <code class="language-java">big.compareTo(small) &gt; 0</code></li>
+</ul>
+<p><code class="language-java">big</code> is bigger than <code class="language-java">small</code>，因此 <code class="language-java">small</code> is smaller than <code class="language-java">big</code>：</p>
+<ul>
+<li><code class="language-java">big.compareTo(small) &gt; 0</code> 和 <code class="language-java">small.compareTo(big) &lt; 0</code></li>
+</ul>
+<p>如果 <code class="language-java">medium1</code> is equal to <code class="language-java">medium2</code>，它们都必须分别 bigger or smaller than <code class="language-java">small</code> 和 <code class="language-java">big</code>：</p>
+<ul>
+<li><code class="language-java">medium1.compareTo(medium2) == 0</code> implies that <code class="language-java">big.compareTo(medium1) &gt; 0</code> 和 <code class="language-java">big.compareTo(medium2) &gt; 0</code> 或 <code class="language-java">small.compareTo(medium1) &lt; 0</code> 和 <code class="language-java">small.compareTo(medium2) &lt; 0</code></li>
+</ul>
+<p>这将确保我们可以在 sorted sets 和 sorted maps 中安全地使用这样的 objects。</p>
+<p>在这种情况下，如果我们按 nominal value 来 compare 我们的 coins，就能满足所有这些 requirements：</p>
+<pre><code class="language-java">class Coin implements Comparable&lt;Coin&gt; {
+
+    // fields, constructor, equals, hashCode, getters and setters
+
+    @Override
+    public int compareTo(Coin other) {
+        if (nominalValue == other.nominalValue) {
+            return 0;
+        } else if (nominalValue &lt; other.nominalValue) {
+            return -1;
+        } else {
+            return 1;
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "Coin{nominal=" + nominalValue + ", year=" + mintYear + "}";
+    }
+}</code></pre>
+<p>现在我们可以把这些 coins 添加到一个 list 中并对它们进行 sort：</p>
+<pre><code class="language-java">List&lt;Coin&gt; coins = new ArrayList&lt;&gt;();
+
+coins.add(big);
+coins.add(medium1);
+coins.add(medium2);
+coins.add(small);
+
+Collections.sort(coins);
+coins.forEach(System.out::println);</code></pre>
+<p>在 output 中，我们可以看到这些 coins 已被成功 sorted：</p>
+<pre><code class="language-no-highlight">Coin{nominal=2, year=2000}
+Coin{nominal=10, year=2016}
+Coin{nominal=10, year=2001}
+Coin{nominal=25, year=2006}</code></pre>
+<h5 id="conclusion">Conclusion</h5>
+<p>在本主题中，我们探讨了如何在自定义 classes 中使用 <code class="language-java">Comparable</code> interface 来定义 natural ordering algorithms。我们还学习了如何正确实现 <code class="language-java">compareTo</code> method。</p>

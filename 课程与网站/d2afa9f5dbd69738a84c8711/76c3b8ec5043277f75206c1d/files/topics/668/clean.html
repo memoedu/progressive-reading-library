@@ -1,0 +1,109 @@
+<p><strong>the Stream API</strong> 和 functional programming 最大的 features 之一，就是能够轻松地为 parallel <a class="theory-lookup not-relevant" href="/learn/step/8419" target="_blank" title="In Java, data processing refers to the manipulation and transformation of data in a Java program. | This can involve reading data from various sources, such as files, user input, or network connections, and then processing it in some way. Java provides a common mechanism for consuming data called input streams, which allow data to be read from various sources. The Stream API, introduced in Java 8, provides a high-level mechanism for processing data in a functional style, using intermediate and terminal operations. Intermediate operations, such as filtering or mapping, do not produce a result, but instead return a new stream that can be further processed. Terminal operations, such as collecting or reducing, produce a result or side effect and mark the end of the processing pipeline.">data processing</a> 编写清晰的代码。无需手动创建 threads、检查代码是否 well-synchronized，也无需 invoke <code class="language-java">wait</code>/<code class="language-java">notify</code> methods。所有这些事情都在 <a class="theory-lookup not-relevant" href="/learn/step/8419" target="_blank" title="In Java, a parallel stream is a type of stream that can process data in parallel, using multiple threads, to improve performance. | Parallel streams provide two additional methods: `isParallel()` and `sequential()`, which allow you to check or modify the parallelism of a stream. However, a stream can only be either parallel or sequential, not both. The performance of a parallel stream depends on several factors, including the size of the data, boxing/unboxing, the number of available cores, the cost per element processing, and the type of data. Generally, the larger the data size, the greater the speedup. Primitive values are processed faster than boxed values. The more cores available at runtime, the greater the speedup. Longer processing time per element makes parallelization more efficient. However, it's not recommended to use parallel streams for performing excessively long operations, such as network connections. One of the greatest features of the Stream API and functional programming is the ability to write clear code for parallel data processing without manually creating threads, synchronizing code, or invoking `synchronized` methods. Parallel streams use the Fork/Join framework introduced in Java 7 to manage parallel execution.">parallel streams</a> 内部自动执行。</p>
+<p></p>
+<div class="alert alert-primary"><p>在底层，parallel streams 使用一个在 Java 7 中引入的 <code class="language-java">ForkJoinPool</code> 来 manage parallel executions。</p></div>
+<p></p>
+<p>在本主题中，你将学习如何 create 和 use parallel streams，并了解它们的 performance 以及一些相关的 caveats。</p>
+<h5 id="creating-parallel-streams">Creating parallel streams</h5>
+<p>有几种简单的方法可以 create parallel streams：</p>
+<ul><li><p>invoke 一个 collection 的 <code class="language-java">parallelStream()</code><strong> </strong>method，而不是 <code class="language-java">stream()</code>：</p></li></ul>
+<pre><code class="language-java">List&lt;String&gt; languages = List.of("java", "scala", "kotlin", "C#");
+
+List&lt;String&gt; jvmLanguages = languages.parallelStream()
+        .filter(lang -&gt; !Objects.equals(lang, "C#"))
+        .collect(Collectors.toList());
+
+System.out.print(jvmLanguages); // [java, scala, kotlin]</code></pre>
+<ul><li><p>使用 <code class="language-java">parallel()</code> method 将一个已有的 stream transform 为 parallel stream：</p></li></ul>
+<pre><code class="language-java">long sum = LongStream
+        .rangeClosed(1, 1_000_000)
+        .parallel()
+        .sum();
+
+System.out.println(sum); // 500000500000</code></pre>
+<p></p>
+<div class="alert alert-primary"><p>这个例子展示的并不是计算这个 sequence 之和的最佳方式，但这只是 parallel streams 的一个示例。最好使用 arithmetic progression 中 n terms 之和的 formula。</p></div>
+<p></p>
+<p>如你所见，尽管我们使用了 parallel streams，但所有用于处理它们的代码都与之前相同。</p>
+<p>还有两个用于处理 parallel streams 的额外 methods：</p>
+<ul><li><p>如果这个 stream 是 parallel，<code class="language-java">isParallel()</code> 返回 <code class="language-java">true</code>，否则返回 <code class="language-java">false</code>；</p></li><li><p><code class="language-java">sequential()</code> 返回一个等价的 <a class="theory-lookup not-relevant" href="/learn/step/8419" target="_blank" title="In Java, a sequential refers to the order in which statements are executed in a program, specifically in the order they are written - from top to bottom. | This is the most common and straightforward sequence of statements, where each statement is executed one after another. This concept is important when working with collections and loops, as the order of elements can affect the outcome of the program. Java 8 introduced the Stream API, which provides a functional approach to processing collections of objects. With streams, a programmer can focus on what the code should do rather than how it should do it, and it also makes parallelizing easy.">sequential</a> stream。</p></li></ul>
+<p></p>
+<div class="alert alert-warning"><p>重要的是，任何 stream 要么是 <strong>parallel</strong>，要么是 <strong>sequential</strong>。mixed mode 是不可能的。如果一个 <a class="theory-lookup not-relevant" href="/learn/step/8419" target="_blank" title="In Java, a stream pipeline is a sequence of operations that are performed on a stream of elements. | These operations are composed together to form a pipeline, where the output of one operation serves as the input for the next. The operations in a stream pipeline can be categorized into three types: filtering, which skips some elements based on a given condition; mapping or modifying, which transforms the elements in some way; and reducing or combining, which combines the elements to produce a single result. The order of execution of these operations is determined by the stream and should not be influenced by the developer.">stream pipeline</a> 同时 calls <code class="language-java">parallel()</code> 和 <code class="language-java">sequential()</code> methods，则最后一次 call 生效。</p></div>
+<p></p>
+<h5 id="performance-of-parallel-streams">Performance of parallel streams</h5>
+<p>让一个 stream 变为 parallel 真的很容易。但我们是否应该总是这样做呢？并非如此。</p>
+<p></p>
+<div class="alert alert-primary"><p><strong>parallel stream</strong> 并不总是比等价的 sequential stream 更快。</p></div>
+<p></p>
+<p>有许多因素会显著影响 parallel stream 的 performance。</p>
+<ul><li><p><strong>Size of data. </strong>data 的 size 越大 → speedup 越大。</p></li></ul>
+<ul><li><p><strong>Boxing/Unboxing. </strong>Primitive values 比 boxed values 处理得更快。</p></li></ul>
+<ul><li><p><strong>The number of cores available at runtime. </strong>可用的 cores 越多 → speedup 越大。</p></li></ul>
+<ul><li><p><strong>Cost per element processing。</strong> 每个 element 被处理的时间越长 → parallelization 就越 efficient。但不建议用 parallel stream 来执行过长的 operations（例如 network connections）。所以这是一种 trade-off。</p></li></ul>
+<ul><li><p><strong>数据源的类型。</strong> 通常，初始数据源是一个 collection。把 collection 拆分成 parts 越容易 → speedup 就越大。例如，regular arrays、<code class="language-java">ArrayList</code> 和 <code class="language-java">IntStream.range</code> 是适合 data splitting 的好来源，因为它们支持 random access。其他的，比如 <code class="language-java">LinkedList</code> 和 <code class="language-java">Stream.iterate</code>，则是 data splitting 的糟糕来源。</p></li></ul>
+<ul><li><p><strong>操作的类型：stateless 还是 stateful</strong>。Stateless operations（例如 <code class="language-java">filter</code> 和 <code class="language-java">map</code>）比 stateful operations（例如 <code class="language-java">distinct</code>、<code class="language-java">sorted</code>、<code class="language-java">limit</code>）更适合 parallel processing。基于元素顺序的 operations 尤其难以 parallelizing。但并不总是能够避免它们。</p></li></ul>
+<p>当然，所列出的因素只给我们一个近似的估计，也就是一些参考点。在开发真实应用时，你需要进行一些 measurements，来决定是否使用 parallel streams。另一个重要的问题是“<strong><em>你准备好为这些 streams 花费额外的 server threads 了吗？”</em></strong>。</p>
+<h5 id="some-caveats-with-parallel-streams">parallel streams 的一些注意事项</h5>
+<p>除了 parallel streams 并不总能提升 performance（有时还会降低它）之外，parallel 和 sequential streams 的行为还有一些差异，你在使用它们之前需要理解这些差异。</p>
+<p>如果你知道 parallel streams 的其他注意事项，请把它们写进 comments。</p>
+<h5 id="the-reduce-method-and-its-initial-value">reduce method 及其初始值</h5>
+<p>假设你想计算数字之和，并把 100 加到结果上。使用 sequential stream 时，你只需把 100 设为 <code class="language-java">reduce()</code> method 的初始值（seed）：</p>
+<pre><code class="language-java">int result = numbers.stream().reduce(100, Integer::sum);</code></pre>
+<p>这段代码产生的结果与下面相同：</p>
+<pre><code class="language-java">int result = numbers.stream().reduce(0, Integer::sum) + 100;</code></pre>
+<p>但使用 parallel stream 时，第一段代码会产生一个<em>奇怪的结果</em>。原因是你的 dataset 会被拆分成若干部分，而值 100 会被加到每一部分上。</p>
+<p></p>
+<div class="alert alert-warning"><p>使用 parallel stream 时，在 <code class="language-java">reduce</code> method 中只使用 neutral element（求和用 0，乘法用 1，等等）作为初始值。对 sequential streams 也最好这样做。</p></div>
+<p></p>
+<h5 id="the-foreach-method-and-the-order-of-elements">forEach method 与元素顺序</h5>
+<p>给定一个有序的数字列表 <code class="language-java">1, 2, ..., 10</code>。我们想用 streams 处理并打印列表中的每个数字。</p>
+<p>这是一个 sequential stream：</p>
+<pre><code class="language-java">sortedNumbers.stream()
+        .map(Function.identity()) // some processing
+        .forEach(n -&gt; System.out.print(n + " "));</code></pre>
+<p>输出是：</p>
+<pre><code class="language-java">1 2 3 4 5 6 7 8 9 10 </code></pre>
+<p>这是一个 parallel stream：</p>
+<pre><code class="language-java">sortedNumbers.parallelStream()
+        .map(Function.identity()) // some processing
+        .forEach(n -&gt; System.out.print(n + " "));</code></pre>
+<p>输出：</p>
+<pre><code class="language-java">6 7 9 10 8 3 4 1 5 2 </code></pre>
+<p>哎呀..！<code class="language-java">forEach</code> method 与 parallel streams 一起使用时破坏了顺序。</p>
+<p>如果我们用 <code class="language-java">forEachOrdered</code> method 重写这段代码，代码就会按我们预期的方式工作：</p>
+<pre><code class="language-java">sortedNumbers.parallelStream()
+        .map(Function.identity()) // some processing
+        .forEachOrdered(n -&gt; System.out.print(n + " "));</code></pre>
+<p>这个 output：</p>
+<pre><code class="language-java">1 2 3 4 5 6 7 8 9 10 </code></pre>
+<p>这没问题。</p>
+<p></p>
+<div class="alert alert-warning"><p>当使用一个 parallel stream 时，如果 elements 的 order 对你很重要，就使用 <code class="language-java">forEachOrdered</code> 而不是 <code class="language-java">forEach</code>。但同时，这会减少来自 parallelization 的 speedup。</p></div>
+<p></p>
+<h5 id="empty-lists-and-the-order-of-elements">Empty lists 与 elements 的 order</h5>
+<p>你可能以为关于 elements 的 order 已经没有更多问题了。但事实并非如此：order 和 parallelization 不是朋友。</p>
+<p>让我们假设，我们想从一个由两个 concatenated streams 组成的 parallel stream 中 extract 前三个 even numbers。</p>
+<pre><code class="language-java">// create a filled list of integers
+List&lt;Integer&gt; numbers = List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
+
+// create an empty list
+List&lt;Integer&gt; emptyList = List.of();</code></pre>
+<p>这里是对两个 lists 的 concatenation 和 processing。</p>
+<pre><code class="language-java">Stream.concat(numbers.stream(), emptyList.stream())
+        .parallel()
+        .filter(x -&gt; x % 2 == 0)
+        .limit(3)
+        .forEachOrdered((n) -&gt; System.out.print(n + " "));</code></pre>
+<p>这个 output：</p>
+<pre><code class="language-java">2 4 6
+</code></pre>
+<p>这没问题。</p>
+<p>但如果我们使用 <code class="language-java">Collections.emptyList()</code> 创建一个 empty list，那么我们总会得到不同的 output。<br/><br/>这个 output：</p>
+<pre><code class="language-java">2 4 10</code></pre>
+<p>哎呀..！</p>
+<p>原因是 <code class="language-java">Collections.emptyList()</code> 不会报告它的 ordering，并且这个 stream 无法正确地使用 <code class="language-java">forEachOrdered</code> method。</p>
+<p></p>
+<div class="alert alert-warning"><p>只是一条一般但重要的建议：要小心 parallel streams 中 elements 的 order。你可能会在最不可预测的地方遇到麻烦。</p></div>
+<p></p>
+<h5 id="should-i-use-parallel-streams">我应该使用 parallel streams 吗？</h5>
+<p><strong>The Stream API</strong> 让开始使用 parallel streams 变得非常容易。但它们并不总是比等价的 sequential streams 更快，因为它们的 performance 取决于许多因素，包括 data 的 volume、hardware 以及所使用的 operations。同时，不在现实中执行 measurements 就很难预测 speedup。此外，使用 parallel stream 时还有一些可能的 caveats，尤其是与其 elements 的 order 相关的。</p>
+<p>因此，你必须绝对确定在你的情况下为什么需要 parallel streams。如果有足够的 resources，或者所执行的 operations 很简单，那么使用 sequential streams 可能更好。但如果你已经获得了可测量的稳定 speedup，你可以尝试使用 parallel streams。</p>

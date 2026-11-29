@@ -1,0 +1,779 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-2657",
+  "title": "Introduction to HashMap",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.47",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collections"
+        }
+      ]
+    },
+    {
+      "id": "category.1257",
+      "parentId": "category.47",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collection implementations"
+        }
+      ]
+    },
+    {
+      "id": "category.5391",
+      "parentId": "category.1257",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "The Map hierarchy implementations"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657",
+      "parentId": "category.5391",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Introduction to HashMap"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.1",
+      "parentId": "topic.2657",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 中的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " class 是 Java Collections Framework 的一个 member，并且被实现为一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[hash table](https://hyperskill.org/learn/step/25732)"
+        },
+        {
+          "kind": "text",
+          "value": "。这意味着它以 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[key-value pairs](https://hyperskill.org/learn/step/25732)"
+        },
+        {
+          "kind": "text",
+          "value": " 的形式存储数据，其中每个 key 都是 unique，并且被用来 retrieve 对应的 value。insertion、retrieval 和 deletion 这些 basic operations 在平均 O(1) 的时间内被执行，这使得 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 成为许多类型应用的一个非常高效的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[data structure](https://hyperskill.org/learn/step/25732)"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.2",
+      "parentId": "topic.2657",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这使得 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`get()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`put()`"
+        },
+        {
+          "kind": "text",
+          "value": " methods 的执行即使对于 large sets 也能保持 constant。你应该记住，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 并不保证其 elements 的顺序——elements 被添加的顺序可能相同，也可能不同。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.3",
+      "parentId": "topic.2657",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如何创建一个 HashMap"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.4",
+      "parentId": "topic.2657.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "首先，你需要在你的 Java 程序中 import "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " package："
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.5",
+      "parentId": "topic.2657.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.HashMap;"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.6",
+      "parentId": "topic.2657.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "然后，在方法内部的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[declaration](https://hyperskill.org/learn/step/25732)"
+        },
+        {
+          "kind": "text",
+          "value": " 处，你需要按如下方式 declare 它："
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.7",
+      "parentId": "topic.2657.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "HashMap<K, V> map = new HashMap<>();"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.8",
+      "parentId": "topic.2657.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里，K 和 V 是 key 和 value 的类型。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.9",
+      "parentId": "topic.2657.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "[了解更多关于 generics 的内容](https://hyperskill.org/learn/step/3492)"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.10",
+      "parentId": "topic.2657",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "HashMap methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.11",
+      "parentId": "topic.2657.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`get(K)`"
+        },
+        {
+          "kind": "text",
+          "value": "：返回与给定 key 关联的 value，如果该 key 不在 map 中则返回 null。例如："
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.12",
+      "parentId": "topic.2657.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "HashMap<String, Integer> myMap = new HashMap<>();\nmyMap.put(\"apple\", 5);\nmyMap.put(\"banana\", 3);\nint appleCount = myMap.get(\"apple\"); // appleCount will be 5\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.13",
+      "parentId": "topic.2657.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`getOrDefault(K,V)`"
+        },
+        {
+          "kind": "text",
+          "value": "：返回与给定 key 关联的 value，如果该 key 不在 map 中则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[default value](https://hyperskill.org/learn/step/25732)"
+        },
+        {
+          "kind": "text",
+          "value": "。例如："
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.14",
+      "parentId": "topic.2657.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "HashMap<String, Integer> myMap = new HashMap<>();\nmyMap.put(\"apple\", 5);\nint bananaCount = myMap.getOrDefault(\"banana\", 0); // bananaCount will be 0\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.15",
+      "parentId": "topic.2657.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`put(K,V)`"
+        },
+        {
+          "kind": "text",
+          "value": "：将指定的 key-value pair 插入到 map 中。如果该 key 已经存在，则 existing value 会被 new one 替换。例如："
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.16",
+      "parentId": "topic.2657.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "HashMap<String, Integer> myMap = new HashMap<>();\nmyMap.put(\"apple\", 5);\nmyMap.put(\"apple\", 7); // replaces the existing value of 5 with 7 for the key \"apple\"\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.17",
+      "parentId": "topic.2657.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`remove(K)`"
+        },
+        {
+          "kind": "text",
+          "value": "：从 map 中移除与给定 key 关联的 key-value pair。例如："
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.18",
+      "parentId": "topic.2657.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "HashMap<String, Integer> myMap = new HashMap<>();\nmyMap.put(\"apple\", 5);\nmyMap.put(\"banana\", 3);\nmyMap.remove(\"apple\"); // removes the key-value pair associated with the key \"apple\"\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.19",
+      "parentId": "topic.2657.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`size()`"
+        },
+        {
+          "kind": "text",
+          "value": "：返回 map 中 key-value pairs 的数量。例如："
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.20",
+      "parentId": "topic.2657.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "HashMap<String, Integer> myMap = new HashMap<>();\nmyMap.put(\"apple\", 5);\nmyMap.put(\"banana\", 3);\nint mapSize = myMap.size(); // mapSize will be 2\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.21",
+      "parentId": "topic.2657.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`containsKey(K)`"
+        },
+        {
+          "kind": "text",
+          "value": "：如果 map 包含指定的 key 则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "，否则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "。例如："
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.22",
+      "parentId": "topic.2657.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "HashMap<String, Integer> myMap = new HashMap<>();\nmyMap.put(\"apple\", 5);\nboolean hasApple = myMap.containsKey(\"apple\"); // hasApple will be true\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.23",
+      "parentId": "topic.2657.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`containsValue(V)`"
+        },
+        {
+          "kind": "text",
+          "value": "：如果 map 包含指定的 value 则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "，否则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "。例如："
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.24",
+      "parentId": "topic.2657.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "HashMap<String, Integer> myMap = new HashMap<>();\nmyMap.put(\"apple\", 5);\nmyMap.put(\"banana\", 3);\nboolean hasValue3 = myMap.containsValue(3); // hasValue3 will be true\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.25",
+      "parentId": "topic.2657.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`keySet()`"
+        },
+        {
+          "kind": "text",
+          "value": "：返回 map 中包含的 keys 的 set view。例如："
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.26",
+      "parentId": "topic.2657.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "HashMap<String, Integer> map = new HashMap<>();\nmap.put(\"apple\", 1);\nmap.put(\"banana\", 2);\nmap.put(\"orange\", 3);\n\n// Print all keys\nSystem.out.println(\"Keys: \" + map.keySet()); \n// Output: Keys: [apple, banana, orange]"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.27",
+      "parentId": "topic.2657.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`values()`"
+        },
+        {
+          "kind": "text",
+          "value": "：返回 map 中包含的 values 的 collection view。例如："
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.28",
+      "parentId": "topic.2657.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "HashMap<String, Integer> map = new HashMap<>();\nmap.put(\"apple\", 1);\nmap.put(\"banana\", 2);\nmap.put(\"orange\", 3);\n\n// Print all values\nSystem.out.println(\"Values: \" + map.values());\n// Output: Values: [1, 2, 3]"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.29",
+      "parentId": "topic.2657.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`entrySet()`"
+        },
+        {
+          "kind": "text",
+          "value": "：返回 map 中包含的 mappings 的 set view。例如："
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.30",
+      "parentId": "topic.2657.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "HashMap<String, Integer> map = new HashMap<>();\nmap.put(\"apple\", 1);\nmap.put(\"banana\", 2);\nmap.put(\"orange\", 3);\n\n// Print all key-value pairs\nSystem.out.println(\"Entries: \" + map.entrySet());\n// Output: Entries: [apple=1, banana=2, orange=3]\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.31",
+      "parentId": "topic.2657",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Limitations"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.32",
+      "parentId": "topic.2657.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "尽管 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 是处理 key-value storage 的一个有用的 data structure，它仍然有几个缺点："
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.33",
+      "parentId": "topic.2657.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " keys 必须是 distinct；如果你尝试插入一个具有相同 value 的 key 超过一次，之前的 value 将被 replaced。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 提供了许多 O(1) time complexity 的 methods，但 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`containsValue(V)`"
+        },
+        {
+          "kind": "text",
+          "value": " 具有 O(n) time complexity。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.34",
+      "parentId": "topic.2657.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "items 的 item insertion 顺序不被 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " preserved。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.35",
+      "parentId": "topic.2657.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "标准的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " key classes 包括 String、Character、Integer、Long 和 Boolean。当使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[custom classes](https://hyperskill.org/learn/step/25732)"
+        },
+        {
+          "kind": "text",
+          "value": " 作为 keys 时，正确地 override "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode()`"
+        },
+        {
+          "kind": "text",
+          "value": " methods 以确保 proper behavior 是很重要的。如果你不这样做，它可能导致从 map 中 losing elements，或者由于 hash table 中的 collisions 而导致 poor performance。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.36",
+      "parentId": "topic.2657.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "[你可以在这里了解更多关于 overloading hashCode() 和 equals() 的内容。](https://hyperskill.org/learn/step/19587)"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.37",
+      "parentId": "topic.2657",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.2657.body.38",
+      "parentId": "topic.2657.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 中的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " class 是一个强大且高效的 data structure，用于实现 key-value storage。它提供了广泛的 methods 来处理 data，包括 insertion、retrieval、deletion 和 querying。基本 operations 的平均 time complexity 为 O(1)，使其适用于许多类型的 applications。然而，当使用 custom classes 作为 keys 时，正确地 override "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode()`"
+        },
+        {
+          "kind": "text",
+          "value": " methods 以确保 proper behavior 是很重要的。总体而言，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 是许多需要快速 key-value storage 的 use cases 的绝佳选择。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/25732",
+    "upstreamTopicId": 2657,
+    "originalContentSha256": "03ae2c71d820c501c9b18b318dd873c9efe3158613869c3e9e61779e66e53441"
+  }
+}

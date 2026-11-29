@@ -1,0 +1,64 @@
+<p>如你所知，<strong>generics</strong> 使我们能够在定义 classes（或 interfaces）和 methods 时 parameterize types。 <a class="theory-lookup not-relevant" href="/learn/step/3493" target="_blank" title="In Java, a parameterized type is a type that is defined with a parameter enclosed in angle brackets, which is used to specify the type of data that the class or interface can handle. | This allows for the reuse of the same code while processing different concrete types. When a developer creates an object of the class or invokes the method, a concrete type is determined. This enables the writing of more abstract code and the development of reusable software libraries. A generic type is a generic class or interface that is parameterized over type.">Parameterized types</a> 使得在处理不同的 concrete types 时可以 reuse 相同的 code。</p>
+<h5 id="reusing-code-with-generics">用 generics 进行 Reusing code</h5>
+<p>让我们考虑一个名为 <code class="language-java">GenericType</code> 的 <a class="theory-lookup not-relevant" href="/learn/step/3493" target="_blank" title="In Java, a generic class is a class that is parameterized over a type, allowing it to handle different data types in a uniform manner. | The type parameter is specified within angle brackets following the class name, and it can be used within the class body for fields, method arguments, return values, and local variables. The concrete type is determined when an object of the class is created or a method is invoked. Only reference types, such as arrays, standard classes, or custom classes, can be used as concrete types for generic classes. This approach enables the writing of more abstract and reusable code, as the same class or method can process multiple types in the same way.">generic class</a>，它存储一个 "some type" 的 value。</p>
+<pre><code class="language-java">class GenericType&lt;T&gt; { 
+
+    private T t;
+
+    public GenericType(T t) {
+        this.t = t;
+    }
+
+    public T get() {
+        return t;
+    }
+}</code></pre>
+<p>可以创建一个具有 concrete type 的 object（例如 <code class="language-java">String</code>）：</p>
+<pre><code class="language-java">GenericType&lt;String&gt; instance1 = new GenericType&lt;&gt;("abc");
+String str = instance1.get();</code></pre>
+<p>我们也可以创建具有其他 types（<code class="language-java">Integer</code>、<code class="language-java">Character</code>）的 instances，然后 invoke <code class="language-java">get</code> method 来 access 内部 field。以这种方式，generics 允许我们使用相同的 class 和 methods 来处理不同的 types。</p>
+<h5 id="reusing-code-with-object">用 Object 进行 Reusing code</h5>
+<p>但还有另一种复用代码的方式。如果我们声明一个类型为 <code class="language-java">Object</code> 的 field，就可以把任何 <a class="theory-lookup not-relevant" href="/learn/step/3493" target="_blank" title="In Java, a reference type is a type of variable that stores a reference to an object located elsewhere in memory, rather than storing the object's value directly. | When an object is created using the new operator, it returns a reference to the location of the object in memory, allowing access to its fields and methods. Reference types can be assigned to variables, passed as arguments to methods, and returned as values from methods. They are important for creating complex, object-oriented programs in Java. Unlike primitive types, which store their values directly, reference types store a reference to an object. When comparing reference types using the == operator, it compares the references (memory addresses) rather than the actual values. Additionally, assigning one value of a reference variable to another creates a copy of the reference, rather than the value itself. Reference types can also refer to a special value that represents the fact that it is not initialized yet or does not have a value. It is important to note that in Java, the heap is the region of memory where objects are stored and allocated dynamically during runtime.">reference type</a> 赋给它。这种方法在<strong> </strong>Java 5 引入 generics 之前被广泛使用。</p>
+<p>下面的 class 演示了这个 concept：</p>
+<pre><code class="language-java">class NonGenericClass {
+
+    private Object val;
+
+    public NonGenericClass(Object val) {
+        this.val = val;
+    }
+
+    public Object get() {
+        return val;
+    }
+}</code></pre>
+<p>现在我们可以用与前一个示例中相同的 string 创建这个 class 的 instance（见 <code class="language-java">GenericType</code>）。</p>
+<pre><code class="language-java">NonGenericClass instance2 = new NonGenericClass("abc");</code></pre>
+<p>也可以通过传入 <code class="language-java">Integer</code>、<code class="language-java">Character</code> 类型的 value 或任何其他 reference type 来创建 instance。</p>
+<p>以这种方式使用 <code class="language-java">Object</code> class 允许我们 reuse 相同的 class 来存储不同的 <a class="theory-lookup not-relevant" href="/learn/step/3493" target="_blank" title="In Java, a data type is a category that determines the type of data a variable can hold and the operations that can be performed on it. | Java has two groups of data types: primitive and reference types. Primitive data types are built-in and include eight types, such as int (integer number), float and double (fractional numbers), and boolean (true or false values). Reference types, on the other hand, are used to represent objects, and they are created using the keyword new. When a reference type is created, memory is allocated for the object, and it is called instantiation. Floating-point types, such as float and double, represent numbers that contain an integer part, a fractional part, and their separator, commonly used in fields such as science, statistics, and engineering.">data types</a>。</p>
+<h5 id="the-advantage-of-generics-from-run-time-to-compile-time">generics 的优势：从 run-time 到 compile-time</h5>
+<p>在 invoke <code class="language-java">get()</code> method 之后，我们得到一个 <code class="language-java">Object</code>，而不是一个 <code class="language-java">String</code> 或一个 <code class="language-java">Integer</code>。我们无法直接从该 method 得到一个 string。</p>
+<pre><code class="language-java">NonGenericClass instance2 = new NonGenericClass("abc");
+String str = instance2.get(); // Compile-time error: Incompatible types</code></pre>
+<p>要取回 string，我们必须对 <code class="language-java">String</code> class 执行显式的 typecast。</p>
+<pre><code class="language-java">String str = (String) instance2.get(); // "abc"</code></pre>
+<p>这之所以有效，是因为传入了一个 string 到 <code class="language-java">instance2</code>。但如果该 instance 不存储 string 呢？如果是这种情况，code 会 throw 一个 exception。这里有一个示例：</p>
+<pre><code class="language-java">NonGenericClass instance3 = new NonGenericClass(123);
+String str = (String) instance3.get(); // throws java.lang.ClassCastException</code></pre>
+<p>现在我们可以看到 generics 相对于 <code class="language-java">Object</code> class 的主要优势。因为不需要执行显式的 typecast，我们永远不会得到一个 <a class="theory-lookup not-relevant" href="/learn/step/3493" target="_blank" title="In Java, a runtime exception is an exception that occurs during the execution of a program, as opposed to a compile-time error. | These exceptions are caused by errors in the code that do not prevent the program from running, but will cause the program to crash when it encounters a broken line of code - a line containing an error. Runtime exceptions are instances of classes that are part of a class hierarchy rooted at the base class Throwable. When a runtime exception is thrown, the Java runtime system attempts to find a suitable handler for it, which can be located in the same method where the exception occurred or in a calling method.">runtime exception</a>。如果我们做错了什么，我们可以在 compile time 看到它。</p>
+<pre><code class="language-java">GenericType&lt;String&gt; instance4 = new GenericType&lt;&gt;("abc");
+        
+String str = instance4.get(); // There is no typecasting here
+Integer num = instance4.get(); // It does not compile</code></pre>
+<p>一个 <a class="theory-lookup not-relevant" href="/learn/step/3493" target="_blank" title="In Java, a compile-time error is a type of error that prevents a Java program from being compiled due to issues such as syntax errors, incorrect keyword usage, missing symbols, improper source code file names, invocation of non-existing methods, and other issues. | These errors are different from run-time errors, which occur during the execution of a program. Compile-time errors are typically easier to identify and fix because they prevent the program from compiling, while run-time errors may not be discovered until the program is running.">compile-time error</a> 会被程序员检测到，而不是程序的用户。因为 generics 让 compiler 负责 typecasting，所以与 <code class="language-java">Object</code> class 相比，generics 既更安全也更灵活。 </p>
+<h5 id="generics-without-specifying-a-type-of-argument">不指定 argument 类型的 Generics</h5>
+<p>当你创建一个 generic class 的 instance 时，你可以选择完全不指定 argument type。</p>
+<pre><code class="language-java">GenericType instance5 = new GenericType("my-string");
+</code></pre>
+<p>在这种情况下，该 class 的 field 是 <code class="language-java">Object</code>，而 <code class="language-java">get</code> method 也返回一个 <code class="language-java">Object</code>。</p>
+<p>上面的 code 等价于下面这一行：</p>
+<pre><code class="language-java">GenericType&lt;Object&gt; instance5 = new GenericType&lt;&gt;("abc"); // it is parameterized with Object
+</code></pre>
+<p>通常，由于与上面所呈现的相同问题，你不会使用由 <code class="language-java">Object</code> parameterized 的 generics。只需记住这种可能性存在。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>generics 和 Objects 都允许你编写 generalized code。然而，使用 <code class="language-java">Object</code> 可能需要 explicit typecasting，这可能导致 error-prone code。generics 通过将 type-checking 职责转移给 Java <a class="theory-lookup not-relevant" href="/learn/step/3493" target="_blank" title="In Java, a compiler is a program that takes Java source code and converts it into bytecode, which is an intermediate representation of the program. | This bytecode is stored in a .class file and can be executed by the Java Virtual Machine (JVM). The compiler is responsible for catching and reporting any compile-time errors in the source code, such as syntax errors or mismatched method declarations. Additionally, modern IDEs often include static code analyzers that work with the compiler to identify potential errors and provide suggestions for improving the code before the compilation process even begins.">compiler</a> 来提供 type safety。</p>

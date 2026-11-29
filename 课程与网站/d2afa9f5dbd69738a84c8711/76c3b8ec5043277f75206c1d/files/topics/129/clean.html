@@ -1,0 +1,110 @@
+<h5 id="runtime-type-checking">Runtime type checking</h5>
+<p>一个 base class 的 variable 总是可以 refer to 一个 subclass 的 object。我们可以在 runtime 确定被 refer 的 object 的 actual type。</p>
+<p>Java 提供了几种方式来做这件事：</p>
+<ul><li><p><code class="language-java">instanceof</code> operator，它可以用于 testing 一个 object 是否为 specified type；</p></li><li><p><strong><a class="theory-lookup not-relevant" href="/learn/step/3571" target="_blank" title="In Java, reflection is a powerful feature that allows a programmer to inspect or modify the structure of a class at runtime. | It enables a program to introspect and manipulate its own code, making it a useful tool for runtime code generation, testing, and more. However, it should be used with caution as it can break encapsulation by accessing non-exposed member fields, thereby revealing implementation details. Java reflection is implemented by the `java.lang.reflect` package, which includes several interfaces, classes, and exceptions. The four main classes in this package are `Field`, `Method`, `Constructor`, and `Modifier`. The reflection process involves three steps: first, obtaining the object of the class that you want to reflect on; second, getting the attribute of the class you want to reflect on using methods such as `getFields()`, `getMethods()`, or `getConstructors()`; and third, getting information about the particular attribute you got during the second step using methods such as `getName()`, `getReturnType()`, or `getParameterTypes()`. Reflection can be used to get information about or modify fields, methods, and constructors of a class.">java reflection</a></strong>，它可以用于 obtain 一个 representing 该 class 的 object。</p></li></ul>
+<p>让我们考虑这些在 runtime check objects 的 types 的方式。</p>
+<p>这里有一个 class hierarchy，我们将在 examples 中使用它：</p>
+<pre><code class="language-java">class Shape {...}
+
+class Circle extends Shape {...}
+
+class Rectangle extends Shape {...}
+</code></pre>
+<p>这个 hierarchy 非常简单，classes 的 fields 和 methods 为了清晰而被隐藏。然而，这个 hierarchy 很好地展示了 <strong>"IS-A"</strong> relation。</p>
+<h5 id="the-keyword-instanceof">instanceof 这个 keyword</h5>
+<p><a class="theory-lookup not-relevant" href="/learn/step/3571" target="_blank" title="In Java, a binary operator is a type of operator that takes two operands and performs an operation on them. | An example of a binary operator is the XOR operator (^), which compares each bit of the first operand to the corresponding bit of the second operand. It sets the corresponding result bit to 1 if the bits are different and 0 if they are the same. Binary operators are used frequently in Java to perform arithmetic and logical operations on variables and values. They are essential for writing complex expressions and performing calculations in Java programs.">binary operator</a> <code class="language-java">instanceof</code> 会在一个 object 是某个 particular class 或其 subclass 的 instance 时 returns <code class="language-java">true</code>。</p>
+<p>base syntax 如下：</p>
+<pre><code class="language-java">obj instanceof Class</code></pre>
+<p>我们创建了下面这些 classes 的几个 instances：</p>
+<pre><code class="language-java">Shape circle = new Circle();  // the reference is Shape, the object is Circle
+Shape rect = new Rectangle(); // the reference is Shape, the object is Rectangle</code></pre>
+<p>让我们确定它们的 types：</p>
+<pre><code class="language-java">boolean circleIsCircle = circle instanceof Circle; // true
+boolean circleIsRectangle = circle instanceof Rectangle; // false
+boolean circleIsShape = circle instanceof Shape; // true
+
+boolean rectIsRectangle = rect instanceof Rectangle; // true
+boolean rectIsCircle = rect instanceof Circle; // false
+boolean rectIsShape = rect instanceof Shape; // true</code></pre>
+<p>所以，<code class="language-java">instanceof</code> operator 允许你确定一个 object 的 actual type，即使它被其 superclass 所 refer。</p>
+<p>如你所见，这个 operator 把一个 subclass object 视为 superclass 的 instance：</p>
+<pre><code class="language-java">boolean circleIsShape = circle instanceof Shape; // true
+</code></pre>
+<p><strong>Pay attention,</strong> 所讨论的 object 的 type 应当是 specified class 的 subtype（或该 type）。否则，这个 <a class="theory-lookup not-relevant" href="/learn/step/3571" target="_blank" title="In Java, a statement is a unit of code that performs a specific action. | It can be a standalone instruction or a part of a larger block of code. A statement can take various forms, such as assignment statements, object creation statements, method invocation statements, or control flow statements. Control flow statements, such as if-else statements or switch statements, allow for decision-making and conditional execution of code based on certain conditions. A statement's execution order is determined by the program's control flow, which can be affected by blocks, loops, and other control structures.">statement</a> 无法被 compiled。</p>
+<p>这里有一个 non-compiled example：</p>
+<pre><code class="language-java">Circle c = new Circle();
+boolean circleIsRect = c instanceof Rectangle; // Inconvertible types</code></pre>
+<p>第二行包含 <a class="theory-lookup not-relevant" href="/learn/step/3571" target="_blank" title="In Java, a compile-time error is a type of error that prevents a Java program from being compiled due to issues such as syntax errors, incorrect keyword usage, missing symbols, improper source code file names, invocation of non-existing methods, and other issues. | These errors are different from run-time errors, which occur during the execution of a program. Compile-time errors are typically easier to identify and fix because they prevent the program from compiling, while run-time errors may not be discovered until the program is running.">compile-time error</a>：<strong><a class="theory-lookup not-relevant" href="/learn/step/3571" target="_blank" title="In Java, an inconvertible type refers to a situation where the target type is not capable of accommodating all possible values of the source type. | This is often seen in implicit casting, where a value is automatically converted from one data type to another, such as converting a smaller integer type to a larger integer type. However, when attempting to convert a value from a broader type to a narrower type, such as int to byte, explicit casting is required. If the value is too large to be stored in a variable of a particular data type, it can result in a type overflow, causing it to overflow and wrap around to a smaller value.">Inconvertible types</a></strong>。</p>
+<h5 id="pattern-matching-for-instanceof">instanceof 的 Pattern matching</h5>
+<p>自 Java 14 起，我们有了针对 <code class="language-java">instanceof</code> operator 的语言增强，作为 preview feature，随后在 Java 16 中被 finalized 并正式 released。在这个 feature 发布之前，它只能 operate with 一个 type——现在它也能 operate with 一个 type pattern。这为我们提供了更精确的 syntax，用于 <a class="theory-lookup not-relevant" href="/learn/step/3571" target="_blank" title="In Java, type checking is the process of verifying the compatibility of data types during assignment, operation, or casting. | It can occur at compile-time or runtime. A common example of runtime type checking in Java is the use of the instanceof keyword, which checks if an object is an instance of a specific class or interface. Type checking is crucial in Java to ensure type safety and avoid runtime errors. Java's strong typing system performs type checking at compile-time, which helps catch potential type-related errors before the code is executed. However, in some cases, type checking may also occur at runtime using reflection or pattern matching for instanceof. Type bounds are a way to limit the types that can be used with a generic class or method. By specifying a type bound, you can restrict the type parameter to be a specific class or an extension/implementation of a certain class/interface.">type checking</a>，随后进行 casting 并执行某些 operations。为了弄清它对我们有何用处，让我们先看看没有 <a class="theory-lookup not-relevant" href="/learn/step/3571" target="_blank" title="In Java, pattern matching is the process of checking if a given string adheres to a specified pattern, known as a regular expression. | Regular expressions are powerful tools for processing strings, as they allow you to define common patterns using regular and special characters. The `matches()` method in Java takes a regular expression pattern as an argument and checks whether the string matches this pattern. It's important to note that `matches()` returns only when the whole string matches the regular expression pattern, not just a substring. This behavior differentiates Java from many other programming languages.">pattern matching</a> 时的代码：</p>
+<pre><code class="language-java">public class PatternMatchingDemo {
+    public static void main(String[] args) {
+        Object obj = " ";
+
+        if (obj instanceof String) {
+            String str = (String) obj;
+
+            if (str.isBlank()) {
+                System.out.println("The variable is empty or contains only a whitespace");
+            }
+        }
+    }
+}</code></pre>
+<p>这里我们有一个非常简单的 application。如果 <code class="language-java">obj</code> variable 是 <code class="language-java">String</code> class 的一个 instance，我们把它 cast 为 <code class="language-java">String</code> 并执行某个 operation。现在看看使用新 pattern 的 code：</p>
+<pre><code class="language-java">public class PatternMatchingDemo {
+    public static void main(String[] args) {
+        Object obj = "";
+
+        if (obj instanceof String str) {
+            if (str.isBlank()) {
+                System.out.println("The variable is empty or contains only a whitespace");
+            }
+        }
+    }
+}
+</code></pre>
+<p>如果 statement 为 true，<code class="language-java">obj</code> 会被自动 cast 为 <code class="language-java">String</code>，并且它的 value 会被赋给 <code class="language-java">str</code> variable。此外，我们可以把这个 code 与 logical <code class="language-java">&amp;&amp;</code> operator 结合使用：</p>
+<pre><code class="language-java">public class PatternMatchingDemo {
+    public static void main(String[] args) {
+        Object obj = " ";
+
+        if (obj instanceof String str &amp;&amp; str.length() &gt; 0) {
+            if (str.isBlank()) {
+                System.out.println("The variable contains only a whitespace");
+            }
+        }
+    }
+}</code></pre>
+<p><a class="theory-lookup not-relevant" href="/learn/step/3571" target="_blank" title="In Java, logical operators are symbols used to combine or negate Boolean expressions. | There are four logical operators in Java: `!` (not), `&amp;&amp;` (and), `` (or), and `^` (xor). The `!` operator negates the Boolean value, while `&amp;&amp;` and `` return true if both, at least one, or exactly one of the operands are true, respectively. The xor operator, `^`, is used less frequently and returns true if the operands have different values. Logical operators are often used to build complex logical expressions that consider multiple factors.">logical operator</a> 右侧的 code 只有在 type checking 返回 true 且 <code class="language-java">obj</code> value 被赋给 <code class="language-java">str</code> pattern variable 时才会被执行。这就是为什么使用 <code class="language-java">||</code> logical operator 的相同 code 无法 compile，因为它不要求 type checking 返回 <code class="language-java">true</code>。</p>
+<h5 id="use-reflection">使用 reflection</h5>
+<p>每个 object 都有一个 method <code class="language-java">getClass</code>，可用于获取一个表示该 class 的 object。我们可以在 runtime 使用 <strong>java reflection</strong> 直接比较由 objects 表示的 classes。</p>
+<p>让我们考虑一个 example。这里是一个 <code class="language-java">Circle</code> 的 instance：</p>
+<pre><code class="language-java">Shape circle = new Circle();</code></pre>
+<p>让我们使用 reflection 测试它：</p>
+<pre><code class="language-java">boolean equalsCircle = circle.getClass() == Circle.class; // true
+boolean equalsShape = circle.getClass() == Shape.class;   // false
+boolean rectangle = circle.getClass() == Rectangle.class; // false</code></pre>
+<p>与 <code class="language-java">instanceof</code> operator 不同，这种方法执行严格的 type testing，并且不会把 subclass objects 视为 superclass 的 instances。</p>
+<p>还有另一种检查 types 的方法。表示该 class 的 object 有一个 method <code class="language-java">isInstance</code>，它类似于 <code class="language-java">instanceof</code> keyword。</p>
+<p>让我们再次测试 object <code class="language-java">circle</code>。</p>
+<pre><code class="language-java">boolean isInstanceOfCircle = Circle.class.isInstance(circle); // true
+boolean isInstanceOfShape = Shape.class.isInstance(circle); // true
+boolean isInstanceOfRectangle = Rectangle.class.isInstance(circle); // false </code></pre>
+<p>与 <code class="language-java">instanceof</code> operator 类似，这个 method 会把一个 subclass object 视为其 superclass 的 instance。然而，与该 operator 不同，下面的 example 可以成功 compile：</p>
+<pre><code class="language-java">Circle c = new Circle();
+boolean circleIsRect = Rectangle.class.isInstance(c); // false</code></pre>
+<p>你可以使用所描述的任何一种方法来判定所引用 object 的实际 type。</p>
+<h5 id="when-to-use-it">何时使用它</h5>
+<p>如果你把一个 superclass object cast 为其 subclass，那么如果该 object 具有另一种 type，你可能会得到一个 <code class="language-java">ClassCastException</code>。在 casting 之前，你可以使用本 topic 中我们考虑过的其中一种方法来检查实际 type。</p>
+<p>下面的 example 演示了这一点。</p>
+<pre><code class="language-java">Shape shape = new Circle();
+
+if (shape.getClass() == Circle.class) {
+    Circle circle = (Circle) shape;
+
+    // now we can process it as a circle
+}
+</code></pre>
+<p></p>
+<div class="alert alert-warning"><p>请记住，程序中大量的 runtime checks 可能表明设计不佳。使用 runtime <strong>polymorphism</strong> 来减少它们。</p></div>
+<p></p>

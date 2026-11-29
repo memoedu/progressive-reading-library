@@ -1,0 +1,119 @@
+<p>编程中最常见的任务之一，是通过对 collection 中的每个 element 应用同一个 function，把 objects 的 collections 转换成新的 collections。这个任务可以用 functional approach 解决。既然你已经了解 Java Stream API，我们就准备好进一步看看 <code class="language-java">map</code> 和 <code class="language-java">flatMap</code> <a class="theory-lookup not-relevant" href="/learn/step/3568" target="_blank" title="In Java, an intermediate operation is a type of operation that can be performed on a stream of elements in a pipeline. | These operations do not produce a final result, but instead return a new stream that can be used as input for further operations. Intermediate operations include filtering, mapping, and reducing operations. Filtering operations, such as `filter()` or `distinct()`, skip some elements based on a given predicate. Mapping or modifying operations, such as `map()` or `sorted()`, transform the elements of the stream. Reducing or combining operations, such as `reduce()` or `collect()`, combine the elements of the stream into a single result.">intermediate operations</a>。</p>
+<h5 id="the-map-operation">map operation</h5>
+<p><code class="language-java">map</code> 是 <code class="language-java">Stream</code> class 的一个 method，它接收一个 one-argument function 作为 parameter。<code class="language-java">map</code> operation 的主要目的是把这个 function 应用到 stream 的每个 element，并返回一个具有相同 element 数量的 resulting stream。</p>
+<p style="text-align: center;"><picture><img alt="map operation diagram" height="878" src="https://ucarecdn.com/84faa296-1a6d-411a-84e3-01f22ca85313/" width="1278"/></picture></p>
+<p> </p>
+<p> </p>
+<p></p>
+<div class="alert alert-warning">
+<p> </p>
+<p>注意，<code class="language-java">map</code> 是一个 intermediate operation，这意味着它返回一个新的 stream。</p>
+<p> </p>
+<p></p></div>
+<p> </p>
+<p> </p>
+<p>让我们看几个可以使用 <code class="language-java">map</code> operation 的 examples：</p>
+<p>1) <code class="language-java">map</code> operation 的常见用途之一，是把给定的 function 应用到 values stream 的每个 element。考虑下面这个 numbers list：</p>
+<pre><code class="language-java">List&lt;Double&gt; numbers = List.of(6.28, 5.42, 84.0, 26.0);</code></pre>
+<p>让我们把每个 number 除以 2。为此，我们可以把 stream 的每个 element <em>map</em> 到除以 2 后的 element，并把它 <em>collect</em> 到新的 list 中：</p>
+<pre><code class="language-java">List&lt;Double&gt; famousNumbers = numbers.stream()
+        .map(number -&gt; number / 2) // divide each number in the stream by 2
+        .collect(Collectors.toList()); // collect transformed numbers in a new list</code></pre>
+<p>得到的 list 是：</p>
+<pre><code class="language-java">[3.14, 2.71, 42.0, 13.0]</code></pre>
+<p> </p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary">
+<p> </p>
+<p>注意，<code class="language-java">map</code> method 不做任何 evaluations。每个除以 2 的 number 只有在调用 <code class="language-java">collect(Collectors.toList())</code><strong> </strong>之后才会被 collect 到新的 <code class="language-java">famousNumbers</code> list 中。</p>
+<p> </p>
+<p></p></div>
+<p> </p>
+<p> </p>
+<p>2) <code class="language-java">map</code> 常被用来从 objects 的 stream 中获取 properties 的 stream。例如，给定一个 class <code class="language-java">Job</code>：</p>
+<pre><code class="language-java">public class Job {
+    private String title;
+    private String description;
+    private double salary;
+
+    // getters and setters
+}</code></pre>
+<p>我们可以通过使用 <code class="language-java">map</code> method，从给定的 jobs list 中获取 job titles 的 list：</p>
+<pre><code class="language-java">List&lt;String&gt; titles = jobs.stream()
+        .map(Job::getTitle) // get title of each job
+        .collect(Collectors.toList()); // collect titles in a new list
+</code></pre>
+<p>上面的 code 会调用每个 <code class="language-java">Job</code> object 的 <code class="language-java">getTitle</code> method，并把得到的 list collect 到新的 list 中。</p>
+<p>3) 另一个常见 use case 是从其他 objects 的 list 中获取某些 objects 的 list。假设我们有下面这些 classes：</p>
+<pre><code class="language-java">class User {
+    private long id;
+    private String firstName;
+    private String lastName;
+}
+
+class Account {
+    private long id;
+    private boolean isLocked;
+    private User owner;
+}
+
+class AccountInfo {
+    private long id;
+    private String ownerFullName;
+}</code></pre>
+<p>而我们想从 <code class="language-java">Account</code> objects 的 list 中获取 <code class="language-java">AccountInfo</code> objects 的 list。我们可以通过使用 <code class="language-java">map</code> method 做到这一点：</p>
+<pre><code class="language-java">List&lt;AccountInfo&gt; infoList = accounts.stream()
+        .map(acc -&gt; {
+                AccountInfo info = new AccountInfo();
+                info.setId(acc.getId());
+                String ownerFirstName = acc.getOwner().getFirstName();
+                String ownerLastName = acc.getOwner().getLastName();
+                info.setOwnerFullName(ownerFirstName + " " + ownerLastName);
+                return info;
+        }).collect(Collectors.toList());</code></pre>
+<p>上面的 code 会把每个 <code class="language-java">Account</code> object <em>map</em> 到新的 <code class="language-java">AccountInfo</code> object，并把它 <em>collect</em> 到新的 <code class="language-java">AccountInfo</code> objects list 中。</p>
+<h5 id="primitive-specialized-types-of-the-map-operation">map operation 的 Primitive-specialized types</h5>
+<p>Primitive-specialized streams，例如 <code class="language-java">IntStream</code>、<code class="language-java">LongStream</code> 或 <code class="language-java">DoubleStream</code>，也有 <code class="language-java">map</code> method，它把 primitive value map 到同一类型的另一个 primitive。然而，有一种把 primitive value map 到 object 的方式是很有用的。为此，primitive-specialized streams 有 <code class="language-java">mapToObj</code><strong> </strong>method。</p>
+<p>让我们考虑一个给定 class <code class="language-java">Planet</code> 的 example：</p>
+<pre><code class="language-java">class Planet {
+    private String name;
+    private int orderFromSun;
+
+    public Planet(int orderFromSun) {
+        this.orderFromSun = orderFromSun;
+    }
+}</code></pre>
+<p>现在我们可以使用 <code class="language-java">mapToObj</code> method 把 <code class="language-java">IntStream</code> 的 <code class="language-java">int</code> elements map 到 objects 的 stream，并把得到的 stream collect 到 <code class="language-java">Planet</code> objects 的 list 中：</p>
+<pre><code class="language-java">List&lt;Planet&gt; planets = IntStream.of(1, 2, 3, 4, 5, 6, 7, 8)
+        .mapToObj(Planet::new)
+        .collect(Collectors.toList());</code></pre>
+<h5 id="the-flatmap-operation">flatMap operation</h5>
+<p>这个 map operation 对 primitives 和 objects 的 streams 来说 works great，但 input 也可以是一个 collections 的 stream。例如，一个 <code class="language-java">List&lt;List&lt;String&gt;&gt;</code> 的 <code class="language-java">stream()</code> method 返回一个 <code class="language-java">Stream&lt;List&lt;String&gt;&gt;</code>。在这种情况下，我们经常需要将一个 collections 的 stream <em>flatten</em> 成来自这些 collections 的 elements 的 stream。</p>
+<p> </p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary">
+<p> </p>
+<p>Flattening 指的是将一个 list of lists 的 elements 合并成一个 single list。例如，如果我们 flatten 一个 list of lists <code class="language-java">[["a", "b"], ["c"], ["d", "e"]]</code>，我们会得到 list <code class="language-java">["a", "b", "c", "d", "e"]</code>。</p>
+<p> </p>
+<p></p></div>
+<p> </p>
+<p> </p>
+<p>在这种情况下，<code class="language-java">flatMap</code> method 会很有用。它 takes 并 applies 一个 one-argument function，以便将每个 stream element transform 成一个 new stream，并将这些 streams concatenates 在一起。</p>
+<p style="text-align: center;"><picture><img alt="FlatMap operation diagram" height="944" src="https://ucarecdn.com/df188227-b694-435c-b287-98145e0f8ae1/" width="1329"/></picture></p>
+<p>让我们考虑一个关于 Java books 的例子。每本 book 都有一个 title、一个 publishing year 和一个 authors 的 list：</p>
+<pre><code class="language-java">List&lt;Book&gt; javaBooks = List.of(
+        new Book("Java EE 7 Essentials", 2013, List.of("Arun Gupta")),
+        new Book("Algorithms", 2011, List.of("Robert Sedgewick", "Kevin Wayne")),
+        new Book("Clean code", 2014, List.of("Robert Martin"))
+);
+</code></pre>
+<p>现在我们可以通过使用 <code class="language-java">flatMap</code> method，从 Java books 的 list 中获得所有 authors 的 list：</p>
+<pre><code class="language-java">List&lt;String&gt; authors = javaBooks.stream()
+        .flatMap(book -&gt; book.getAuthors().stream())
+        .collect(Collectors.toList());</code></pre>
+<p>resulting list 是：</p>
+<pre><code class="language-java">["Arun Gupta", "Robert Sedgewick", "Kevin Wayne", "Robert Martin"]</code></pre>
+<h5 id="conclusion">Conclusion</h5>
+<p><code class="language-java">map</code> 是一个 intermediate operation，它允许我们将一个给定的 one-argument function apply 到 stream 的每个 element，并产生一个具有相同数量 elements 的 new stream。Primitive-specialized streams 也有一个 <code class="language-java">map</code> method，它将一个 primitive value 的 stream maps 成相同类型的另一个 primitive value。除了 <code class="language-java">map</code> 之外，primitive-specialized streams 还提供一个 <code class="language-java">mapToObj</code> method，它产生一个 object-valued stream。Java Stream API 还提供一个 <code class="language-java">flatMap</code> method，它 applies 一个给定的 function，该 function 将一个 stream element converts 成 new streams，并将所有获得的 streams concatenates 成一个 single one。</p>

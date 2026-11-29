@@ -1,0 +1,96 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3578",
+  "knowledge_graph": {
+    "current_topic_id": 54,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      950,
+      57,
+      54
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Functional programming / Functional streams / Stream filtering",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 950,
+        "parent_id": 1258,
+        "title": "Functional programming",
+        "url": "https://hyperskill.org/knowledge-map/950"
+      },
+      {
+        "id": 57,
+        "parent_id": 950,
+        "title": "Functional streams",
+        "url": "https://hyperskill.org/knowledge-map/57"
+      }
+    ]
+  },
+  "topic": {
+    "id": 54,
+    "title": "Stream filtering",
+    "theory": 3578,
+    "parent_id": 57,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      50
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 3578,
+    "title": "Stream filtering",
+    "topic": 54,
+    "topic_theory": 3578,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:24:54.338000Z",
+    "content_updated_at": "2025-02-13T11:14:15.275000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>Filtering is an important operation that allows us to obtain only those elements of the collection that meet a specified condition. For example, to get songs over seven minutes long among all your music libraries, we can filter songs by their duration. In this topic, we'll figure out how to use the Java Stream API intermediate filter operation to cope with such challenges.</p>\n<h5 id=\"the-filter-method\">The filter method</h5>\n<p style=\"text-align: left;\">To filter elements, streams provide the <code class=\"language-java\">filter</code> method. It returns a new stream consisting only of those elements that match the given predicate.</p>\n<p style=\"text-align: center;\"><picture><img alt=\"filter diagram\" height=\"291\" src=\"https://ucarecdn.com/680bfcba-ce0e-4633-af01-9e267214c296/\" width=\"393\"/></picture></p>\n<p style=\"text-align: left;\">As an example, here is a list of prime numbers (a prime number is a whole number greater than 1 whose only factors are 1 and itself):</p>\n<pre><code class=\"language-java\">List&lt;Integer&gt; primeNumbers = Arrays.asList(2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31);</code></pre>\n<p style=\"text-align: left;\">We'd like to create a new list consisting of prime numbers that belong to the range from 11 to 23 (inclusively).</p>\n<pre><code class=\"language-java\">List&lt;Integer&gt; filteredPrimeNumbers = primeNumbers.stream() // create a stream from the list\n        .filter(n -&gt; n &gt;= 11 &amp;&amp; n &lt;= 23) // filter elements\n        .collect(Collectors.toList());   // collect elements in a new list</code></pre>\n<p>So, the <code class=\"language-java\">filteredPrimeNumbers</code> list is:</p>\n<pre><code class=\"language-java\">[11, 13, 17, 19, 23]</code></pre>\n<p style=\"text-align: left;\">Since the <code class=\"language-java\">filter</code> method takes a predicate, it is possible to instantiate an object directly and pass it to the method.</p>\n<pre><code class=\"language-java\">Predicate&lt;Integer&gt; between11and23 = n -&gt; n &gt;= 11 &amp;&amp; n &lt;= 23; // instantiate the predicate\n\nList&lt;Integer&gt; filteredPrimeNumbers = primeNumbers.stream() // create a stream from the list\n        .filter(between11and23)        // pass the predicate to the filter method\n        .collect(Collectors.toList()); // collect elements in a new list</code></pre>\n<p style=\"text-align: left;\">Of course, the result is the same as before.</p>\n<h5 id=\"using-multiple-filters\">Using multiple filters</h5>\n<p style=\"text-align: left;\">Sometimes, two or more filters are used together. For example:</p>\n<ul>\n<li style=\"text-align: left;\">to separate a complex logic from a single filter;</li>\n<li style=\"text-align: left;\">to filter the stream, then process it by other methods, and then filter again.</li>\n</ul>\n<p style=\"text-align: left;\">Let's consider an example. Given a list of programming languages with empty strings.</p>\n<pre><code class=\"language-java\">List&lt;String&gt; programmingLanguages = Arrays.asList(\"Java\", \"\", \"scala\", \"Kotlin\", \"\", \"clojure\");</code></pre>\n<p style=\"text-align: left;\">We'd like to count how many programming languages start with an upper letter ignoring all the empty strings.</p>\n<pre><code class=\"language-java\">long count = programmingLanguages.stream()\n        .filter(lang -&gt; lang.length() &gt; 0) // consider only non-empty strings\n        .filter(lang -&gt; Character.isUpperCase(lang.charAt(0)))\n        .count(); // count suitable languages</code></pre>\n<p style=\"text-align: left;\">The count is 2 (<code class=\"language-java\">\"Java\"</code>, <code class=\"language-java\">\"Kotlin\"</code>).</p>\n<p style=\"text-align: left;\">These two filter operations can be replaced with a single operation that takes a complex predicate:</p>\n<pre><code class=\"language-java\">filter(lang -&gt; lang.length() &gt; 0 &amp;&amp; Character.isUpperCase(lang.charAt(0)))</code></pre>\n<p style=\"text-align: left;\">But this code is a little less readable.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "the-filter-method",
+          "title": "The filter method"
+        },
+        {
+          "id": "using-multiple-filters",
+          "title": "Using multiple filters"
+        }
+      ]
+    }
+  }
+}

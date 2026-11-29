@@ -1,0 +1,37 @@
+<p>Java Standard Library 有一个名为 <code class="language-java">Object</code> 的 class，它是所有 standard classes 和你的 custom classes 的默认 parent。每个 class 都隐式地 extends 这一个，因此它是 Java programs 中 inheritance 的 root。这个 class 属于默认导入的 <code class="language-java">java.lang</code> package。</p>
+<h5 id="instantiating-the-object-class">Instantiating Object class</h5>
+<p>让我们创建一个 <code class="language-java">Object</code> class 的 instance。</p>
+<pre><code class="language-java">Object anObject = new Object();</code></pre>
+<p><code class="language-java">Object</code> class 可以 refer to 任何 class 的 instance，因为任何 instance 都是一种 <code class="language-java">Object</code>（<em>upcasting</em>）。</p>
+<pre><code class="language-java">Long number = 1_000_000L;
+Object obj1 = number; // an instance of Long can be cast to Object
+
+String str = "str";
+Object obj2 = str; // the same with an instance of String</code></pre>
+<p>当我们 <a class="theory-lookup not-relevant" href="/learn/step/3596" target="_blank" title="In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifier, return type (for method), and initial value (for variable). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. In the context of variables, a declaration specifies the type, name, and initial value of a variable. The type of a variable determines what possible operations can be performed on the variable and which value can be stored in it. Every variable has a name (also known as an identifier) to distinguish it from others. Before using a variable, it must be declared. The general form of a variable declaration is: `type identifier = value;`
+
+It's important to note that a declaration is not the same as an assignment.">declare</a> 一个 class 时，我们可以显式地 extend <code class="language-java">Object</code> class。然而，这没有意义，因为 extension 已经隐式地完成了。我们建议你在代码中避免 redundancy，但这里有一个例子，以防万一：</p>
+<pre><code class="language-java">class A extends Object { }</code></pre>
+<p>在你自己的 solutions 中，写 <code class="language-java">class A { }</code> 就足够了。</p>
+<h5 id="methods-provided-by-the-object-class">Object class 提供的 methods</h5>
+<p><code class="language-java">Object</code> class 向所有 subclasses 提供一些 common methods。它有九个 <a class="theory-lookup not-relevant" href="/learn/step/3596" target="_blank" title="In Java, an instance method is a method that belongs to each object created of a particular class. | It can access fields of the specific object of the class. For example, if we have a class with two instance methods: method1() and method2(), and two objects: object1 and object2, the output of these methods will be different for each object because they have different values for the fields. To use an instance method, you must first create an object.">instance methods</a>（不包括 overloaded methods），它们可以分为四组：</p>
+<ul>
+<li><strong>thread synchronization:</strong> <code class="language-java">wait</code>, <code class="language-java">notify</code>, <code class="language-java">notifyAll</code>;</li>
+<li><strong>object identity</strong>: <code class="language-java">hashCode</code>, <code class="language-java">equals</code>;</li>
+<li><strong>object management</strong>: <code class="language-java">finalize</code><em>, </em><code class="language-java">clone</code><em>, </em><code class="language-java">getClass</code><em>;</em></li>
+<li><strong>human-readable representation</strong>: <code class="language-java">toString</code>;</li>
+</ul>
+<p>这种对 methods 分组的方式并不完美，但它可以帮助你记住它们。以下是这些 methods 的更详细说明：</p>
+<ul>
+<li>第一组 methods（<code class="language-java">wait</code>, <code class="language-java">notify</code>, <code class="language-java">notifyAll</code><em>）</em>用于在 multithreaded applications 中工作。</li>
+<li><code class="language-java">hashCode</code> 返回该 object 的一个 hash code value。</li>
+<li><code class="language-java">equals</code><em> </em>指示某个其他 object 是否 <strong>"equal to"</strong> 这一个。</li>
+<li>当 GC 想要清理某个 object 时，<code class="language-java">finalize</code> 会被 garbage collector（GC）在该 object 上调用。（<strong>Note: </strong>从 JDK 9 起，这个 method 已被 deprecated）。</li>
+<li><code class="language-java">clone</code> 创建并返回该 object 的一个 copy。</li>
+<li><code class="language-java">getClass</code> 返回 <code class="language-java">Class</code> 的一个 instance，它带有关于 runtime class 的信息。</li>
+<li><code class="language-java">toString</code> 返回该 object 的一个 string representation。</li>
+</ul>
+<p>上面列出的有些 methods 是 native，这意味着它们是用 <strong>native</strong> code 实现的。它通常用 C 或 C++ 编写。Native methods 通常用于与 system calls 或用其他 programming languages 编写的 libraries 进行 interface。</p>
+<p>在接下来的 topics 中，我们将更详细地考虑这些 <a class="theory-lookup not-relevant" href="/learn/step/3596" target="_blank" title="In Java, a class method, also known as a static method, is a method that is associated with a class rather than an instance of a class. | It can be invoked directly using the class name and does not require an object to be created. Class methods are typically used for utility functions that don't depend on the state of an object. They can only access static variables and call other static methods of the same class. A utility method in Java is an example of a static method that provides a common functionality which can be used across the project.">class methods</a>。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p><code class="language-java">Object</code> class 是 <code class="language-java">java.lang</code> package 中的一个 default class，并且是 Java programs 中 inheritance 的 root。任何 class 的每个 instance 都是一种 <code class="language-java">Object</code>，因此在声明一个 class 时无需显式地 extend 它。它向所有 subclasses 提供了一些 common methods，包括九个 instance methods，为方便起见，本 topic 将它们分为四组。其中一些 methods 是 native，因此你可以用它们与 system calls 或其他 programming language libraries 进行 interface。你将在接下来的 topics 中学习这些 methods。</p>

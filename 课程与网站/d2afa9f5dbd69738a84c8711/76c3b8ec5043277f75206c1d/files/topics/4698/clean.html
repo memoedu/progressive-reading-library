@@ -1,0 +1,84 @@
+<p>本主题介绍 <code class="language-java">TreeSet</code>，它是 Java 中 <code class="language-java">NavigableSet</code> interface 的一个 popular implementation。像其他 <code class="language-java">Set</code> implementations 一样，<code class="language-java">TreeSet</code> 只 stores unique elements，但它还 maintains elements in a sorted order。在本主题中，我们将探讨 <code class="language-java">TreeSet</code> 如何 works、它的 key features、constructors、methods 和 limitations。</p><h5 id="treeset-behavior">TreeSet behavior</h5><p><code class="language-java">TreeSet</code> 是一个 <strong>sorted collection</strong>，它不允许 duplicates，并按 <strong>natural order</strong>（或使用指定的 comparator）organizes 其 elements。在内部，它由 <code class="language-java">TreeMap</code> backed，而后者又使用 <strong>red-black tree </strong>实现——这是一种 self-balancing binary search tree。</p><p style="text-align: start">这种结构为 <code class="language-java">add</code>、<code class="language-java">remove</code> 和 <code class="language-java">contains</code> 等 basic operations 带来高效的 <span class="math-tex">\(O(\log n)\)</span> time complexity。</p><div class="alert alert-primary"><p style="text-align: start"><strong>Note:</strong> <code class="language-java">TreeSet</code> 依赖 comparison logic 来 maintain sorted order。如果你修改一个已经在 <code class="language-java">TreeSet</code> 中的对象，并且该对象的 comparison result 发生变化，那么这个 set 的 behavior 会变得不可预测，并可能 break 它的 invariants。</p></div><p>我们来看一个简单的例子：</p><pre><code class="language-java">public class TreeSetDemo {
+    public static void main(String[] args) {
+        Set&lt;String&gt; set = new TreeSet&lt;&gt;();
+        set.add("J. Bloch");
+        set.add("J. Gosling");
+        set.add("B. Eckel");
+        set.add("J. Bloch"); // duplicate
+
+        System.out.println(set); // [B. Eckel, J. Bloch, J. Gosling]
+    }
+}</code></pre><p>如上所示，TreeSet 会自动按 ascending order arranges elements，并且不包含 duplicates。</p><p>以下是 <code class="language-java">TreeSet</code> 的 key characteristics：</p><ul><li><p><code class="language-java">TreeSet</code> 只 contains unique<strong> </strong>elements——不允许 duplicates。</p></li><li><p>Elements 按 natural order（或按 comparator）sorted。</p></li><li><p><code class="language-java">null</code> values 通常不被允许，尤其是在使用 natural ordering 时。</p></li><li><p>为 basic operations（add、remove、contains）提供 <span class="math-tex">\(O(\log n)\)</span> time complexity。</p></li><li><p><code class="language-java">TreeSet</code> 是 <strong>not synchronized</strong>，这意味着在多线程环境中直接使用它并不安全。要使其 thread-safe，你可以使用 <code class="language-java">Collections.synchronizedNavigableSet()</code> 对它进行 wrap：</p><pre><code class="language-java">NavigableSet&lt;String&gt; syncNavSet = Collections.synchronizedNavigableSet(new TreeSet&lt;&gt;());</code></pre><p style="text-align: start">这个 wrapper 确保对该 set 的所有 access 都是 synchronized 的，并且还保留了 <code class="language-java">NavigableSet</code> 的完整 API。</p></li><li><p>不 maintain insertion order——它 maintain sorted order。</p></li></ul><h5 id="constructors">Constructors</h5><p><code class="language-java">TreeSet</code> 提供了几个 constructors，包括：</p><pre><code class="language-java">public TreeSet()
+public TreeSet(Collection&lt;? extends E&gt; c)
+public TreeSet(Comparator&lt;? super E&gt; comparator)
+public TreeSet(SortedSet&lt;E&gt; s)</code></pre><p>以下是一些如何使用它们的例子：</p><p><strong>1. Default constructor</strong><br/>创建一个空的 <code class="language-java">TreeSet</code>，它按 natural order sorts elements：</p><pre><code class="language-java">Set&lt;String&gt; set = new TreeSet&lt;&gt;();
+set.add("C");
+set.add("A");
+set.add("B");
+System.out.println(set); // [A, B, C]</code></pre><p><strong>2. Constructor with a collection</strong><br/>创建一个 <code class="language-java">TreeSet</code>，其 elements 来自另一个 collection：</p><pre><code class="language-java">List&lt;String&gt; list = List.of("Mercury", "Venus", "Earth", "Earth");
+Set&lt;String&gt; set = new TreeSet&lt;&gt;(list);
+System.out.println(set); // [Earth, Mercury, Venus]</code></pre><p><strong>3. Constructor with comparator</strong><br/>你可以使用一个 <code class="language-java">Comparator</code> 来定义自己的 custom sorting：</p><pre><code class="language-java">Set&lt;String&gt; set = new TreeSet&lt;&gt;(Comparator.reverseOrder());
+set.add("Apple");
+set.add("Banana");
+set.add("Cherry");
+System.out.println(set); // [Cherry, Banana, Apple]</code></pre><h5 id="methods">Methods</h5><p><code class="language-java">TreeSet</code> 同时 implements <code class="language-java">SortedSet</code> 和 <code class="language-java">NavigableSet</code> 这两个 interfaces。以下是每个中最常用的 methods：</p><p><code class="language-java">SortedSet</code> methods：</p><ul><li><p><code class="language-java">add(E e)</code>：如果该 element 尚未存在，则 Adds 它。</p></li><li><p><code class="language-java">contains(Object o)</code>：如果该 element 在 set 中，则 Returns true。</p></li><li><p><code class="language-java">remove(Object o)</code>：如果指定的 element 存在，则 Removes 它。</p></li><li><p><code class="language-java">isEmpty()</code>：如果该 set 为空，则 Returns true。</p></li><li><p><code class="language-java">size()</code>：Returns elements 的数量。</p></li><li><p><code class="language-java">clear()</code>：从该 set 中 Removes 所有 elements。</p></li><li><p><code class="language-java">toArray()</code>：将该 set Converts 为一个 array。</p></li><li><p><code class="language-java">iterator()</code>：按照该 set 的 ordering，Returns 一个按 ascending order 遍历 elements 的 iterator。</p></li></ul><p><code class="language-java">NavigableSet</code> methods：</p><ul><li><p><code class="language-java">first()</code>：按照该 set 的 ordering（natural 或 comparator-based），Returns 最低的 element。</p></li><li><p><code class="language-java">last()</code>：按照该 set 的 ordering（natural 或 comparator-based），Returns 最高的 element。</p></li><li><p><code class="language-java">higher(E e)</code>：Returns 严格大于给定 element 的最小 element。</p></li><li><p><code class="language-java">lower(E e)</code>：Returns 严格小于给定 element 的最大 element。</p></li><li><p><code class="language-java">ceiling(E e)</code>：Returns 大于或等于给定 element 的最小 element。</p></li><li><p><code class="language-java">floor(E e)</code>：Returns 小于或等于给定 element 的最大 element。</p></li></ul><p>让我们看几个实际运行的例子：</p><pre><code class="language-java">Set&lt;Integer&gt; set = new TreeSet&lt;&gt;();
+set.add(10);
+set.add(5);
+set.add(20);
+
+System.out.println(set.contains(10)); // true
+System.out.println(set.size()); // 3
+System.out.println(set); // [5, 10, 20]</code></pre><p><strong>Accessing specific elements</strong></p><p><code class="language-java">TreeSet</code> 提供了有用的 methods 来查找相对于其他 elements 的 elements：</p><pre><code class="language-java">TreeSet&lt;Integer&gt; numbers = new TreeSet&lt;&gt;();
+numbers.addAll(List.of(10, 20, 30, 40));
+
+System.out.println(numbers.higher(20));  // 30
+System.out.println(numbers.lower(20));   // 10
+System.out.println(numbers.ceiling(20)); // 20
+System.out.println(numbers.floor(25));   // 20
+System.out.println(numbers.first());     // 10
+System.out.println(numbers.last());      // 40</code></pre><p><strong>Iteration</strong></p><p>你可以使用标准的 <code class="language-java">for-each</code> loop 或 <code class="language-java">Iterator</code> 来 iterate over 一个 <code class="language-java">TreeSet</code>。</p><pre><code class="language-java">TreeSet&lt;String&gt; planets = new TreeSet&lt;&gt;();
+planets.add("Earth");
+planets.add("Mars");
+planets.add("Venus");
+
+for (String planet : planets) {
+    System.out.println(planet);
+}</code></pre><p>这将输出：</p><pre><code class="language-shell">Earth
+Mars
+Venus</code></pre><p>记住，这个 order 是 sorted，而不是 insertion-based。</p><h5 id="working-with-null-values">处理 null values</h5><p style="text-align: start">与 <code class="language-java">HashSet</code> 不同，<code class="language-java">TreeSet</code> 在使用 natural ordering 时不允许 <code class="language-java">null</code> elements。这是因为 <code class="language-java">null</code> 无法使用 <code class="language-java">compareTo()</code> method 与其他 elements 进行比较，尝试 insert 它会导致一个 <code class="language-java">NullPointerException</code>。</p><p style="text-align: start">然而，如果提供了一个 <strong>comparator</strong> 来显式定义在 comparisons 期间如何处理它们，<code class="language-java">TreeSet</code> 就可以存储 <code class="language-java">null</code> elements。Java 提供了内置的 comparators，例如 <code class="language-java">Comparator.nullsFirst()</code> 和 <code class="language-java">Comparator.nullsLast()</code>，来帮助实现这一点：</p><ul><li><p><code class="language-java">Comparator.nullsFirst()</code>：将 <code class="language-java">null</code> 视为小于任何 non-null element，把它放在这个 set 的开头。</p></li><li><p><code class="language-java">Comparator.nullsLast()</code>：将 <code class="language-java">null</code> 视为大于任何 non-null element，把它放在这个 set 的末尾。</p></li></ul><p>以下是如何在一个 <code class="language-java">TreeSet</code> 中使用这些 comparators：</p><pre><code class="language-java">Set&lt;String&gt; set1 = new TreeSet&lt;&gt;(Comparator.nullsFirst(Comparator.naturalOrder()));
+set1.add(null);
+set1.add("Apple");
+set1.add("Banana");
+System.out.println(set1); // [null, Apple, Banana]
+
+Set&lt;String&gt; set2 = new TreeSet&lt;&gt;(Comparator.nullsLast(Comparator.naturalOrder()));
+set2.add(null);
+set2.add("Apple");
+set2.add("Banana");
+System.out.println(set2); // [Apple, Banana, null]</code></pre><p style="text-align: start">你也可以定义一个 <strong>custom comparator</strong>，以更定制化的方式处理 <code class="language-java">null</code>。例如，下面的 comparator 按长度对 strings 进行排序，如果长度相等则按字母顺序排序，并且总是把 <code class="language-java">null</code> values 放在最后：</p><pre><code class="language-java">public class Main {
+    public static void main(String[] args) {
+        Set&lt;String&gt; names = new TreeSet&lt;&gt;(new LengthThenAlphabeticComparator());
+        names.add("Bob");
+        names.add(null);
+        names.add("Alice");
+        names.add("Eve");
+        names.add("Dave");
+        names.add("Dan");
+        names.add(null);
+        names.add("John");
+
+        System.out.println(names); // [Bob, Dan, Eve, Dave, John, Alice, null]
+    }
+}
+
+class LengthThenAlphabeticComparator implements Comparator&lt;String&gt; {
+    @Override
+    public int compare(String a, String b) {
+        if (a == null &amp;&amp; b == null) { return 0; }
+        if (a == null) { return 1; }
+        if (b == null) { return -1; }
+
+        int lenCompare = Integer.compare(a.length(), b.length());
+        return (lenCompare != 0) ? lenCompare : a.compareTo(b);
+    }
+}</code></pre><p>custom comparator 让你完全控制 <code class="language-java">null</code> elements 在你的 set 中应该如何表现，比 <code class="language-java">Comparator.nullsFirst()</code> 或 <code class="language-java">Comparator.nullsLast()</code> 这样的内置 comparators 提供更大的灵活性。</p><h5 id="treeset-alternatives">TreeSet alternatives</h5><p style="text-align: start">虽然 <code class="language-java">TreeSet</code> 提供 sorted、unique 且 searchable 的存储，但在某些情况下其他 collections 可能更合适：</p><ul><li><p>如果你需要基本操作有更快的性能而不关心 order，可以考虑使用 <code class="language-java">HashSet</code>。</p></li><li><p>如果你需要 elements 按 insertion order 排列，<code class="language-java">LinkedHashSet</code> 是更好的选择。</p></li><li><p>如果你需要按 index 进行 random access，请使用像 <code class="language-java">ArrayList</code> 这样的 list。</p></li><li><p>对于 thread-safe sorted sets，可以考虑使用 <code class="language-java">Collections.synchronizedNavigableSet()</code> 或像 <code class="language-java">ConcurrentSkipListSet</code> 这样的第三方 concurrent collections。</p></li></ul><p style="text-align: start"><code class="language-java">TreeSet</code> 对 sorted sets 来说 is excellent，但并非对每个 scenario 都总是 the best。所以，你应该始终根据你特定的 use case 来选择。</p><h5 id="conclusion">Conclusion</h5><p style="text-align: start">Java 中的 <code class="language-java">TreeSet</code> class 是 <code class="language-java">java.util</code> package 的一部分，并且是 <code class="language-java">Set</code> interface 的一个 popular implementation。当你需要以 sorted order 存储一组 unique elements，并具备 efficient search capabilities 时，它尤其有用。</p><p style="text-align: start">以下是它的 key characteristics 的 overview：</p><ul><li><p>只存储 unique elements —— duplicates 是不允许的。</p></li><li><p>以 sorted order 维护 elements（natural 或由 custom comparator 定义）。</p></li><li><p>在 natural ordering 下不允许 <code class="language-java">null</code> elements。</p></li><li><p>得益于它的 red-black tree structure，为基础 operations 提供 <span class="math-tex">\(O(\log n)\)</span> time complexity。</p></li><li><p>Not synchronized —— 如果在 multithreaded contexts 中使用，则需要 external synchronization。</p></li><li><p>不支持按 index 的 random access（与 lists 不同）。</p></li></ul><p style="text-align: start">由于这些 properties，当你需要一个 searchable、sorted 且 duplicate-free 的 collection 时，<code class="language-java">TreeSet</code> 是一个 excellent choice。然而，如果你需要不同的 ordering、对 nulls 的支持，或更快的 performance，那么像 <code class="language-java">HashSet</code>、<code class="language-java">LinkedHashSet</code> 或 <code class="language-java">ArrayList</code> 这样的 alternatives 可能更合适。</p>

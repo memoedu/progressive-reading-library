@@ -1,0 +1,1817 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-5385",
+  "title": "TreeMap",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.47",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collections"
+        }
+      ]
+    },
+    {
+      "id": "category.1257",
+      "parentId": "category.47",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collection implementations"
+        }
+      ]
+    },
+    {
+      "id": "category.5391",
+      "parentId": "category.1257",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "The Map hierarchy implementations"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385",
+      "parentId": "category.5391",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "TreeMap"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.1",
+      "parentId": "topic.5385",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "想象你正在建造一个巨大的仓库。如果你的唯一目标是把进来的物品扔进存储中，并用一个唯一的 barcode 立即取回它们，那么像 Java 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 hash table 可能非常有用。它使用数学 hash codes 把物品扔进随机的 buckets，让你能在零点几毫秒内取回任何特定物品。但如果你走进那个仓库并问："
+        },
+        {
+          "kind": "markdown",
+          "value": "*\"给我所有价格在 $10 和 $20 之间的物品，\"*"
+        },
+        {
+          "kind": "text",
+          "value": " 或者 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*\"给我看这个之后的下一个最贵的物品\"*"
+        },
+        {
+          "kind": "text",
+          "value": "，会发生什么？使用 hash table 时，你唯一的选择是打开并检查整栋建筑里的每一个盒子，这可能是一个非常低效的过程。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.2",
+      "parentId": "topic.5385",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 Java Collections Framework 中，maps 把唯一的 keys 与 values 关联起来。虽然 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 是最常见的 implementation，为基础操作提供平均情况下的 constant-time complexity "
+        },
+        {
+          "kind": "latex",
+          "value": "O(1)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": "，但它不保证任何 iteration order。如果你的应用要求 entries 始终有序，Java 提供了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 类。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.3",
+      "parentId": "topic.5385",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java TreeMap"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.4",
+      "parentId": "topic.5385.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 的一个 sorted、tree-based implementation。与 hash tables 不同，它不使用 hashing。相反，它把它的 keys 维护在一个严格的、sorted 的顺序中。这种 sorting 可以遵循 keys 的 natural ordering，或者遵循在 map construction 时提供的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " 所定义的自定义 ordering。这种结构性保证伴随着一个轻微的性能权衡：诸如 insertion、retrieval 和 deletion 这样的操作以 "
+        },
+        {
+          "kind": "latex",
+          "value": "O(log n)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": " 的 logarithmic time complexity 运行。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.5",
+      "parentId": "topic.5385.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了理解 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 的能力，我们可以分析它在 Java hierarchy 中的位置："
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.6",
+      "parentId": "topic.5385.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "image",
+          "assetId": "image-8a8886c5514a2734ae851b50cd5fef2bbbd18120d14f7de0619b91f52df2e94f"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.7",
+      "parentId": "topic.5385.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 实现了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NavigableMap`"
+        },
+        {
+          "kind": "text",
+          "value": " interface，后者又 extends "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SortedMap`"
+        },
+        {
+          "kind": "text",
+          "value": " interface。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`SortedMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 本身 extends "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedMap`"
+        },
+        {
+          "kind": "text",
+          "value": " interface，后者最终 extends "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": " interface。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 还 extends 抽象类 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`AbstractMap`"
+        },
+        {
+          "kind": "text",
+          "value": "，后者又 implements "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.8",
+      "parentId": "topic.5385.body.7",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Map**"
+        },
+        {
+          "kind": "text",
+          "value": "：定义了 key-value pairs 的基本概念。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.9",
+      "parentId": "topic.5385.body.7",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**SortedMap**"
+        },
+        {
+          "kind": "text",
+          "value": "：extends "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": " 以保证 keys 被维护在一个 total ordering 中。它引入了 range-view methods（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`subMap()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`headMap()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`tailMap()`"
+        },
+        {
+          "kind": "text",
+          "value": "）和 endpoint queries——但请注意，在这个层级上，那些 endpoint queries 仅限于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`firstKey()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`lastKey()`"
+        },
+        {
+          "kind": "text",
+          "value": "，它们只返回 key。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.10",
+      "parentId": "topic.5385.body.7",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**NavigableMap**"
+        },
+        {
+          "kind": "text",
+          "value": "：extends "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SortedMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 以添加 navigation methods。这些方法帮助我们在相对于一个 search target 的情况下找到最接近匹配的 keys："
+        },
+        {
+          "kind": "markdown",
+          "value": "`floorKey()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`ceilingKey()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`lowerKey()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`higherKey()`"
+        },
+        {
+          "kind": "text",
+          "value": "，以及它们返回 entry 的对应方法 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`floorEntry()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`ceilingEntry()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`lowerEntry()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`higherEntry()`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`NavigableMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 还引入了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`firstEntry()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`lastEntry()`"
+        },
+        {
+          "kind": "text",
+          "value": "，它们返回完整的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map.Entry`"
+        },
+        {
+          "kind": "text",
+          "value": " 而不只是 key。这些方法一起把这个 map 从一个简单的 sorted container 转变为一个可搜索的 index。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.11",
+      "parentId": "topic.5385.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "值得注意的是，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 是这个 hierarchy 中相对较新的添加——它在 Java 21 中被引入，以给具有已定义 encounter order 的 collections（如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashMap`"
+        },
+        {
+          "kind": "text",
+          "value": "）提供一组用于处理该 order 的通用方法。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.12",
+      "parentId": "topic.5385",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "内部工作机制"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.13",
+      "parentId": "topic.5385.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在一个 binary search tree（BST）中，每个 node 遵循一个简单的 ordering 规则：left child 总是比它的 parent 小，而 right child 总是更大。这个 property 首先使 ordered traversal 和快速 lookups 成为可能。一个标准 BST 提供 "
+        },
+        {
+          "kind": "latex",
+          "value": "O(log n)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": " 的平均情况 search complexity。然而，如果你按 sorted 顺序插入 elements（例如 1、2、3、4、5），一个标准 BST 会退化为一个类似 linked list 的线性结构。在这个 worst-case scenario 中，性能下降到 "
+        },
+        {
+          "kind": "latex",
+          "value": "O(n)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.14",
+      "parentId": "topic.5385.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了保证无论 insertion order 如何都具有 logarithmic 性能，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 使用一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**Red-Black Tree**"
+        },
+        {
+          "kind": "text",
+          "value": " 作为它的 backing structure。一个 Red-Black Tree 是一个 self-balancing binary search tree，它在 search 性能和维持 balance 的成本之间提供良好的平衡。树中的每个 node 存储一个 key-value pair，并包含一个内部 color bit，被指定为 red 或 black。该结构强制执行五条 invariant 规则以维持 balance："
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.15",
+      "parentId": "topic.5385.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "每个 node 被着色为 red 或 black。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.16",
+      "parentId": "topic.5385.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "树的 root node 总是 black。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.17",
+      "parentId": "topic.5385.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "所有终端 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NIL`"
+        },
+        {
+          "kind": "text",
+          "value": " leaves（空 leaf placeholders）被视为 black。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.18",
+      "parentId": "topic.5385.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "没有 Red-Red conflicts：一个 red node 不能有 red children（任何 path 上都不能有两个 red nodes 相邻）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.19",
+      "parentId": "topic.5385.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Black-height consistency：从一个 node 到它的任何后代 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NIL`"
+        },
+        {
+          "kind": "text",
+          "value": " leaves 的每条 path 必须包含完全相同数量的 black nodes。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.20",
+      "parentId": "topic.5385.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这些 properties 保证从 root 到任何 leaf 的最长 path 至多是最短 path 的两倍长。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.21",
+      "parentId": "topic.5385.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在内部，该结构用一个私有静态 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Entry`"
+        },
+        {
+          "kind": "text",
+          "value": " 类表示每个 node，该类持有 key、value、对它的 left child、right child 和 parent 的 references，以及 color bit："
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.22",
+      "parentId": "topic.5385.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "static final class Entry<K,V> implements Map.Entry<K,V> {\n    K key;\n    V value;\n    Entry<K,V> left;\n    Entry<K,V> right;\n    Entry<K,V> parent;\n    boolean color = BLACK;\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.23",
+      "parentId": "topic.5385.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面的图片直观地展示了 red-black tree 的样子——顶部的 black root，red nodes 从不彼此相邻，并且向下到 leaf 的每条 path 都经过相同数量的 black nodes。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.24",
+      "parentId": "topic.5385.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "image",
+          "assetId": "image-23fc17163e6d1d8c504603c796f07054fdfc7f5d9d24ef0ff4a17cc194450e51"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.25",
+      "parentId": "topic.5385",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Structural rebalancing"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.26",
+      "parentId": "topic.5385.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "创建 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 时最重要的两个方法是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`put()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`remove()`"
+        },
+        {
+          "kind": "text",
+          "value": " 方法。当你通过 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`put()`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`remove()`"
+        },
+        {
+          "kind": "text",
+          "value": " 修改 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 时，这棵树可能违反这些 properties。这棵树会自动执行两种恢复机制："
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.27",
+      "parentId": "topic.5385.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Recoloring**"
+        },
+        {
+          "kind": "text",
+          "value": "：翻转 nodes 的 color bit 以恢复 color balance rules。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.28",
+      "parentId": "topic.5385.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Rotations**"
+        },
+        {
+          "kind": "text",
+          "value": "：移动 parent-child pointer relationships 以在物理上 restructure 并 rebalance 这棵树。"
+        },
+        {
+          "kind": "markdown",
+          "value": "**Left Rotation**"
+        },
+        {
+          "kind": "text",
+          "value": " 提升一个 node 的 right child，而 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**Right Rotation**"
+        },
+        {
+          "kind": "text",
+          "value": " 提升一个 node 的 left child。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.29",
+      "parentId": "topic.5385.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 insertion 期间，这棵树最多需要两次 rotations 来 restore balance。在 deletion 期间，它最多需要三次。这为 search、insertion 和 deletion 维持了 "
+        },
+        {
+          "kind": "latex",
+          "value": "O(log n)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": " 的 guaranteed performance limit。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.30",
+      "parentId": "topic.5385",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Natural vs. custom ordering"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.31",
+      "parentId": "topic.5385.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "由于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 依赖 comparisons 来放置 nodes，所有 keys 必须要么实现 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": "，要么通过所提供的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " 可比较。你可以用两种方式建立这种 ordering："
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.32",
+      "parentId": "topic.5385.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你使用 default constructor 构造一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": "，这些 keys 会按照它们的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**natural ordering**"
+        },
+        {
+          "kind": "text",
+          "value": " 排序。为此，key class 必须实现 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " interface，并且 keys 必须相互可比较（例如，你不能将一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`String`"
+        },
+        {
+          "kind": "text",
+          "value": " 与一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Integer`"
+        },
+        {
+          "kind": "text",
+          "value": " 比较）。否则，会抛出一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ClassCastException`"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.33",
+      "parentId": "topic.5385.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.TreeMap;\n\npublic class NaturalOrderingDemo {\n    public static void main(String[] args) {\n        TreeMap<String, Integer> studentGrades = new TreeMap<>();\n        studentGrades.put(\"Charlie\", 88);\n        studentGrades.put(\"Alice\", 95);\n        studentGrades.put(\"Bob\", 91);\n\n        // Iteration follows alphabetical (natural) order\n        System.out.println(studentGrades);\n        // Output: {Alice=95, Bob=91, Charlie=88}\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.34",
+      "parentId": "topic.5385.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你想以非标准顺序对 elements 排序，你可以向 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " constructor 传入一个自定义的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.35",
+      "parentId": "topic.5385.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.Comparator;\nimport java.util.TreeMap;\n\npublic class CustomOrderingDemo {\n    public static void main(String[] args) {\n        // Sort strings in reverse alphabetical order\n        TreeMap<String, Integer> reverseGrades = new TreeMap<>(Comparator.reverseOrder());\n        reverseGrades.put(\"Charlie\", 88);\n        reverseGrades.put(\"Alice\", 95);\n        reverseGrades.put(\"Bob\", 91);\n\n        System.out.println(reverseGrades);\n        // Output: {Charlie=88, Bob=91, Alice=95}\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.36",
+      "parentId": "topic.5385",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Navigational methods and range queries"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.37",
+      "parentId": "topic.5385.body.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`NavigableMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 的实现为 relative key lookups 和 range operations 提供了功能强大的方法。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 让你即使 map 中不存在确切的目标 key，也能定位相邻的 keys 或 entries："
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.38",
+      "parentId": "topic.5385.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`floorKey(K key)`"
+        },
+        {
+          "kind": "text",
+          "value": "：返回小于或等于 target 的最大 key。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.39",
+      "parentId": "topic.5385.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`ceilingKey(K key)`"
+        },
+        {
+          "kind": "text",
+          "value": "：返回大于或等于 target 的最小 key。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.40",
+      "parentId": "topic.5385.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`lowerKey(K key)`"
+        },
+        {
+          "kind": "text",
+          "value": "：返回严格小于 target 的最大 key。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.41",
+      "parentId": "topic.5385.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`higherKey(K key)`"
+        },
+        {
+          "kind": "text",
+          "value": "：返回严格大于 target 的最小 key。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.42",
+      "parentId": "topic.5385.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`floorEntry(K key)`"
+        },
+        {
+          "kind": "text",
+          "value": "：返回 key 小于或等于 target 的最大 key 所对应的 entry（key 和 value）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.43",
+      "parentId": "topic.5385.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`ceilingEntry(K key)`"
+        },
+        {
+          "kind": "text",
+          "value": "：返回 key 大于或等于 target 的最小 key 所对应的 entry。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.44",
+      "parentId": "topic.5385.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`lowerEntry(K key)`"
+        },
+        {
+          "kind": "text",
+          "value": "：返回 key 严格小于 target 的最大 key 所对应的 entry。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.45",
+      "parentId": "topic.5385.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`higherEntry(K key)`"
+        },
+        {
+          "kind": "text",
+          "value": "：返回 key 严格大于 target 的最小 key 所对应的 entry。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.46",
+      "parentId": "topic.5385.body.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你在管理 scheduled times，你可以判断一个 requested slot 是否与 existing entries 冲突，或者找出最近的 open slots："
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.47",
+      "parentId": "topic.5385.body.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.TreeMap;\n\npublic class Scheduler {\n    public static void main(String[] args) {\n        TreeMap<Integer, String> appointments = new TreeMap<>();\n        appointments.put(900, \"Breakfast Meeting\");\n        appointments.put(1030, \"Code Review\");\n        appointments.put(1300, \"Client Call\");\n\n        int requestedTime = 1100;\n\n        // Find closest bookings around 11:00 AM\n        Integer previousBooking = appointments.floorKey(requestedTime); // 1030\n        Integer nextBooking = appointments.ceilingKey(requestedTime);   // 1300\n\n        System.out.println(\"Slot before 11:00: \" + previousBooking);\n        System.out.println(\"Slot after 11:00: \" + nextBooking);\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.48",
+      "parentId": "topic.5385.body.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "除此之外，你可以使用 view methods 提取一个 map 的特定 regions："
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.49",
+      "parentId": "topic.5385.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`subMap(fromKey, toKey)`"
+        },
+        {
+          "kind": "text",
+          "value": "：位于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`fromKey`"
+        },
+        {
+          "kind": "text",
+          "value": "（inclusive）与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toKey`"
+        },
+        {
+          "kind": "text",
+          "value": "（exclusive）之间的 Entries。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.50",
+      "parentId": "topic.5385.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`headMap(toKey)`"
+        },
+        {
+          "kind": "text",
+          "value": "：keys strictly less than "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toKey`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 Entries。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.51",
+      "parentId": "topic.5385.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`tailMap(fromKey)`"
+        },
+        {
+          "kind": "text",
+          "value": "：keys greater than or equal to "
+        },
+        {
+          "kind": "markdown",
+          "value": "`fromKey`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 Entries。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.52",
+      "parentId": "topic.5385.body.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.SortedMap;\nimport java.util.TreeMap;\n\npublic class ViewMethodsDemo {\n    public static void main(String[] args) {\n        TreeMap<Integer, String> appointments = new TreeMap<>();\n        appointments.put(900, \"Breakfast Meeting\");\n        appointments.put(1030, \"Code Review\");\n        appointments.put(1300, \"Client Call\");\n        appointments.put(1500, \"Team Sync\");\n\n        // Entries between 09:00 (inclusive) and 13:00 (exclusive)\n        SortedMap<Integer, String> morningSlots = appointments.subMap(900, 1300);\n        System.out.println(\"Morning slots: \" + morningSlots);\n        // Output: Morning slots: {900=Breakfast Meeting, 1030=Code Review}\n\n        // Entries strictly before 13:00\n        SortedMap<Integer, String> beforeLunch = appointments.headMap(1300);\n        System.out.println(\"Before lunch: \" + beforeLunch);\n        // Output: Before lunch: {900=Breakfast Meeting, 1030=Code Review}\n\n        // Entries from 13:00 onward\n        SortedMap<Integer, String> fromLunch = appointments.tailMap(1300);\n        System.out.println(\"From lunch onward: \" + fromLunch);\n        // Output: From lunch onward: {1300=Client Call, 1500=Team Sync}\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.53",
+      "parentId": "topic.5385.body.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这些 methods 返回的是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**backed views**"
+        },
+        {
+          "kind": "text",
+          "value": "，而不是 copies（它们不会 allocate 一个新的 map）。原始的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 会立即反映 submap view 中的任何 structural changes，而在 submap view 内所做的 modifications 会 propagate back 到原始的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.54",
+      "parentId": "topic.5385.body.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "请记住，如果你试图向一个 submap view 中 insert 一个位于该 submap 创建时所定义的 range boundaries 之外的 key，这个 map 会 throw 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`IllegalArgumentException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.55",
+      "parentId": "topic.5385",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Key constraints 与 pitfalls"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.56",
+      "parentId": "topic.5385.body.55",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在使用一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 时，有几条关键的行为规则和结构约束需要记住。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.57",
+      "parentId": "topic.5385.body.56",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Null keys are prohibited**"
+        },
+        {
+          "kind": "text",
+          "value": "：与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 不同——它允许一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " key——"
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 禁止 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " keys。试图 insert "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " 会 throw 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NullPointerException`"
+        },
+        {
+          "kind": "text",
+          "value": "，因为内部的 comparison methods（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`compareTo()`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`compare()`"
+        },
+        {
+          "kind": "text",
+          "value": "）无法对现有的 keys 评估一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " reference。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.58",
+      "parentId": "topic.5385.body.56",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Comparison overrides equality**"
+        },
+        {
+          "kind": "text",
+          "value": "：一个标准的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode()`"
+        },
+        {
+          "kind": "text",
+          "value": " methods 来确定 key identity。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 在 lookup 和 insertion 时完全忽略 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals()`"
+        },
+        {
+          "kind": "text",
+          "value": "。它认为两个 keys 相同，当且仅当它们的 comparison 评估为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`0`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.59",
+      "parentId": "topic.5385.body.56",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你的 key 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`compareTo()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 与其 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 不一致，这个 class 会违反 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 的标准 contract。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.60",
+      "parentId": "topic.5385.body.56",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.math.BigDecimal;\nimport java.util.HashMap;\nimport java.util.TreeMap;\n\npublic class EqualityMismatchDemo {\n    public static void main(String[] args) {\n        BigDecimal val1 = new BigDecimal(\"1.0\");\n        BigDecimal val2 = new BigDecimal(\"1.00\");\n\n        // BigDecimal equals() checks precision, so they are not equal\n        System.out.println(\"equals() result: \" + val1.equals(val2)); // false\n\n        // BigDecimal compareTo() evaluates numerical value, so they match\n        System.out.println(\"compareTo() result: \" + val1.compareTo(val2)); // 0\n\n        HashMap<BigDecimal, String> hash = new HashMap<>();\n        hash.put(val1, \"One\");\n        hash.put(val2, \"Two\");\n        System.out.println(\"HashMap size: \" + hash.size()); // Size: 2\n\n        TreeMap<BigDecimal, String> tree = new TreeMap<>();\n        tree.put(val1, \"One\");\n        tree.put(val2, \"Two\");\n        System.out.println(\"TreeMap size: \" + tree.size()); // Size: 1 (val2 overwrote val1)\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.61",
+      "parentId": "topic.5385.body.56",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Iteration efficiency**"
+        },
+        {
+          "kind": "text",
+          "value": "：许多开发者通过遍历 keys 并取出 values 来 iterate 一个 map："
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.62",
+      "parentId": "topic.5385.body.56",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "// Performance warning: O(n log n) operation\nfor (String key : sortedMap.keySet()) {\n    Integer value = sortedMap.get(key); \n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.63",
+      "parentId": "topic.5385.body.56",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 中，这是可以接受的，因为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`.get(key)`"
+        },
+        {
+          "kind": "text",
+          "value": " 以 "
+        },
+        {
+          "kind": "latex",
+          "value": "O(1)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": " time 运行。然而在一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 中，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`.get(key)`"
+        },
+        {
+          "kind": "text",
+          "value": " 需要 traverse 这棵树，每次 lookup 花费 "
+        },
+        {
+          "kind": "latex",
+          "value": "O(log n)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": " operations。这使整体的 iteration complexity 上升到 "
+        },
+        {
+          "kind": "latex",
+          "value": "O(nlog n)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.64",
+      "parentId": "topic.5385.body.56",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了以 "
+        },
+        {
+          "kind": "latex",
+          "value": "O(n)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": " time 高效地 iterate，请使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`entrySet()`"
+        },
+        {
+          "kind": "text",
+          "value": " 同时取出 keys 和 values，而无需重复的 lookups："
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.65",
+      "parentId": "topic.5385.body.56",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "// Efficient iteration: O(n) operation\nfor (Map.Entry<String, Integer> entry : sortedMap.entrySet()) {\n    String key = entry.getKey();\n    Integer value = entry.getValue();\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.66",
+      "parentId": "topic.5385",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结论"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.67",
+      "parentId": "topic.5385.body.66",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个极其有用的工具。通过将 Red-Black tree 的复杂逻辑隐藏在一个简洁的 interface 之后，它为你提供了一种简单的方式来保持数据有序且可搜索。如果你知道如何使用它的 navigation methods、避开基本的 comparison pitfalls，并写出高效的 loops，那么你就扎实掌握了如何在 Java 中管理 data structures。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5385.body.68",
+      "parentId": "topic.5385.body.66",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当你需要最快的 key-based lookups 而不关心顺序时，选择 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": "。当你需要 keys 保持有序、执行 range queries，或频繁搜索相邻的 keys 时，选择 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "image-23fc17163e6d1d8c504603c796f07054fdfc7f5d9d24ef0ff4a17cc194450e51": {
+      "mime": "image/png",
+      "base64": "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",
+      "sha256": "23fc17163e6d1d8c504603c796f07054fdfc7f5d9d24ef0ff4a17cc194450e51"
+    },
+    "image-8a8886c5514a2734ae851b50cd5fef2bbbd18120d14f7de0619b91f52df2e94f": {
+      "mime": "image/png",
+      "base64": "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",
+      "sha256": "8a8886c5514a2734ae851b50cd5fef2bbbd18120d14f7de0619b91f52df2e94f"
+    }
+  },
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/53689",
+    "upstreamTopicId": 5385,
+    "originalContentSha256": "584ed599b7f148a820e29c8288a2f098ebb5792fec77b7732d0466f292705727"
+  }
+}

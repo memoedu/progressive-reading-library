@@ -1,0 +1,108 @@
+<p>一个 <strong>annotation</strong> 是一种特殊的 Java instrument，它提供关于程序的信息。它的主要目标是让程序员的生活更轻松。更正式地定义，annotations 是一种 metadata，这意味着它们不是程序本身的一部分。</p>
+<p>你可以用 annotations 标记 classes、methods、fields、variables 以及程序的其他部分。当你这样做时，annotations 为 compiler、某些 development tools，或运行时的 frameworks 和 libraries 提供信息。</p>
+<p>既然你知道它们多么有用，你别无选择，只能与 annotations 交朋友！</p>
+<h5 id="annotation-where-are-you">Annotation，你在哪里？</h5>
+<p>但你是否明白，这一天已经到来，你面前的就是你的第一个 annotation？所有 annotations 都以 <code class="language-java">@</code> 符号开头，后跟 annotation 名称，并且它们通常用与代码不同的颜色标记。</p>
+<p>这里有一个例子：</p>
+<pre><code class="language-java">@Override
+public void printName() {
+    System.out.println(this.name);
+}</code></pre>
+<p>这里的 <code class="language-java">@Override</code> 是一个 annotation。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p>你也可以用两个或更多 annotations 标记一个 class/method/field/etc.！</p></div>
+<p></p>
+<p> </p>
+<h5 id="built-in-annotations">Built-in annotations</h5>
+<p>Java 有几个 <a class="theory-lookup not-relevant" href="/learn/step/3622" target="_blank" title="In Java, built-in annotations are pre-defined annotations that come with the Java Development Kit (JDK). | They provide important information to the compiler, development tools, frameworks, and libraries at runtime. Some built-in annotations contain elements for which you can provide values. For example, the `@Deprecated` annotation indicates that a class, method, or field is deprecated and should no longer be used. Java has several built-in annotations, including `@Override`, `@Deprecated`, and `@SuppressWarnings`. If you want to use other annotations, you will need to include a library or framework or even create your own annotation.">built-in annotations</a>。如果你想使用其他 annotations，你需要包含 libraries 或 frameworks，甚至创建你自己的 annotations。</p>
+<p>但首先，让我们讨论在 Java 5 中向世界展示的三个主要 built-in annotations：</p>
+<ul><li><p><code class="language-java">@Deprecated</code> 是一个简单的 annotation，它意味着被标记的 method（或 class、field 等）是 <a class="theory-lookup not-relevant" href="/learn/step/3622" target="_blank" title="In Java, a deprecated feature is a class, method, or field that is officially declared as obsolete and may be removed in a future version. | The use of deprecated features is discouraged, but they are typically still functional in the current version of the software. Developers are encouraged to update their code to use non-deprecated alternatives. In the example provided, the method has been deprecated since version 5.3 of the library and will be removed in the next release.">deprecated</a>，即已过时，不应再使用。如果使用了该代码，这个 annotation 会导致 compiler warning。</p><pre><code class="language-java">@Deprecated
+public void oldMethod() {
+    System.out.println("Hello!");
+}</code></pre></li></ul>
+<ul><li><p><code class="language-java">@SuppressWarnings</code> 命令 compiler 禁用某些 compile-time warnings。你在参数中指定你不想看到哪些 warnings，例如：</p><pre><code class="language-java">@SuppressWarnings("unused")
+public void printHello() {
+    System.out.println("Hello!");
+}</code></pre></li></ul>
+<p>想象你创建了一个 method <code class="language-java">printHello</code> 但没有使用它。compiler 不喜欢未使用的 methods，但使用 <code class="language-java">@SuppressWarnings("unused")</code> annotation，其中 "unused" 是一个参数，你可以禁用那个 compile warning。这个 annotation 可以应用于 classes、methods、fields、<a class="theory-lookup not-relevant" href="/learn/step/3622" target="_blank" title="In Java, a local variable is a type of variable that is declared within a method or a block of code, and its scope is limited to that method or block. | It is not accessible from outside the method or block in which it is declared. Local variables must be initialized before they can be used, and they do not have a default value. They are typically used to store temporary values or intermediate results within a method. Unlike instance and class variables, local variables are not stored in the object or class, but rather on the stack.">local variables</a> 以及程序的其他部分。</p>
+<ul><li><p><code class="language-java">@Override</code> 标记一个 overrides 一个 superclass method 的 method。这个 annotation 只能应用于 methods。我们将在关于 overriding methods 的单独主题中详细讨论它。</p></li></ul>
+<h5 id="annotation-elements">Annotation elements</h5>
+<p>有些 annotations 有 <strong>elements</strong>，其中 element 类似于 attribute 或 parameter。你在前面的章节中已经看到了一个 element 的例子。让我们更仔细地看看它。</p>
+<p>还记得那个叫做 <code class="language-java">@SuppressWarnings</code> 的 annotation 吗？它把你想要禁用的 warning 类型作为 parameter。</p>
+<pre><code class="language-java">@SuppressWarnings("unused") 
+public void printHello() {
+    System.out.println("Hello!");
+}</code></pre>
+<p>如果你表现出一些好奇心，看看 <code class="language-java">@SuppressWarnings</code> annotation 内部，你会发现它只有一个名为<strong> </strong><code class="language-java">value</code> 的 element。因为这个 element 只有一个<em>并且</em>叫做 <code class="language-java">value</code>，它可以被省略，但完整定义会像这样：</p>
+<pre><code class="language-java">@SuppressWarnings(value = "unused")
+public void printHello() {
+    System.out.println("Hello!");
+}</code></pre>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p>注意，完整定义只能对名为 <strong>"value"</strong> 的 field 省略。对于其他 field 名称，完整定义是必需的。</p></div>
+<p></p>
+<p> </p>
+<p>一个 annotation element 也可以是 array。事实上，<code class="language-java">value</code> 在<code class="language-java">@SuppressWarnings</code> annotation 中的实际 type 是 <code class="language-java">String[]</code>：</p>
+<pre><code class="language-java">@SuppressWarnings({"unused", "deprecation"})
+public void printHello() { ... }
+</code></pre>
+<p><code class="language-java">"deprecation"</code>，正如你可能从名字中猜到的那样，instructs the compiler to suppress warnings about the use of deprecated code。</p>
+<p>最后，你需要知道的最后一件事是，有些 annotations 对某个 element 有 <a class="theory-lookup not-relevant" href="/learn/step/3622" target="_blank" title="In Java, a default value is a value that is automatically assigned to a variable, field, or array element if no explicit initial value is provided. | For example, an array of a primitive type is initialized with default values. Variables of type boolean are initialized to false, while numeric types are initialized to zero. For object reference types, the default value is null. When creating an object of a class, if no constructor is defined, the compiler automatically provides a default no-argument constructor that initializes all fields with their default values. However, if a specific constructor is defined, the default constructor will not be created.">default value</a>，而有些没有。</p>
+<pre><code class="language-java">@SuppressWarnings // wrong syntax, there is no default value!
+public void printHello() {
+    System.out.println("Hello!");
+}</code></pre>
+<p>例如，<code class="language-java">@SuppressWarnings</code> 没有 default value，所以你不能跳过它。</p>
+<h5 id="deprecated-annotation"><code class="language-java">@Deprecated</code> annotation</h5>
+<p>多年来，<code class="language-java">@Deprecated</code> annotation 没有任何 elements，但从 Java 9 开始它有两个：<code class="language-java">since</code> 和 <code class="language-java">forRemoval</code>。我们会快速分解它们，因为你很有可能在实践中遇到它们。</p>
+<ul><li><p><code class="language-java">since</code> requires the version (String) in which the annotated element has become deprecated。default value 是一个 empty string。</p></li><li><p><code class="language-java">forRemoval</code> indicates whether the annotated element is to be removed in a future version。default value 是 <code class="language-java">false</code>。</p></li></ul>
+<pre><code class="language-java">@Deprecated(since = "5.3", forRemoval = true)
+public void printHello() {
+    System.out.println("Hello!");
+}</code></pre>
+<p>上面的例子意味着 <code class="language-java">printHello</code> method 自我们 library 的 version 5.3 起已被 deprecated，并且它将在下一个 release 中被 removed。</p>
+<h5 id="wow-a-custom-annotation">哇，一个 custom annotation </h5>
+<p>别担心：我们不会在本主题中创建任何新的 annotations。但我们会研究来自外部来源的两个 annotations。<br/><code class="language-java">@NotNull</code> 和 <code class="language-java">@Range</code> annotations 都标记 classes、fields、methods 和 parameters。</p>
+<p><code class="language-java">@NotNull</code> annotation 表示以下两个选项之一：</p>
+<ul><li><p>一个 variable 不能是 <code class="language-java">null</code>；</p></li><li><p>一个 method 不应 return <code class="language-java">null</code>。</p></li></ul>
+<p>而 <code class="language-java">@Range</code> annotation 表示以下选项之一：</p>
+<ul><li><p>一个 variable 始终属于指定的 range；</p></li><li><p>一个 method returns 一个属于指定 range 的 integer number。</p></li></ul>
+<p>现在让我们看看我们名为 <code class="language-java">GameCharacter</code> 的 class：</p>
+<pre><code class="language-java">class GameCharacter {
+
+    @NotNull
+    private String login;
+
+    @Range(min = 1, max = 100)
+    private int level = 1;
+
+    public GameCharacter(
+            @NotNull String login,
+            @Range(min = 1, max = 100) int level) {
+
+        this.login = login;
+        this.level = level;
+    }
+
+    @NotNull
+    public String getLogin() {
+        return login;
+    }
+
+    @Range(min = 1, max = 100)
+    public int getLevel() {
+        return level;
+    }
+}
+</code></pre>
+<p>在这里，这些 annotations 将通过以下方式帮助你：如果 <code class="language-java">login</code> contains <code class="language-java">null</code>，或者你的 character 的 <code class="language-java">level</code> 小于 1 或大于 100，则显示 warnings。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p><code class="language-java">@NotNull</code> 取自 <a href="https://www.jetbrains.com/help/idea/nullable-and-notnull-annotations.html" rel="noopener noreferrer nofollow" target="_blank">JetBrains</a>，而 <code class="language-java">@Range</code> 取自流行的 framework Hibernate。</p></div>
+<p></p>
+<p> </p>
+<h5 id="conclusion">Conclusion</h5>
+<p>在这个 topic 中，你终于学习了 annotations，现在你知道它们的主要目标是向 compiler、development tools、frameworks 和 libraries 在 runtime 提供一些重要信息。一些 annotations 包含 elements，你可以为它们提供 values。你还学习了三个 built-in annotations，并看了几个 custom annotations 的例子。在下一个 topic 中，你将学习如何自己创建它们。</p>
+<p>在 real-life programming 中，你会遇到许多不同的 annotations，但没有理由害怕：它们是为了让你的生活更轻松，而且你总是可以在 documentation 中找到所需的 explanations。</p>

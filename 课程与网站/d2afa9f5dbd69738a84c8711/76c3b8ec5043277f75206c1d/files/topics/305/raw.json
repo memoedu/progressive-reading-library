@@ -1,0 +1,101 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/4987",
+  "knowledge_graph": {
+    "current_topic_id": 305,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      79,
+      1281,
+      305
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Multithreading / Thread-safe collections / Concurrent queues",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 79,
+        "parent_id": 1215,
+        "title": "Multithreading",
+        "url": "https://hyperskill.org/knowledge-map/79"
+      },
+      {
+        "id": 1281,
+        "parent_id": 79,
+        "title": "Thread-safe collections",
+        "url": "https://hyperskill.org/knowledge-map/1281"
+      }
+    ]
+  },
+  "topic": {
+    "id": 305,
+    "title": "Concurrent queues",
+    "theory": 4987,
+    "parent_id": 1281,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      304,
+      45
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 4987,
+    "title": "Concurrent queues",
+    "topic": 305,
+    "topic_theory": 4987,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:47:31.755000Z",
+    "content_updated_at": "2025-02-13T11:12:24.411000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>One of the most popular kinds of <a class=\"theory-lookup not-relevant\" href=\"/learn/step/4987\" target=\"_blank\" title=\"In Java, a concurrent collection is a type of collection that is designed to be used in concurrent programming, where multiple threads need to access and modify the collection simultaneously. | They are thread-safe, meaning that they are designed to handle concurrent access by multiple threads without compromising on data consistency. Unlike classic collections, which can become a bottleneck in a multithreaded environment, concurrent collections are optimized for concurrent access and provide high-performance even when multiple threads are accessing and modifying the collection simultaneously. One popular type of concurrent collection is a concurrent queue, which is often used to organize communication between multiple threads within an application by exchanging data. Concurrent collections use various techniques such as lock-striping, fine-grained locking, and lock-free algorithms to achieve thread-safety and high-performance.\">concurrent collections</a> is a <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/4987\" target=\"_blank\" title=\"In Java, a concurrent queue is a type of thread-safe collection that follows the first-in-first-out (FIFO) principle. | It is often used for communication between multiple threads within an application by exchanging data such as messages, tasks, or units of work. A concurrent queue, such as ConcurrentLinkedQueue, allows multiple threads to add and remove elements without the need for external synchronization. This is because the queue's add and remove methods are atomic, meaning they cannot be interrupted by other threads. This ensures that no elements are lost or duplicated during concurrent access.\">concurrent queue</a></strong>. Concurrent queues are often used to organize communication between multiple threads within an application by exchanging data (messages, tasks, units of work, or something else). To achieve this communication, several threads should have a reference to a common queue and invoke its methods.</p>\n<p>You already know that a queue is a collection that works according to the <strong>first-in-first-out principle</strong> (FIFO): the first element added to the queue will be the first one to be removed.</p>\n<h5 id=\"thread-safety-of-a-concurrentlinkedqueue\">Thread-safety of a ConcurrentLinkedQueue</h5>\n<p>The simplest type of concurrent queue is a <code class=\"language-java\">ConcurrentLinkedQueue</code>. A <code class=\"language-java\">ConcurrentLinkedQueue</code> is very similar to a standard queue but is <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/4987\" target=\"_blank\" title=\"In Java, thread-safety refers to the ability of a program to function correctly when accessed by multiple threads concurrently. | When shared data is accessed by multiple threads, there can be issues related to visibility and atomicity. To address these issues, Java provides the concept of a monitor, which is a special mechanism that controls concurrent access to an object. Each object in Java has an associated implicit monitor, and a thread can acquire a monitor, preventing other threads from acquiring it until the owner releases it. When it comes to collections, classic collections like ArrayList, HashMap, and HashSet are not thread-safe, which means that they do not provide thread-safety guarantees. As a result, when multiple threads access and modify these collections concurrently, it can lead to problems such as data inconsistency or runtime exceptions. To address this, Java provides synchronized collections like Vector, Hashtable, and Collections.synchronizedList, which are thread-safe but have lower performance.\">thread-safe</a></strong>. It has two methods called <code class=\"language-java\">add</code> and <code class=\"language-java\">offer</code> to add an element to the tail of a queue.</p>\n<p>The following example demonstrates the thread safety of this concurrent queue. The program adds new elements to this queue using two threads and then prints the total number of elements:</p>\n<pre><code class=\"language-java\">import java.util.Queue;\nimport java.util.concurrent.ConcurrentLinkedQueue;\n\npublic class ConcurrentQueueDemo {\n\n    public static void main(String[] args) throws InterruptedException {\n        // assign a thread-safe implementation\n        Queue&lt;Integer&gt; numbers = new ConcurrentLinkedQueue&lt;&gt;();\n\n        Thread writer = new Thread(() -&gt; addNumbers(numbers));\n        writer.start();\n\n        addNumbers(numbers); // add numbers from the main thread\n\n        writer.join(); // wait for the writer thread\n\n        System.out.println(numbers.size()); // prints 200_000\n    }\n\n    private static void addNumbers(Queue&lt;Integer&gt; target) {\n        for (int i = 0; i &lt; 100_000; i++) {\n            target.add(i);\n        }\n    }\n}</code></pre>\n<p>It is not surprising that this program always prints 200000. As expected, no element is lost. You may start this program as many times as you need. So, <code class=\"language-java\">ConcurrentLinkedQueue</code> is thread-safe. There is also no <code class=\"language-java\">ConcurrentModificationException</code> if we want to iterate over the elements of this queue.</p>\n<p> </p>\n<p></p>\n<div class=\"alert alert-warning\">\n<p>Note that any single operation provided by this queue is thread-safe. However, if we group such operations in a single method or a sequence of statements, the group of operations will not be thread-safe.</p>\n<p>Moreover, bulk operations of <code class=\"language-java\">ConcurrentLinkedQueue</code> that add, remove, or examine multiple elements, such as <code class=\"language-java\">addAll</code>, <code class=\"language-java\">removeIf</code>, and <code class=\"language-java\">forEach</code>, are <em>not</em> guaranteed to be performed atomically.</p>\n<p></p></div>\n<p> </p>\n<h5 id=\"communication-between-threads\">Communication between threads</h5>\n<p>The following picture demonstrates how to organize communication between threads using a queue. One thread adds elements to the tail of the queue, while another thread takes elements from its head.</p>\n<p style=\"text-align: center;\"><picture><img alt=\"communication between threads\" height=\"136\" src=\"https://ucarecdn.com/afdf8010-3627-4423-99ed-6c321acee910/\" width=\"601\"/></picture></p>\n<p>Here, <code class=\"language-java\">Queue</code> has to be thread-safe. Otherwise, it will not work correctly.</p>\n<p>Thread-safe communication is also possible when more than two threads interact through a queue.</p>\n<p style=\"text-align: center;\"><picture><img alt=\"Thread-safe communication\" height=\"169\" src=\"https://ucarecdn.com/f7c072f0-2263-4b21-80c0-701d83d0052b/\" width=\"622\"/></picture></p>\n<p>The number of threads can be different than in this picture.</p>\n<p>Suppose we want to exchange data between two threads using a concurrent queue. One thread will generate three numbers, while another thread will accept these numbers and print them. The <code class=\"language-java\">poll</code> method can get the current first element of a concurrent queue. It returns this element or <code class=\"language-java\">null</code> if the queue is empty.</p>\n<p>Here is a snippet of code with <code class=\"language-java\">sleep</code> invocations to make the output more predictable. The <code class=\"language-java\">generator</code> and <code class=\"language-java\">poller</code> threads interact using a concurrent queue, and no data is lost because the queue is fully thread-safe.</p>\n<pre><code class=\"language-java\">import java.util.Queue;\nimport java.util.concurrent.ConcurrentLinkedQueue;\nimport java.util.concurrent.TimeUnit;\n\npublic class GeneratorDemo {\n\n    public static void main(String[] args) {\n        Queue&lt;Integer&gt; queue = new ConcurrentLinkedQueue&lt;&gt;();\n\n        Thread generator = new Thread(() -&gt; {\n            try {\n                queue.add(10);\n                TimeUnit.MILLISECONDS.sleep(10);\n                queue.add(20);\n                TimeUnit.MILLISECONDS.sleep(10);\n                queue.add(30);\n            } catch (Exception e) {\n                e.printStackTrace();\n            }\n        });\n\n        Thread poller = new Thread(() -&gt; {\n            int countRead = 0;\n            while (countRead != 3) {\n                Integer next = queue.poll();\n                if (next != null) {\n                    countRead++;\n                }\n                System.out.println(next);\n                try {\n                    TimeUnit.MILLISECONDS.sleep(10);\n                } catch (Exception e) {\n                    e.printStackTrace();\n                }\n            }\n        });\n\n        generator.start();\n        poller.start();\n    }\n}</code></pre>\n<p>Here is an example of the possible output:</p>\n<pre><code class=\"language-java\">null\n10\n20\nnull\n30</code></pre>\n<p>In practice, the output may be different, but all numbers should be printed.</p>\n<h5 id=\"composite-operations\">Composite operations</h5>\n<p>Every standard method of a concurrent queue provides thread safety. However, if you want to compose several methods, there are no such guarantees.</p>\n<p>Suppose you want to add two elements to a concurrent queue so that they follow each other:</p>\n<pre><code class=\"language-java\">public static void addTwoElements(ConcurrentLinkedQueue&lt;Integer&gt; queue, int e1, int e2) {\n    queue.add(e1); // (1)\n    queue.add(e2); // (2)\n}</code></pre>\n<p>This method will only add two elements in the specified order if we have one writing thread. If there are more writing threads, one thread may perform (1), and another may intervene and do the same. Afterward, the first thread may perform (2). Thus, the order can be broken in some cases. This problem occurs because the method is not <strong>atomic</strong>.</p>\n<p>As mentioned above, bulk methods such as <code class=\"language-java\">addAll</code> are not atomic and don't help to avoid this problem:</p>\n<pre><code class=\"language-java\">queue.addAll(List.of(e1, e2));</code></pre>\n<p>The problem can only be solved by external synchronization, for example:</p>\n<pre><code class=\"language-java\">public static synchronized void addTwoElements(ConcurrentLinkedQueue&lt;Integer&gt; queue, int e1, int e2) {\n    queue.add(e1); // (1)\n    queue.add(e2); // (2)\n}</code></pre>\n<p>In this case, you need to be sure that all operations which update the queue are synchronized, not only the method <code class=\"language-java\">addTwoElements</code>.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "thread-safety-of-a-concurrentlinkedqueue",
+          "title": "Thread-safety of a ConcurrentLinkedQueue"
+        },
+        {
+          "id": "communication-between-threads",
+          "title": "Communication between threads"
+        },
+        {
+          "id": "composite-operations",
+          "title": "Composite operations"
+        }
+      ]
+    }
+  }
+}

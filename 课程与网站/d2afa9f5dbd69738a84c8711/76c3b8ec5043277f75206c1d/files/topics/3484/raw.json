@@ -1,0 +1,119 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/36545",
+  "knowledge_graph": {
+    "current_topic_id": 3484,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      47,
+      1257,
+      5391,
+      3484
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Collections / Collection implementations / The Map hierarchy implementations / Map implementations",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 47,
+        "parent_id": 1215,
+        "title": "Collections",
+        "url": "https://hyperskill.org/knowledge-map/47"
+      },
+      {
+        "id": 1257,
+        "parent_id": 47,
+        "title": "Collection implementations",
+        "url": "https://hyperskill.org/knowledge-map/1257"
+      },
+      {
+        "id": 5391,
+        "parent_id": 1257,
+        "title": "The Map hierarchy implementations",
+        "url": "https://hyperskill.org/knowledge-map/5391"
+      }
+    ]
+  },
+  "topic": {
+    "id": 3484,
+    "title": "Map implementations",
+    "theory": 36545,
+    "parent_id": 5391,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      46
+    ],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 36545,
+    "title": "Map implementations",
+    "topic": 3484,
+    "topic_theory": 36545,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-10-10T18:46:15.950000Z",
+    "content_updated_at": "2025-02-13T11:10:56.298000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>We already have covered what is a <code class=\"language-java\">Map</code> interface and looked at its methods. There are also a number of implementations of <code class=\"language-java\">Map</code> interface. Now it is time to study them!</p>\n<h5 id=\"linkedhashmap\">LinkedHashMap</h5>\n<p>The <code class=\"language-java\">LinkedHashMap</code> stores the order in which elements were inserted.</p>\n<p>Let's see a part of the previous example again:</p>\n<pre><code class=\"language-java\">Map&lt;Integer, String&gt; products = new LinkedHashMap&lt;&gt;(); // ordered map of products\n\nproducts.put(1000, \"Notebook\");\nproducts.put(2000, \"Phone\");\nproducts.put(3000, \"Keyboard\");\n\nSystem.out.println(products); // it's always ordered {1000=Notebook, 2000=Phone, 3000=Keyboard}</code></pre>\n<p>In this code, the order of pairs is always the same and matches the order in which they are inserted into the map.</p>\n<h5 id=\"treemap\">TreeMap</h5>\n<p>The <code class=\"language-java\">TreeMap</code> class represents a map that gives us guarantees on the order of the elements. It corresponds to the sorting order of the keys determined either by their natural order (if they implement the <code class=\"language-java\">Comparable</code> interface) or by specific <code class=\"language-java\">Comparator</code> implementation.</p>\n<p>This class implements the <code class=\"language-java\">SortedMap</code> interface, which extends the base <code class=\"language-java\">Map</code> interface. It provides some new methods related to comparisons of keys:</p>\n<ul>\n<li>\n<p><code class=\"language-java\">Comparator&lt;? super K&gt; comparator()</code> returns the comparator used to order elements in the map or <code class=\"language-java\">null</code> if the map uses the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/36545\" target=\"_blank\" title=\"In Java, natural ordering is the order defined by the compareTo() method of the Comparable interface. | It is used to sort objects of a class that has a natural or inherent order, such as numbers or dates. When a class has an obvious natural ordering, implementing the Comparable interface is a suitable choice. However, if a class has multiple properties and it's not possible to define a natural order for such objects, or if a class doesn't implement the Comparable interface and cannot be modified, then using other methods for comparison may be necessary.\">natural ordering</a> of its keys;</p>\n</li>\n<li>\n<p><code class=\"language-java\">E firstKey()</code> returns the first (lowest) key in the map;</p>\n</li>\n<li>\n<p><code class=\"language-java\">E lastKey()</code> returns the last (highest) key in the map;</p>\n</li>\n<li>\n<p><code class=\"language-java\">SortedMap&lt;K, V&gt; headMap(K toKey)</code> returns a submap containing elements whose keys are strictly less than <code class=\"language-java\">toKey</code>;</p>\n</li>\n<li>\n<p><code class=\"language-java\">SortedMap&lt;K, V&gt; tailMap(K fromKey)</code> returns a submap containing elements whose keys are greater than or equal to <code class=\"language-java\">fromKey</code>;</p>\n</li>\n<li>\n<p><code class=\"language-java\">SortedMap&lt;K, V&gt; subMap(K fromKey, K toKey)</code> returns a submap containing elements whose keys are in range <code class=\"language-java\">fromKey</code> (inclusive) <code class=\"language-java\">toKey</code> (exclusive);</p>\n</li>\n</ul>\n<p>The example below demonstrates how to create and use an object of <code class=\"language-java\">TreeMap</code>. This map is filled with events, each of them has a date (key) and title (value).</p>\n<p></p>\n<div class=\"alert alert-primary\">\n<p><code class=\"language-java\">LocalDate</code> is a class that represents a date. The invocation of <code class=\"language-java\">LocalDate.of(year, month, day)</code> method creates the specified date object with the given year, month and day.</p>\n<p></p></div>\n<pre><code class=\"language-java\">SortedMap&lt;LocalDate, String&gt; events = new TreeMap&lt;&gt;();\n\nevents.put(LocalDate.of(2017, 6, 6), \"The Java Conference\");\nevents.put(LocalDate.of(2017, 6, 7), \"Another Java Conference\");\nevents.put(LocalDate.of(2017, 6, 8), \"Discussion: career or education?\");\nevents.put(LocalDate.of(2017, 6, 9), \"The modern art\");\nevents.put(LocalDate.of(2017, 6, 10), \"Coffee master class\");\n\nLocalDate fromInclusive = LocalDate.of(2017, 6, 8);\nLocalDate toExclusive = LocalDate.of(2017, 6, 10);\n\nSystem.out.println(events.subMap(fromInclusive, toExclusive));</code></pre>\n<p>The code outputs the resulting submap:</p>\n<pre><code class=\"language-java\">{2017-06-08=Discussion: career or education?, 2017-06-09=The modern art}</code></pre>\n<p></p>\n<div class=\"alert alert-primary\">\n<p>Use <code class=\"language-java\">TreeMap</code> only when you really need the sorting order of elements since this implementation is less efficient than <code class=\"language-java\">HashMap</code>.</p>\n<p></p></div>\n<h5 id=\"iterating-over-maps\">Iterating over maps</h5>\n<p>It is impossible to directly iterate over a map since it does not implement the <code class=\"language-java\">Iterable</code> interface. Fortunately, some methods of maps return other collections which are iterable. The order of elements when iterating depends on the concrete implementation of the <code class=\"language-java\">Map</code> interface.</p>\n<p>The following code shows how to get keys and values in a for-each loop:</p>\n<pre><code class=\"language-java\">Map&lt;String, String&gt; friendPhones = Map.of(\n        \"Bob\", \"+1-202-555-0118\",\n        \"James\", \"+1-202-555-0220\",\n        \"Katy\", \"+1-202-555-0175\"\n);\n\n// printing names\nfor (String name : friendPhones.keySet()) {\n    System.out.println(name);\n}\n\n// printing phones\nfor (String phone : friendPhones.values()) {\n    System.out.println(phone);\n}</code></pre>\n<p>If you want to print a key and its associated value at the same iteration, you can get <code class=\"language-java\">entrySet()</code> and iterate over it.</p>\n<pre><code class=\"language-java\">for (var entry : friendPhones.entrySet()) {\n    System.out.println(entry.getKey() + \": \" + entry.getValue());\n}</code></pre>\n<p>This code prints all pairs as we expect:</p>\n<pre><code class=\"language-java\">Bob: +1-202-555-0118\nJames: +1-202-555-0220\nKaty: +1-202-555-0175</code></pre>\n<p></p>\n<div class=\"alert alert-primary\">\n<p>We use <code class=\"language-java\">var</code> released in Java 10 to declare the loop's  variable <code class=\"language-java\">entry</code>, but it is not necessary. If you have an older version of Java or just don't want to use <code class=\"language-java\">var</code>, you can write the data type explicitly like <code class=\"language-java\">Map.Entry&lt;String, String&gt;</code>.</p>\n<p></p></div>\n<p>The same behavior can be achieved by using a lambda expression with two arguments if you prefer this way:</p>\n<pre><code class=\"language-java\">friendPhones.forEach((name, phone) -&gt; System.out.println(name + \": \" + phone));\n</code></pre>\n<h5 id=\"other-collections-as-values\">Other collections as values</h5>\n<p>It is possible to store other collections as values in maps since collections are objects as well.</p>\n<p>Here is an example with a map of synonyms:</p>\n<pre><code class=\"language-java\">Map&lt;String, Set&lt;String&gt;&gt; synonyms = new HashMap&lt;&gt;();\n\nsynonyms.put(\"Do\", Set.of(\"Execute\"));\nsynonyms.put(\"Make\", Set.of(\"Set\", \"Attach\", \"Assign\"));\nsynonyms.put(\"Keep\", Set.of(\"Hold\", \"Retain\"));\n\n// {Keep=[Hold, Retain], Make=[Attach, Assign, Set], Do=[Execute]}\nSystem.out.println(synonyms);</code></pre>\n<p>Storing collections as keys of a map, on the other hand, is not a common case, and it has some restrictions. Such keys should be represented by <strong>immutable</strong> collections. We will not consider this case here.</p>\n<h5 id=\"map-equality\">Map equality</h5>\n<p>Two maps are considered equal if they contain the same keys and values. Types of maps are not important.</p>\n<p>So, the following maps are fully equal:</p>\n<pre><code class=\"language-java\">Map&lt;String, Integer&gt; namesToAges1 = Map.of(\"John\", 30, \"Alice\", 28);\nMap&lt;String, Integer&gt; namesToAges2 = new HashMap&lt;&gt;();\n\nnamesToAges2.put(\"Alice\", 28);\nnamesToAges2.put(\"John\", 30);\n\nSystem.out.println(Objects.equals(namesToAges1, namesToAges2)); // true</code></pre>\n<p>But the following two maps are different since the second map does not include \"Alice\":</p>\n<pre><code class=\"language-java\">Map&lt;String, Integer&gt; namesToAges1 = Map.of(\"John\", 30, \"Alice\", 28);\nMap&lt;String, Integer&gt; namesToAges2 = Map.of(\"John\", 30);\n\nSystem.out.println(Objects.equals(namesToAges1, namesToAges2)); // false</code></pre>\n<p>By this, we are finishing our consideration of maps. There was a lot of theory. If there's something you don't understand, try to practice anyway and return to the theory when questions arise.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>There are many implementations of <code class=\"language-java\">Map</code> inteface in Java, which backed by different principles. <code class=\"language-java\">LinkedHashMap</code> extends <code class=\"language-java\">HashMap</code> functionality by providing ordering. <code class=\"language-java\">TreeMap</code> uses tree as a backed data structure. <code class=\"language-java\">Map</code> is very agile and can store every class as a key or value.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "linkedhashmap",
+          "title": "LinkedHashMap"
+        },
+        {
+          "id": "treemap",
+          "title": "TreeMap"
+        },
+        {
+          "id": "iterating-over-maps",
+          "title": "Iterating over maps"
+        },
+        {
+          "id": "other-collections-as-values",
+          "title": "Other collections as values"
+        },
+        {
+          "id": "map-equality",
+          "title": "Map equality"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

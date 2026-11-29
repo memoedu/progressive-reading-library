@@ -1,0 +1,42 @@
+<p>如果你只想从 stream 中 take 一定数量的 elements 或 skip 其中一些，你可以 invoke <code class="language-java">limit(n)</code> 或 <code class="language-java">skip(m)</code> methods。但如果你需要 take 或 skip 一些 elements 直到某个 condition 为 true 呢？从 Java 9 开始，streams 有两个方便的方法来做到这一点。它们可以基于给定的 predicate，从 stream 中 <em>take</em> 或 <em>drop</em> 一个连续的 elements 子序列。</p>
+<h5 id="the-takewhile-method">takeWhile method</h5>
+<p><code class="language-java">takeWhile</code> method 从 stream 中 takes elements，直到遇到第一个不合适的 element。这个 element 以及其余所有都被 discarded。哪个 element 不合适由传递给这个 method 的 predicate 决定。如果所有 elements 都 match 这个 predicate，结果将包含与初始 stream 相同的 elements。</p>
+<p>在下面的例子中，我们创建一个 numbers 的 stream，并在它们大于零时 take elements。</p>
+<pre><code class="language-java">List&lt;Integer&gt; numbers =
+        Stream.of(3, 5, 1, 2, 0, 4, 5)
+                .takeWhile(n -&gt; n &gt; 0)
+                .collect(Collectors.toList());
+
+System.out.println(numbers); // [3, 5, 1, 2]</code></pre>
+<p><code class="language-java">takeWhile</code> method 在 take 了 element <code class="language-java">0</code> 之后 stops，因为 condition 变为 <code class="language-java">false</code>。</p>
+<p>我们相信这个 method 足够清晰，不必在它上面停留太久。</p>
+<h5 id="the-dropwhile-method">dropWhile method</h5>
+<p>还有一个相反的方法叫做 <code class="language-java">dropWhile</code>。它 drops 那些 match 给定 predicate 的 elements，直到第一个不 match 它的 element。这个 element 以及所有剩余的 elements 都包含在结果中。如果所有 elements 都 match 这个 predicate，结果将是一个空的 stream。</p>
+<p>这里是和之前相同的例子，但用 <code class="language-java">dropWhile</code> 代替 <code class="language-java">takeWhile</code>。</p>
+<pre><code class="language-java">List&lt;Integer&gt; numbers =
+        Stream.of(3, 5, 1, 2, 0, 4, 5)
+                .dropWhile(n -&gt; n &gt; 0)
+                .collect(Collectors.toList());
+
+System.out.println(numbers); // [0, 4, 5]</code></pre>
+<p><code class="language-java">dropWhile</code> method 在 take 了 element 0 之后立即 stops dropping，因为 condition 变为 <code class="language-java">false</code>。elements <code class="language-java">0</code>、<code class="language-java">4</code> 和 <code class="language-java">5</code> 保留在 stream 中。</p>
+<h5 id="the-case-of-unordered-streams">unordered streams 的情况</h5>
+<p>两个 methods <code class="language-java">takeWhile</code> 和 <code class="language-java">dropWhile</code> 在 ordered streams 的情况下都工作良好。这样的 streams 由 ordered collections（例如 lists）创建，或在 operations（如 sorting）期间获得。但如果我们处理的是像 <a class="theory-lookup not-relevant" href="/learn/step/8413" target="_blank" title="In Java, a set is a collection of unique elements, similar to a mathematical set. | It is fundamentally different from arrays or lists because it is not possible to access an element by its index. Sets are used when you need to keep only unique elements within a collection, get rid of duplicates in a sequence, or perform mathematical operations. The Java Collection Framework provides the Set interface to represent a set as an abstract data type. Some commonly used set implementations include HashSet, LinkedHashSet, and TreeSet, which are mutable and have different rules for ordering elements and are optimized for different types of operations. Immutable sets, whose names are not important for programmers, also implement the Set interface.">set</a> 这样的 unordered collection 呢？事实证明，在这种情况下，两个 operations 的行为都是 nondeterministic 的。</p>
+<p>举个例子，假设我们有一个 Java conferences 的 set，其中有一个 Kotlin conference。我们可以尝试一直 take conferences names，只要它们以 <code class="language-java">"J"</code> 开头，并在第一个不合适的 conference 处 stop。</p>
+<pre><code class="language-java">Set&lt;String&gt; conferences = Set.of(
+        "JokerConf", "JavaZone",
+        "KotlinConf", "JFokus"
+);
+
+conferences.stream()
+        .takeWhile(word -&gt; word.startsWith("J"))
+        .forEach(System.out::println);</code></pre>
+<p>由于我们不知道 set 中 names 的顺序，这段代码的结果可能总是不同，包含从 0 到 3 个 conference names。这绝对不是我们这里想要的。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-warning"><p>将 <code class="language-java">takeWhile</code> 和 <code class="language-java">dropWhile</code> 与 <a class="theory-lookup not-relevant" href="/learn/step/8413" target="_blank" title="In Java, an unordered stream is a stream of data that does not have a defined order. | Unlike ordered streams, which are created from ordered collections such as lists, unordered streams can be created from unordered collections such as sets. When performing operations on an unordered stream, the behavior is non-deterministic, meaning that the result may be different each time the operation is performed. This is because the order of the data in an unordered stream is not guaranteed. For example, if you have a set of Java conference names and try to take conference names from the set in order of their start time, the result may vary because the order of the names in the set is not defined.">unordered streams</a> 一起使用会导致 nondeterministic 行为，并因此导致 bugs。</p></div>
+<p></p>
+<p> </p>
+<p>在这种情况下如何实现可重复的结果？</p>
+<ul><li><p>使用 <code class="language-java">List</code> 代替 <code class="language-java">Set</code>；</p></li><li><p>在 <code class="language-java">takeWhile()</code> 之前 add <code class="language-java">sorted()</code> method，以始终 keep stream 内相同的 elements 顺序。</p></li></ul>
+<p>这就是我们对从 stream 中 taking / dropping elements 的讨论的结论。</p>

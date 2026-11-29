@@ -1,0 +1,39 @@
+<h5 id="classic-collections-and-multithreading">Classic collections 与 multithreading</h5>
+<p>正如你已经知道的，多个 threads 可能 concurrently 访问同一份 data。如果我们不使用某种 synchronization，这常常会导致不同的问题。</p>
+<p>当多个 threads 访问一个 collection 时，会出现类似的问题：</p>
+<ul><li><p>大多数 classic collections，如 <code class="language-java">ArrayList</code>、<code class="language-java">LinkedList</code>、<code class="language-java">HashMap</code> 等，都是 non-synchronized，因此它们不提供 thread-safety；</p></li><li><p>有一组旧的 collections，如 <code class="language-java">Vector</code>、<code class="language-java">Stack</code> 和 <code class="language-java">Hashtable</code>，它们是完全 synchronized 的并且是 <a class="theory-lookup not-relevant" href="/learn/step/4984" target="_blank" title="In Java, thread-safety refers to the ability of a program to function correctly when accessed by multiple threads concurrently. | When shared data is accessed by multiple threads, there can be issues related to visibility and atomicity. To address these issues, Java provides the concept of a monitor, which is a special mechanism that controls concurrent access to an object. Each object in Java has an associated implicit monitor, and a thread can acquire a monitor, preventing other threads from acquiring it until the owner releases it. When it comes to collections, classic collections like ArrayList, HashMap, and HashSet are not thread-safe, which means that they do not provide thread-safety guarantees. As a result, when multiple threads access and modify these collections concurrently, it can lead to problems such as data inconsistency or runtime exceptions. To address this, Java provides synchronized collections like Vector, Hashtable, and Collections.synchronizedList, which are thread-safe but have lower performance.">thread-safe</a>，但它们的性能很低；</p></li><li><p>当一个 thread 正在 iterate 一个 non-thread-safe collection，而另一个 thread 试图向其中 add 一个新 element 时，我们就会得到一个名为 <code class="language-java">ConcurrentModificationException</code> 的 runtime exception；</p></li><li><p>当多个 threads 向一个 non-thread-safe collection 写入和读取时，一个 thread 所做的某些写入可能对其他 threads 不可见。</p></li></ul>
+<p>下面的程序演示了当两个 threads 向同一个 collection add elements 时出现的 race condition。</p>
+<pre><code class="language-java">import java.util.ArrayList;
+
+public class NeedOfConcurrentCollectionsDemo {
+
+    public static void main(String[] args) throws InterruptedException {
+        ArrayList&lt;Integer&gt; numbers = new ArrayList&lt;&gt;();
+
+        Thread writer = new Thread(() -&gt; addNumbers(numbers));
+        writer.start();
+
+        addNumbers(numbers); // add number from the main thread
+
+        writer.join(); // wait for writer thread
+
+        System.out.println(numbers.size()); // the result can be any
+    }
+
+    private static void addNumbers(ArrayList&lt;Integer&gt; target) {
+        for (int i = 0; i &lt; 100_000; i++) {
+            target.add(i);
+        }
+    }
+}</code></pre>
+<p>预期结果是 200000（100000 + 100000），但实际上，每次运行这段代码时它都会变化。list 的某些 elements 丢失了。</p>
+<p>我们启动了程序三次，得到以下结果：</p>
+<pre><code class="language-java">196797
+154802
+181359</code></pre>
+<p>你也可以自己试一试。</p>
+<p>所以，在多线程环境中使用 standard collections 而不进行显式 synchronization 是个坏主意。不过，同样地，这种 synchronization 可能导致较差的性能以及大型程序中难以发现的错误。</p>
+<h5 id="concurrent-collections">Concurrent collections</h5>
+<p>为了避免与自定义 synchronization 相关的所有问题，Java Class Library 提供了适用于多线程应用程序的替代 collection implementations，它们是完全 thread-safe 的。你可以在 <code class="language-java">java.util.concurrent</code> package 中找到它们，其中包含 lists、queues、maps 和其他 collections，这使得开发现代 Java 应用程序更加容易。</p>
+<p>这些 <a class="theory-lookup not-relevant" href="/learn/step/4984" target="_blank" title="In Java, a concurrent collection is a type of collection that is designed to be used in concurrent programming, where multiple threads need to access and modify the collection simultaneously. | They are thread-safe, meaning that they are designed to handle concurrent access by multiple threads without compromising on data consistency. Unlike classic collections, which can become a bottleneck in a multithreaded environment, concurrent collections are optimized for concurrent access and provide high-performance even when multiple threads are accessing and modifying the collection simultaneously. One popular type of concurrent collection is a concurrent queue, which is often used to organize communication between multiple threads within an application by exchanging data. Concurrent collections use various techniques such as lock-striping, fine-grained locking, and lock-free algorithms to achieve thread-safety and high-performance.">concurrent collections</a> 让你在许多情况下可以避免自定义 synchronization，同时它们具有接近 classic collections 的高性能。Concurrent collections 不使用 <code class="language-java">synchronized</code> keyword，而是依赖更复杂的 synchronization primitives 和 lock-free algorithm，这使它们既 thread-safe 又 high-performance。然而，如果你并不真正需要 multithreading，就使用 classic collections，因为它们仍然比 concurrent ones 更高效。</p>
+<p>你稍后会学习不同类型的 concurrent collections。</p>

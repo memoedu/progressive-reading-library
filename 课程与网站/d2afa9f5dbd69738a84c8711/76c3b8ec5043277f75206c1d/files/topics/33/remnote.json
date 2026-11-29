@@ -1,0 +1,752 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-33",
+  "title": "Multiple conditions: switch",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.252",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Basics"
+        }
+      ]
+    },
+    {
+      "id": "category.3",
+      "parentId": "category.252",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Control flow statements"
+        }
+      ]
+    },
+    {
+      "id": "topic.33",
+      "parentId": "category.3",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Multiple conditions: switch"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.1",
+      "parentId": "topic.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你已经知道如何使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[control flow](https://hyperskill.org/learn/step/3504)"
+        },
+        {
+          "kind": "text",
+          "value": " 来塑造一个 program，使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[if-else statements](https://hyperskill.org/learn/step/3504)"
+        },
+        {
+          "kind": "text",
+          "value": "。也许，你曾遇到过不得不堆叠和嵌套多个 if-else statements 才能得到期望结果的情况。在本主题中，你将学习一种处理 multiple choices 的替代方式："
+        },
+        {
+          "kind": "markdown",
+          "value": "**the**"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "[**switch statement**](https://hyperskill.org/learn/step/3504)"
+        },
+        {
+          "kind": "text",
+          "value": "。与冗长的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`if-else`"
+        },
+        {
+          "kind": "text",
+          "value": " chains 相比，它增强了 code readability、efficiency 和 organization，使其在处理 multiple conditions 时很有价值。"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.2",
+      "parentId": "topic.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当 conditional statement 不那么好时"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.3",
+      "parentId": "topic.33.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "假设你需要编写一个 program，根据一个 variable 的 value 执行不同的 actions。例如，从游戏的 menu 中选择一个 action。要做到这一点，你可以使用带有多个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[branches](https://hyperskill.org/learn/step/3504)"
+        },
+        {
+          "kind": "text",
+          "value": " 的 conditional statement，如下所示。"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.4",
+      "parentId": "topic.33.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "int action = ...; // a certain value from 1 to 4\n        \nif (action == 1) {\n    System.out.println(\"Starting a new game...\");\n} else if (action == 2) {\n    System.out.println(\"Loading a saved game\");\n} else if (action == 3) {\n    System.out.println(\"Displaying help...\");\n} else if (action == 4) {\n    System.out.println(\"Exiting...\");\n} else {\n    System.out.println(\"Unsuitable action, please, try again\");\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.5",
+      "parentId": "topic.33.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当然，这段代码完成了任务。但如果你的 conditional statement 有很多 branches，它可能难以让人理解。"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.6",
+      "parentId": "topic.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "三个 keywords：switch、case 和 default"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.7",
+      "parentId": "topic.33.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**The switch statement**"
+        },
+        {
+          "kind": "text",
+          "value": " 提供了一种方式，根据单个 variable 的 value 在多个 cases 之间进行选择（而不是一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[expression](https://hyperskill.org/learn/step/3504)"
+        },
+        {
+          "kind": "text",
+          "value": "！）。这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[variable](https://hyperskill.org/learn/step/3504)"
+        },
+        {
+          "kind": "text",
+          "value": " 可以是一个 integer number、character、string 或 enumeration。最后两种类型将在后续主题中进一步探讨。"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.8",
+      "parentId": "topic.33.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 switch statement，之前的代码将如下所示："
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.9",
+      "parentId": "topic.33.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "switch (action) {\n    case 1:\n        System.out.println(\"Starting a new game...\");\n        break;\n    case 2:\n        System.out.println(\"Loading a saved game\");\n        break;\n    case 3:\n        System.out.println(\"Displaying help...\");\n        break;\n    case 4:\n        System.out.println(\"Exiting...\");\n        break;\n    default:\n        System.out.println(\"Unsuitable action, please, try again\");\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.10",
+      "parentId": "topic.33.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，这段代码结构良好，比等价的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[conditional statement](https://hyperskill.org/learn/step/3504)"
+        },
+        {
+          "kind": "text",
+          "value": " 更易读。我们还没有解释 keywords "
+        },
+        {
+          "kind": "markdown",
+          "value": "`switch`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`case`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`default`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`break`"
+        },
+        {
+          "kind": "text",
+          "value": "，但你已经可以猜到它们的意思。"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.11",
+      "parentId": "topic.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "switch statement 的一般形式"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.12",
+      "parentId": "topic.33.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "switch statement 最一般的形式如下"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.13",
+      "parentId": "topic.33.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "switch (variable) {\n    case value1:\n        // do something here\n        break;\n    case value2:\n        // do something here\n        break;\n    \n    //... other cases\n    \n    case valueN:\n        // do something here\n        break;\n    default:\n        // do something by default\n        break; // it can be omitted\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.14",
+      "parentId": "topic.33.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`switch`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`case`"
+        },
+        {
+          "kind": "text",
+          "value": " keywords 总是必需的。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`break`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`default`"
+        },
+        {
+          "kind": "text",
+          "value": " keywords 是可选的。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`break`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword 会停止整个 switch statement 的执行，而不仅仅是一个 case。"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.15",
+      "parentId": "topic.33.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`case`"
+        },
+        {
+          "kind": "text",
+          "value": " 没有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`break`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword，那么后面的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`case`"
+        },
+        {
+          "kind": "text",
+          "value": " 也会被执行，包括 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`default`"
+        },
+        {
+          "kind": "text",
+          "value": " case。如果没有其他 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`case`"
+        },
+        {
+          "kind": "text",
+          "value": " 匹配 variable value，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`default`"
+        },
+        {
+          "kind": "text",
+          "value": " case 也会被执行。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`default`"
+        },
+        {
+          "kind": "text",
+          "value": " branch 中的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`break`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword 是可选的，可以省略。"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.16",
+      "parentId": "topic.33.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`case`"
+        },
+        {
+          "kind": "text",
+          "value": " section 可以包含任何 code block，甚至一个嵌套的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`switch`"
+        },
+        {
+          "kind": "text",
+          "value": " statement，不过，建议尽可能避免深度嵌套的代码结构。"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.17",
+      "parentId": "topic.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个带有 \"zero\"、\"one\" 和 \"two\" 的示例"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.18",
+      "parentId": "topic.33.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们考虑另一个示例。以下代码输出 integer numbers 的名称或一个 default text。这个 switch statement 有三个 base cases 和一个 default case。"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.19",
+      "parentId": "topic.33.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "int val = ...;\nswitch (val) {\n     case 0:\n         System.out.println(\"zero\");\n         break;\n     case 1:\n         System.out.println(\"one\");\n         break;\n     case 2:\n         System.out.println(\"two\");\n         break;\n     default:\n         System.out.println(\"The value is less than zero or greater than two\");\n} "
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.20",
+      "parentId": "topic.33.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`val`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 0，代码打印："
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.21",
+      "parentId": "topic.33.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "zero"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.22",
+      "parentId": "topic.33.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`val`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 1，代码打印："
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.23",
+      "parentId": "topic.33.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "one"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.24",
+      "parentId": "topic.33.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`val`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 10，代码打印："
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.25",
+      "parentId": "topic.33.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "The value is less than zero or greater than two"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.26",
+      "parentId": "topic.33.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你在一个 case 中忘记 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`break`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword，编译器不会认为这是错误。让我们从第二个 case（case 1）中移除它，并将 1 赋给 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`val`"
+        },
+        {
+          "kind": "text",
+          "value": "。程序打印："
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.27",
+      "parentId": "topic.33.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "one\ntwo"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.28",
+      "parentId": "topic.33.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "省略 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`break`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword 不是好做法。尽量避免这样做。"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.29",
+      "parentId": "topic.33.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 12 引入了一些新特性，允许将 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**switch**"
+        },
+        {
+          "kind": "text",
+          "value": " 用作 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[expression](https://hyperskill.org/learn/step/16036)"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.30",
+      "parentId": "topic.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.33.body.31",
+      "parentId": "topic.33.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当你有有限数量的 cases 可供选择时，switch statements 可以帮助你避免大量的 if-else constructions。为此，你需要 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`switch`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword 来引入要 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[evaluate](https://hyperskill.org/learn/step/3504)"
+        },
+        {
+          "kind": "text",
+          "value": " 的值，并为每个可能的值使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`case`"
+        },
+        {
+          "kind": "text",
+          "value": "。不要忘记还要使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`break`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword 以避免执行额外的 cases，并使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`default`"
+        },
+        {
+          "kind": "text",
+          "value": " branch 来指示 default behavior。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3504",
+    "upstreamTopicId": 33,
+    "originalContentSha256": "b7b1c76607f685bd7051df3575e27b3ce307a50624e11aa00b4243cf2b548faa"
+  }
+}

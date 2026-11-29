@@ -1,0 +1,112 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3584",
+  "knowledge_graph": {
+    "current_topic_id": 119,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      251,
+      195,
+      1266,
+      119
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Object-oriented programming / Class hierarchies / The base class / toString()",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 251,
+        "parent_id": 1258,
+        "title": "Object-oriented programming",
+        "url": "https://hyperskill.org/knowledge-map/251"
+      },
+      {
+        "id": 195,
+        "parent_id": 251,
+        "title": "Class hierarchies",
+        "url": "https://hyperskill.org/knowledge-map/195"
+      },
+      {
+        "id": 1266,
+        "parent_id": 195,
+        "title": "The base class",
+        "url": "https://hyperskill.org/knowledge-map/1266"
+      }
+    ]
+  },
+  "topic": {
+    "id": 119,
+    "title": "toString()",
+    "theory": 3584,
+    "parent_id": 1266,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      22,
+      5
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 3584,
+    "title": "toString()",
+    "topic": 119,
+    "topic_theory": 3584,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:31:57.999000Z",
+    "content_updated_at": "2023-05-22T20:31:58.154000Z",
+    "block": {
+      "name": "text",
+      "text": "<h5 id=\"using-default-tostring\" style=\"text-align: center;\">Using default toString</h5>\n<p>The root Java class <code class=\"language-java\">Object</code> has the <code class=\"language-java\">toString()</code> method to get the string representation of an object. If you'd like to have a string representation, override this method in your class.</p>\n<p>First, let's consider an example based on the default <code class=\"language-java\">toString()</code> implementation provided by the <code class=\"language-java\">Object</code> class.</p>\n<p>This is the <code class=\"language-java\">Account</code> class. It has three fields and one constructor.</p>\n<pre><code class=\"language-java\">class Account {\n\n    private long id;\n    private String code;\n    private Long balance;\n\n    public Account(long id, String code, Long balance) {\n        this.id = id;\n        this.code = code;\n        this.balance = balance;\n    }\n    \n    // getters and setters\n}</code></pre>\n<p>Let's create an instance of the class and get the string representation of that instance:</p>\n<pre><code class=\"language-java\">Account account = new Account(1121, \"111-123\", 400_000L);\n\nString accString = account.toString(); // org.demo.example.Account@27082746</code></pre>\n<p>A string like <code class=\"language-java\">org.demo.example.Account@27082746</code> is not exactly what we would like to see. What we got here is the full class name and the hashcode of the object. This is the default behavior of the method <code class=\"language-java\">toString()</code>.</p>\n<h5 id=\"overriding-tostring-when-declaring-a-class\" style=\"text-align: center;\">Overriding toString when declaring a class</h5>\n<p>If we want to include fields in the string representation of an object, we should override the standard behavior of the <code class=\"language-java\">toString()</code> method.</p>\n<p>Here is another version of the <code class=\"language-java\">Account</code> class where we've overridden the <code class=\"language-java\">toString()</code> method:</p>\n<pre><code class=\"language-java\">class Account {\n\n    private long id;\n    private String code;\n    private Long balance;\n\n    public Account(long id, String code, Long balance) {\n        this.id = id;\n        this.code = code;\n        this.balance = balance;\n    }\n    \n    // getters and setters\n\n    @Override\n    public String toString() {\n        return \"Account{id=\" + id + \",code=\" + code + \",balance=\" + balance + \"}\";\n    }\n}</code></pre>\n<p>Let's create an instance of this class and get the string representation of the instance:       </p>\n<pre><code class=\"language-java\">Account account = new Account(1121, \"111-123\", 400_000L);\n\nString accString = account.toString(); // Account{id=1121,code=111-123,balance=400000}</code></pre>\n<p>Compared to the default string representation, this one gives us more information about the object and its attributes.</p>\n<p>String representations are very useful for debugging and logging. You can use the <code class=\"language-java\">toString()</code> method to display a string representation of an object in the standard output:</p>\n<pre><code class=\"language-java\">// option 1\nSystem.out.println(account.toString());\n\n// option 2\nSystem.out.println(account);</code></pre>\n<p>Some modern IDEs, such as <em>IntelliJ IDEA</em>, allow generating the overridden <code class=\"language-java\">toString()</code> method automatically. This is very convenient if your class has a lot of fields.</p>\n<h5 id=\"overriding-tostring-when-subclassing\" style=\"text-align: center;\">Overriding toString when subclassing</h5>\n<p>If you have a class hierarchy you can also override <code class=\"language-java\">toString()</code>.</p>\n<p>Here is a hierarchy of two classes:</p>\n<ul>\n<li><code class=\"language-java\">Person</code> with a single string field <code class=\"language-java\">name</code>;</li>\n<li><code class=\"language-java\">Employee</code> that extends <code class=\"language-java\">Person</code> and adds the field <code class=\"language-java\">salary</code>.</li>\n</ul>\n<pre><code class=\"language-java\">class Person {\n\n    protected String name;\n\n    public Person(String name) {\n        this.name = name;\n    }\n\n    @Override\n    public String toString() {\n        return \"Person{name=\" + name + \"}\";\n    }\n}\n\nclass Employee extends Person {\n\n    protected long salary;\n\n    public Employee(String name, long salary) {\n        super(name);\n        this.salary = salary;\n    }\n\n    @Override\n    public String toString() {\n        return \"Employee{name=\" + name + \",salary=\" + salary + \"}\";\n    }\n}</code></pre>\n<p>It is considered to be a good practice to include the class name in the string representation when working with hierarchies.</p>\n<p>Let's create objects of these two classes and print them as strings:</p>\n<pre><code class=\"language-java\">Person person = new Person(\"Helena\");\nEmployee employee = new Employee(\"Michael\", 10_000);\n\nSystem.out.println(person);   // Person{name=Helena}\nSystem.out.println(employee); // Employee{name=Michael,salary=10000}</code></pre>\n<h5 id=\"possible-problems-when-overriding-tostring\" style=\"text-align: center;\">Possible problems when overriding toString</h5>\n<p>Overriding the <code class=\"language-java\">toString()</code> method so far looks very simple but what if your class has another class as a type of a field? Sometimes it may cause an error.</p>\n<p>See the following example with <code class=\"language-java\">Person</code> and <code class=\"language-java\">Passport</code> classes. We do not include getters and setters in the code to make it more compact.</p>\n<pre><code class=\"language-java\">class Person {\n\n    private String name;\n    private Passport passport;\n    \n    // getters and setters\n    \n    @Override\n    public String toString() {\n        return \"Person{name='\" + name + \",passport=\" + passport + \"}\";\n    }\n}\n\nclass Passport {\n    \n    private String country;\n    private String number;\n    \n    // getters and setters\n\n    @Override\n    public String toString() {\n        return \"Passport{country=\" + country + \",number=\" + number + \"}\";\n    }\n}</code></pre>\n<p><br/>\nIf a person has no passport (<code class=\"language-java\">null</code>), the string representation will contain <code class=\"language-java\">null</code>.</p>\n<p>Here is an example of two objects.</p>\n<pre><code class=\"language-java\">Passport passport = new Passport();\npassport.setNumber(\"4343999\");\npassport.setCountry(\"Austria\");\n\nPerson person = new Person();\nperson.setName(\"Michael\");\nSystem.out.println(person);  // first print\n\nperson.setPassport(passport);\nSystem.out.println(person);  // second print</code></pre>\n<p>This code prints:</p>\n<pre><code class=\"language-java\">Person{name=Michael,passport=null} // first print\nPerson{name=Michael, passport=Passport{country=Austria, number=4343999}} // second print</code></pre>\n<p>It works very well, no problems here! But what if the passport has the backward reference to the person and tries to get the string representation of the person?</p>\n<p>Let's add the following field and the corresponding setter to the class <code class=\"language-java\">Passport</code> :</p>\n<pre><code class=\"language-java\">private Person owner;</code></pre>\n<p>Let's also modify the <code class=\"language-java\">toString()</code> method as follows:</p>\n<pre><code class=\"language-java\">@Override\npublic String toString() {\n    return \"Passport{country=\" + country + \",number=\" + number + \",owner=\" + owner + \"}\";\n}</code></pre>\n<p>When we create two objects let's set the owner to the passport:</p>\n<pre><code class=\"language-java\">passport.setOwner(person);\n</code></pre>\n<p>Now we get the big problem — the program tries to get the string representation of the person that includes the string representation of passport that includes the string representation of the person. It causes <code class=\"language-java\">java.lang.StackOverflowError</code>.</p>\n<p>There are several ways to fix this situation:</p>\n<ul>\n<li>do not include fields represented by your classes in the <code class=\"language-java\">toString()</code> method;</li>\n<li>exclude the field in the <code class=\"language-java\">toString()</code> method from one of the classes.</li>\n</ul>\n<p>So, be careful when including fields in the <code class=\"language-java\">toString</code> method. Consider references between classes. If you don't need any information, it's better to exclude it. It will save you from fatal mistakes in the long run.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "using-default-tostring",
+          "title": "Using default toString"
+        },
+        {
+          "id": "overriding-tostring-when-declaring-a-class",
+          "title": "Overriding toString when declaring a class"
+        },
+        {
+          "id": "overriding-tostring-when-subclassing",
+          "title": "Overriding toString when subclassing"
+        },
+        {
+          "id": "possible-problems-when-overriding-tostring",
+          "title": "Possible problems when overriding toString"
+        }
+      ]
+    }
+  }
+}

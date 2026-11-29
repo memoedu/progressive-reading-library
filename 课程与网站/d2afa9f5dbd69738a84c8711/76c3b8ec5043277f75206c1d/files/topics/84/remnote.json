@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-84",
+  "title": "Type Erasure",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.76",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generic programming"
+        }
+      ]
+    },
+    {
+      "id": "category.1273",
+      "parentId": "category.76",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generics internals"
+        }
+      ]
+    },
+    {
+      "id": "topic.84",
+      "parentId": "category.1273",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Type Erasure"
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.1",
+      "parentId": "topic.84",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generics 被引入以实现 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[generic programming](https://hyperskill.org/learn/step/10086)"
+        },
+        {
+          "kind": "text",
+          "value": " 并在 compile-time 控制 type-safety。这个 feature 自 Java 5 起就可用。为了支持与之前 Java 版本的 backward compatibility，关于 generic types 的信息被 compiler erased。我们将在后续主题中涵盖究竟哪些类型被 erased。"
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.2",
+      "parentId": "topic.84",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这意味着在 runtime 时所有这些 objects 将具有相同的 type："
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.3",
+      "parentId": "topic.84",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "// Generic types\nList<Integer> integers = new List<>();\nList<String> strings = new List<>();\n\n// Raw type\nList objects = new List();"
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.4",
+      "parentId": "topic.84",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 transformation process 被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[type erasure](https://hyperskill.org/learn/step/10086)"
+        },
+        {
+          "kind": "text",
+          "value": "。让我们更仔细地看看它实际做了什么。"
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.5",
+      "parentId": "topic.84",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generics replacement"
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.6",
+      "parentId": "topic.84.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "首先，type erasure 用它们的 bounds 替换 generic types 的 parameters。Unbounded types 被替换为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Object`"
+        },
+        {
+          "kind": "text",
+          "value": "。这意味着当程序被 translated 为 byte code 时，关于 types 的信息被 erased。因此，byte code 只包含普通的非 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[generic classes](https://hyperskill.org/learn/step/10086)"
+        },
+        {
+          "kind": "text",
+          "value": " 和 interfaces。"
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.7",
+      "parentId": "topic.84.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们考虑这个 generic class "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Data`"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.8",
+      "parentId": "topic.84.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Data<T> {\n    private T data;\n\n    public T get() {\n        return data;\n    }\n\n    public void set(T data) {\n        this.data = data;\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.9",
+      "parentId": "topic.84.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java compiler 将用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Object`"
+        },
+        {
+          "kind": "text",
+          "value": " 替换 parameter "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": "，因为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 unbounded。下面是编译后实际上与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Data<T>`"
+        },
+        {
+          "kind": "text",
+          "value": " 相同的代码："
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.10",
+      "parentId": "topic.84.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Data {\n    private Object data;\n\n    public Object get() {\n        return data;\n    }\n\n    public void set(Object data) {\n        this.data = data;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.11",
+      "parentId": "topic.84.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在假设 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Data`"
+        },
+        {
+          "kind": "text",
+          "value": " 由 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`<T extends Number>`"
+        },
+        {
+          "kind": "text",
+          "value": " parameterized。在这种情况下，transformed code 将与上一个代码片段相似，只有一个区别："
+        },
+        {
+          "kind": "markdown",
+          "value": "`Object`"
+        },
+        {
+          "kind": "text",
+          "value": " 将被替换为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Number`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.12",
+      "parentId": "topic.84.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果赋值了一个 value，generic replacement 可能影响程序的 accuracy。如果需要保留 type safety，compiler 会插入 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[type casting](https://hyperskill.org/learn/step/10086)"
+        },
+        {
+          "kind": "text",
+          "value": "。让我们看看代码："
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.13",
+      "parentId": "topic.84.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Data<String> data = new Data(\"stored value\");\nString stored = data.get();"
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.14",
+      "parentId": "topic.84.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "执行 type erasure 之后，上面的代码等价于："
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.15",
+      "parentId": "topic.84.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Data data = new Data(\"stored value\");\nString stored = (String) data.get();"
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.16",
+      "parentId": "topic.84",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Bridge methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.17",
+      "parentId": "topic.84.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了通过 type casting 保留 polymorphism，有时 compiler 必须生成 synthetic methods。让我们考虑 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Data`"
+        },
+        {
+          "kind": "text",
+          "value": " class 的一个 extension："
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.18",
+      "parentId": "topic.84.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class NumberData extends Data<Number> {\n    public void set(Number number) {\n        System.out.println(\"NumberData set\");\n        super.set(number);\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.19",
+      "parentId": "topic.84.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 type erasure 之后，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`NumberData`"
+        },
+        {
+          "kind": "text",
+          "value": " method 保持为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`set(Number number)`"
+        },
+        {
+          "kind": "text",
+          "value": "，而原来的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Data`"
+        },
+        {
+          "kind": "text",
+          "value": " method 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`set(Object obj)`"
+        },
+        {
+          "kind": "text",
+          "value": "。因为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NumberData extends Data`"
+        },
+        {
+          "kind": "text",
+          "value": "，可以从 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NumberData`"
+        },
+        {
+          "kind": "text",
+          "value": " 的一个 instance 调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`set(Object obj)`"
+        },
+        {
+          "kind": "text",
+          "value": " 并设置任意 type 的 objects。但我们只想设置 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Number`"
+        },
+        {
+          "kind": "text",
+          "value": " type 的 objects。为了解决这个问题并在 type erasure 之后保留 generic types 的 polymorphism，Java compiler 在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NumberData`"
+        },
+        {
+          "kind": "text",
+          "value": " class 中生成一个所谓的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*[bridge method](https://hyperskill.org/learn/step/10086)*"
+        },
+        {
+          "kind": "text",
+          "value": "。它 overrides parameterized parent methods 并提供到特定 parameters 的 type casting："
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.20",
+      "parentId": "topic.84.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class NumberData extends Data {\n    // Bridge method generated by the compiler\n    public void set(Object object) {\n        set((Number) object);\n    }\n\n    public void set(Number number) {\n        super.set(number);\n    }\n\n    ...\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.21",
+      "parentId": "topic.84.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "bridge method 是 compiler 作为 type erasure process 的一部分创建的 synthetic method。它只存在于 byte code 中，不能从 Java code 直接使用。通常你不会直接遇到 bridge methods，尽管有时它们可能出现在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[stack trace](https://hyperskill.org/learn/step/10086)"
+        },
+        {
+          "kind": "text",
+          "value": " 中。"
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.22",
+      "parentId": "topic.84",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.84.body.23",
+      "parentId": "topic.84.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Type erasure 是 Java Virtual Machine (JVM) 在将 source code 编译为 byte code 期间运行的一个 operation。它用 generic "
+        },
+        {
+          "kind": "markdown",
+          "value": "[type parameters](https://hyperskill.org/learn/step/10086)"
+        },
+        {
+          "kind": "text",
+          "value": " 的 upper bounds 替换它们。它还插入 type casting 并生成 bridge methods 以保留 type safety。Type erasure 在 Java 对 generics 的实现中扮演着重要角色。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/10086",
+    "upstreamTopicId": 84,
+    "originalContentSha256": "9b55b9ce49301101d345c25811e495483b0fa85b923e4202ea0f149deb042bb9"
+  }
+}

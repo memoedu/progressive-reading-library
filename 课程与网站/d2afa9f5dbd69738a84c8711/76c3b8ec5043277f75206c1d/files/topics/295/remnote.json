@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-295",
+  "title": "Threads as objects",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.79",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Multithreading"
+        }
+      ]
+    },
+    {
+      "id": "category.1278",
+      "parentId": "category.79",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Basics of threads"
+        }
+      ]
+    },
+    {
+      "id": "topic.295",
+      "parentId": "category.1278",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Threads as objects"
+        }
+      ]
+    },
+    {
+      "id": "topic.295.body.1",
+      "parentId": "topic.295",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 中的 Threads"
+        }
+      ]
+    },
+    {
+      "id": "topic.295.body.2",
+      "parentId": "topic.295.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 最初设计时就带有 built-in multithreading support。Threads 在 JVM 的层面、在语言的层面通过 special keywords、以及在 standard library 的层面得到支持。每个 Java program 至少有一个 thread，它被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**main,**"
+        },
+        {
+          "kind": "text",
+          "value": "，由 JVM process 自动创建以执行 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`main`"
+        },
+        {
+          "kind": "text",
+          "value": " method 内的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[statements](https://hyperskill.org/learn/step/4875)"
+        },
+        {
+          "kind": "text",
+          "value": "。所有 Java programs 也有一些其他 default threads（例如，为 garbage collector 单独的一个 thread）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.295.body.3",
+      "parentId": "topic.295.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 Java 语言发展的各个阶段中，multithreading 的方法已从使用 low-level threads 转变为使用一些 high-level abstractions。然而，理解 fundamental base 对一位优秀的 developer 来说仍然非常重要。"
+        }
+      ]
+    },
+    {
+      "id": "topic.295.body.4",
+      "parentId": "topic.295",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "用于 threads 的一个 class"
+        }
+      ]
+    },
+    {
+      "id": "topic.295.body.5",
+      "parentId": "topic.295.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "每个 thread 由一个 object 表示，该 object 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.lang.Thread`"
+        },
+        {
+          "kind": "text",
+          "value": " class（或其 subclass）的一个 instance。这个 class 有一个名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`currentThread`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[static method](https://hyperskill.org/learn/step/4875)"
+        },
+        {
+          "kind": "text",
+          "value": "，用于获取对当前正在执行的 thread object 的一个 reference："
+        }
+      ]
+    },
+    {
+      "id": "topic.295.body.6",
+      "parentId": "topic.295.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Thread thread = Thread.currentThread(); // the current thread"
+        }
+      ]
+    },
+    {
+      "id": "topic.295.body.7",
+      "parentId": "topic.295.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "任何 thread 都有一个 name、一个 identifier（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`long`"
+        },
+        {
+          "kind": "text",
+          "value": "）、一个 priority，以及一些其他 characteristics，这些都可以通过它的 methods 获得。"
+        }
+      ]
+    },
+    {
+      "id": "topic.295.body.8",
+      "parentId": "topic.295",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "关于 main thread 的信息"
+        }
+      ]
+    },
+    {
+      "id": "topic.295.body.9",
+      "parentId": "topic.295.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面的示例演示了如何通过一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Thread`"
+        },
+        {
+          "kind": "text",
+          "value": "class 的 object 获取对 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**main**"
+        },
+        {
+          "kind": "text",
+          "value": " thread 的一个 reference，从而获得它的 characteristics。"
+        }
+      ]
+    },
+    {
+      "id": "topic.295.body.10",
+      "parentId": "topic.295.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class MainThreadDemo {\n    public static void main(String[] args) {\n        Thread t = Thread.currentThread(); // main thread\n\n        System.out.println(\"Name: \" + t.getName());\n        System.out.println(\"ID: \" + t.getId());\n        System.out.println(\"Alive: \" + t.isAlive());\n        System.out.println(\"Priority: \" + t.getPriority());\n        System.out.println(\"Daemon: \" + t.isDaemon());\n\n        t.setName(\"my-thread\");\n        System.out.println(\"New name: \" + t.getName());\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.295.body.11",
+      "parentId": "topic.295.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 program 中的所有 statements 都由 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**main**"
+        },
+        {
+          "kind": "text",
+          "value": " thread 执行。"
+        }
+      ]
+    },
+    {
+      "id": "topic.295.body.12",
+      "parentId": "topic.295.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "\n调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`t.isAlive()`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回该 thread 是否已经 started 且尚未 died。每个 thread 都有一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**priority**"
+        },
+        {
+          "kind": "text",
+          "value": "，而 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`getPriority()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 返回给定 thread 的 priority。具有较高 priority 的 threads 优先于具有较低 priorities 的 threads 执行。调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`t.isDaemon()`"
+        },
+        {
+          "kind": "text",
+          "value": " 检查该 thread 是否为一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**daemon**"
+        },
+        {
+          "kind": "text",
+          "value": "。一个 daemon thread（源自 UNIX 术语）是一个 low-priority thread，它在后台运行以执行诸如 garbage collection 等任务。JVM 在退出前不会等待 daemon threads，而会等待 non-daemon threads。"
+        }
+      ]
+    },
+    {
+      "id": "topic.295.body.13",
+      "parentId": "topic.295.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 program 的输出将如下所示："
+        }
+      ]
+    },
+    {
+      "id": "topic.295.body.14",
+      "parentId": "topic.295.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Name: main\nID: 1\nAlive: true\nPriority: 5\nDaemon: false\nNew name: my-thread"
+        }
+      ]
+    },
+    {
+      "id": "topic.295.body.15",
+      "parentId": "topic.295.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "同样的 code 可以应用于任何当前 thread，而不仅仅是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**main**"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/4875",
+    "upstreamTopicId": 295,
+    "originalContentSha256": "215c3234bdb8b5640b80130a307e74821508701409a3d535883afdf96813d690"
+  }
+}

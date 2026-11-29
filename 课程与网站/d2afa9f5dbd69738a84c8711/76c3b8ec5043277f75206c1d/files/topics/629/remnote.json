@@ -1,0 +1,647 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-629",
+  "title": "Detecting annotations",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.251",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Object-oriented programming"
+        }
+      ]
+    },
+    {
+      "id": "category.1268",
+      "parentId": "category.251",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Other concepts"
+        }
+      ]
+    },
+    {
+      "id": "category.1270",
+      "parentId": "category.1268",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Annotations"
+        }
+      ]
+    },
+    {
+      "id": "topic.629",
+      "parentId": "category.1270",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Detecting annotations"
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.1",
+      "parentId": "topic.629",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们已经了解了 annotations 是什么以及它们何时被使用。你还记得其中任何一个吗？Java library 中最常用的是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Deprecated`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Override`"
+        },
+        {
+          "kind": "text",
+          "value": "，但 third-party libraries 中还有许多其他 annotations。例如，Spring library 中有很多，还有一个用于 testing Java classes 的有用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Test`"
+        },
+        {
+          "kind": "text",
+          "value": " annotation。你可以快速浏览"
+        },
+        {
+          "kind": "markdown",
+          "value": "[这个页面的 code examples](https://dzone.com/articles/key-java-annotations-to-build-full-spring-boot-res)"
+        },
+        {
+          "kind": "text",
+          "value": "，只是为了看看它们在实践中可能被使用的频率。现在让我们弄清楚它们实际上如何工作，以及当它们存在时会发生什么 magic。"
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.2",
+      "parentId": "topic.629",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`getDeclaredAnnotations`"
+        },
+        {
+          "kind": "text",
+          "value": " method"
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.3",
+      "parentId": "topic.629.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "实际上，annotations 只是 markers：它们表明某个 class、method 或 field 具有 special properties。这些 annotations 在 compiling 或 running 程序时借助 reflection 被进一步 analyzed。"
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.4",
+      "parentId": "topic.629.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们看看下面的 class："
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.5",
+      "parentId": "topic.629.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Item {\n    @Deprecated\n    public static final int maxItems = 100;\n    public static int inStock = 19;\n\n    private String name;\n    protected int basePrice;\n\n    public Item(String name, int basePrice) {\n        this.name = name;\n        this.basePrice = basePrice;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public int getPrice() {\n        return (int) (basePrice * getMarkUp());\n    }\n\n    public boolean haveSuchAmount(@Deprecated int amount) {\n        return inStock >= amount;\n    }\n\n    @Deprecated\n    protected double getMarkUp() {\n        double markUp = 0.1;\n        // ... connecting to the remote server\n        return 1 + markUp;\n    }\n\n    @Override\n    public String toString() {\n        return getName() + \" \" + getPrice();\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.6",
+      "parentId": "topic.629.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了清晰起见，建议 deprecate 一个 method 而不是它的 parameters。"
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.7",
+      "parentId": "topic.629.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它有 三个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Deprecated`"
+        },
+        {
+          "kind": "text",
+          "value": " annotations 和 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Override`"
+        },
+        {
+          "kind": "text",
+          "value": " annotation。让我们尝试通过使用 reflection 来 analyze 它们。"
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.8",
+      "parentId": "topic.629.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了处理 annotations，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Class`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Method`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Field`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Constructor`"
+        },
+        {
+          "kind": "text",
+          "value": " classes 具有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`getDeclaredAnnotations()`"
+        },
+        {
+          "kind": "text",
+          "value": " method，它 returns 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Annotation`"
+        },
+        {
+          "kind": "text",
+          "value": " objects 的 array。这个 method returns 一个 array，而不是一个 object，因为多个 annotations 可以被 applied 到单个 field 或 method。如果你点击上面的链接，那里的第一个示例会在 class 之前包含一大堆六个 annotations！"
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.9",
+      "parentId": "topic.629.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Annotation`"
+        },
+        {
+          "kind": "text",
+          "value": " class 提供了一个有用的 method，叫做 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`annotationType`"
+        },
+        {
+          "kind": "text",
+          "value": "，它 returns 一个表示该 annotation 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Class`"
+        },
+        {
+          "kind": "text",
+          "value": " object。如果你需要访问该 annotation 的所有 elements 或只是获取它的 name，它会很有用。"
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.10",
+      "parentId": "topic.629",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code example"
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.11",
+      "parentId": "topic.629.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们执行以下代码。这里我们遍历我们的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Item`"
+        },
+        {
+          "kind": "text",
+          "value": " class 的所有 methods 和 fields 的 names，并 apply "
+        },
+        {
+          "kind": "markdown",
+          "value": "`getDeclaredAnnotations()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 来获取它们的 annotations，并将它们打印在相应 names 旁边："
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.12",
+      "parentId": "topic.629.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Class itemClass = Item.class;\n\nfor (Field field : itemClass.getDeclaredFields()) {\n    for (Annotation annotation : field.getDeclaredAnnotations()) {\n        System.out.print(annotation + \" - \");\n    }\n    System.out.println(field.getName());\n}\n\nfor (Method method : itemClass.getDeclaredMethods()) {\n    for (Annotation annotation : method.getDeclaredAnnotations()) {\n        System.out.print(annotation + \" - \");\n    }\n    System.out.println(method.getName());\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.13",
+      "parentId": "topic.629.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "看看 output："
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.14",
+      "parentId": "topic.629.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "@java.lang.Deprecated(forRemoval=false, since=\"\") - maxItems\ninStock\nname\nbasePrice\ntoString\ngetName\n@java.lang.Deprecated(forRemoval=false, since=\"\") - getMarkUp\ngetPrice\nhaveSuchAmount"
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.15",
+      "parentId": "topic.629.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你可以看到，尽管我们的 class 中有三个 annotations 的 instances，我们却只 output 了其中两个。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Deprecated`"
+        },
+        {
+          "kind": "text",
+          "value": " 如我们所料地出现在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`maxItems`"
+        },
+        {
+          "kind": "text",
+          "value": " field 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`getMarkUp`"
+        },
+        {
+          "kind": "text",
+          "value": " method 所在的行中。然而，由于某种原因，这里没有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Override toString`"
+        },
+        {
+          "kind": "text",
+          "value": " 行。让我们自己试着找出原因，并以此方式更多地了解 annotations 和 reflection。我们可以假设 @Override 的缺失与它的 method 有关：实际上，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString`"
+        },
+        {
+          "kind": "text",
+          "value": " 不是在这个 class 中 declared 的，而是在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Object`"
+        },
+        {
+          "kind": "text",
+          "value": " 中。为了检验我们的假设，让我们使用另一个 method 来获取 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[class methods](https://hyperskill.org/learn/step/8112)"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "`getMethods`"
+        },
+        {
+          "kind": "text",
+          "value": "。你可能还记得，它 returns 该 class 的所有 public methods，包括 inherited 的那些。"
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.16",
+      "parentId": "topic.629.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "for (Method method : itemClass.getMethods()) {\n    for (Annotation annotation : method.getDeclaredAnnotations()) {\n        System.out.print(annotation + \" - \");\n    }\n    System.out.println(method.getName());\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.17",
+      "parentId": "topic.629.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果我们的 conjecture 是正确的，这一次我们将得到 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString `"
+        },
+        {
+          "kind": "text",
+          "value": " method 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Override`"
+        },
+        {
+          "kind": "text",
+          "value": " annotation。但看看我们通过上面的 snippet 得到了什么："
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.18",
+      "parentId": "topic.629.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "toString\ngetName\ngetPrice\nhaveSuchAmount\nwait\nwait\nwait\nequals\n@jdk.internal.HotSpotIntrinsicCandidate() - hashCode\n@jdk.internal.HotSpotIntrinsicCandidate() - getClass\n@jdk.internal.HotSpotIntrinsicCandidate() - notify\n@jdk.internal.HotSpotIntrinsicCandidate() - notifyAll"
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.19",
+      "parentId": "topic.629.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "不过，有些地方还是不对！如你所见，我们现在得到了四个带有不熟悉 annotations 的 methods，而 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString`"
+        },
+        {
+          "kind": "text",
+          "value": " method 仍然没有 annotation。我们不要关注那些包含 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*jdk*"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*internal*"
+        },
+        {
+          "kind": "text",
+          "value": " 这些词的，我们目前无意去那里，只是为了可信度而将它们 reproduce 出来。注意，这一次我们根本没有得到 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`getMarkUp`"
+        },
+        {
+          "kind": "text",
+          "value": " method，因为它是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*protected*"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.20",
+      "parentId": "topic.629.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "因此我们可以得出结论，原因在于 annotation 本身的性质。确实，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Override`"
+        },
+        {
+          "kind": "text",
+          "value": " annotation 是一个 compile-time annotation，在 compilation 之后不存在于 class file 中。而 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Deprecated`"
+        },
+        {
+          "kind": "text",
+          "value": " 在程序的 execution 期间存在，这意味着它是一个 runtime annotation。"
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.21",
+      "parentId": "topic.629",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.629.body.22",
+      "parentId": "topic.629.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Reflection package 提供了从 source code 中 retrieve annotations 的功能。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Class`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Field`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Method`"
+        },
+        {
+          "kind": "text",
+          "value": " classes 具有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`getDeclaredAnnotations`"
+        },
+        {
+          "kind": "text",
+          "value": " method，它 returns 一个 configured runtime annotations 的 list。其他 annotations 在 runtime 不可用，因为 compiler 会 erases 它们。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/8112",
+    "upstreamTopicId": 629,
+    "originalContentSha256": "369b0e418a162063502ca1e6abacdca516c3e7153e1d12a3fe5dc426badd307e"
+  }
+}

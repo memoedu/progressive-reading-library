@@ -1,0 +1,87 @@
+<p>当你从简单的 single-line programs 转向更复杂的程序时，会遇到一个问题：如何写出 clean 且 easy to read 的 code？这比一开始看起来要棘手，而且这相当重要：在现实生活中，programming 是一个涉及许多一起工作的人的过程。事实上，你花在 reading code 上的时间往往比 writing it 更多。即使你独自工作、写一个“for yourself”的 program，过一段时间后，如果它写得不好，你可能也会难以理解自己的 program。</p>
+<p>这就是为什么你需要遵循关于 programming style 的常见 best practices。这样，其他 programmers 和你自己都能轻松地 read 你的 code。Writing good code 可能帮助你获得第一份工作，并给同事留下好印象。</p>
+<p></p>
+<div class="alert alert-primary"><p>Good coding style 就像正确的标点：没有它你也能应付，但它确实让东西更容易读。– The Tidyverse Style Guide by Hadley Wickham</p></div>
+<p></p>
+<h5 id="java-conventions">Java Conventions</h5>
+<p>关于如何为某种特定 language 写 code 的建议列表通常被称为 <strong>coding style guide</strong> 或 <strong>style conventions</strong>。这些 conventions 帮助 developers standardize 并支持 well-readable code。它们更像是 recommendations 而非 strict rules，但通过遵循它们，programmer 能创建 clean 且 consistent 的 code，这样其他 developers 会乐意与之合作。</p>
+<p>在大多数情况下，公司和 individual developers 不会创建自己的 style conventions。有两套全世界通用的、被普遍接受的 Java conventions：</p>
+<ul><li><p><a href="https://www.oracle.com/technetwork/java/codeconventions-150003.pdf" rel="noopener noreferrer nofollow" target="_blank">Oracle Code Conventions</a></p></li><li><p><a href="https://google.github.io/styleguide/javaguide.html" rel="noopener noreferrer nofollow" target="_blank">Google Style Guide</a></p></li></ul>
+<p>有时它们可能被某个特定公司修改或扩展以满足其需求。</p>
+<p></p>
+<div class="alert alert-primary"><p>在我们所有的 code examples 和 exercises 中，我们将遵循 <a href="https://www.oracle.com/technetwork/java/codeconventions-150003.pdf" rel="noopener noreferrer nofollow" target="_blank">Oracle Code Conventions</a>，并且我们敦促你在这里学习时也这样做。完成课程后，你可以遵循任何你想要的 conventions。实际上，遵循哪一套并不重要，重点是让你的 code 保持一致。</p></div>
+<p></p>
+<p>没有必要一次性学会所有 conventions：只需记得在学习一些新的 syntactic concepts 后不时打开它们看看。我们会在课程中需要时提供相关信息。</p>
+<p>现在让我们看看根据 <a href="https://www.oracle.com/technetwork/java/codeconventions-150003.pdf" rel="noopener noreferrer nofollow" target="_blank">Oracle Code Conventions</a> 的一些最基本的 Java conventions。</p>
+<h5 id="the-number-of-spaces">空格的数量</h5>
+<p>第一条 convention 是在整个 program code 中使用 4 spaces 作为 indentation 的单位。你之前已经见过我们的 code examples，你可能注意到我们在那里使用了这个值。</p>
+<p>Good:</p>
+<pre><code class="language-java">public class NumberOfSpacesExample {
+
+    public static void main(String[] args) {
+        System.out.println("Hi!");
+        System.out.println("I'm a Java program.");
+    }
+}</code></pre>
+<p>Very bad:</p>
+<pre><code class="language-java">public class NumberOfSpacesExample {
+
+   public static void main(String[] args) {
+         System.out.println("Hi!");
+System.out.println("I'm a Java program.");
+ }
+  }</code></pre>
+<p>如你所见，第二个 code example——其 indentation 不规则——看起来很难看，阅读起来需要费些力气。</p>
+<p></p>
+<div class="alert alert-primary"><p>有时会用 tabulation 来创建 indentation。然而，在某些 IDEs 中，<code class="language-java">tab</code> 可能对应 8 spaces 而不是 4，这就是为什么我们建议你在本课程中坚持使用 spaces。</p></div>
+<p></p>
+<h5 id="the-location-of-curly-braces">curly braces 的位置</h5>
+<p>不久前，developers 曾就 C-like programming languages 中 opening 和 closing <a class="theory-lookup not-relevant" href="/learn/step/12411" target="_blank" title="In Java, a curly brace is a symbol used to define the scope of a code block, such as a class, method, or control flow statement. | It is commonly used in pairs, with the opening brace appearing at the end of the line that introduces the code block, and the closing brace appearing on its own line, indented to match the level of indentation of the opening brace. Curly braces can also be used with quantifiers to specify a range of repetition for a preceding character or group in regular expressions. When using curly braces in this way, it is important to avoid using spaces inside the braces, as this can lead to unintended behavior.">curly braces</a> 放在哪里争论不休。下一条 convention 描述了在 Java 中该怎么做：</p>
+<ol><li><p>把 <strong>opening curly brace</strong> 放在 block 开始处的 <strong>end of the line</strong>。</p></li><li><p>把 <strong>closing curly brace</strong> 放在 <strong>beginning of the next line</strong>。</p></li></ol>
+<p>下面有两个 examples 说明了这些 rules。</p>
+<p>Good：</p>
+<pre><code class="language-java">public class NumberOfSpacesExample {
+
+    public static void main(String[] args) {
+        System.out.println("Hi!");
+        System.out.println("I'm a Java program.");
+    }
+}</code></pre>
+<p>不算太糟，但不是 Java-way：</p>
+<pre><code class="language-java">public class NumberOfSpacesExample 
+{
+    public static void main(String[] args) 
+    {
+        System.out.println("Hi!");
+        System.out.println("I'm a Java program.");
+    }
+}</code></pre>
+<p>这里，第二个 code example 看起来并不丑，但它只是不是 Java 中通常的做法。大多数 common conventions 都遵循第一个 example。</p>
+<h5 id="avoid-extra-spaces">避免 extra spaces</h5>
+<p>有时你可能会添加一些 spaces，即使你并不真正需要它们。这会降低你 code 的 readability。</p>
+<ul><li><p><strong>在 parentheses 内避免 extra spaces。</strong></p></li></ul>
+<p>Good：</p>
+<pre><code class="language-java">System.out.println("Hello!");
+</code></pre>
+<p>Bad：</p>
+<pre><code class="language-java">System.out.println( "Hello!" );
+</code></pre>
+<ul><li><p><strong>在 open parenthesis 前避免一个 extra space。</strong></p></li></ul>
+<p>Good：</p>
+<pre><code class="language-java">System.out.println("OK");
+</code></pre>
+<p>Bad：</p>
+<pre><code class="language-java">System.out.println ("Shifted braces");
+</code></pre>
+<ul><li><p><strong>在 semicolon 前避免 extra spaces：</strong></p></li></ul>
+<p>Good：</p>
+<pre><code class="language-java">System.out.println("No extra spaces");</code></pre>
+<p>Bad：</p>
+<pre><code class="language-java">System.out.println("It has an extra space") ;</code></pre>
+<h5 id="the-length-of-a-line">一行的 length</h5>
+<p>最后一条 recommendation 涉及一行的 maximum length。<a href="https://www.oracle.com/technetwork/java/codeconventions-150003.pdf" rel="noopener noreferrer nofollow" target="_blank">Oracle Code Conventions</a> 建议避免超过 80 characters 的行。许多 developers 认为这一 restriction 已经过时，因为现代 monitors 可以轻松显示更长的行，而另一些人则会继续遵循这条 rule，例如在使用 laptops 时它很方便。</p>
+<p>我们置身于这场 dispute 之外，在课程中将使用 80 characters，以避免我们的 examples 和 web code editor 中出现 scrollbars。我们建议你在这里学习时也这样做，但请记住，在你开始从事真实项目或在别处学习之后，你可以违反这一 limitation。</p>
+<p>其他常见的 limit values 是 100、120，有时甚至是 140 个 characters。</p>
+<div class="alert alert-warning"><p>当你开始编写更复杂的 code 时，你将有机会使用真实的 JetBrains tools，就像专业 developers 一样。这些 tools 提供许多智能功能，包括 <a class="theory-lookup not-relevant" href="/learn/step/12411" target="_blank" title="In Java, a code review is the practice of having one or more developers visually inspect the source code of a program during the development process. | The purpose of a code review is to identify and correct errors, improve code readability, and ensure adherence to a consistent coding style. This practice helps to find compile-time errors, such as typos and incorrect method invocations, as well as run-time errors, which may result in unexpected program behavior and crashes.">code review</a> 和 AI-powered assistance。我们已经集成了这些 tools，以确保流畅的体验，帮助你遵循最佳 coding practices 和 style conventions。</p></div>
+<h5 id="conclusion">Conclusion</h5>
+<p>Style guides 提供 conventions，帮助创建 well-readable 且 consistent 的 code。对于 Java，两个最流行的是 Oracle Code Conventions 和 Google style guide。它们的主要目标之一是为 developers 提供一种有效的方式，以便在 code 上协同工作。因此，严格遵循某个现有 style guide 并不如在整个 project 内保持 consistent 那么重要。之后，你将学到许多关于 Java 的知识，并成为一名熟练的 programmer，但维护 code style 将始终很重要。不过别担心：你不需要一次性学会所有 conventions。在接下来的所有主题中，我们将遵循 Oracle Code Conventions，并鼓励你与我们一起这样做！</p>

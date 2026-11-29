@@ -1,0 +1,1641 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-4698",
+  "title": "TreeSet",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.47",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collections"
+        }
+      ]
+    },
+    {
+      "id": "category.1257",
+      "parentId": "category.47",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collection implementations"
+        }
+      ]
+    },
+    {
+      "id": "category.5390",
+      "parentId": "category.1257",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "The Collection hierarchy implementations"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698",
+      "parentId": "category.5390",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "TreeSet"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.1",
+      "parentId": "topic.4698",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "本主题介绍 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": "，它是 Java 中 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NavigableSet`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 的一个 popular implementation。像其他 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Set`"
+        },
+        {
+          "kind": "text",
+          "value": " implementations 一样，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 只 stores unique elements，但它还 maintains elements in a sorted order。在本主题中，我们将探讨 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 如何 works、它的 key features、constructors、methods 和 limitations。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.2",
+      "parentId": "topic.4698",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "TreeSet behavior"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.3",
+      "parentId": "topic.4698.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**sorted collection**"
+        },
+        {
+          "kind": "text",
+          "value": "，它不允许 duplicates，并按 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**natural order**"
+        },
+        {
+          "kind": "text",
+          "value": "（或使用指定的 comparator）organizes 其 elements。在内部，它由 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " backed，而后者又使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**red-black tree**"
+        },
+        {
+          "kind": "text",
+          "value": " 实现——这是一种 self-balancing binary search tree。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.4",
+      "parentId": "topic.4698.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这种结构为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`add`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`remove`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`contains`"
+        },
+        {
+          "kind": "text",
+          "value": " 等 basic operations 带来高效的 "
+        },
+        {
+          "kind": "latex",
+          "value": "O(\\log n)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": " time complexity。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.5",
+      "parentId": "topic.4698.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Note\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 依赖 comparison logic 来 maintain sorted order。如果你修改一个已经在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 中的对象，并且该对象的 comparison result 发生变化，那么这个 set 的 behavior 会变得不可预测，并可能 break 它的 invariants。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.6",
+      "parentId": "topic.4698.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们来看一个简单的例子："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.7",
+      "parentId": "topic.4698.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class TreeSetDemo {\n    public static void main(String[] args) {\n        Set<String> set = new TreeSet<>();\n        set.add(\"J. Bloch\");\n        set.add(\"J. Gosling\");\n        set.add(\"B. Eckel\");\n        set.add(\"J. Bloch\"); // duplicate\n\n        System.out.println(set); // [B. Eckel, J. Bloch, J. Gosling]\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.8",
+      "parentId": "topic.4698.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如上所示，TreeSet 会自动按 ascending order arranges elements，并且不包含 duplicates。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.9",
+      "parentId": "topic.4698.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 key characteristics："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.10",
+      "parentId": "topic.4698.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 只 contains unique elements——不允许 duplicates。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.11",
+      "parentId": "topic.4698.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Elements 按 natural order（或按 comparator）sorted。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.12",
+      "parentId": "topic.4698.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " values 通常不被允许，尤其是在使用 natural ordering 时。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.13",
+      "parentId": "topic.4698.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为 basic operations（add、remove、contains）提供 "
+        },
+        {
+          "kind": "latex",
+          "value": "O(\\log n)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": " time complexity。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.14",
+      "parentId": "topic.4698.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**not synchronized**"
+        },
+        {
+          "kind": "text",
+          "value": "，这意味着在多线程环境中直接使用它并不安全。要使其 thread-safe，你可以使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collections.synchronizedNavigableSet()`"
+        },
+        {
+          "kind": "text",
+          "value": " 对它进行 wrap："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.15",
+      "parentId": "topic.4698.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "NavigableSet<String> syncNavSet = Collections.synchronizedNavigableSet(new TreeSet<>());"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.16",
+      "parentId": "topic.4698.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 wrapper 确保对该 set 的所有 access 都是 synchronized 的，并且还保留了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NavigableSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 的完整 API。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.17",
+      "parentId": "topic.4698.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "不 maintain insertion order——它 maintain sorted order。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.18",
+      "parentId": "topic.4698",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Constructors"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.19",
+      "parentId": "topic.4698.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 提供了几个 constructors，包括："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.20",
+      "parentId": "topic.4698.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public TreeSet()\npublic TreeSet(Collection<? extends E> c)\npublic TreeSet(Comparator<? super E> comparator)\npublic TreeSet(SortedSet<E> s)"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.21",
+      "parentId": "topic.4698.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下是一些如何使用它们的例子："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.22",
+      "parentId": "topic.4698.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**1. Default constructor**"
+        },
+        {
+          "kind": "text",
+          "value": "\n创建一个空的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": "，它按 natural order sorts elements："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.23",
+      "parentId": "topic.4698.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Set<String> set = new TreeSet<>();\nset.add(\"C\");\nset.add(\"A\");\nset.add(\"B\");\nSystem.out.println(set); // [A, B, C]"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.24",
+      "parentId": "topic.4698.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**2. Constructor with a collection**"
+        },
+        {
+          "kind": "text",
+          "value": "\n创建一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": "，其 elements 来自另一个 collection："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.25",
+      "parentId": "topic.4698.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<String> list = List.of(\"Mercury\", \"Venus\", \"Earth\", \"Earth\");\nSet<String> set = new TreeSet<>(list);\nSystem.out.println(set); // [Earth, Mercury, Venus]"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.26",
+      "parentId": "topic.4698.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**3. Constructor with comparator**"
+        },
+        {
+          "kind": "text",
+          "value": "\n你可以使用一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " 来定义自己的 custom sorting："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.27",
+      "parentId": "topic.4698.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Set<String> set = new TreeSet<>(Comparator.reverseOrder());\nset.add(\"Apple\");\nset.add(\"Banana\");\nset.add(\"Cherry\");\nSystem.out.println(set); // [Cherry, Banana, Apple]"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.28",
+      "parentId": "topic.4698",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.29",
+      "parentId": "topic.4698.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 同时 implements "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SortedSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NavigableSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 这两个 interfaces。以下是每个中最常用的 methods："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.30",
+      "parentId": "topic.4698.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`SortedSet`"
+        },
+        {
+          "kind": "text",
+          "value": " methods："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.31",
+      "parentId": "topic.4698.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`add(E e)`"
+        },
+        {
+          "kind": "text",
+          "value": "：如果该 element 尚未存在，则 Adds 它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.32",
+      "parentId": "topic.4698.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`contains(Object o)`"
+        },
+        {
+          "kind": "text",
+          "value": "：如果该 element 在 set 中，则 Returns true。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.33",
+      "parentId": "topic.4698.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`remove(Object o)`"
+        },
+        {
+          "kind": "text",
+          "value": "：如果指定的 element 存在，则 Removes 它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.34",
+      "parentId": "topic.4698.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`isEmpty()`"
+        },
+        {
+          "kind": "text",
+          "value": "：如果该 set 为空，则 Returns true。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.35",
+      "parentId": "topic.4698.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`size()`"
+        },
+        {
+          "kind": "text",
+          "value": "：Returns elements 的数量。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.36",
+      "parentId": "topic.4698.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`clear()`"
+        },
+        {
+          "kind": "text",
+          "value": "：从该 set 中 Removes 所有 elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.37",
+      "parentId": "topic.4698.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`toArray()`"
+        },
+        {
+          "kind": "text",
+          "value": "：将该 set Converts 为一个 array。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.38",
+      "parentId": "topic.4698.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`iterator()`"
+        },
+        {
+          "kind": "text",
+          "value": "：按照该 set 的 ordering，Returns 一个按 ascending order 遍历 elements 的 iterator。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.39",
+      "parentId": "topic.4698.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`NavigableSet`"
+        },
+        {
+          "kind": "text",
+          "value": " methods："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.40",
+      "parentId": "topic.4698.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`first()`"
+        },
+        {
+          "kind": "text",
+          "value": "：按照该 set 的 ordering（natural 或 comparator-based），Returns 最低的 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.41",
+      "parentId": "topic.4698.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`last()`"
+        },
+        {
+          "kind": "text",
+          "value": "：按照该 set 的 ordering（natural 或 comparator-based），Returns 最高的 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.42",
+      "parentId": "topic.4698.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`higher(E e)`"
+        },
+        {
+          "kind": "text",
+          "value": "：Returns 严格大于给定 element 的最小 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.43",
+      "parentId": "topic.4698.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`lower(E e)`"
+        },
+        {
+          "kind": "text",
+          "value": "：Returns 严格小于给定 element 的最大 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.44",
+      "parentId": "topic.4698.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`ceiling(E e)`"
+        },
+        {
+          "kind": "text",
+          "value": "：Returns 大于或等于给定 element 的最小 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.45",
+      "parentId": "topic.4698.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`floor(E e)`"
+        },
+        {
+          "kind": "text",
+          "value": "：Returns 小于或等于给定 element 的最大 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.46",
+      "parentId": "topic.4698.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们看几个实际运行的例子："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.47",
+      "parentId": "topic.4698.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Set<Integer> set = new TreeSet<>();\nset.add(10);\nset.add(5);\nset.add(20);\n\nSystem.out.println(set.contains(10)); // true\nSystem.out.println(set.size()); // 3\nSystem.out.println(set); // [5, 10, 20]"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.48",
+      "parentId": "topic.4698.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Accessing specific elements**"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.49",
+      "parentId": "topic.4698.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 提供了有用的 methods 来查找相对于其他 elements 的 elements："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.50",
+      "parentId": "topic.4698.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "TreeSet<Integer> numbers = new TreeSet<>();\nnumbers.addAll(List.of(10, 20, 30, 40));\n\nSystem.out.println(numbers.higher(20));  // 30\nSystem.out.println(numbers.lower(20));   // 10\nSystem.out.println(numbers.ceiling(20)); // 20\nSystem.out.println(numbers.floor(25));   // 20\nSystem.out.println(numbers.first());     // 10\nSystem.out.println(numbers.last());      // 40"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.51",
+      "parentId": "topic.4698.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Iteration**"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.52",
+      "parentId": "topic.4698.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你可以使用标准的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`for-each`"
+        },
+        {
+          "kind": "text",
+          "value": " loop 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Iterator`"
+        },
+        {
+          "kind": "text",
+          "value": " 来 iterate over 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.53",
+      "parentId": "topic.4698.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "TreeSet<String> planets = new TreeSet<>();\nplanets.add(\"Earth\");\nplanets.add(\"Mars\");\nplanets.add(\"Venus\");\n\nfor (String planet : planets) {\n    System.out.println(planet);\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.54",
+      "parentId": "topic.4698.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这将输出："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.55",
+      "parentId": "topic.4698.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Earth\nMars\nVenus"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.56",
+      "parentId": "topic.4698.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "记住，这个 order 是 sorted，而不是 insertion-based。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.57",
+      "parentId": "topic.4698",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "处理 null values"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.58",
+      "parentId": "topic.4698.body.57",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 不同，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 在使用 natural ordering 时不允许 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " elements。这是因为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " 无法使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`compareTo()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 与其他 elements 进行比较，尝试 insert 它会导致一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NullPointerException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.59",
+      "parentId": "topic.4698.body.57",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "然而，如果提供了一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**comparator**"
+        },
+        {
+          "kind": "text",
+          "value": " 来显式定义在 comparisons 期间如何处理它们，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 就可以存储 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " elements。Java 提供了内置的 comparators，例如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator.nullsFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator.nullsLast()`"
+        },
+        {
+          "kind": "text",
+          "value": "，来帮助实现这一点："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.60",
+      "parentId": "topic.4698.body.59",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Comparator.nullsFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": "：将 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " 视为小于任何 non-null element，把它放在这个 set 的开头。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.61",
+      "parentId": "topic.4698.body.59",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Comparator.nullsLast()`"
+        },
+        {
+          "kind": "text",
+          "value": "：将 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " 视为大于任何 non-null element，把它放在这个 set 的末尾。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.62",
+      "parentId": "topic.4698.body.57",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下是如何在一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 中使用这些 comparators："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.63",
+      "parentId": "topic.4698.body.57",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Set<String> set1 = new TreeSet<>(Comparator.nullsFirst(Comparator.naturalOrder()));\nset1.add(null);\nset1.add(\"Apple\");\nset1.add(\"Banana\");\nSystem.out.println(set1); // [null, Apple, Banana]\n\nSet<String> set2 = new TreeSet<>(Comparator.nullsLast(Comparator.naturalOrder()));\nset2.add(null);\nset2.add(\"Apple\");\nset2.add(\"Banana\");\nSystem.out.println(set2); // [Apple, Banana, null]"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.64",
+      "parentId": "topic.4698.body.57",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你也可以定义一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**custom comparator**"
+        },
+        {
+          "kind": "text",
+          "value": "，以更定制化的方式处理 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "。例如，下面的 comparator 按长度对 strings 进行排序，如果长度相等则按字母顺序排序，并且总是把 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " values 放在最后："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.65",
+      "parentId": "topic.4698.body.57",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class Main {\n    public static void main(String[] args) {\n        Set<String> names = new TreeSet<>(new LengthThenAlphabeticComparator());\n        names.add(\"Bob\");\n        names.add(null);\n        names.add(\"Alice\");\n        names.add(\"Eve\");\n        names.add(\"Dave\");\n        names.add(\"Dan\");\n        names.add(null);\n        names.add(\"John\");\n\n        System.out.println(names); // [Bob, Dan, Eve, Dave, John, Alice, null]\n    }\n}\n\nclass LengthThenAlphabeticComparator implements Comparator<String> {\n    @Override\n    public int compare(String a, String b) {\n        if (a == null && b == null) { return 0; }\n        if (a == null) { return 1; }\n        if (b == null) { return -1; }\n\n        int lenCompare = Integer.compare(a.length(), b.length());\n        return (lenCompare != 0) ? lenCompare : a.compareTo(b);\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.66",
+      "parentId": "topic.4698.body.57",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "custom comparator 让你完全控制 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " elements 在你的 set 中应该如何表现，比 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator.nullsFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator.nullsLast()`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的内置 comparators 提供更大的灵活性。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.67",
+      "parentId": "topic.4698",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "TreeSet alternatives"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.68",
+      "parentId": "topic.4698.body.67",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "虽然 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 提供 sorted、unique 且 searchable 的存储，但在某些情况下其他 collections 可能更合适："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.69",
+      "parentId": "topic.4698.body.68",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你需要基本操作有更快的性能而不关心 order，可以考虑使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.70",
+      "parentId": "topic.4698.body.68",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你需要 elements 按 insertion order 排列，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 是更好的选择。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.71",
+      "parentId": "topic.4698.body.68",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你需要按 index 进行 random access，请使用像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ArrayList`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 list。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.72",
+      "parentId": "topic.4698.body.68",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "对于 thread-safe sorted sets，可以考虑使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collections.synchronizedNavigableSet()`"
+        },
+        {
+          "kind": "text",
+          "value": " 或像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ConcurrentSkipListSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的第三方 concurrent collections。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.73",
+      "parentId": "topic.4698.body.67",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 对 sorted sets 来说 is excellent，但并非对每个 scenario 都总是 the best。所以，你应该始终根据你特定的 use case 来选择。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.74",
+      "parentId": "topic.4698",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.75",
+      "parentId": "topic.4698.body.74",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 中的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " class 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.util`"
+        },
+        {
+          "kind": "text",
+          "value": " package 的一部分，并且是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Set`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 的一个 popular implementation。当你需要以 sorted order 存储一组 unique elements，并具备 efficient search capabilities 时，它尤其有用。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.76",
+      "parentId": "topic.4698.body.74",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下是它的 key characteristics 的 overview："
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.77",
+      "parentId": "topic.4698.body.76",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "只存储 unique elements —— duplicates 是不允许的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.78",
+      "parentId": "topic.4698.body.76",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以 sorted order 维护 elements（natural 或由 custom comparator 定义）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.79",
+      "parentId": "topic.4698.body.76",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 natural ordering 下不允许 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.80",
+      "parentId": "topic.4698.body.76",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "得益于它的 red-black tree structure，为基础 operations 提供 "
+        },
+        {
+          "kind": "latex",
+          "value": "O(\\log n)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": " time complexity。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.81",
+      "parentId": "topic.4698.body.76",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Not synchronized —— 如果在 multithreaded contexts 中使用，则需要 external synchronization。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.82",
+      "parentId": "topic.4698.body.76",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "不支持按 index 的 random access（与 lists 不同）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4698.body.83",
+      "parentId": "topic.4698.body.74",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "由于这些 properties，当你需要一个 searchable、sorted 且 duplicate-free 的 collection 时，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个 excellent choice。然而，如果你需要不同的 ordering、对 nulls 的支持，或更快的 performance，那么像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ArrayList`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 alternatives 可能更合适。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/52554",
+    "upstreamTopicId": 4698,
+    "originalContentSha256": "6749dfac27f8bcbc60577ba540ba1ba54d93df3ff7f6f99b4b91f2e331ab7e4e"
+  }
+}

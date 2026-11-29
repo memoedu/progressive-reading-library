@@ -1,0 +1,961 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-75",
+  "title": "Anonymous classes properties",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.251",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Object-oriented programming"
+        }
+      ]
+    },
+    {
+      "id": "category.1268",
+      "parentId": "category.251",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Other concepts"
+        }
+      ]
+    },
+    {
+      "id": "category.1085",
+      "parentId": "category.1268",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Nested classes"
+        }
+      ]
+    },
+    {
+      "id": "topic.75",
+      "parentId": "category.1085",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Anonymous classes properties"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.1",
+      "parentId": "topic.75",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "正如你所记得的，在 Java 的世界里有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**[anonymous classes](https://hyperskill.org/learn/step/3564)**"
+        },
+        {
+          "kind": "text",
+          "value": "。它们没有 name identifiers，并且它们使你能够同时 declare 和 instantiate 一个 class。但你没有以为整个理论在第一个主题里就讲完了吧？\n 所以，今天是特别的一天——你最终会学到关于 anonymous classes 的所有细节！"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.2",
+      "parentId": "topic.75",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如何 create？"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.3",
+      "parentId": "topic.75.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "create 一个 anonymous class 最流行的方式是 implement 一个 interface，而你已经见过它了。所以，现在让我们尝试一些新的东西——让我们 create 一个继承自另一个 class 的 anonymous class。"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.4",
+      "parentId": "topic.75.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "想象一个人：他们有一个 brain，里面有许多许多 thoughts。每隔几秒他们就会 produce 一个新的 thought。而我们想用 Java 语言来描述它。那么，我们会怎么做呢？"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.5",
+      "parentId": "topic.75.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "abstract class HumanThought {\n    public void print() {\n        System.out.println(\"This is a very important thought.\");\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.6",
+      "parentId": "topic.75.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这是我们的 superclass "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HumanThought`"
+        },
+        {
+          "kind": "text",
+          "value": "，它有一个用于打印标准 thought 的 method。而现在 anonymous classes 会帮助我们。通过继承自 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HumanThought`"
+        },
+        {
+          "kind": "text",
+          "value": "，我们可以拥有任意多不同的 thoughts——而这一切都不需要新的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`.java`"
+        },
+        {
+          "kind": "text",
+          "value": " 文件。"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.7",
+      "parentId": "topic.75.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "所有新的 thoughts 都会是我们 superclass 的 children，并且会有它们自己的 method print："
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.8",
+      "parentId": "topic.75.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Human {\n\n    public void takeMilkshake() {\n\n        // creation of anonymous class by inheriting from class HumanThought\n        HumanThought thought = new HumanThought() {\n            public void print() {\n                System.out.println(\"What to take? Chocolate or strawberry milkshake..\");\n            }\n        };\n        thought.print();\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.9",
+      "parentId": "topic.75.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "而如果我们想 create 一个真正的人并 invoke method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`takeMilkshake`"
+        },
+        {
+          "kind": "text",
+          "value": "——输出会是什么？"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.10",
+      "parentId": "topic.75.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class Main {\n\n    public static void main(String[] args) {\n\n        Human human = new Human();\n        human.takeMilkshake();\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.11",
+      "parentId": "topic.75.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当然，你想到的是正确的 thought："
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.12",
+      "parentId": "topic.75.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "What to take? Chocolate or strawberry milkshake.."
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.13",
+      "parentId": "topic.75.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你有没有注意到 class "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HumanThought`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 abstract？是的，它是——不要忘记，我们可以通过继承 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**concrete**"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**abstract**"
+        },
+        {
+          "kind": "text",
+          "value": " 两种 classes 来 create 一个 anonymous class。"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.14",
+      "parentId": "topic.75.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "但要成为编程大师，你应该熟悉 create anonymous classes 的另一种情况：当我们 create 一个 anonymous class 并将它作为 argument 传入一个 constructor。"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.15",
+      "parentId": "topic.75.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "那么，在下面的例子中发生了什么？首先，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Thread`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个标准的 Java class。而如果你们彼此还不认识，别害怕——丰硕的合作在等着你。而 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Runnable`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个描述某种 action 的 interface——任何你想要的 action。在我们的例子中，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Runnable`"
+        },
+        {
+          "kind": "text",
+          "value": " 有一个只打印一个短语的 action。"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.16",
+      "parentId": "topic.75.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Thread`"
+        },
+        {
+          "kind": "text",
+          "value": " 有几个 constructors，这是正常情况，而它的其中一个 constructor 接受一个 implement interface "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Runnable`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 anonymous class 作为 argument。"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.17",
+      "parentId": "topic.75.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结果，这个 anonymous class 被作为 constructor 的 argument 传入："
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.18",
+      "parentId": "topic.75.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class MyExample {\n    public static void main(String[] args) {\n\n        //Anonymous class is created as a constructor argument\n        Thread t = new Thread(new Runnable() {\n            public void run() {\n                System.out.println(\"Run, Forrest, run!\");\n            }\n        });\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.19",
+      "parentId": "topic.75",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "通过例子学习 callbacks"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.20",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "另外，通常，在 create 一个 anonymous class 的 instance 之后，我们会将它作为 argument 传给某个 method。在这种情况下，这个 anonymous class 被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**callback**"
+        },
+        {
+          "kind": "text",
+          "value": "。一个 callback 是一段可执行代码，它被传给另一段代码，后者在方便的时候执行它（执行一次 call back）。那么，我们能把之前的例子称为 callback 吗？是的，我们可以——因为 constructor 是一个特殊的 method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.21",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们考虑一个例子。有一种特殊的 calculator，它只能 divide numbers。这个 calculator 接受一个 callback 作为它的 argument，并执行这个 callback，传入 calculation 的结果或一条 error message。"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.22",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Callback`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 有两个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[abstract methods](https://hyperskill.org/learn/step/3564)"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.23",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "interface Callback {\n\n    /**\n     * Takes a result and processes it\n     */\n    void calculated(int result);\n\n    /**\n     * Takes an error message\n     */\n    void failed(String errorMsg);\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.24",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "class "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Divider`"
+        },
+        {
+          "kind": "text",
+          "value": " 只有一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[static method](https://hyperskill.org/learn/step/3564)"
+        },
+        {
+          "kind": "text",
+          "value": "（只是一个例子，所演示的技术适用于任何 methods）："
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.25",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Divider {\n\n    /**\n     * Divide a by b. It executes the specified callback to process results\n     */\n    public static void divide(int a, int b, Callback callback) {\n\n        if (b == 0) {\n            callback.failed(\"Division by zero!\");\n            return;\n        }\n\n        callback.calculated(a / b);\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.26",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当然，在这种情况下，你可以执行 division 并返回结果，而不需要任何 callbacks。不过一般来说，callbacks 可以在具有多个部分和层次的大型应用程序中帮助你（尤其是在 multithreaded programs 中）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.27",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "用 callback 调用一个 method："
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.28",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class CallbacksExample {\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n\n        int a = scanner.nextInt();\n        int b = scanner.nextInt();\n\n        Divider.divide(a, b, new Callback() { // passing callback as an argument\n\n            @Override\n            public void calculated(int result) {\n                String textToPrint = String.format(\"%d / %d is %d\", a, b, result);\n                print(textToPrint);\n            }\n\n            @Override\n            public void failed(String errorMsg) {\n                print(errorMsg);\n            }\n        });\n    }\n\n    public static void print(String text) {\n        System.out.println(text);\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.29",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，我们 instantiate 并 pass 这个 callback，而无需任何 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Callback`"
+        },
+        {
+          "kind": "text",
+          "value": " 类型的额外变量。这是处理 callbacks 时非常常见的做法，尤其是当它们很小时。"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.30",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 callback 从其上下文中 captures 这个 static method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`print`"
+        },
+        {
+          "kind": "text",
+          "value": " 以及 local variables "
+        },
+        {
+          "kind": "markdown",
+          "value": "`a`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`b`"
+        },
+        {
+          "kind": "text",
+          "value": "。变量 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`a`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`b`"
+        },
+        {
+          "kind": "text",
+          "value": " 在这里是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**[effectively final](https://hyperskill.org/learn/step/3564)**"
+        },
+        {
+          "kind": "text",
+          "value": " 。（也就是说，这些变量没有被改变，你不需要写关键字 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`final`"
+        },
+        {
+          "kind": "text",
+          "value": "）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.31",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们运行这个程序。"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.32",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Input 1："
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.33",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "8 2"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.34",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Output 1："
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.35",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "8 / 2 is 4"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.36",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Input 2："
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.37",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "10 0"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.38",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Output 2："
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.39",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Division by zero!"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.40",
+      "parentId": "topic.75.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "因此，anonymous classes 连同 context capture mechanism 允许你在程序的各个部分之间 transfer logic。它们被用作大型应用程序中的 callbacks，以及在处理 external libraries 时。"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.41",
+      "parentId": "topic.75",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "对 anonymous classes 的 restrictions"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.42",
+      "parentId": "topic.75.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "而且，当然，anonymous classes 有一些 restrictions："
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.43",
+      "parentId": "topic.75.body.42",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它们不能有 static initializers 或 interface declarations"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.44",
+      "parentId": "topic.75.body.42",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它们不能有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[static members](https://hyperskill.org/learn/step/3564)"
+        },
+        {
+          "kind": "text",
+          "value": "，除了 constant variables（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`final static`"
+        },
+        {
+          "kind": "text",
+          "value": " fields）"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.45",
+      "parentId": "topic.75.body.42",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它们不能有 constructors"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.46",
+      "parentId": "topic.75.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们考虑以下带有 anonymous class "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SpeakingEntity`"
+        },
+        {
+          "kind": "text",
+          "value": " 的示例。没有 static initializers、static members 或 interface declarations——这没什么大不了的。但没有 constructor 呢？如何 initialize 我们的 fields？"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.47",
+      "parentId": "topic.75.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "final String robotName = \"Bug\";\nfinal int robotAssemblyYear = 2112;\n\nSpeakingEntity robot = new SpeakingEntity() {\n\n    static final int MAGIC_CONSTANT = 10;\n\n    private String name;\n    private int assemblyYear;\n\n    { /* instance initialization block for setting fields */\n        name = robotName;\n        assemblyYear = robotAssemblyYear;\n    }\n\n    @Override\n    public void sayHello() {\n        System.out.println(\"1010001\" + MAGIC_CONSTANT);\n    }\n\n    @Override\n    public void sayBye() {\n        System.out.println(\"0101110\" + MAGIC_CONSTANT);\n    }\n};"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.48",
+      "parentId": "topic.75.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "对于像这样的示例，你应该与经典理论交朋友！还记得 instance initializers 以及它们的用途吗？是的，instance initializer 允许我们 substitute 一个 constructor。每次创建该类的对象时它都会运行。因此，fields "
+        },
+        {
+          "kind": "markdown",
+          "value": "`name`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`assemblyYear`"
+        },
+        {
+          "kind": "text",
+          "value": " 将被 initialized，我们的 robot 将拥有名字 \"Bug\" 和出生年份！"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.49",
+      "parentId": "topic.75",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Summary"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.50",
+      "parentId": "topic.75.body.49",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "也许你想知道去哪里看看 anonymous classes 在\"现实生活\"中是如何使用的？那样的话，我们可能有一个建议。"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.51",
+      "parentId": "topic.75.body.49",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Anonymous classes 在使用名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**Swing**"
+        },
+        {
+          "kind": "text",
+          "value": " 的标准 Java 库编写 user interfaces 时被积极使用。使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**Google Web Toolkit (GWT)**"
+        },
+        {
+          "kind": "text",
+          "value": " 开发 web user interface 时也是如此。很常见的情况是有很多 listeners 只为一个 button 使用一次，因此使用 anonymous classes 允许我们避免编写大量类以及在代码开发中产生无用的文件。\n 一些通过 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**HTTP**"
+        },
+        {
+          "kind": "text",
+          "value": " protocol 工作的广泛使用的库也使用 anonymous classes。例如，"
+        },
+        {
+          "kind": "markdown",
+          "value": "[这个 HttpAsyncClient](https://hc.apache.org/httpcomponents-asyncclient-4.1.x/quickstart.html)"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.75.body.52",
+      "parentId": "topic.75.body.49",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "最后一点——anonymous classes 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**advantages**"
+        },
+        {
+          "kind": "text",
+          "value": " 是什么？Anonymous classes 使你能够使代码更简洁并减少 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`.java`"
+        },
+        {
+          "kind": "text",
+          "value": " 文件的数量。那 encapsulation 呢？是的，你想得对——每个 anonymous class 都有非常局部的 scope，它被定义在恰好需要它的地方，并且永远不能在其他任何地方使用。因此，它无疑增强了 encapsulation，并为你提供了一个爱上 Java 的绝佳理由！"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3564",
+    "upstreamTopicId": 75,
+    "originalContentSha256": "703fcc437c23f52785e17fde693d5fd557836b2220ee69cf036bd7eb6adaf657"
+  }
+}

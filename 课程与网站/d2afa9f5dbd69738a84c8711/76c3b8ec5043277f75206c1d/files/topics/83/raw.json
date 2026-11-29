@@ -1,0 +1,108 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/8216",
+  "knowledge_graph": {
+    "current_topic_id": 83,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      76,
+      1272,
+      83
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Generic programming / Generics essentials / Type Bounds",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 76,
+        "parent_id": 1258,
+        "title": "Generic programming",
+        "url": "https://hyperskill.org/knowledge-map/76"
+      },
+      {
+        "id": 1272,
+        "parent_id": 76,
+        "title": "Generics essentials",
+        "url": "https://hyperskill.org/knowledge-map/1272"
+      }
+    ]
+  },
+  "topic": {
+    "id": 83,
+    "title": "Type Bounds",
+    "theory": 8216,
+    "parent_id": 1272,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      170
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 8216,
+    "title": "Type Bounds",
+    "topic": 83,
+    "topic_theory": 8216,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T21:21:26.105000Z",
+    "content_updated_at": "2025-02-13T11:09:20.854000Z",
+    "block": {
+      "name": "text",
+      "text": "<h5 id=\"introduction\">Introduction</h5>\n<p>In previous articles, we have mentioned that generics can accept any type of parameter and make it possible to reuse some code. Let's now consider an example that will reveal another aspect of generics. Imagine that we have a generic <code class=\"language-java\">Storage&lt;T&gt;</code> class that can contain objects of any class. But there are some situations in which we want to restrict these objects. We can say, for example, that the storage has to be able to contain only books. In these types of situations, we should use type bounds.</p>\n<h5 id=\"usage\">Usage</h5>\n<p>Let us take a closer look at type bounds. Consider this code:</p>\n<pre><code class=\"language-java\">class Storage&lt;T&gt; {\n    private T nameOfElements;\n    //other methods\n}</code></pre>\n<p>We can put any type of object inside <code class=\"language-java\">Storage&lt;T&gt;</code>. As stated earlier, we would like to limit this class to be able to store only books. Let's assume we have a <code class=\"language-java\">Books</code> class to represent all books. Then we can implement our limitation by adding  <code class=\"language-java\">&lt;T extends Books&gt;</code>:</p>\n<pre><code class=\"language-java\">class Storage&lt;T extends Books&gt; {\n    private T nameOfElements;\n    //other methods\n}</code></pre>\n<p>Let us create three classes:</p>\n<pre><code class=\"language-java\">public class Books { }\npublic class Brochures extends Books { }\npublic class Computers { }</code></pre>\n<p>Now creating three <code class=\"language-java\">Storage</code> objects will lead to different results:</p>\n<pre><code class=\"language-java\">Storage&lt;Books&gt; storage1 = new Storage&lt;&gt;(); //no problem\nStorage&lt;Brochures&gt; storage2 = new Storage&lt;&gt;(); //no problem\nStorage&lt;Computers&gt; storage3 = new Storage&lt;&gt;(); //a compile-time error</code></pre>\n<p>The first two lines will compile without problems. The third one, however, will return an error: <code class=\"language-java\">Type parameter 'Computers' is not within its bound; should extend Books.</code> Since this is a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/8216\" target=\"_blank\" title=\"In Java, a compile-time error is a type of error that prevents a Java program from being compiled due to issues such as syntax errors, incorrect keyword usage, missing symbols, improper source code file names, invocation of non-existing methods, and other issues. | These errors are different from run-time errors, which occur during the execution of a program. Compile-time errors are typically easier to identify and fix because they prevent the program from compiling, while run-time errors may not be discovered until the program is running.\">compile-time error</a>, we catch this problem before it can appear in a real application. For this reason, type bounds are safe to use. </p>\n<p> </p>\n<p></p>\n<div class=\"alert alert-primary\"><p>Note that <code class=\"language-java\">extends</code> can mean not only an extension of a certain class but also an implementation of an interface. Generally speaking, this word is used as a replacement for an extension of normal classes, not <a class=\"theory-lookup not-relevant\" href=\"/learn/step/8216\" target=\"_blank\" title=\"In Java, a generic class is a class that is parameterized over a type, allowing it to handle different data types in a uniform manner. | The type parameter is specified within angle brackets following the class name, and it can be used within the class body for fields, method arguments, return values, and local variables. The concrete type is determined when an object of the class is created or a method is invoked. Only reference types, such as arrays, standard classes, or custom classes, can be used as concrete types for generic classes. This approach enables the writing of more abstract and reusable code, as the same class or method can process multiple types in the same way.\">generic classes</a>. Trying to extend a generic class (for example, <code class=\"language-java\">Storage&lt;Brochures&gt; extends Storage&lt;Books&gt;</code>) will lead to an error.</p></div>\n<p></p>\n<p> </p>\n<h5 id=\"principles\">Principles</h5>\n<p>Type bounding involves two keywords, \"extends\" and \"super\", each with their own rules regulating their utilization. In this topic, however, we deal with the most common use of type bounds: setting an upper bound with the \"extends\" keyword. We will learn more about the principles underlying these keywords in the \"Wildcards\" topic. </p>\n<p>Note that under the hood, every <a class=\"theory-lookup not-relevant\" href=\"/learn/step/8216\" target=\"_blank\" title=\"In Java, a type variable is a type parameter that is declared in a class or method and is used to represent a concrete type that will be specified when an instance of the class or method is created. | Type variables are used for fields, method arguments, return values, and local variables within the class. They allow for flexibility and reusability by enabling the creation of classes and methods that can process different types in the same way. Only reference types, such as arrays, standard classes, or custom classes, can be used as concrete types for generic type variables.\">type variable</a> declared as a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/8216\" target=\"_blank\" title=\"In Java, a type parameter is a placeholder for a specific type used in a class or method declaration. | It is defined within angle brackets following the class or method name. Once declared, a type parameter can be used within the class or method body as an ordinary type. The advantage of using type parameters is that they enable you to write more abstract code and develop reusable software libraries. At the time of creating an object of the class or invoking the method, a concrete type is determined for the type parameter.\">type parameter</a> has a bound. If no bound is declared, <code class=\"language-java\">Object</code> is the bound. For this reason,</p>\n<pre><code class=\"language-java\">class SomeClass&lt;T&gt; {...}</code></pre>\n<p>is equivalent to</p>\n<pre><code class=\"language-java\">class SomeClass&lt;T extends Object&gt; {...}</code></pre>\n<h5 id=\"multiple-bounds\">Multiple bounds</h5>\n<p>A type variable may have a single <a class=\"theory-lookup not-relevant\" href=\"/learn/step/8216\" target=\"_blank\" title=\"In Java, a type bound is a constraint placed on a type parameter in a generic class or interface. | It specifies that the type parameter must be, at a minimum, a specific class or implement certain interfaces. This is used to restrict the types that can be used as arguments for the type parameter, ensuring type safety. A type bound can include both a class and one or more interfaces, with the class (if present) specified first. If no explicit bound is declared, then the default bound is the Object class.\">type bound</a>: </p>\n<pre><code class=\"language-java\">&lt;T extends A&gt;</code></pre>\n<p>or have multiple bounds:</p>\n<pre><code class=\"language-java\">&lt;T extends A &amp; B &amp; C &amp; ...&gt;</code></pre>\n<p>The first type bound (\"A\") can be a class or an interface. The rest of the type bounds (\"B\" onwards) must be interfaces.</p>\n<p>Note: if <code class=\"language-java\">T</code> has a bound that is a class, this class must be specified first! Otherwise, a compile-time error arises:</p>\n<pre><code class=\"language-java\">&lt;T extends B &amp; C &amp; A &amp; ...&gt; //an error if A is a class</code></pre>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>Type bounds are widely used to restrict type parameters. The most common use of type bounds is to set upper bounds with the <code class=\"language-java\">extends</code> keyword. Certain situations, however, require the use of wildcards, a topic closely related to type bounds. You will learn about wildcards in the next article.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "introduction",
+          "title": "Introduction"
+        },
+        {
+          "id": "usage",
+          "title": "Usage"
+        },
+        {
+          "id": "principles",
+          "title": "Principles"
+        },
+        {
+          "id": "multiple-bounds",
+          "title": "Multiple bounds"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

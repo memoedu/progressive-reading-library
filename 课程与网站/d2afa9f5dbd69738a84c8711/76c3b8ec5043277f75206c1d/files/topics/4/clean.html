@@ -1,0 +1,91 @@
+<p>当你需要处理多个相同类型的 objects 时，可以将它们保存在一个 <strong>array</strong> 中，然后将它们作为一个单一单元一起处理。如果你知道程序在 runtime 期间将处理多少个 objects，这是一种非常方便的方法。</p>
+<p>你可以将 array 视为相同类型 elements 的 collection。所有 elements 都按顺序存储在 memory 中。</p>
+<p>collection 中的所有 elements 都存储在同一个 name 下。可存储的 elements 数量在 array 被创建时确定，且不能更改。但已存储的 element 可以随时被修改。</p>
+<h5 id="arrays-in-java">Java 中的 Arrays</h5>
+<p>下图展示了一个包含五个 floating-point numbers 的 array。每个 element 都有一个 integer index（0-4）用于访问。</p>
+<p style="text-align: center;"><picture><img alt="Arrays in Java" height="159" src="https://ucarecdn.com/9e6fb36e-293b-4fce-99e5-430e520d0783/" width="520"/></picture></p>
+<p></p>
+<p></p>
+<div class="alert alert-warning"><p>第一个 element 的 index 为 0，最后一个 element 的 index 等于<strong> array size 减去 1</strong>。</p></div>
+<p></p>
+<p></p>
+<p>在 Java 中，array 具有以下重要特性：</p>
+<ul><li><p>array 是一种 <a class="theory-lookup not-relevant" href="/learn/step/3511" target="_blank" title="In Java, a reference type is a type of variable that stores a reference to an object located elsewhere in memory, rather than storing the object's value directly. | When an object is created using the new operator, it returns a reference to the location of the object in memory, allowing access to its fields and methods. Reference types can be assigned to variables, passed as arguments to methods, and returned as values from methods. They are important for creating complex, object-oriented programs in Java. Unlike primitive types, which store their values directly, reference types store a reference to an object. When comparing reference types using the == operator, it compares the references (memory addresses) rather than the actual values. Additionally, assigning one value of a reference variable to another creates a copy of the reference, rather than the value itself. Reference types can also refer to a special value that represents the fact that it is not initialized yet or does not have a value. It is important to note that in Java, the heap is the region of memory where objects are stored and allocated dynamically during runtime.">reference type</a>；</p></li><li><p>所有 array elements 都按顺序存储在 memory 中；</p></li><li><p>array 的每个 element 都通过其 numerical index 访问，第一个 element 的 <strong>index 为 0</strong>；</p></li><li><p>最后一个 element 通过等于 <strong>array size – 1</strong> 的 index 访问；</p></li><li><p>可以创建 array 来存储任何类型的 elements。</p></li></ul>
+<h5 id="declaration-instantiation-initialization">Declaration、instantiation、initialization</h5>
+<p>要创建一个填充了 elements 的 array，我们应该：</p>
+<ul><li><p>声明一个 array type 的 variable <strong>(</strong><strong><a class="theory-lookup not-relevant" href="/learn/step/3511" target="_blank" title="In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifiers, return type (for methods), and initial values (for variables). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. Java 10 introduced type inference, which allows developers to use the var keyword instead of a specific type, and the type is automatically inferred based on the assigned value.">declaration</a></strong><strong>)</strong>；</p></li><li><p>创建 array object 的一个 instance <strong>(</strong><strong><a class="theory-lookup not-relevant" href="/learn/step/3511" target="_blank" title="In Java, instantiation is the process of creating an object from a class blueprint. | This is done using the 'new' keyword followed by the class name, which allocates memory for the object and calls its constructor to initialize the object's state. Instantiated objects have their own identity and state, allowing them to interact with other objects and methods in the program. It's important to note that instantiation is a fundamental concept in object-oriented programming, as it enables the creation of multiple instances of a class, each with its own unique characteristics and behavior.">instantiation</a></strong><strong>)</strong>；</p></li><li><p>用一些 values 初始化 array <strong>(</strong><strong><a class="theory-lookup not-relevant" href="/learn/step/3511" target="_blank" title="In Java, initialization is the process of assigning an initial value to a variable or an object. | This can be done in several ways, such as through a constructor, an instance initialization block, or a static initialization block. The Java compiler also allows for automatic type inference during initialization, where the type is determined based on the assigned value. Initialization is an important concept in Java because it ensures that objects are properly set up before they are used in a program.">initialization</a></strong><strong>)</strong>。</p></li></ul>
+<p>当我们 <a class="theory-lookup not-relevant" href="/learn/step/3511" target="_blank" title="In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifier, return type (for method), and initial value (for variable). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. In the context of variables, a declaration specifies the type, name, and initial value of a variable. The type of a variable determines what possible operations can be performed on the variable and which value can be stored in it. Every variable has a name (also known as an identifier) to distinguish it from others. Before using a variable, it must be declared. The general form of a variable declaration is: `type identifier = value;`
+
+It's important to note that a declaration is not the same as an assignment.">declare</a> 一个 <a class="theory-lookup not-relevant" href="/learn/step/3511" target="_blank" title="In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.">variable</a> 时，我们定义它的 type 和 name。Instantiation 发生在为该 object 分配 memory 时。Initializing 这个 array object 意味着我们将该 array object 的某些 values 放入程序的 memory 中。</p>
+<p>要声明一个 array，我们必须在 array 中 elements 的 type 之后使用两个特殊字符 <strong>[ ]</strong>：</p>
+<pre><code class="language-java">int[] array; // declaration form 1</code></pre>
+<p>它也可以用在 array variable 的 name 之后：</p>
+<pre><code class="language-java">int array[]; // declaration form 2: less used in practice</code></pre>
+<p>我们将使用第一种 declaration 形式，因为它在编写 Java 时最常被使用。</p>
+<h5 id="creating-an-array-with-specified-elements">用 specified elements 创建一个 array</h5>
+<p>Java 提供了几种方式来创建一个带有 specified elements 的 array。</p>
+<p>对一个 array 进行 <a class="theory-lookup not-relevant" href="/learn/step/3511" target="_blank" title="In Java, instantiation is the process of creating an object from a class blueprint. | This is done using the 'new' keyword followed by the class name, which allocates memory for the object and calls its constructor to initialize the object's state. Instantiated objects have their own identity and state, allowing them to interact with other objects and methods in the program. It's important to note that instantiation is a fundamental concept in object-oriented programming, as it enables the creation of multiple instances of a class, each with its own unique characteristics and behavior.">instantiate</a> 并 initialize 的最简单方式是枚举它的所有 elements：</p>
+<pre><code class="language-java">int[] numbers = { 1, 2, 3, 4 }; // instantiating and initializing an array of 1, 2, 3, 4</code></pre>
+<p>另一种方式是使用 variables 来 initialize 一个 array：</p>
+<pre><code class="language-java">int a = 1, b = 2, c = 3, d = 4;
+int[] numbers = { a, b, c, d }; // instantiating and initializing an array of 1, 2, 3, 4</code></pre>
+<p>在这种情况下，我们在 array creation 的时刻就应该拥有所有 elements。</p>
+<h5 id="creating-an-array-using-the-new-keyword">使用 "new" keyword 创建一个 array</h5>
+<p>创建一个 array 最通用的方式是使用特殊 keyword <code class="language-java">new</code> 并指定所需的 elements 数量：</p>
+<pre><code class="language-java">int n = ...; // n is a length of an array
+int[] numbers = new int[n];</code></pre>
+<p>当 elements 的数量在程序启动之前就已知时，这种形式很有用。当我们用指定的 length 如 <code class="language-java">[n]</code> 或 <code class="language-java">[5]</code> 创建一个 array object 的 instance 并且不显式枚举它的 elements 时，这个 array 会用其类型的 <a class="theory-lookup not-relevant" href="/learn/step/3511" target="_blank" title="In Java, a default value is a value that is automatically assigned to a variable, field, or array element if no explicit initial value is provided. | For example, an array of a primitive type is initialized with default values. Variables of type boolean are initialized to false, while numeric types are initialized to zero. For object reference types, the default value is null. When creating an object of a class, if no constructor is defined, the compiler automatically provides a default no-argument constructor that initializes all fields with their default values. However, if a specific constructor is defined, the default constructor will not be created.">default values</a> 来 initialized。</p>
+<p>现在，这个 array 有 <code class="language-java">n</code> 个 elements。每个 element 都等于 zero（类型 <code class="language-java">int</code> 的 default value）。接下来，我们应该对 elements 进行显式的 initialization。</p>
+<p></p>
+<p></p>
+<div class="alert alert-warning"><p>一个 array 的 size 不能大于 <code class="language-java">Integer.MAX_VALUE</code>。实际上，它甚至比这个值还要略小一些。</p></div>
+<p></p>
+<p></p>
+<p>可以把 declaration 和 instantiation 分成两行：</p>
+<pre><code class="language-java">int[] numbers; // declaration
+numbers = new int[n]; // instantiation and initialization with default values</code></pre>
+<p>此外，我们可以写出 keyword <code class="language-java">new</code> 并枚举一个 array 的所有 elements：</p>
+<pre><code class="language-java">float[] floatNumbers; // declaration 
+floatNumbers = new float[] { 1.02f, 0.03f, 4f }; // instantiation and initialization</code></pre>
+<p>默认情况下，一个 <a class="theory-lookup not-relevant" href="/learn/step/3511" target="_blank" title="In Java, a primitive type is one of eight built-in data types provided by the language. | They are represented by keywords and are not objects, unlike reference types. Primitive types are divided into groups based on their meaning, and each group operates similarly but has different sizes and ranges of value. The most commonly used primitive type is `int`, which represents an integer number. Java also provides several types for integer and fractional numbers, which are often used in arithmetic expressions. Primitive types store their value directly, unlike reference types that store a reference to an object located elsewhere.">primitive type</a> 的 array 会用 default values 来 initialized。对于其他 values，你需要显式地填充 values，或者使用 utility class Arrays。它提供了一种便捷的方式，用一些 values 填充整个 array 或它的一部分：</p>
+<pre><code class="language-java">int size = 10;
+char[] characters = new char[size];
+
+// It takes an array, start index, end index (exclusive) and the value for filling the array
+Arrays.fill(characters, 0, size / 2, 'A'); 
+Arrays.fill(characters, size / 2, size, 'B');
+
+System.out.println(Arrays.toString(characters)); // it prints [A, A, A, A, A, B, B, B, B, B]</code></pre>
+<h5 id="the-length-of-an-array">一个 array 的 length</h5>
+<p>要获取一个现有 array 的 length，访问特殊 property <code class="language-java">arrayName.length</code>。这里有一个例子：</p>
+<pre><code class="language-java">int[] array = { 1, 2, 3, 4 }; // an array of numbers
+        
+int length = array.length; // number of elements of the array
+        
+System.out.println(length); // 4</code></pre>
+<h5 id="accessing-elements">访问 elements</h5>
+<p>一个 array 的 elements 的 values 可以被改变。你可以使用 index 来设置这个 array 的一个 value，或者从中获取一个 value。</p>
+<p>通过 index 设置 value：</p>
+<pre><code class="language-java">array[index] = val;</code></pre>
+<p>通过 index 获取 value：</p>
+<pre><code class="language-java">val = array[index];</code></pre>
+<p>一个 array 的 indexes 拥有从 <strong>0</strong> 到 <strong>length – 1</strong> inclusive 的 numbers。</p>
+<p>让我们看一个例子。</p>
+<pre><code class="language-java">int[] numbers = new int[3]; // numbers: [0, 0, 0]
+numbers[0] = 1; // numbers: [1, 0, 0]
+numbers[1] = 2; // numbers: [1, 2, 0]
+numbers[2] = numbers[0] + numbers[1]; // numbers: [1, 2, 3]</code></pre>
+<p>这段代码的工作方式如下：</p>
+<ul><li><p>在第一行中，名为 <code class="language-java">numbers</code> 的 integers 的 array 被创建，其中包含三个 elements。它被初始化为 default values，对于 <code class="language-java">int</code> type 来说就是 0。</p></li><li><p>在第二行中，值 "1" 通过其 index 被 assigned 到这个 array 的第一个 element（不要忘记，第一个 element 的 index 是 0）。</p></li><li><p>在第三行中，值 "2" 通过其 index 被 assigned 到这个 array 的第二个 element（numbers[1] 是第二个 element）。</p></li><li><p>在最后一行中，前两个 elements 的 sum 通过其 index 被 assigned 到第三个 element。</p></li></ul>
+<p></p>
+<p></p>
+<div class="alert alert-primary"><p>如果我们尝试通过一个 index 访问一个不存在的 element，那么一个 <a class="theory-lookup not-relevant" href="/learn/step/3511" target="_blank" title="In Java, a runtime exception is an exception that occurs during the execution of a program, as opposed to a compile-time error. | These exceptions are caused by errors in the code that do not prevent the program from running, but will cause the program to crash when it encounters a broken line of code - a line containing an error. Runtime exceptions are instances of classes that are part of a class hierarchy rooted at the base class Throwable. When a runtime exception is thrown, the Java runtime system attempts to find a suitable handler for it, which can be located in the same method where the exception occurred or in a calling method.">runtime exception</a> 就会 occurs。</p></div>
+<p></p>
+<p></p>
+<p>例如，让我们尝试获取所考虑的 array <code class="language-java">numbers</code> 的第四个 element（其 index 为 3）。</p>
+<pre><code class="language-java">int elem = numbers[3];</code></pre>
+<p>这个程序 throws 一个 <code class="language-java">ArrayIndexOutOfBoundsException.</code></p>
+<p>在对一个 array 的 elements 进行 indexing 时要小心。在 Hyperskill Blog 上的 Multidimensional arrays in Java 中阅读更多关于这个主题的内容！</p>
+<h5 id="conclusion">结论</h5>
+<p>一个 array 是相同 type 的 elements 的 collection。它允许将 elements 按顺序存储在 memory 中，并将它们作为一个 unit 一起处理。在这个主题中，你学习了如何 declare、instantiate 和 initialize 一个 array，以及创建一个带有指定 elements 的 array。我们还向你展示了如何使用 <code class="language-java">new</code> keyword 创建一个 array、获取一个 array 的 length，以及访问它的 elements 来改变它们的 values。</p>
+<div class="alert alert-primary"><p>Arrays 一开始可能难以理解，但不要担心！我们准备了各种 tasks 来帮助你掌握这个概念。记住，犯错误是学习的一部分，你有 <strong>seven</strong> 条 lives 来保护你，每 24 hours 补充一次。如果你想要无限的练习和更广阔的学习体验，考虑我们的 premium subscription，获得 <a href="https://hyperskill.org/pricing" rel="noopener noreferrer nofollow" target="_blank">unlimited</a> lives。</p></div>

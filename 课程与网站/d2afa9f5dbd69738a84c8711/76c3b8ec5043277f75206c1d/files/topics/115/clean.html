@@ -1,0 +1,66 @@
+<p>当 programmers 在写一个 real program 时，他们使用 standard classes 作为 building blocks。然而，他们经常需要 declare 新的 program-specific classes，以更好地表示 domain area。在本主题中，我们将看到你如何在 Java 中创建一个 <strong>custom class</strong>。</p>
+<h5 id="declaring-new-classes">Declaring 新的 classes</h5>
+<p>一个新的 class 是用 <code class="language-java">class</code> keyword 后跟 class 的 name 来 <a class="theory-lookup not-relevant" href="/learn/step/3618" target="_blank" title="In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifier, return type (for method), and initial value (for variable). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. In the context of variables, a declaration specifies the type, name, and initial value of a variable. The type of a variable determines what possible operations can be performed on the variable and which value can be stored in it. Every variable has a name (also known as an identifier) to distinguish it from others. Before using a variable, it must be declared. The general form of a variable declaration is: `type identifier = value;`
+
+It's important to note that a declaration is not the same as an assignment.">declared</a> 的。例如，这就是你如何创建一个名为 <code class="language-java">Nothing</code> 的 class：</p>
+<pre><code class="language-java">class Nothing {
+    // empty body
+}</code></pre>
+<p>一个 class body 可以包含 fields、methods 和 constructors。<strong>Fields</strong> 存储 data，<strong>methods</strong> 定义 behavior，而 <strong>constructors</strong> 允许我们创建并初始化 class 的新 objects。并非所有 Java classes 都有 fields 和 methods，所以有时你会看到没有它们的 classes。</p>
+<p>一个 class 的 <a class="theory-lookup not-relevant" href="/learn/step/3618" target="_blank" title="In Java, a source code is the human-readable text version of a program written in the Java programming language. | It is typically stored in a file with a .java extension and can be edited using a text editor or an Integrated Development Environment (IDE). The source code is compiled by the Java compiler into bytecode, which is a low-level, platform-independent representation of the program. This bytecode can then be executed by the Java Virtual Machine (JVM) on any platform that has a JVM installed. The source code can also be decompiled back into readable Java code using a decompiler.">source code</a> 被放在一个 <code class="language-java">.java</code> file 中。通常，一个 source code file 只包含一个 class，并且与该 class 同名，但有时一个 file 可以包含更多 classes。</p>
+<h5 id="writing-fields">Writing fields</h5>
+<p>一个 <strong>field</strong> 是一个存储 data 的 <a class="theory-lookup not-relevant" href="/learn/step/3618" target="_blank" title="In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.">variable</a>。它可以具有任何 type，包括 <a class="theory-lookup not-relevant" href="/learn/step/3618" target="_blank" title="In Java, a primitive type is one of eight built-in data types provided by the language. | They are represented by keywords and are not objects, unlike reference types. Primitive types are divided into groups based on their meaning, and each group operates similarly but has different sizes and ranges of value. The most commonly used primitive type is `int`, which represents an integer number. Java also provides several types for integer and fractional numbers, which are often used in arithmetic expressions. Primitive types store their value directly, unlike reference types that store a reference to an object located elsewhere.">primitive types</a>（int、float、boolean 等）和 classes（甚至同一个 class）。一个 class 可以拥有你需要的任意多个 fields。</p>
+<p>让我们 declare 一个 class <code class="language-java">Patient</code>：</p>
+<pre><code class="language-java">/**
+ * The class is a "blueprint" for patients
+ */
+class Patient {
+
+    String name;
+    int age;
+    float height;
+}</code></pre>
+<p>这个 class 表示 hospital information system 中的一个 patient。它有三个 fields，用于存储关于该 patient 的重要信息：<code class="language-java">name</code>、<code class="language-java">age</code> 和 <code class="language-java">height</code>。class <code class="language-java">Patient</code> 的所有 objects 都有相同的 fields，但它们的 values 对每个 object 可能不同。</p>
+<h5 id="creating-objects">Creating objects</h5>
+<p>让我们使用 keyword <strong>new</strong> 创建 class <code class="language-java">Patient</code> 的一个 <strong>instance</strong>：</p>
+<pre><code class="language-java">Patient patient = new Patient(); </code></pre>
+<p>当你创建一个新 object 时，每个 field 都用对应 type 的 <a class="theory-lookup not-relevant" href="/learn/step/3618" target="_blank" title="In Java, a default value is a value that is automatically assigned to a variable, field, or array element if no explicit initial value is provided. | For example, an array of a primitive type is initialized with default values. Variables of type boolean are initialized to false, while numeric types are initialized to zero. For object reference types, the default value is null. When creating an object of a class, if no constructor is defined, the compiler automatically provides a default no-argument constructor that initializes all fields with their default values. However, if a specific constructor is defined, the default constructor will not be created.">default value</a> 初始化。</p>
+<pre><code class="language-java">System.out.println(patient.name); // it prints null
+System.out.println(patient.age); // it prints 0</code></pre>
+<h5 id="creating-multiple-objects-of-the-same-class">创建同一个 class 的多个 objects</h5>
+<p>下面的 program 创建 class <code class="language-java">Patient</code> 的两个 objects，并打印关于它们的信息。</p>
+<pre><code class="language-java">public class PatientDemo {
+    
+    public static void main(String[] args) {
+        
+        Patient john = new Patient();
+        
+        john.name = "John";
+        john.age = 30;
+        john.height = 180;
+        
+        System.out.println(john.name + " " + john.age + " " + john.height);
+            
+        Patient alice = new Patient();
+
+        alice.name = "Alice";
+        alice.age = 22;
+        alice.height = 165;
+        
+        System.out.println(alice.name + " " + alice.age + " " + alice.height);
+    }
+}
+
+class Patient {
+
+    String name;
+    int age;
+    float height;
+}</code></pre>
+<p>注意，<strong> </strong>两个 classes 都被放在同一个名为 <code class="language-java">PatientDemo.java</code> 的 file 中。如果我们把两个或更多 classes 放在同一个 <code class="language-java">.java</code> file 中，其中只有一个可以被 declare 为 public，并且 <code class="language-java">.java</code> file 的 name 必须与 <code class="language-java">.java</code> file 中的 public class 匹配。</p>
+<p>在上面的 code 中，我们创建了两个 patients，John 和 Alice，定义了它们 fields 的 values，然后打印出关于它们的信息。因此，上面 code 的 output 是：</p>
+<pre><code class="language-java">John 30 180.0
+Alice 22 165.0</code></pre>
+<h5 id="summary">Summary</h5>
+<p>在本主题中，我们学习了如何在 Java 中创建 classes。Custom classes 可能非常有用，因为它们允许你定义最适合你用途的 fields 和 methods。</p>
+<p>Fields 保持 class 的 instances 的当前 state（data），并且它们的 values 对不同 instances 可以不同。你可以创建 class 的 objects，为它们的 fields 赋值，并在你的 programs 中使用这些 objects。总而言之，classes 是非常强大的工具，我们希望你能在你的 projects 中使用它们！</p>

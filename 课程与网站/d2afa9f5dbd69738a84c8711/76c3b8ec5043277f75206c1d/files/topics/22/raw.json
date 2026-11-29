@@ -1,0 +1,107 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3596",
+  "knowledge_graph": {
+    "current_topic_id": 22,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      251,
+      195,
+      1266,
+      22
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Object-oriented programming / Class hierarchies / The base class / Object class",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 251,
+        "parent_id": 1258,
+        "title": "Object-oriented programming",
+        "url": "https://hyperskill.org/knowledge-map/251"
+      },
+      {
+        "id": 195,
+        "parent_id": 251,
+        "title": "Class hierarchies",
+        "url": "https://hyperskill.org/knowledge-map/195"
+      },
+      {
+        "id": 1266,
+        "parent_id": 195,
+        "title": "The base class",
+        "url": "https://hyperskill.org/knowledge-map/1266"
+      }
+    ]
+  },
+  "topic": {
+    "id": 22,
+    "title": "Object class",
+    "theory": 3596,
+    "parent_id": 1266,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      128
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 3596,
+    "title": "Object class",
+    "topic": 22,
+    "topic_theory": 3596,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:21:41.799000Z",
+    "content_updated_at": "2025-02-13T11:09:08.454000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>The Java Standard Library has a class named <code class=\"language-java\">Object</code> that is the default parent of all standard classes and your custom classes. Every class extends this one implicitly, therefore it's the root of inheritance in Java programs. The class belongs to the <code class=\"language-java\">java.lang</code> package that is imported by default.</p>\n<h5 id=\"instantiating-the-object-class\">Instantiating the Object class</h5>\n<p>Let's create an instance of the <code class=\"language-java\">Object</code> class.</p>\n<pre><code class=\"language-java\">Object anObject = new Object();</code></pre>\n<p>The <code class=\"language-java\">Object</code> class can refer to an instance of any class because any instance is a kind of <code class=\"language-java\">Object</code>  (<em>upcasting</em>).</p>\n<pre><code class=\"language-java\">Long number = 1_000_000L;\nObject obj1 = number; // an instance of Long can be cast to Object\n\nString str = \"str\";\nObject obj2 = str; // the same with an instance of String</code></pre>\n<p>When we <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3596\" target=\"_blank\" title=\"In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifier, return type (for method), and initial value (for variable). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. In the context of variables, a declaration specifies the type, name, and initial value of a variable. The type of a variable determines what possible operations can be performed on the variable and which value can be stored in it. Every variable has a name (also known as an identifier) to distinguish it from others. Before using a variable, it must be declared. The general form of a variable declaration is: `type identifier = value;`\n\nIt's important to note that a declaration is not the same as an assignment.\">declare</a> a class, we can explicitly extend the <code class=\"language-java\">Object</code> class. However, there is no point, since the extension is already done implicitly. We advise you to avoid redundancy in your code, but here's an example, just in case:</p>\n<pre><code class=\"language-java\">class A extends Object { }</code></pre>\n<p>In your own solutions, it is enough to write <code class=\"language-java\">class A { }</code>.</p>\n<h5 id=\"methods-provided-by-the-object-class\">Methods provided by the Object class</h5>\n<p>The <code class=\"language-java\">Object</code> class provides some common methods to all subclasses. It has nine <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3596\" target=\"_blank\" title=\"In Java, an instance method is a method that belongs to each object created of a particular class. | It can access fields of the specific object of the class. For example, if we have a class with two instance methods: method1() and method2(), and two objects: object1 and object2, the output of these methods will be different for each object because they have different values for the fields. To use an instance method, you must first create an object.\">instance methods</a> (excluding overloaded methods) which can be divided into four groups:</p>\n<ul>\n<li><strong>thread synchronization:</strong> <code class=\"language-java\">wait</code>, <code class=\"language-java\">notify</code>, <code class=\"language-java\">notifyAll</code>;</li>\n<li><strong>object identity</strong>: <code class=\"language-java\">hashCode</code>, <code class=\"language-java\">equals</code>;</li>\n<li><strong>object management</strong>: <code class=\"language-java\">finalize</code><em>, </em><code class=\"language-java\">clone</code><em>, </em><code class=\"language-java\">getClass</code><em>;</em></li>\n<li><strong>human-readable representation</strong>: <code class=\"language-java\">toString</code>;</li>\n</ul>\n<p>This way of grouping methods isn't perfect, but it can help you remember them. Here's a more detailed explanation of the methods:</p>\n<ul>\n<li>The first group of methods (<code class=\"language-java\">wait</code>, <code class=\"language-java\">notify</code>, <code class=\"language-java\">notifyAll</code><em>)</em> are for working in multithreaded applications.</li>\n<li><code class=\"language-java\">hashCode</code> returns a hash code value for the object.</li>\n<li><code class=\"language-java\">equals</code><em> </em>indicates whether some other object is <strong>\"equal to\"</strong> this particular one.</li>\n<li><code class=\"language-java\">finalize</code> is called by the garbage collector (GC) on an object when the GC wants to clean it up. (<strong>Note: </strong>this method has been deprecated as of JDK 9).</li>\n<li><code class=\"language-java\">clone</code> creates and returns a copy of the object.</li>\n<li><code class=\"language-java\">getClass</code> returns an instance of <code class=\"language-java\">Class</code>, which has information about the runtime class.</li>\n<li><code class=\"language-java\">toString</code> returns a string representation of the object.</li>\n</ul>\n<p>Some of the methods listed above are native, which means they are implemented using <strong>native</strong> code. It is typically written in C or C++. Native methods are usually used to interface with system calls or libraries written in other programming languages.</p>\n<p>In the following topics, we will consider these <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3596\" target=\"_blank\" title=\"In Java, a class method, also known as a static method, is a method that is associated with a class rather than an instance of a class. | It can be invoked directly using the class name and does not require an object to be created. Class methods are typically used for utility functions that don't depend on the state of an object. They can only access static variables and call other static methods of the same class. A utility method in Java is an example of a static method that provides a common functionality which can be used across the project.\">class methods</a> in more detail.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>The <code class=\"language-java\">Object</code> class is a default class in the <code class=\"language-java\">java.lang</code> package and is the root of inheritance in Java programs. Every instance of any class is a kind of <code class=\"language-java\">Object</code> so there is no need to explicitly extend it when declaring a class. It provides some common methods to all subclasses, including nine instance methods that are divided into four groups in the present topic for your convenience. Some of these methods are native so you can use them to interface with system calls or other programming language libraries. You will learn about the methods in the next topics.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "instantiating-the-object-class",
+          "title": "Instantiating the Object class"
+        },
+        {
+          "id": "methods-provided-by-the-object-class",
+          "title": "Methods provided by the Object class"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

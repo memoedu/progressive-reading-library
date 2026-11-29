@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-667",
+  "title": "Taking elements",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.950",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functional programming"
+        }
+      ]
+    },
+    {
+      "id": "category.57",
+      "parentId": "category.950",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functional streams"
+        }
+      ]
+    },
+    {
+      "id": "topic.667",
+      "parentId": "category.57",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Taking elements"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.1",
+      "parentId": "topic.667",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你只想从 stream 中 take 一定数量的 elements 或 skip 其中一些，你可以 invoke "
+        },
+        {
+          "kind": "markdown",
+          "value": "`limit(n)`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`skip(m)`"
+        },
+        {
+          "kind": "text",
+          "value": " methods。但如果你需要 take 或 skip 一些 elements 直到某个 condition 为 true 呢？从 Java 9 开始，streams 有两个方便的方法来做到这一点。它们可以基于给定的 predicate，从 stream 中 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*take*"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*drop*"
+        },
+        {
+          "kind": "text",
+          "value": " 一个连续的 elements 子序列。"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.2",
+      "parentId": "topic.667",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "takeWhile method"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.3",
+      "parentId": "topic.667.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`takeWhile`"
+        },
+        {
+          "kind": "text",
+          "value": " method 从 stream 中 takes elements，直到遇到第一个不合适的 element。这个 element 以及其余所有都被 discarded。哪个 element 不合适由传递给这个 method 的 predicate 决定。如果所有 elements 都 match 这个 predicate，结果将包含与初始 stream 相同的 elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.4",
+      "parentId": "topic.667.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在下面的例子中，我们创建一个 numbers 的 stream，并在它们大于零时 take elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.5",
+      "parentId": "topic.667.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Integer> numbers =\n        Stream.of(3, 5, 1, 2, 0, 4, 5)\n                .takeWhile(n -> n > 0)\n                .collect(Collectors.toList());\n\nSystem.out.println(numbers); // [3, 5, 1, 2]"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.6",
+      "parentId": "topic.667.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`takeWhile`"
+        },
+        {
+          "kind": "text",
+          "value": " method 在 take 了 element "
+        },
+        {
+          "kind": "markdown",
+          "value": "`0`"
+        },
+        {
+          "kind": "text",
+          "value": " 之后 stops，因为 condition 变为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.7",
+      "parentId": "topic.667.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们相信这个 method 足够清晰，不必在它上面停留太久。"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.8",
+      "parentId": "topic.667",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "dropWhile method"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.9",
+      "parentId": "topic.667.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "还有一个相反的方法叫做 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`dropWhile`"
+        },
+        {
+          "kind": "text",
+          "value": "。它 drops 那些 match 给定 predicate 的 elements，直到第一个不 match 它的 element。这个 element 以及所有剩余的 elements 都包含在结果中。如果所有 elements 都 match 这个 predicate，结果将是一个空的 stream。"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.10",
+      "parentId": "topic.667.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里是和之前相同的例子，但用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`dropWhile`"
+        },
+        {
+          "kind": "text",
+          "value": " 代替 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`takeWhile`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.11",
+      "parentId": "topic.667.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Integer> numbers =\n        Stream.of(3, 5, 1, 2, 0, 4, 5)\n                .dropWhile(n -> n > 0)\n                .collect(Collectors.toList());\n\nSystem.out.println(numbers); // [0, 4, 5]"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.12",
+      "parentId": "topic.667.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`dropWhile`"
+        },
+        {
+          "kind": "text",
+          "value": " method 在 take 了 element 0 之后立即 stops dropping，因为 condition 变为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "。elements "
+        },
+        {
+          "kind": "markdown",
+          "value": "`0`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`4`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`5`"
+        },
+        {
+          "kind": "text",
+          "value": " 保留在 stream 中。"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.13",
+      "parentId": "topic.667",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "unordered streams 的情况"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.14",
+      "parentId": "topic.667.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "两个 methods "
+        },
+        {
+          "kind": "markdown",
+          "value": "`takeWhile`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`dropWhile`"
+        },
+        {
+          "kind": "text",
+          "value": " 在 ordered streams 的情况下都工作良好。这样的 streams 由 ordered collections（例如 lists）创建，或在 operations（如 sorting）期间获得。但如果我们处理的是像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[set](https://hyperskill.org/learn/step/8413)"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 unordered collection 呢？事实证明，在这种情况下，两个 operations 的行为都是 nondeterministic 的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.15",
+      "parentId": "topic.667.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "举个例子，假设我们有一个 Java conferences 的 set，其中有一个 Kotlin conference。我们可以尝试一直 take conferences names，只要它们以 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`\"J\"`"
+        },
+        {
+          "kind": "text",
+          "value": " 开头，并在第一个不合适的 conference 处 stop。"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.16",
+      "parentId": "topic.667.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Set<String> conferences = Set.of(\n        \"JokerConf\", \"JavaZone\",\n        \"KotlinConf\", \"JFokus\"\n);\n\nconferences.stream()\n        .takeWhile(word -> word.startsWith(\"J\"))\n        .forEach(System.out::println);"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.17",
+      "parentId": "topic.667.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "由于我们不知道 set 中 names 的顺序，这段代码的结果可能总是不同，包含从 0 到 3 个 conference names。这绝对不是我们这里想要的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.18",
+      "parentId": "topic.667.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "将 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`takeWhile`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`dropWhile`"
+        },
+        {
+          "kind": "text",
+          "value": " 与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[unordered streams](https://hyperskill.org/learn/step/8413)"
+        },
+        {
+          "kind": "text",
+          "value": " 一起使用会导致 nondeterministic 行为，并因此导致 bugs。"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.19",
+      "parentId": "topic.667.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这种情况下如何实现可重复的结果？"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.20",
+      "parentId": "topic.667.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List`"
+        },
+        {
+          "kind": "text",
+          "value": " 代替 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Set`"
+        },
+        {
+          "kind": "text",
+          "value": "；"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.21",
+      "parentId": "topic.667.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`takeWhile()`"
+        },
+        {
+          "kind": "text",
+          "value": " 之前 add "
+        },
+        {
+          "kind": "markdown",
+          "value": "`sorted()`"
+        },
+        {
+          "kind": "text",
+          "value": " method，以始终 keep stream 内相同的 elements 顺序。"
+        }
+      ]
+    },
+    {
+      "id": "topic.667.body.22",
+      "parentId": "topic.667.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这就是我们对从 stream 中 taking / dropping elements 的讨论的结论。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/8413",
+    "upstreamTopicId": 667,
+    "originalContentSha256": "33c8719ddf3782e39236b677dc527aafbd90c560cd6a2daaedb2e7944544e882"
+  }
+}

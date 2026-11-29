@@ -1,0 +1,106 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/5130",
+  "knowledge_graph": {
+    "current_topic_id": 317,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      158,
+      1763,
+      317
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Design patterns / Creational patterns / Builder",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 158,
+        "parent_id": 1258,
+        "title": "Design patterns",
+        "url": "https://hyperskill.org/knowledge-map/158"
+      },
+      {
+        "id": 1763,
+        "parent_id": 158,
+        "title": "Creational patterns",
+        "url": "https://hyperskill.org/knowledge-map/1763"
+      }
+    ]
+  },
+  "topic": {
+    "id": 317,
+    "title": "Builder",
+    "theory": 5130,
+    "parent_id": 1763,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      157,
+      124,
+      1790
+    ],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 5130,
+    "title": "Builder",
+    "topic": 317,
+    "topic_theory": 5130,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:49:02.811000Z",
+    "content_updated_at": "2025-02-13T11:09:11.039000Z",
+    "block": {
+      "name": "text",
+      "text": "<h5 id=\"the-design-problem\">The design problem</h5>\n<p>Imagine a pleasant situation that you are in a restaurant and making an order. The restaurant has all these signature dishes, each of them consisting of a set of ingredients. It can happen that a guest wants their dish modified: suppose, you don't eat onion or are allergic to peanuts or some other specific ingredient. The chef then would have to change the properties of a dish dynamically. In situations like that, the <strong>Builder </strong>design pattern really saves the day. Let's see how. </p>\n<p>Imagine you work on some GUI library. As a developer, you do your best to make your library convenient for application developers who will use it later. The library has an alert dialog element, which contains title, text, apply and cancel buttons, footer, and picture. You decided to create a class describing it:</p>\n<pre><code class=\"language-java\">class AlertDialog {\n    private String title;\n    private String text;\n    private String applyButton;\n    private String cancelButton;\n    private String footer;\n    private String picture;\n\n    AlertDialog(String title, String text, String applyButton, String cancelButton, String footer, String picture) {\n        this.title = title;\n        this.text = text;\n        this.applyButton = applyButton;\n        this.cancelButton = cancelButton;\n        this.footer = footer;\n        this.picture = picture;\n    }\n}</code></pre>\n<p>To create an instance, just call the constructor:</p>\n<pre><code class=\"language-java\">AlertDialog alertDialog = new AlertDialog(\"title\", \"text\", \"applyButton\", \"cancelButton\", \"footer\", \"pathToPicture\");</code></pre>\n<p>Suppose an application developer needs an element with the title and apply button only. In such a case, your constructor doesn't look friendly and affects the code readability:</p>\n<pre><code class=\"language-java\">AlertDialog alertNotification = new AlertDialog(\"Completed successfully\", null, \"Ok\", null, null, null);</code></pre>\n<p>To avoid such constructor calls in application code, you create the corresponding constructor:</p>\n<pre><code class=\"language-java\">class AlertDialog {\n    ...\n\n    AlertDialog(String title, String applyButton) {\n        this(title, null, applyButton, null, null, null);\n\n    ...\n}</code></pre>\n<p>The problem seems to be solved, but only until an application developer decides to create an element with another combination of elements. In this case, you need to create a new constructor as well. Thus the number of constructors grows again. Such a situation is called constructor pollution.</p>\n<p>An alternative way is adding one default constructor <code class=\"language-java\">AlertDialog() {...}</code> and setters for each field:</p>\n<pre><code class=\"language-java\">AlertDialog alertDialog = new AlertDialog();\nalertDialog.setTitle(\"Completed successfully\");\nalertDialog.setApplyButton(\"Ok\");</code></pre>\n<p>It solves the problem, but in case if AlertDialog instances must be immutable, the solution doesn't work.</p>\n<h5 id=\"the-builder-pattern\">The Builder pattern</h5>\n<p>The <strong>Builder</strong> pattern is a <strong>creational</strong> design pattern used to separate complex object construction from its representation. It can be used to create objects with a specified structure step-by-step. The main benefit is that you can avoid the so-called constructor pollution. </p>\n<p style=\"text-align: center;\"><picture><img alt=\"The Builder pattern\" height=\"547\" src=\"https://ucarecdn.com/3cde3c0f-45f0-429d-9600-7157e3b40d94/\" width=\"847\"/></picture></p>\n<p>The <a class=\"theory-lookup not-relevant\" href=\"/learn/step/5130\" target=\"_blank\" title=\"In Java, the builder pattern is a creational design pattern used to separate complex object construction from its representation. | It allows for the creation of objects with a specified structure step-by-step. The pattern consists of a builder interface that describes the steps of product construction, a builder class that serves to generate object instances, and a concrete builder that implements the builder to make the required representation of the product. This pattern is particularly useful for creating objects with a variable set of steps and can be used in combination with other patterns such as the composite pattern or factory pattern.\">builder pattern</a> has the following components: </p>\n<ul><li><p><strong>Builder</strong> interface describes the steps of product construction. Each complex object requires the service of a <strong>Builder</strong> class to generate object instances.</p></li></ul>\n<ul><li><p><strong>ConcreteBuilder</strong> implements <strong>Builder</strong> to make the required representation of the product. It will construct and assemble the parts of the final product and provide the interface to retrieve it. This is the main component that keeps track of the specific representation of the product.</p></li></ul>\n<ul><li><p><strong>Director</strong> manages the object creation process using the <strong>Builder</strong> class, and it will not directly create and assemble the final complex object.</p></li></ul>\n<ul><li><p><strong>Product</strong> is the complex object constructed using the concrete builder class which contains the final user-requested representation.</p></li></ul>\n<p>In our example, we will create a simple <em>AlertDialog</em> with a fixed structure: <em>Title, Text, ApplyButton, </em>and <em>CancelButton. </em>Note that the Builder pattern allows us to avoid the fixed properties, but it can't allow extending them. You will see it further.</p>\n<h5 id=\"example\">Example</h5>\n<p>There are only two steps, but stay vigilant as the first step is capacious and powerful. The implementation of <em>AlertDialog </em>contains its Builder:</p>\n<pre><code class=\"language-java\">class AlertDialog {\n    private String title;\n    private String text;\n    private String applyButton;\n    private String cancelButton;\n\n    private AlertDialog(String title, String text, String applyButton, String cancelButton) {\n        this.title = title;\n        this.text = text;\n        this.applyButton = applyButton;\n        this.cancelButton = cancelButton;\n    }\n\n    @Override\n    public String toString() {\n        String str = \"\";\n        if (title != null) {\n            str += \"The title is: \\\"\" + title + \"\\\"\\n\";\n        }\n        if (text != null) {\n            str += \"The text is: \\\"\" + text + \"\\\"\\n\";\n        }\n        if (applyButton != null) {\n            str += \"The applyButton is: \\\"\" + applyButton + \"\\\"\\n\";\n        }\n        if (cancelButton != null) {\n            str += \"The cancelButton is: \\\"\" + cancelButton + \"\\\"\\n\";\n        }\n\n        return str;\n    }\n\n    static class Builder {\n        private String title;\n        private String text;\n        private String applyButton;\n        private String cancelButton;\n\n        Builder() {}\n\n        Builder setTitle(String title) {\n            this.title = title;\n            return this;\n        }\n\n        Builder setText(String text) {\n            this.text = text;\n            return this;\n        }\n\n        Builder setApplyButton(String applyButton) {\n            this.applyButton = applyButton;\n            return this;\n        }\n\n        Builder setCancelButton(String cancelButton) {\n            this.cancelButton = cancelButton;\n            return this;\n        }\n\n        AlertDialog build() {\n            return new AlertDialog(title, text, applyButton, cancelButton);\n        }\n    }\n}</code></pre>\n<p>For simplicity, the example doesn't contain <strong>Builder</strong> and <strong>Director</strong>. <code class=\"language-java\">Builder</code> is a <strong>ConcreteBuilder</strong> here. <code class=\"language-java\">AlertDialog</code> is a <strong>Product</strong>. Note that we made the constructor <code class=\"language-java\">private</code> to prevent direct usage. </p>\n<p>The last step is <em>TestDrive. </em>As you can see above, method <em>build() </em>returns the object we needed. This is our trigger starting object creation and works as a <strong>Director</strong>.</p>\n<pre><code class=\"language-java\">class TestDrive {\n    public static void main(String[] args) {\n\n        AlertDialog twoButtonsDialog = new AlertDialog.Builder()\n                .setTitle(\"Two buttons dialog\")\n                .setText(\"You can use either `Okay` or `Cancel`\")\n                .setApplyButton(\"Okay\")\n                .setCancelButton(\"Cancel\")\n                .build();\n\n        System.out.println(twoButtonsDialog);\n\n        AlertDialog oneButtonsDialog = new AlertDialog.Builder()\n                .setTitle(\"One button dialog\")\n                .setText(\"You can use `Close` only\")\n                .setCancelButton(\"Close\")\n                .build();\n\n        System.out.println(oneButtonsDialog);\n    }\n}</code></pre>\n<p>And that's it. Although the example pattern code structure differs from a pattern structure described in UML, this is a common builder implementation. The pattern looks small and easy to implement, but it is extremely helpful in combination with other patterns, such as <em>Composite</em> <em>pattern, </em>any<em> <a class=\"theory-lookup not-relevant\" href=\"/learn/step/5130\" target=\"_blank\" title=\"In Java, the factory pattern is a creational design pattern that provides an interface for creating objects in a superclass, but allows subclasses to alter the type of objects that will be created. | It's like being the CEO of a factory where you have an engineer who can create any type of product based on the specifications provided. The factory method pattern defines an interface for creating an object, but lets subclasses decide which class to instantiate. The factory pattern allows a class to delegate instantiation to subclasses, which can encapsulate the code for creating objects of a hierarchy in a special place (the factory). This way, the client code is relieved from knowing the details of the object creation process and is protected from changes in the class hierarchy. The abstract factory pattern is a type of factory pattern that encapsulates the creation of related or dependent objects. It provides a way to encapsulate a group of individual factories that have a common theme without specifying their concrete classes.\">Factory pattern</a>, </em>and others<em>. </em>Finally, the output is: </p>\n<pre><code class=\"language-java\">The title is: \"Two buttons dialog\"\nThe text is: \"You can use either `Okay` or `Cancel`\"\nThe applyButton is: \"Okay\"\nThe cancelButton is: \"Cancel\"\n\nThe title is: \"One button dialog\"\nThe text is: \"You can use `Close` only\"\nThe cancelButton is: \"Close\"\n</code></pre>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>We have created an encapsulated step-by-step creational process. Also, the builder provides an opportunity to create an object with a variable set of steps and consequently instantiated properties  (unlike \"one-step\" Factory Patterns).</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "the-design-problem",
+          "title": "The design problem"
+        },
+        {
+          "id": "the-builder-pattern",
+          "title": "The Builder pattern"
+        },
+        {
+          "id": "example",
+          "title": "Example"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

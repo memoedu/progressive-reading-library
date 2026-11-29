@@ -1,0 +1,648 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-45",
+  "title": "Stack",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.47",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collections"
+        }
+      ]
+    },
+    {
+      "id": "category.1257",
+      "parentId": "category.47",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collection implementations"
+        }
+      ]
+    },
+    {
+      "id": "category.5390",
+      "parentId": "category.1257",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "The Collection hierarchy implementations"
+        }
+      ]
+    },
+    {
+      "id": "topic.45",
+      "parentId": "category.5390",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Stack"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.1",
+      "parentId": "topic.45",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "正如你可能记得的，一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**Stack**"
+        },
+        {
+          "kind": "text",
+          "value": " 是一种 abstract data type，其中 elements 按照 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**last-in-first-out (LIFO)**"
+        },
+        {
+          "kind": "text",
+          "value": " 原则被 inserted 和 removed。最简单的现实例子是一摞书。一次只能 removed 放在顶部的一本书，但新书总是 added 到 stack 的顶部。"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.2",
+      "parentId": "topic.45",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在下面的例子中，我们通过将 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Deque`"
+        },
+        {
+          "kind": "text",
+          "value": " 用作 stack 来 illustrate 它的一些 operations。"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.3",
+      "parentId": "topic.45",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Deque<String> stack = new ArrayDeque<>();\n\nstack.offerLast(\"first\");\nstack.offerLast(\"second\");\nstack.offerLast(\"third\");\n\nSystem.out.println(stack); // [first, second, third]\n\nSystem.out.println(stack.pollLast()); // third\nSystem.out.println(stack.pollLast()); // second\nSystem.out.println(stack.pollLast()); // first\n\nSystem.out.println(stack.pollLast()); // null"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.4",
+      "parentId": "topic.45",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，它确实 works。此外，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`ArrayDeque`"
+        },
+        {
+          "kind": "text",
+          "value": " implementation 对于 representing 大型 stacks 相当 efficient。"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.5",
+      "parentId": "topic.45",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们看看在使用 deque 时有用的一些不同 methods。"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.6",
+      "parentId": "topic.45",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Push、Peek 和 Pop methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.7",
+      "parentId": "topic.45.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`push(E e)`"
+        },
+        {
+          "kind": "text",
+          "value": " method 中，element 被 inserted 到 deque 的开头。它 corresponds 到 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`addFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": " method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.8",
+      "parentId": "topic.45.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Deque<Integer> deque = new ArrayDeque<>();\ndeque.add(1);\ndeque.add(2);\ndeque.add(3);\ndeque.add(4);\nSystem.out.println(deque);\ndeque.push(5);\nSystem.out.println(deque);\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.9",
+      "parentId": "topic.45.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下 code 的 output 将是："
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.10",
+      "parentId": "topic.45.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "[1, 2, 3, 4]\n[5, 1, 2, 3, 4]"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.11",
+      "parentId": "topic.45.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`peek()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 中，位于 deque 头部的 element 被 returned 但未从 deque 中 removed，或者如果 deque 为空则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**null**"
+        },
+        {
+          "kind": "text",
+          "value": " 。"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.12",
+      "parentId": "topic.45.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "System.out.println(deque.peek());\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.13",
+      "parentId": "topic.45.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这段 code 的 result 如下："
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.14",
+      "parentId": "topic.45.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.15",
+      "parentId": "topic.45.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`pop()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 中，位于 deque 头部的 element 被 returned 并从 deque 中 removed。它 equivalent 于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`removeFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": " method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.16",
+      "parentId": "topic.45.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "System.out.println(deque.pop());\nSystem.out.println(deque);"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.17",
+      "parentId": "topic.45.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这段 code 将 output 的内容如下："
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.18",
+      "parentId": "topic.45.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "5\n[1, 2, 3, 4]"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.19",
+      "parentId": "topic.45",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "旧的 Stack class"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.20",
+      "parentId": "topic.45.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有时，在 legacy source code 中可以找到带有更精简 API 的旧 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Stack<E>`"
+        },
+        {
+          "kind": "text",
+          "value": " class。它不 implement "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Deque`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Queue`"
+        },
+        {
+          "kind": "text",
+          "value": " interfaces。这里有一个简单的例子。"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.21",
+      "parentId": "topic.45.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Stack<String> stack = new Stack<>();\n\nstack.push(\"first\");\nstack.push(\"second\");\nstack.push(\"third\");\n\nSystem.out.println(stack); // [first, second, third]\n\nSystem.out.println(stack.pop()); // \"third\"\nSystem.out.println(stack.pop()); // \"second\"\nSystem.out.println(stack.pop()); // \"first\"\n\nSystem.out.println(stack.pop()); // throws EmptyStackException"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.22",
+      "parentId": "topic.45.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 stack 为空，method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`pop()`"
+        },
+        {
+          "kind": "text",
+          "value": " 总是 throws 一个 exception。"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.23",
+      "parentId": "topic.45.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "不要忘记，根据官方 Java documentation，最好使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Deque`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 的 implementations 作为 stacks。"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.24",
+      "parentId": "topic.45",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 Deque 而不是 Stack"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.25",
+      "parentId": "topic.45.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在单线程环境中使用 Stack class 是 inefficient 的，因此最好将 Deque 用于 stack，这也正如官方 documentation 所 prescribed 的。此外，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Stack`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个 class，而 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Deque`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个 interface。我们只能 inherit 一个 class，但可以 implement 多个 interfaces。"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.26",
+      "parentId": "topic.45.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "此外，stacks 和 deques 具有不同的 reverse iteration orders。deque 按正确顺序返回 elements 上的 iterator。elements 将按从 first（head）到 last（tail）的顺序被 returned。"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.27",
+      "parentId": "topic.45.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "***The Standard Class Library***"
+        },
+        {
+          "kind": "text",
+          "value": " 提供了一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Stack`"
+        },
+        {
+          "kind": "text",
+          "value": " class，但是，根据 Java Doc，更完整且一致的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**LIFO**"
+        },
+        {
+          "kind": "text",
+          "value": " stack operations 集合由 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Deque`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 及其 implementations 提供，应优先于这个 class 使用。因此，建议将 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Deque`"
+        },
+        {
+          "kind": "text",
+          "value": " 用于 stacks。"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.28",
+      "parentId": "topic.45",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.45.body.29",
+      "parentId": "topic.45.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们已经考虑过 Deque，它是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Queue`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 的一个 subtype。推荐对 stacks 使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Deque`"
+        },
+        {
+          "kind": "text",
+          "value": "，因为官方文档也这样规定。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`ArrayDeque`"
+        },
+        {
+          "kind": "text",
+          "value": " implementation 在表示 large stacks 时相当高效。有三个方法对操作 deques 相当有用："
+        },
+        {
+          "kind": "markdown",
+          "value": "`pop()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`peek()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`push()`"
+        },
+        {
+          "kind": "text",
+          "value": "。有时你会在 source code 中找到一个旧的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Stack`"
+        },
+        {
+          "kind": "text",
+          "value": " class，但建议在新代码中避免使用它。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/20203",
+    "upstreamTopicId": 45,
+    "originalContentSha256": "1053abf6b85c18cb843bdf2690c2b47db90ab7249fd804c6b9e2a78b84ed1e72"
+  }
+}

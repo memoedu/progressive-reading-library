@@ -1,0 +1,73 @@
+<p>在这个 topic 中，你将学习一个称为 <strong><a class="theory-lookup not-relevant" href="/learn/step/11636" target="_blank" title="In Java, a functional interface is a special kind of interface that contains a single abstract method, although it can also contain default, static, and non-abstract methods. | A functional interface can be implemented and instantiated using a lambda expression or a method reference. The Java compiler automatically creates a special hidden class for lambda expressions and method references. The annotation can be used to force checking whether an interface satisfies the requirement of the functional interface. The concept of functional interfaces is an essential part of functional programming in Java, which is built on top of object-oriented programming (OOP), especially interfaces and polymorphism.">functional interfaces</a></strong> 的新概念。这是至关重要的知识，因为这类 interfaces 允许 developers 在 OOP 的概念之上使用 functional programming，并且在某种意义上把这两个世界连接起来。正是 functional interfaces 使得使用 <a class="theory-lookup not-relevant" href="/learn/step/11636" target="_blank" title="In Java, a lambda expression is a function that is not bound to a name (an anonymous function) and can be assigned to a variable. | It consists of a list of parameters followed by the body that can return a value. Lambda expressions are often used to pass a block of code as data to a method. They allow for more readable and concise code, and can be used in place of method references. Lambda expressions have a special type, and there are several types of lambda expressions defined in the Java standard library, such as Function and Predicate, both located in the java.util.function package.">lambda expressions</a>、<a class="theory-lookup not-relevant" href="/learn/step/11636" target="_blank" title="In Java, a method reference is a way to refer to a specific method by its name, which can be invoked at any time it is needed. | It is a more readable and easier to test alternative to lambda expressions. Method references can refer to both standard and custom methods. There are four kinds of method references: reference to a static method, reference to an instance method of an existing object, reference to an instance method of an object of a particular type, and reference to a constructor. For example, a reference to a static method can be created using the following general form: `ContainingClass::staticMethodName`.">method references</a> 以及其他 functional 内容成为可能。我们假设你已经熟悉 interfaces、lambda expressions 和 <a class="theory-lookup not-relevant" href="/learn/step/11636" target="_blank" title="In Java, an anonymous class is a small class that implements an interface or extends another class (concrete or abstract) and is declared and instantiated at the same time, without the need to declare a new named class. | It is called anonymous because it doesn't have a name identifier. Anonymous class enables you to declare and instantiate a class in a single statement, which is useful when you need to use a class that overrides some methods of another class or interface only once. The syntax of an anonymous class is similar to a constructor call, except that it contains a class definition in a block of code.">anonymous classes</a>。现在我们将向你展示它们彼此之间是如何全部联系起来的。</p>
+<h5 id="functions-and-interfaces">Functions 与 interfaces</h5>
+<p>如果一个 interface 只包含<strong>一个 <a class="theory-lookup not-relevant" href="/learn/step/11636" target="_blank" title="In Java, an abstract method is a method that is declared in an abstract class but does not contain an implementation. | It only includes a method signature, return type, and modifiers. The abstract keyword is used to declare an abstract method. Concrete subclasses of the abstract class must provide an implementation for these abstract methods. Since an abstract class cannot be instantiated, the purpose of an abstract method is to provide a common interface for its subclasses. If a class contains an abstract method, the class must be declared abstract as well.">abstract method</a></strong>（这样的 interface 有时称为 <strong>SAM type</strong>），那么它可以被视为一个 function。除了通过 inheritance 或 anonymous classes 实现 interfaces 的标准方式之外，这些 interfaces 还可以通过使用 lambda expression 或 method reference 来实现。</p>
+<p>下面是标准 <code class="language-java">Function&lt;T, R&gt;</code> interface 的一个 clone，它演示了基本思想：</p>
+<pre><code class="language-java">@FunctionalInterface 
+interface Func&lt;T, R&gt; { 
+    R apply(T val); // single abstract method
+}</code></pre>
+<p></p>
+<div class="alert alert-primary"><p>annotation <code class="language-java">@FunctionalInterface</code> 用于标记 functional interfaces，并在某个 interface 不满足 functional interface 的要求时引发 compile-time error。使用这个 annotation 不是强制性的，但推荐使用。</p></div>
+<p></p>
+<p><code class="language-java">Func&lt;T, R&gt;</code> interface 满足成为 functional interface 的要求，因为它有一个 <code class="language-java">apply</code> method，该 method 接受一个 <code class="language-java">T</code> 类型的值并返回一个 <code class="language-java">R</code> 类型的结果。</p>
+<p>下面是一个实现这个 custom interface 的 lambda expression 示例：</p>
+<pre><code class="language-java">Func&lt;Integer, Integer&gt; multiplier10 = n -&gt; n * 10;
+System.out.println(multiplier10.apply(5)); // 50</code></pre>
+<p>以类似的方式，所有 standard functions 都可以表示为 functional interfaces，包括 <code class="language-java">BiFunction&lt;T, U, R&gt;</code>。functional interfaces 的概念是代替使用 regular methods 来对 functions 建模的另一种方式。</p>
+<p>值得注意的是，<code class="language-java">static</code> 和 <code class="language-java">default</code> methods 在 functional interfaces 中是允许的，因为这些 methods 不是 abstract：</p>
+<pre><code class="language-java">@FunctionalInterface 
+interface Func&lt;T, R&gt; { 
+    R apply(T val);
+
+    static void doNothingStatic() { }
+
+    default void doNothingByDefault() { } 
+}</code></pre>
+<p>这个 interface 同样是一个有效的 functional interface。</p>
+<h5 id="implementing-functional-interfaces">实现 functional interfaces</h5>
+<p>有几种方式可以实现一个 functional interface。正如你从之前的 OOP 理论中所知，不可能直接创建一个 interface 的 instance。那么我们应该怎么做呢？</p>
+<p>首先，我们应该实现这个 interface 以创建一个 <a class="theory-lookup not-relevant" href="/learn/step/11636" target="_blank" title="In Java, a concrete class is a class that implements or extends a generic class or interface and provides concrete, non-generic types for its type parameters. | When creating an instance of a generic class, you must specify a concrete type that will replace the type parameter. This means that instead of using primitive types, you must use wrapper classes such as Integer, Double, or Character when creating an object of a generic class. A concrete class can process many different types in the same way, making it a powerful tool for writing flexible and reusable code.">concrete class</a>。然后，创建这个 concrete class 的一个 instance。主要要求是实现 <code class="language-java">apply</code> method 以获得具体的行为。</p>
+<p>让我们考虑三种实现方式。</p>
+<p><strong>1) Anonymous classes。</strong> </p>
+<p>当然，像任何其他 interface 一样，functional interface 可以通过使用 anonymous class 或 regular inheritance 来实现。</p>
+<p>为了实现一个 functional interface，让我们创建一个 anonymous class 并 override <code class="language-java">apply</code> method。被 override 的 method 计算给定值的平方：</p>
+<pre><code class="language-java">Func&lt;Long, Long&gt; square = new Func&lt;Long, Long&gt;() {
+    @Override
+    public Long apply(Long val) {
+        return val * val;
+    }
+};
+
+long val = square.apply(10L); // the result is 100L
+</code></pre>
+<p>在这个例子中，我们对一个 math function 建模，它计算给定值的平方。这段代码完全可行，但有点不清晰，因为它包含大量额外字符却只执行一行有用的代码。</p>
+<p>我们不会给你 regular class 的示例，因为它有相同（甚至更多）的缺点。</p>
+<p><strong>2) Lambda expressions。</strong> </p>
+<p>一个 functional interface 也可以被 implemented 和 instantiated，通过使用一个 lambda expression。</p>
+<p>这里有一个 lambda expression，它与上面的 anonymous class 具有相同的 behavior：</p>
+<pre><code class="language-java">Func&lt;Long, Long&gt; square = val -&gt; val * val; // the lambda expression
+
+long val = square.apply(10L); // the result is 100L
+</code></pre>
+<p>这个 functional interface 的 type（左侧）和这个 lambda 的 type（右侧）从语义角度看是相同的。一个 lambda expression 的 parameters 和 result 对应于这个 functional interface 的 <strong>a single abstract method </strong>的 parameters 和 result。</p>
+<p></p>
+<div class="alert alert-warning"><p>创建 lambda expression 的代码可能看起来像是创建了一个 interface type 的 object。如你所知，这是不可能的。实际上，Java compiler 会自动创建一个特殊的 intermediate class，它 implements 这个 functional interface，然后创建这个 class 的一个 object，而不是一个 interface type 的 object。这样一个 class 的 name 可能看起来像 <code class="language-java">Functions$$Lambda$14/0x0000000100066840</code> 或类似的东西。</p></div>
+<p></p>
+<p><strong>3) Method references。</strong></p>
+<p>实现 functional interface 的另一种方式是使用 method references。在这种情况下，一个 method 的 arguments 的 number 和 type 以及 return type 应当与一个 functional interface 的 single abstract method 的 arguments 的 number 和 types 以及 return type 相匹配。</p>
+<p>假设有一个 method <code class="language-java">square</code>，它接收并返回一个 <code class="language-java">long</code> value：</p>
+<pre><code class="language-java">class Functions {
+
+    public static long square(long val) {
+        return val * val;
+    }
+}</code></pre>
+<p>这个 method 的 argument 和 return type 符合 <code class="language-java">Func&lt;Long, Long&gt;</code> functional interface。这意味着我们可以创建一个 method reference 并将其赋值给 <code class="language-java">Func&lt;Long, Long&gt;</code> type 的一个 object：</p>
+<pre><code class="language-java">Func&lt;Long, Long&gt; square = Functions::square;</code></pre>
+<p>请记住，compiler 会创建一个 intermediate hidden class，它以类似于 lambda expressions 情况的方式 implements <code class="language-java">Func&lt;Long, Long&gt;</code> interface。</p>
+<p></p>
+<div class="alert alert-primary"><p>通常，method references 比相应的 lambda expressions 更具可读性。在可能的情况下，尽量优先采用这种实现和实例化 functional interfaces 的方式。</p></div>
+<p></p>
+<h5 id="conclusion">结论</h5>
+<p>以下是本主题的要点：</p>
+<ul><li><p>一个 functional interface 是一种特殊的 interface，它包含一个 single abstract method，尽管它也可以包含 <code class="language-java">static</code> 和 <code class="language-java">default</code> methods；</p></li><li><p>一个 functional interface 可以通过一个 lambda expression 或一个 method reference 被 implemented 和 instantiated；</p></li><li><p>Java <a class="theory-lookup not-relevant" href="/learn/step/11636" target="_blank" title="In Java, a compiler is a program that takes Java source code and converts it into bytecode, which is an intermediate representation of the program. | This bytecode is stored in a .class file and can be executed by the Java Virtual Machine (JVM). The compiler is responsible for catching and reporting any compile-time errors in the source code, such as syntax errors or mismatched method declarations. Additionally, modern IDEs often include static code analyzers that work with the compiler to identify potential errors and provide suggestions for improving the code before the compilation process even begins.">compiler</a> 会为 lambda expressions 和 method references 自动创建特殊的 hidden classes；</p></li><li><p>可以使用 <code class="language-java">@FunctionalInterface</code> annotation 来强制检查一个 interface 是否满足 functional interfaces 的要求；</p></li><li><p>在 Java 中，functional programming 是建立在 OOP 之上的，尤其是 interfaces 和 polymorphism。</p></li></ul>

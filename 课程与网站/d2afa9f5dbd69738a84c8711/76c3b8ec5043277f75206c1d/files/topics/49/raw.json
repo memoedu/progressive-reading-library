@@ -1,0 +1,100 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3620",
+  "knowledge_graph": {
+    "current_topic_id": 49,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      950,
+      951,
+      49
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Functional programming / Functions / Method references",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 950,
+        "parent_id": 1258,
+        "title": "Functional programming",
+        "url": "https://hyperskill.org/knowledge-map/950"
+      },
+      {
+        "id": 951,
+        "parent_id": 950,
+        "title": "Functions",
+        "url": "https://hyperskill.org/knowledge-map/951"
+      }
+    ]
+  },
+  "topic": {
+    "id": 49,
+    "title": "Method references",
+    "theory": 3620,
+    "parent_id": 951,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      1100
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 3620,
+    "title": "Method references",
+    "topic": 49,
+    "topic_theory": 3620,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:24:52.419000Z",
+    "content_updated_at": "2025-02-13T11:09:39.715000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>As you know, <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3620\" target=\"_blank\" title=\"In Java, a lambda expression is a function that is not bound to a name (an anonymous function) and can be assigned to a variable. | It consists of a list of parameters followed by the body that can return a value. Lambda expressions are often used to pass a block of code as data to a method. They allow for more readable and concise code, and can be used in place of method references. Lambda expressions have a special type, and there are several types of lambda expressions defined in the Java standard library, such as Function and Predicate, both located in the java.util.function package.\">lambda expressions</a> allow you to use code as data and pass it as a method's arguments. Another way to do it is to use <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3620\" target=\"_blank\" title=\"In Java, a method reference is a way to refer to a specific method by its name, which can be invoked at any time it is needed. | It is a more readable and easier to test alternative to lambda expressions. Method references can refer to both standard and custom methods. There are four kinds of method references: reference to a static method, reference to an instance method of an existing object, reference to an instance method of an object of a particular type, and reference to a constructor. For example, a reference to a static method can be created using the following general form: `ContainingClass::staticMethodName`.\">method references</a>. They are often even more readable than corresponding lambda expressions. Besides, method references force developers to decompose a program into a set of short methods with clear areas of responsibility.</p>\n<h5 id=\"make-code-clearer-with-method-references\">Make code clearer with method references</h5>\n<p>By method reference, we mean a function that refers to a particular method via its name and can be invoked any time we need it. The base syntax of a method reference looks like this:</p>\n<pre><code class=\"language-java\">objectOrClass :: methodName</code></pre>\n<p>where <code class=\"language-java\">objectOrClass</code> can be a <strong>class name</strong> or a <strong>particular instance</strong> of a class.</p>\n<p>Here is an example, we create a reference to the standard <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3620\" target=\"_blank\" title=\"In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.\">static method</a> <code class=\"language-java\">max</code> of the <code class=\"language-java\">Integer</code> class.</p>\n<pre><code class=\"language-java\">BiFunction&lt;Integer, Integer, Integer&gt; max = Integer::max;</code></pre>\n<p>Here, <code class=\"language-java\">Integer::max</code> is a method reference to a static method.</p>\n<p>This code works because the definition of the method <code class=\"language-java\">int max(int a, int b)</code> fits the type <code class=\"language-java\">BiFunction&lt;Integer, Integer, Integer&gt;</code>: they both mean taking two integer arguments and returning an integer value.</p>\n<p></p>\n<div class=\"alert alert-primary\"><p>You may already know that <code class=\"language-java\">BiFunction&lt;Integer, Integer, Integer&gt;</code> is not the only way to create a suitable object in this case. It is possible to use <code class=\"language-java\">IntBinaryOperator</code> and some other classes. We will consider them in other topics.</p></div>\n<p></p>\n<p>Now we have the <code class=\"language-java\">max</code> object that can be used as a function by invoking the <code class=\"language-java\">apply</code> method. Let's invoke it!</p>\n<pre><code class=\"language-java\">System.out.println(max.apply(50, 70)); // 70</code></pre>\n<p>So, once assigned to an object, a method reference works in the same way as a lambda expression.</p>\n<p>Here is an alternative way to create the same object using a lambda expression:</p>\n<pre><code class=\"language-java\">BiFunction&lt;Integer, Integer, Integer&gt; max = (x, y) -&gt; Integer.max(x, y);</code></pre>\n<p>It is recommended to use method references rather than lambda expressions if you just need to invoke a standard method without other operations. Your code will be shorter, more readable, and easier to test.</p>\n<p></p>\n<div class=\"alert alert-primary\"><p>Note that we can refer to both standard and our custom methods using method references.</p></div>\n<p></p>\n<h5 id=\"kinds-of-method-references\">Kinds of method references</h5>\n<p>It's possible to write method references to both static and instance (non-static) methods.</p>\n<p>In general, there are four kinds of method references:</p>\n<ul><li><p>reference to a static method;</p></li><li><p>reference to an <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3620\" target=\"_blank\" title=\"In Java, an instance method is a method that belongs to each object created of a particular class. | It can access fields of the specific object of the class. For example, if we have a class with two instance methods: method1() and method2(), and two objects: object1 and object2, the output of these methods will be different for each object because they have different values for the fields. To use an instance method, you must first create an object.\">instance method</a> of an existing object;</p></li><li><p>reference to an instance method of an object of a particular type;</p></li><li><p>reference to a constructor.</p></li></ul>\n<p><strong>1) Reference to a static method</strong></p>\n<p>The general form is the following:</p>\n<pre><code class=\"language-java\">ClassName :: staticMethodName</code></pre>\n<p>Let's take a look at the reference to the static method <code class=\"language-java\">sqrt</code><strong> </strong>of the class <code class=\"language-java\">Math</code>:</p>\n<pre><code class=\"language-java\">Function&lt;Double, Double&gt; sqrt = Math::sqrt;</code></pre>\n<p>Now we can invoke the <code class=\"language-java\">sqrt</code> method for double values:</p>\n<pre><code class=\"language-java\">sqrt.apply(100.0d); // the result is 10.0d</code></pre>\n<p>The <code class=\"language-java\">sqrt</code> method can also be written using the following lambda expression:</p>\n<pre><code class=\"language-java\">Function&lt;Double, Double&gt; sqrt = x -&gt; Math.sqrt(x);</code></pre>\n<p><strong>2) Reference to an instance method of an object</strong></p>\n<p>The general form looks like this:</p>\n<pre><code class=\"language-java\">objectName :: instanceMethodName</code></pre>\n<p>Let's check out the example of a reference to the <code class=\"language-java\">indexOf</code> method of a particular string.</p>\n<pre><code class=\"language-java\">String whatsGoingOnText = \"What's going on here?\";\n\nFunction&lt;String, Integer&gt; indexWithinWhatsGoingOnText = whatsGoingOnText::indexOf;</code></pre>\n<p>Here is the result of applying it to different arguments:</p>\n<pre><code class=\"language-java\">System.out.println(indexWithinWhatsGoingOnText.apply(\"going\")); // 7\nSystem.out.println(indexWithinWhatsGoingOnText.apply(\"Hi\"));    // -1</code></pre>\n<p>As you can see, actually we always work with the <code class=\"language-java\">whatsGoingOnText</code> object captured from the context.</p>\n<p>The following example of a lambda expression is a full equivalent of the reference above and can make your understanding of the situation better:</p>\n<pre><code class=\"language-java\">Function&lt;String, Integer&gt; indexWithinWhatsGoingOnText = string -&gt; whatsGoingOnText.indexOf(string);\n</code></pre>\n<p><strong>3) Reference to an instance method of an object of a particular type</strong></p>\n<p>Here is a general form of a reference:</p>\n<pre><code class=\"language-java\">ClassName :: instanceMethodName</code></pre>\n<p>In that case, you need to pass an instance of the class as the function argument.</p>\n<p>Let's focus on the following reference to an instance of the method <code class=\"language-java\">doubleValue</code> of the class <code class=\"language-java\">Long</code>:</p>\n<pre><code class=\"language-java\">Function&lt;Long, Double&gt; converter = Long::doubleValue;</code></pre>\n<p>Now we can invoke the <code class=\"language-java\">converter</code> for long values:</p>\n<pre><code class=\"language-java\">converter.apply(100L); // the result is 100.0d\nconverter.apply(200L); // the result is 200.0d</code></pre>\n<p>Also, we can write the same converter using the following lambda expression:</p>\n<pre><code class=\"language-java\">Function&lt;Long, Double&gt; converter = val -&gt; val.doubleValue();</code></pre>\n<p><strong>4) Reference to a constructor</strong></p>\n<p>This reference has the following <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3620\" target=\"_blank\" title=\"In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifiers, return type (for methods), and initial values (for variables). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. Java 10 introduced type inference, which allows developers to use the var keyword instead of a specific type, and the type is automatically inferred based on the assigned value.\">declaration</a>:</p>\n<pre><code class=\"language-java\">ClassName :: new</code></pre>\n<p>For example, let's consider our custom class <code class=\"language-java\">Person</code> with a single field <code class=\"language-java\">name</code>.</p>\n<pre><code class=\"language-java\">class Person {\n    String name;\n\n    public Person(String name) {\n        this.name = name;\n    }\n}</code></pre>\n<p>Here is a reference to the constructor of this class:</p>\n<pre><code class=\"language-java\">Function&lt;String, Person&gt; personGenerator = Person::new;</code></pre>\n<p>This function produces new <code class=\"language-java\">Person</code> objects based on their names.</p>\n<pre><code class=\"language-java\">Person johnFoster = personGenerator.apply(\"John Foster\"); // we have a John Foster object</code></pre>\n<p>Here is the corresponding lambda expression that does the same.</p>\n<pre><code class=\"language-java\">Function&lt;String, Person&gt; personGenerator = name -&gt; new Person(name);</code></pre>\n<p>Further, we will use lambda expressions and method references together.</p>\n<p></p>\n<div class=\"alert alert-primary\"><p>More practical examples will be explored in the following topics. For now, it is enough to grasp the general idea and the syntax of method references.</p></div>\n<p></p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>You've learned a new way to create function objects by using method references. It has much in common with lambda expressions but allows writing more readable and decomposed code. At the end of this topic, you should memorize all four types of method references and be ready to use them in your programs when you need to convey a piece of code into some method.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "make-code-clearer-with-method-references",
+          "title": "Make code clearer with method references"
+        },
+        {
+          "id": "kinds-of-method-references",
+          "title": "Kinds of method references"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

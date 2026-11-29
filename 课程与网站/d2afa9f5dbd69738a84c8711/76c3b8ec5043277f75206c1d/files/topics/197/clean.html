@@ -1,0 +1,49 @@
+<h5 id="when-arrays-are-not-enough">当 arrays 不够用时</h5>
+<p>Java 语言支持 arrays 来将多个相同类型的值或对象一起存储。一个 array 在创建时以预定义的 size 进行 initialized。这个 size 之后无法被 changed，这对其用于解决业务问题施加了一些限制。如果我们想存储更多数据，就需要创建一个新的更大的 array，然后手动将数据 copy 到这个 array 中。对于处理大量数据的程序来说，这可能效率低下。</p>
+<h5 id="different-collections">不同的 collections</h5>
+<p>幸运的是，有一组称为 <strong>collections</strong> 的容器，用于将元素 <a class="theory-lookup not-relevant" href="/learn/step/3770" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a grouping is referred to as a collection, which is used to gather elements into a single unit. | They are utilized for storing, retrieving, manipulating, and communicating aggregated data. Collections are more advanced and versatile than arrays because they can be resized, allowing you to add any number of elements to a collection. A collection will automatically manage the deletion of an element from any position. Additionally, collections offer a rich set of pre-implemented methods, making them more convenient and efficient for specific operations.">grouping</a> 到单个单元中。它们用于存储、检索、操作和传递聚合数据。</p>
+<p><strong>Collections</strong> 比 arrays 更复杂、更灵活。首先，它们是 <strong>resizable</strong> 的：你可以向一个 collection 添加任意数量的元素。一个 collection 会自动处理从任意位置删除元素。第二点是 collections 提供了一组丰富的、已经为你实现好的 <strong>methods</strong>。</p>
+<p>有几种具有不同内部存储结构的 collection 类型。你可以选择最匹配你的问题的 collection 类型，以便你最频繁的操作既方便又高效。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p>实际上，collections 是计算机科学中不同 <a class="theory-lookup not-relevant" href="/learn/step/3770" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a data structure is a collection of elements that are grouped together in a specific way to allow for efficient storage, retrieval, and manipulation of data. | They are represented by different classes from the Java Standard Library and can be generic or non-generic. Data structures can be more sophisticated and flexible than arrays as they are resizable, allowing you to add any number of elements to a collection. Additionally, collections provide a rich set of methods that are already implemented for you, making it easier to perform common operations. Different types of collections have different internal storage structures, so you can choose a collection type that best matches your problem and optimizes your most frequent operations.">data structures</a> 和 abstract data types 的表示。理解它们与 Java 中 collections 之间的关系是很有益的。这将在编程面试中以及在工作中选择合适的 collection 时帮助你。</p></div>
+<p></p>
+<p> </p>
+<h5 id="features-of-collections">collections 的特性</h5>
+<p>Java 中 collections 有几个具体的特性：</p>
+<ol><li><p>它们由 Java Standard Library 中的不同 classes 表示。</p></li><li><p>所有现代的 collections 都是 <strong><a class="theory-lookup not-relevant" href="/learn/step/3770" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a generic type is a generic class or interface that is parameterized over a type, which is determined when a developer creates an object of the class or invokes the method. | Generic types enable the writing of more abstract code and the development of reusable software libraries. A generic class, for example, named `C&lt;T&gt;` can store a value of some type `T`. It is possible to create an object with a concrete type, such as `C&lt;Integer&gt;` or `C&lt;String&gt;`. The class does not know the concrete type on which it operates, and the concrete type must be specified when creating an instance of the class.">generic types</a></strong>，而旧的 collections 是 <strong>non-generic</strong> 的。我们将只关注新的 collections。与常规的 generics 一样，它们可以存储任何 <a class="theory-lookup not-relevant" href="/learn/step/3770" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a reference type is a type of variable that stores a reference to an object located elsewhere in memory, rather than storing the object's value directly. | When an object is created using the new operator, it returns a reference to the location of the object in memory, allowing access to its fields and methods. Reference types can be assigned to variables, passed as arguments to methods, and returned as values from methods. They are important for creating complex, object-oriented programs in Java. Unlike primitive types, which store their values directly, reference types store a reference to an object. When comparing reference types using the == operator, it compares the references (memory addresses) rather than the actual values. Additionally, assigning one value of a reference variable to another creates a copy of the reference, rather than the value itself. Reference types can also refer to a special value that represents the fact that it is not initialized yet or does not have a value. It is important to note that in Java, the heap is the region of memory where objects are stored and allocated dynamically during runtime.">reference types</a>，包括由你定义的 classes（如 <code class="language-java">Person</code> 或其他）。</p></li><li><p>Collections 可以是 <strong>mutable</strong> 的（可以添加和删除元素）和 <strong>immutable</strong> 的（无法这样做）。</p></li></ol>
+<p>除了标准 collections 之外，还有许多带有 collections 的外部 libraries。其中一个这样的 library 是由 Google 开发的 Guava Collections。如果标准 collections 不足以解决你的问题，就可以使用它。</p>
+<h5 id="the-simplest-collection-example">最简单的 collection 示例</h5>
+<p>有一个名为 <code class="language-java">ArrayList</code> 的简单 collection 的示例。要使用它，请进行以下 import：</p>
+<pre><code class="language-java">java.util.ArrayList;</code></pre>
+<p>它的工作方式与常规 array 类似，但你不必手动 resize 它来添加和删除元素。</p>
+<pre><code class="language-java">ArrayList&lt;String&gt; list = new ArrayList&lt;&gt;();
+
+list.add("first");
+list.add("second");
+list.add("third");
+
+System.out.println(list); // [first, second, third]
+
+System.out.println(list.get(0)); // first
+System.out.println(list.get(1)); // second
+System.out.println(list.get(2)); // third
+
+list.remove("first");
+
+System.out.println(list); // [second, third]
+
+System.out.println(list.size()); // 2</code></pre>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p>注意，在这个示例中，我们使用了 <code class="language-java">get</code> method 来通过其 index 访问一个元素。与 arrays 不同，collections 没有 <code class="language-java">[]</code> operator。</p></div>
+<p></p>
+<p> </p>
+<p>我们希望这足以让你初步认识 collections。在后续主题中，你将更详细地了解不同种类的 collections。现在要理解的主要一点是，使用 collections 并不比使用常规 array 更难。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-warning"><p>所有现代的 collections 都是 generic 的，因此你可以指定任何 reference type 作为 generic parameter 并将其存储在 collection 中。但有一个限制，collections 完全不能存储 primitive values（<code class="language-java">int</code>、<code class="language-java">long</code>、<code class="language-java">char</code>、<code class="language-java">double</code> 等等）。你必须改用其中一个 wrapper classes（<code class="language-java">Integer</code>、<code class="language-java">Long</code>、<code class="language-java">Character</code>、<code class="language-java">Double</code> 或另一个）。</p></div>
+<p></p>
+<p> </p>
+<h5 id="conclusion">结论</h5>
+<p>有时 arrays 不够灵活，无法 store 和 manipulate 你的 data。为此，Java 提供了 collections——大多是来自 Java Standard Library 或外部 libraries 的 <a class="theory-lookup not-relevant" href="/learn/step/3770" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a generic class is a class that is parameterized over a type, allowing it to handle different data types in a uniform manner. | The type parameter is specified within angle brackets following the class name, and it can be used within the class body for fields, method arguments, return values, and local variables. The concrete type is determined when an object of the class is created or a method is invoked. Only reference types, such as arrays, standard classes, or custom classes, can be used as concrete types for generic classes. This approach enables the writing of more abstract and reusable code, as the same class or method can process multiple types in the same way.">generic classes</a>，无论是 mutable 还是 immutable，它们都更 adjusted 于为特定的 complicated purposes 来 store objects。即使只是学习代表不同 data structures 并服务于不同 purposes 的基本 types of collections，也需要不止一个 topic。Stay tuned!</p>

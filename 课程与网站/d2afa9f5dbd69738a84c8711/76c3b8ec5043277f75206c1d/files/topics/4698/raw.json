@@ -1,0 +1,118 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/52554",
+  "knowledge_graph": {
+    "current_topic_id": 4698,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      47,
+      1257,
+      5390,
+      4698
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Collections / Collection implementations / The Collection hierarchy implementations / TreeSet",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 47,
+        "parent_id": 1215,
+        "title": "Collections",
+        "url": "https://hyperskill.org/knowledge-map/47"
+      },
+      {
+        "id": 1257,
+        "parent_id": 47,
+        "title": "Collection implementations",
+        "url": "https://hyperskill.org/knowledge-map/1257"
+      },
+      {
+        "id": 5390,
+        "parent_id": 1257,
+        "title": "The Collection hierarchy implementations",
+        "url": "https://hyperskill.org/knowledge-map/5390"
+      }
+    ]
+  },
+  "topic": {
+    "id": 4698,
+    "title": "TreeSet",
+    "theory": 52554,
+    "parent_id": 5390,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      40
+    ],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 52554,
+    "title": "TreeSet",
+    "topic": 4698,
+    "topic_theory": 52554,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": null,
+    "content_updated_at": null,
+    "block": {
+      "name": "text",
+      "text": "<p>This topic introduces <code class=\"language-java\">TreeSet</code>, a popular implementation of the <code class=\"language-java\">NavigableSet</code> interface in Java. Like other <code class=\"language-java\">Set</code> implementations, <code class=\"language-java\">TreeSet</code> stores only unique elements, but it also maintains elements in a sorted order. In this topic, we'll explore how <code class=\"language-java\">TreeSet</code> works, its key features, constructors, methods, and limitations.</p><h5 id=\"treeset-behavior\">TreeSet behavior</h5><p><code class=\"language-java\">TreeSet</code> is a <strong>sorted collection</strong> that does not allow duplicates and organizes its elements in <strong>natural order</strong> (or using a specified comparator). Internally, it is backed by a <code class=\"language-java\">TreeMap</code>, which in turn, is implemented using a <strong>red-black tree </strong>— a type of self-balancing binary search tree.</p><p style=\"text-align: start\">This structure enables efficient <span class=\"math-tex\">\\(O(\\log n)\\)</span> time complexity for basic operations like <code class=\"language-java\">add</code>, <code class=\"language-java\">remove</code>, and <code class=\"language-java\">contains</code>.</p><div class=\"alert alert-primary\"><p style=\"text-align: start\"><strong>Note:</strong> <code class=\"language-java\">TreeSet</code> relies on the comparison logic to maintain sorted order. If you modify an object that is already in the <code class=\"language-java\">TreeSet</code> and that object's comparison result changes, the behavior of the set becomes unpredictable and may break its invariants.</p></div><p>Let's look at a simple example:</p><pre><code class=\"language-java\">public class TreeSetDemo {\n    public static void main(String[] args) {\n        Set&lt;String&gt; set = new TreeSet&lt;&gt;();\n        set.add(\"J. Bloch\");\n        set.add(\"J. Gosling\");\n        set.add(\"B. Eckel\");\n        set.add(\"J. Bloch\"); // duplicate\n\n        System.out.println(set); // [B. Eckel, J. Bloch, J. Gosling]\n    }\n}</code></pre><p>As seen above, TreeSet automatically arranges elements in ascending order and does not include duplicates.</p><p>Here are the key characteristics of <code class=\"language-java\">TreeSet</code>:</p><ul><li><p><code class=\"language-java\">TreeSet</code> contains only unique<strong> </strong>elements — no duplicates allowed.</p></li><li><p>Elements are sorted in natural order (or by a comparator).</p></li><li><p><code class=\"language-java\">null</code> values are generally not permitted, especially when using natural ordering.</p></li><li><p>Provides <span class=\"math-tex\">\\(O(\\log n)\\)</span> time complexity for basic operations (add, remove, contains).</p></li><li><p><code class=\"language-java\">TreeSet</code> is <strong>not synchronized</strong>, which means it is not safe to use directly in multithreaded environments. To make it thread-safe, you can wrap it using <code class=\"language-java\">Collections.synchronizedNavigableSet()</code>:</p><pre><code class=\"language-java\">NavigableSet&lt;String&gt; syncNavSet = Collections.synchronizedNavigableSet(new TreeSet&lt;&gt;());</code></pre><p style=\"text-align: start\">This wrapper ensures that all access to the set is synchronized, and also retains the full API of <code class=\"language-java\">NavigableSet</code>.</p></li><li><p>Does not maintain insertion order — it maintains sorted order.</p></li></ul><h5 id=\"constructors\">Constructors</h5><p><code class=\"language-java\">TreeSet</code> provides several constructors, including:</p><pre><code class=\"language-java\">public TreeSet()\npublic TreeSet(Collection&lt;? extends E&gt; c)\npublic TreeSet(Comparator&lt;? super E&gt; comparator)\npublic TreeSet(SortedSet&lt;E&gt; s)</code></pre><p>Here are some examples of how to use them:</p><p><strong>1. Default constructor</strong><br/>Creates an empty <code class=\"language-java\">TreeSet</code> that sorts elements in their natural order:</p><pre><code class=\"language-java\">Set&lt;String&gt; set = new TreeSet&lt;&gt;();\nset.add(\"C\");\nset.add(\"A\");\nset.add(\"B\");\nSystem.out.println(set); // [A, B, C]</code></pre><p><strong>2. Constructor with a collection</strong><br/>Creates a <code class=\"language-java\">TreeSet</code> with elements from another collection:</p><pre><code class=\"language-java\">List&lt;String&gt; list = List.of(\"Mercury\", \"Venus\", \"Earth\", \"Earth\");\nSet&lt;String&gt; set = new TreeSet&lt;&gt;(list);\nSystem.out.println(set); // [Earth, Mercury, Venus]</code></pre><p><strong>3. Constructor with comparator</strong><br/>You can define your own custom sorting using a <code class=\"language-java\">Comparator</code>:</p><pre><code class=\"language-java\">Set&lt;String&gt; set = new TreeSet&lt;&gt;(Comparator.reverseOrder());\nset.add(\"Apple\");\nset.add(\"Banana\");\nset.add(\"Cherry\");\nSystem.out.println(set); // [Cherry, Banana, Apple]</code></pre><h5 id=\"methods\">Methods</h5><p><code class=\"language-java\">TreeSet</code> implements both the <code class=\"language-java\">SortedSet</code> and <code class=\"language-java\">NavigableSet</code> interfaces. Here are the most commonly used methods from each:</p><p><code class=\"language-java\">SortedSet</code> methods:</p><ul><li><p><code class=\"language-java\">add(E e)</code>: Adds the element if it's not already present.</p></li><li><p><code class=\"language-java\">contains(Object o)</code>: Returns true if the element is in the set.</p></li><li><p><code class=\"language-java\">remove(Object o)</code>: Removes the specified element if it is present.</p></li><li><p><code class=\"language-java\">isEmpty()</code>: Returns true if the set is empty.</p></li><li><p><code class=\"language-java\">size()</code>: Returns the number of elements.</p></li><li><p><code class=\"language-java\">clear()</code>: Removes all elements from the set.</p></li><li><p><code class=\"language-java\">toArray()</code>: Converts the set into an array.</p></li><li><p><code class=\"language-java\">iterator()</code>: Returns an iterator over elements in ascending order, according to the set's ordering.</p></li></ul><p><code class=\"language-java\">NavigableSet</code> methods:</p><ul><li><p><code class=\"language-java\">first()</code>: Returns the lowest element, according to the set's ordering (natural or comparator-based).</p></li><li><p><code class=\"language-java\">last()</code>: Returns the highest element, according to the set's ordering (natural or comparator-based).</p></li><li><p><code class=\"language-java\">higher(E e)</code>: Returns the least element strictly greater than the given element.</p></li><li><p><code class=\"language-java\">lower(E e)</code>: Returns the greatest element strictly less than the given element.</p></li><li><p><code class=\"language-java\">ceiling(E e)</code>: Returns the least element greater than or equal to the given element.</p></li><li><p><code class=\"language-java\">floor(E e)</code>: Returns the greatest element less than or equal to the given element.</p></li></ul><p>Let's look at a few in action:</p><pre><code class=\"language-java\">Set&lt;Integer&gt; set = new TreeSet&lt;&gt;();\nset.add(10);\nset.add(5);\nset.add(20);\n\nSystem.out.println(set.contains(10)); // true\nSystem.out.println(set.size()); // 3\nSystem.out.println(set); // [5, 10, 20]</code></pre><p><strong>Accessing specific elements</strong></p><p><code class=\"language-java\">TreeSet</code> offers useful methods to find elements relative to others:</p><pre><code class=\"language-java\">TreeSet&lt;Integer&gt; numbers = new TreeSet&lt;&gt;();\nnumbers.addAll(List.of(10, 20, 30, 40));\n\nSystem.out.println(numbers.higher(20));  // 30\nSystem.out.println(numbers.lower(20));   // 10\nSystem.out.println(numbers.ceiling(20)); // 20\nSystem.out.println(numbers.floor(25));   // 20\nSystem.out.println(numbers.first());     // 10\nSystem.out.println(numbers.last());      // 40</code></pre><p><strong>Iteration</strong></p><p>You can iterate over a <code class=\"language-java\">TreeSet</code> using a standard <code class=\"language-java\">for-each</code> loop or an <code class=\"language-java\">Iterator</code>.</p><pre><code class=\"language-java\">TreeSet&lt;String&gt; planets = new TreeSet&lt;&gt;();\nplanets.add(\"Earth\");\nplanets.add(\"Mars\");\nplanets.add(\"Venus\");\n\nfor (String planet : planets) {\n    System.out.println(planet);\n}</code></pre><p>This will output:</p><pre><code class=\"language-shell\">Earth\nMars\nVenus</code></pre><p>Remember, the order is sorted, not insertion-based.</p><h5 id=\"working-with-null-values\">Working with null values</h5><p style=\"text-align: start\">Unlike <code class=\"language-java\">HashSet</code>, <code class=\"language-java\">TreeSet</code> does not allow <code class=\"language-java\">null</code> elements, when using natural ordering. This is because <code class=\"language-java\">null</code> cannot be compared to other elements using the <code class=\"language-java\">compareTo()</code> method, and attempting to insert it will result in a <code class=\"language-java\">NullPointerException</code>.</p><p style=\"text-align: start\">However, <code class=\"language-java\">TreeSet</code> can store <code class=\"language-java\">null</code> elements if a <strong>comparator</strong> is provided that explicitly defines how to handle them during comparisons. Java provides built-in comparators like <code class=\"language-java\">Comparator.nullsFirst()</code> and <code class=\"language-java\">Comparator.nullsLast()</code> to help with this:</p><ul><li><p><code class=\"language-java\">Comparator.nullsFirst()</code>: Treats <code class=\"language-java\">null</code> as less than any non-null element, placing it at the beginning of the set.</p></li><li><p><code class=\"language-java\">Comparator.nullsLast()</code>: Treats <code class=\"language-java\">null</code> as greater than any non-null element, placing it at the end of the set.</p></li></ul><p>Here's how to use these comparators in a <code class=\"language-java\">TreeSet</code>:</p><pre><code class=\"language-java\">Set&lt;String&gt; set1 = new TreeSet&lt;&gt;(Comparator.nullsFirst(Comparator.naturalOrder()));\nset1.add(null);\nset1.add(\"Apple\");\nset1.add(\"Banana\");\nSystem.out.println(set1); // [null, Apple, Banana]\n\nSet&lt;String&gt; set2 = new TreeSet&lt;&gt;(Comparator.nullsLast(Comparator.naturalOrder()));\nset2.add(null);\nset2.add(\"Apple\");\nset2.add(\"Banana\");\nSystem.out.println(set2); // [Apple, Banana, null]</code></pre><p style=\"text-align: start\">You can also define a <strong>custom comparator</strong> for handling <code class=\"language-java\">null</code> in a more customized way. For example, the following comparator sorts strings by length, then alphabetically if lengths are equal, and always places <code class=\"language-java\">null</code> values last:</p><pre><code class=\"language-java\">public class Main {\n    public static void main(String[] args) {\n        Set&lt;String&gt; names = new TreeSet&lt;&gt;(new LengthThenAlphabeticComparator());\n        names.add(\"Bob\");\n        names.add(null);\n        names.add(\"Alice\");\n        names.add(\"Eve\");\n        names.add(\"Dave\");\n        names.add(\"Dan\");\n        names.add(null);\n        names.add(\"John\");\n\n        System.out.println(names); // [Bob, Dan, Eve, Dave, John, Alice, null]\n    }\n}\n\nclass LengthThenAlphabeticComparator implements Comparator&lt;String&gt; {\n    @Override\n    public int compare(String a, String b) {\n        if (a == null &amp;&amp; b == null) { return 0; }\n        if (a == null) { return 1; }\n        if (b == null) { return -1; }\n\n        int lenCompare = Integer.compare(a.length(), b.length());\n        return (lenCompare != 0) ? lenCompare : a.compareTo(b);\n    }\n}</code></pre><p>A custom comparator gives you full control over how <code class=\"language-java\">null</code> elements should behave in your set, offering more flexibility than the built-in comparators like<code class=\"language-java\">Comparator.nullsFirst()</code> or <code class=\"language-java\">Comparator.nullsLast()</code>.</p><h5 id=\"treeset-alternatives\">TreeSet alternatives</h5><p style=\"text-align: start\">While <code class=\"language-java\">TreeSet</code> offers sorted, unique, and searchable storage, there are cases where other collections may be more appropriate:</p><ul><li><p>If you need faster performance for basic operations without concern for order, consider using <code class=\"language-java\">HashSet</code>.</p></li><li><p>If you require elements in insertion order, <code class=\"language-java\">LinkedHashSet</code> is a better choice.</p></li><li><p>If you need random access by index, use a list like <code class=\"language-java\">ArrayList</code>.</p></li><li><p>For thread-safe sorted sets, consider using <code class=\"language-java\">Collections.synchronizedNavigableSet()</code> or third-party concurrent collections like <code class=\"language-java\">ConcurrentSkipListSet</code>.</p></li></ul><p style=\"text-align: start\"><code class=\"language-java\">TreeSet</code> is excellent for sorted sets, but not always the best for every scenario. So, you should always choose based on your particular use case.</p><h5 id=\"conclusion\">Conclusion</h5><p style=\"text-align: start\">The <code class=\"language-java\">TreeSet</code> class in Java is part of the <code class=\"language-java\">java.util</code> package and is a popular implementation of the <code class=\"language-java\">Set</code> interface. It is particularly useful when you need to store a collection of unique elements in a sorted order, with efficient search capabilities.</p><p style=\"text-align: start\">Below is an overview of its key characteristics:</p><ul><li><p>Stores only unique elements — duplicates are not allowed.</p></li><li><p>Maintains elements in a sorted order (natural or defined by a custom comparator).</p></li><li><p>Does not allow <code class=\"language-java\">null</code> elements with natural ordering.</p></li><li><p>Offers <span class=\"math-tex\">\\(O(\\log n)\\)</span> time complexity for basic operations thanks to its red-black tree structure.</p></li><li><p>Not synchronized — requires external synchronization if used in multithreaded contexts.</p></li><li><p>Does not support random access by index (unlike lists).</p></li></ul><p style=\"text-align: start\">Because of these properties, <code class=\"language-java\">TreeSet</code> is an excellent choice when you need a searchable, sorted, and duplicate-free collection. However, if you require different ordering, support for nulls, or faster performance, alternatives like <code class=\"language-java\">HashSet</code>, <code class=\"language-java\">LinkedHashSet</code>, or <code class=\"language-java\">ArrayList</code> may be more suitable.</p>",
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "treeset-behavior",
+          "title": "TreeSet behavior"
+        },
+        {
+          "id": "constructors",
+          "title": "Constructors"
+        },
+        {
+          "id": "methods",
+          "title": "Methods"
+        },
+        {
+          "id": "working-with-null-values",
+          "title": "Working with null values"
+        },
+        {
+          "id": "treeset-alternatives",
+          "title": "TreeSet alternatives"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

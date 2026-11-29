@@ -1,0 +1,864 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-124",
+  "title": "Declaring functionality with interfaces",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.251",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Object-oriented programming"
+        }
+      ]
+    },
+    {
+      "id": "category.195",
+      "parentId": "category.251",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Class hierarchies"
+        }
+      ]
+    },
+    {
+      "id": "category.1267",
+      "parentId": "category.195",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Interfaces and abstract classes"
+        }
+      ]
+    },
+    {
+      "id": "topic.124",
+      "parentId": "category.1267",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Declaring functionality with interfaces"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.1",
+      "parentId": "topic.124",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 Java 中，一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**interface**"
+        },
+        {
+          "kind": "text",
+          "value": " 是一种 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[reference type](https://hyperskill.org/learn/step/3615)"
+        },
+        {
+          "kind": "text",
+          "value": "，很像一个 class，然而，它有独特的特征。一个 interface 包含 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[method declarations](https://hyperskill.org/learn/step/3615)"
+        },
+        {
+          "kind": "text",
+          "value": "，并且字面上充当一个继承该 interface 的 class 与其他 classes 之间的 interface。与一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**class**"
+        },
+        {
+          "kind": "text",
+          "value": " 不同，一个 interface 可以 extend 多个 interfaces，而一个 class 可以 implement 多个 interfaces。在本主题中，你将发现 interfaces 在 Java 中的重要性以及它们如何提供帮助。"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.2",
+      "parentId": "topic.124",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为什么使用 interfaces"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.3",
+      "parentId": "topic.124.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "OOP 的原则之一是 abstraction：现实世界的对象可以由它们的抽象模型来表示。当我们创建这些模型时，我们关注对象的 essential features。例如，考虑一支铅笔。我们可以用一支铅笔来 draw。其他属性，比如它的材质或长度，有时可能很重要，但它们并不定义一支铅笔是什么这一概念。"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.4",
+      "parentId": "topic.124.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "想象你需要设计一个图形编辑程序。Drawing 是该程序的基本功能。这个工具会提示用户在选择任何要 draw 的东西之前先选择一个 drawing tool。他们可能选择 pen、pencil、brush、highlighter、marker、spray 等等。集合中的每个工具都有特定的属性——一支 pencil 和一支 spray 留下的 marks 并不相同，而这很重要。然而，所有这些工具都共享一个共同的关键特征：draw 的能力。"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.5",
+      "parentId": "topic.124.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "接下来，考虑 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Pencil`"
+        },
+        {
+          "kind": "text",
+          "value": " class，它是一支铅笔的抽象。如前所述，至少，这个 class 应该有一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`draw`"
+        },
+        {
+          "kind": "text",
+          "value": " method，它接受一个 curve 的 model。这个 method 是我们程序的基础。假设 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Curve`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个表示某条 curve 的 class："
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.6",
+      "parentId": "topic.124.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Pencil {\n    ...\n    public void draw(Curve curve) {...}\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.7",
+      "parentId": "topic.124.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们为其他工具定义 classes，例如，一个 brush："
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.8",
+      "parentId": "topic.124.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Brush {\n    ...\n    public void draw(Curve curve) {...}\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.9",
+      "parentId": "topic.124.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "所有这些工具都有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`draw`"
+        },
+        {
+          "kind": "text",
+          "value": " method，尽管它们各自以不同方式使用该 method。Draw 的能力是所有这些工具共享的东西。让我们把这个 feature 称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`DrawingTool`"
+        },
+        {
+          "kind": "text",
+          "value": "。那么我们可以说，如果一个 class 具有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`DrawingTool`"
+        },
+        {
+          "kind": "text",
+          "value": " feature，那么它应该能够 draw，这意味着该 class 应该具有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`void draw(Curve curve) {...}`"
+        },
+        {
+          "kind": "text",
+          "value": " method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.10",
+      "parentId": "topic.124.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 允许通过引入 interfaces 来 declare 这个 feature。这就是我们的 interface 的样子："
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.11",
+      "parentId": "topic.124.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "interface DrawingTool {\n    void draw(Curve curve);\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.12",
+      "parentId": "topic.124.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[declares](https://hyperskill.org/learn/step/3615)"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "`draw`"
+        },
+        {
+          "kind": "text",
+          "value": " method，而没有 implementation。"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.13",
+      "parentId": "topic.124.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在，让我们通过在 class declaration 中添加 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`implements DrawingTool`"
+        },
+        {
+          "kind": "text",
+          "value": " 来标记能够 draw 的 classes。如果一个 class implements 一个 interface，它必须 implement 所有 declared methods："
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.14",
+      "parentId": "topic.124.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Pencil implements DrawingTool {\n    ...\n    public void draw(Curve curve) {...}\n}\n\nclass Brush implements DrawingTool {\n    ...\n    public void draw(Curve curve) {...}\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.15",
+      "parentId": "topic.124.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在，只需看一眼 class declaration，就很清楚这个 class 能够 draw。本质上，interfaces 全都关乎 declaring functionality。"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.16",
+      "parentId": "topic.124.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "引入 interfaces 的另一个重要优势是你可以将它们用作一个 type："
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.17",
+      "parentId": "topic.124.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "DrawingTool pencil = new Pencil();\nDrawingTool brush = new Brush();"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.18",
+      "parentId": "topic.124.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在，一个 pencil 和一个 brush 对象都具有相同的 type。这意味着两个 classes 都可以被类似地当作一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`DrawingTool`"
+        },
+        {
+          "kind": "text",
+          "value": " 来处理。这是支持 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**polymorphism**"
+        },
+        {
+          "kind": "text",
+          "value": " 的另一种方式，它有助于设计图形编辑程序的可复用的 drawing function。"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.19",
+      "parentId": "topic.124.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "void drawCurve(DrawingTool tool, Curve curve) {\n    System.out.println(\"Drawing a curve \" + curve + \" using a \" + tool);\n    tool.draw(curve);\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.20",
+      "parentId": "topic.124.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在许多情况下，知道一个对象能做什么比知道它如何做更重要。这就是为什么 interfaces 被广泛用于 declare 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[variable](https://hyperskill.org/learn/step/3615)"
+        },
+        {
+          "kind": "text",
+          "value": " type。"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.21",
+      "parentId": "topic.124",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Declaring interfaces"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.22",
+      "parentId": "topic.124.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 interface 可以被视为一种特殊的 class，它不能被 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[instantiated](https://hyperskill.org/learn/step/3615)"
+        },
+        {
+          "kind": "text",
+          "value": "。要 declare 一个 interface，你应该在 interface 的名称之前写关键字 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`interface`"
+        },
+        {
+          "kind": "text",
+          "value": " 而不是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`class`"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.23",
+      "parentId": "topic.124.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "interface Interface { }"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.24",
+      "parentId": "topic.124.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 interface 可以包含："
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.25",
+      "parentId": "topic.124.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "public constants;"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.26",
+      "parentId": "topic.124.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "[abstract methods](https://hyperskill.org/learn/step/3615)"
+        },
+        {
+          "kind": "text",
+          "value": "，而没有 implementation（这里不需要关键字 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`abstract`"
+        },
+        {
+          "kind": "text",
+          "value": "）；"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.27",
+      "parentId": "topic.124.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "[default methods](https://hyperskill.org/learn/step/3615)"
+        },
+        {
+          "kind": "text",
+          "value": "，带有 implementation（需要关键字 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`default`"
+        },
+        {
+          "kind": "text",
+          "value": "）；"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.28",
+      "parentId": "topic.124.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "[static methods](https://hyperskill.org/learn/step/3615)"
+        },
+        {
+          "kind": "text",
+          "value": " 带 implementation（需要 keyword "
+        },
+        {
+          "kind": "markdown",
+          "value": "`static`"
+        },
+        {
+          "kind": "text",
+          "value": "）；"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.29",
+      "parentId": "topic.124.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "带 implementation 的 private methods。"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.30",
+      "parentId": "topic.124.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 method 声明后没有指定 modifiers，那么它的 parameters 默认是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**public abstract**"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.31",
+      "parentId": "topic.124.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 interface 不能包含 constructors、non-public abstract methods，也不能包含除 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`public static final`"
+        },
+        {
+          "kind": "text",
+          "value": "（"
+        },
+        {
+          "kind": "markdown",
+          "value": "**constants**"
+        },
+        {
+          "kind": "text",
+          "value": "）之外的任何 fields。"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.32",
+      "parentId": "topic.124.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们来声明一个包含一些 methods 和一个 constant 的 interface："
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.33",
+      "parentId": "topic.124.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "interface Interface {\n        \n    int INT_CONSTANT = 0; // it's a constant, the same as public static final int INT_CONSTANT = 0\n        \n    void instanceMethod1();\n        \n    void instanceMethod2();\n        \n    static void staticMethod() {\n        System.out.println(\"Interface: static method\");\n    }\n        \n    default void defaultMethod() {\n        System.out.println(\"Interface: default method\");\n    }\n\n    private void privateMethod() {\n        System.out.println(\"Interface: private method\");\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.34",
+      "parentId": "topic.124.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "稍后我们会深入探讨这些 methods 之间的差异，但现在只需记住它们有不同的 types。"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.35",
+      "parentId": "topic.124",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Implementing interfaces"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.36",
+      "parentId": "topic.124.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 class 可以使用 keyword "
+        },
+        {
+          "kind": "markdown",
+          "value": "`implements`"
+        },
+        {
+          "kind": "text",
+          "value": " implement 一个 interface。我们必须为这个 interface 的所有 abstract methods 提供 implementations。"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.37",
+      "parentId": "topic.124.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们来 implement 之前考虑过的那个 interface："
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.38",
+      "parentId": "topic.124.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Class implements Interface {\n\n    @Override\n    public void instanceMethod1() {\n        System.out.println(\"Class: instance method1\");\n    }\n\n    @Override\n    public void instanceMethod2() {\n        System.out.println(\"Class: instance method2\");\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.39",
+      "parentId": "topic.124.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在我们可以创建这个 class 的一个 instance 并 call 它的 methods："
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.40",
+      "parentId": "topic.124.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Interface instance = new Class();\n\ninstance.instanceMethod1(); // it prints \"Class: instance method1\"\ninstance.instanceMethod2(); // it prints \"Class: instance method2\"\ninstance.defaultMethod();   // it prints \"Interface: default method.\" It can be overridden"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.41",
+      "parentId": "topic.124.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "注意，我们使用一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*Interface*"
+        },
+        {
+          "kind": "text",
+          "value": " 作为新创建 object 的 type。将来，你可以利用 polymorphism，把这个特定 Interface 的 implementation 换成其他某个。"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.42",
+      "parentId": "topic.124.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`instance`"
+        },
+        {
+          "kind": "text",
+          "value": " variable 具有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Interface`"
+        },
+        {
+          "kind": "text",
+          "value": " type，不过用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Class`"
+        },
+        {
+          "kind": "text",
+          "value": " 来表示它的 type 也是可以的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.43",
+      "parentId": "topic.124.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Class instance = new Class();"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.44",
+      "parentId": "topic.124",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.124.body.45",
+      "parentId": "topic.124.body.44",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 interface 是一种特殊的 class，它不能被 instantiated。interface 的主要思想是 declaring functionality。Interfaces 有助于从具体的 classes 中抽象出来并强调 functionality。它使 software design 更加 reusable 和 clean。应用所谓的 interface-oriented design 是一种 good practice，这意味着你应该依赖 interfaces 而不是 concrete implementations。要 implement 一个 interface，需要使用 keyword "
+        },
+        {
+          "kind": "markdown",
+          "value": "`implements`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3615",
+    "upstreamTopicId": 124,
+    "originalContentSha256": "83306b65fcbb5d58ec52a7492b432e4e1a19fc5544c2ba7da05e9f06d3e26708"
+  }
+}

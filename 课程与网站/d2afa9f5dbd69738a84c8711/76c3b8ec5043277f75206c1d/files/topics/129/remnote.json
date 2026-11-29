@@ -1,0 +1,919 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-129",
+  "title": "Runtime type checking",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.251",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Object-oriented programming"
+        }
+      ]
+    },
+    {
+      "id": "category.195",
+      "parentId": "category.251",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Class hierarchies"
+        }
+      ]
+    },
+    {
+      "id": "category.1264",
+      "parentId": "category.195",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Building class hierarchies"
+        }
+      ]
+    },
+    {
+      "id": "topic.129",
+      "parentId": "category.1264",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Runtime type checking"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.1",
+      "parentId": "topic.129",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Runtime type checking"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.2",
+      "parentId": "topic.129.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 base class 的 variable 总是可以 refer to 一个 subclass 的 object。我们可以在 runtime 确定被 refer 的 object 的 actual type。"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.3",
+      "parentId": "topic.129.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 提供了几种方式来做这件事："
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.4",
+      "parentId": "topic.129.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`instanceof`"
+        },
+        {
+          "kind": "text",
+          "value": " operator，它可以用于 testing 一个 object 是否为 specified type；"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.5",
+      "parentId": "topic.129.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**[java reflection](https://hyperskill.org/learn/step/3571)**"
+        },
+        {
+          "kind": "text",
+          "value": "，它可以用于 obtain 一个 representing 该 class 的 object。"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.6",
+      "parentId": "topic.129.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们考虑这些在 runtime check objects 的 types 的方式。"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.7",
+      "parentId": "topic.129.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里有一个 class hierarchy，我们将在 examples 中使用它："
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.8",
+      "parentId": "topic.129.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Shape {...}\n\nclass Circle extends Shape {...}\n\nclass Rectangle extends Shape {...}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.9",
+      "parentId": "topic.129.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 hierarchy 非常简单，classes 的 fields 和 methods 为了清晰而被隐藏。然而，这个 hierarchy 很好地展示了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**\"IS-A\"**"
+        },
+        {
+          "kind": "text",
+          "value": " relation。"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.10",
+      "parentId": "topic.129",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "instanceof 这个 keyword"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.11",
+      "parentId": "topic.129.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "[binary operator](https://hyperskill.org/learn/step/3571)"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "`instanceof`"
+        },
+        {
+          "kind": "text",
+          "value": " 会在一个 object 是某个 particular class 或其 subclass 的 instance 时 returns "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.12",
+      "parentId": "topic.129.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "base syntax 如下："
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.13",
+      "parentId": "topic.129.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "obj instanceof Class"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.14",
+      "parentId": "topic.129.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们创建了下面这些 classes 的几个 instances："
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.15",
+      "parentId": "topic.129.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Shape circle = new Circle();  // the reference is Shape, the object is Circle\nShape rect = new Rectangle(); // the reference is Shape, the object is Rectangle"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.16",
+      "parentId": "topic.129.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们确定它们的 types："
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.17",
+      "parentId": "topic.129.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "boolean circleIsCircle = circle instanceof Circle; // true\nboolean circleIsRectangle = circle instanceof Rectangle; // false\nboolean circleIsShape = circle instanceof Shape; // true\n\nboolean rectIsRectangle = rect instanceof Rectangle; // true\nboolean rectIsCircle = rect instanceof Circle; // false\nboolean rectIsShape = rect instanceof Shape; // true"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.18",
+      "parentId": "topic.129.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "所以，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`instanceof`"
+        },
+        {
+          "kind": "text",
+          "value": " operator 允许你确定一个 object 的 actual type，即使它被其 superclass 所 refer。"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.19",
+      "parentId": "topic.129.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，这个 operator 把一个 subclass object 视为 superclass 的 instance："
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.20",
+      "parentId": "topic.129.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "boolean circleIsShape = circle instanceof Shape; // true\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.21",
+      "parentId": "topic.129.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Pay attention,**"
+        },
+        {
+          "kind": "text",
+          "value": " 所讨论的 object 的 type 应当是 specified class 的 subtype（或该 type）。否则，这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[statement](https://hyperskill.org/learn/step/3571)"
+        },
+        {
+          "kind": "text",
+          "value": " 无法被 compiled。"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.22",
+      "parentId": "topic.129.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里有一个 non-compiled example："
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.23",
+      "parentId": "topic.129.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Circle c = new Circle();\nboolean circleIsRect = c instanceof Rectangle; // Inconvertible types"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.24",
+      "parentId": "topic.129.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "第二行包含 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[compile-time error](https://hyperskill.org/learn/step/3571)"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        },
+        {
+          "kind": "markdown",
+          "value": "**[Inconvertible types](https://hyperskill.org/learn/step/3571)**"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.25",
+      "parentId": "topic.129",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "instanceof 的 Pattern matching"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.26",
+      "parentId": "topic.129.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "自 Java 14 起，我们有了针对 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`instanceof`"
+        },
+        {
+          "kind": "text",
+          "value": " operator 的语言增强，作为 preview feature，随后在 Java 16 中被 finalized 并正式 released。在这个 feature 发布之前，它只能 operate with 一个 type——现在它也能 operate with 一个 type pattern。这为我们提供了更精确的 syntax，用于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[type checking](https://hyperskill.org/learn/step/3571)"
+        },
+        {
+          "kind": "text",
+          "value": "，随后进行 casting 并执行某些 operations。为了弄清它对我们有何用处，让我们先看看没有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[pattern matching](https://hyperskill.org/learn/step/3571)"
+        },
+        {
+          "kind": "text",
+          "value": " 时的代码："
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.27",
+      "parentId": "topic.129.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class PatternMatchingDemo {\n    public static void main(String[] args) {\n        Object obj = \" \";\n\n        if (obj instanceof String) {\n            String str = (String) obj;\n\n            if (str.isBlank()) {\n                System.out.println(\"The variable is empty or contains only a whitespace\");\n            }\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.28",
+      "parentId": "topic.129.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里我们有一个非常简单的 application。如果 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`obj`"
+        },
+        {
+          "kind": "text",
+          "value": " variable 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`String`"
+        },
+        {
+          "kind": "text",
+          "value": " class 的一个 instance，我们把它 cast 为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`String`"
+        },
+        {
+          "kind": "text",
+          "value": " 并执行某个 operation。现在看看使用新 pattern 的 code："
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.29",
+      "parentId": "topic.129.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class PatternMatchingDemo {\n    public static void main(String[] args) {\n        Object obj = \"\";\n\n        if (obj instanceof String str) {\n            if (str.isBlank()) {\n                System.out.println(\"The variable is empty or contains only a whitespace\");\n            }\n        }\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.30",
+      "parentId": "topic.129.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 statement 为 true，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`obj`"
+        },
+        {
+          "kind": "text",
+          "value": " 会被自动 cast 为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`String`"
+        },
+        {
+          "kind": "text",
+          "value": "，并且它的 value 会被赋给 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`str`"
+        },
+        {
+          "kind": "text",
+          "value": " variable。此外，我们可以把这个 code 与 logical "
+        },
+        {
+          "kind": "markdown",
+          "value": "`&&`"
+        },
+        {
+          "kind": "text",
+          "value": " operator 结合使用："
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.31",
+      "parentId": "topic.129.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class PatternMatchingDemo {\n    public static void main(String[] args) {\n        Object obj = \" \";\n\n        if (obj instanceof String str && str.length() > 0) {\n            if (str.isBlank()) {\n                System.out.println(\"The variable contains only a whitespace\");\n            }\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.32",
+      "parentId": "topic.129.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "[logical operator](https://hyperskill.org/learn/step/3571)"
+        },
+        {
+          "kind": "text",
+          "value": " 右侧的 code 只有在 type checking 返回 true 且 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`obj`"
+        },
+        {
+          "kind": "text",
+          "value": " value 被赋给 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`str`"
+        },
+        {
+          "kind": "text",
+          "value": " pattern variable 时才会被执行。这就是为什么使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`||`"
+        },
+        {
+          "kind": "text",
+          "value": " logical operator 的相同 code 无法 compile，因为它不要求 type checking 返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.33",
+      "parentId": "topic.129",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 reflection"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.34",
+      "parentId": "topic.129.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "每个 object 都有一个 method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`getClass`"
+        },
+        {
+          "kind": "text",
+          "value": "，可用于获取一个表示该 class 的 object。我们可以在 runtime 使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**java reflection**"
+        },
+        {
+          "kind": "text",
+          "value": " 直接比较由 objects 表示的 classes。"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.35",
+      "parentId": "topic.129.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们考虑一个 example。这里是一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Circle`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 instance："
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.36",
+      "parentId": "topic.129.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Shape circle = new Circle();"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.37",
+      "parentId": "topic.129.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们使用 reflection 测试它："
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.38",
+      "parentId": "topic.129.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "boolean equalsCircle = circle.getClass() == Circle.class; // true\nboolean equalsShape = circle.getClass() == Shape.class;   // false\nboolean rectangle = circle.getClass() == Rectangle.class; // false"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.39",
+      "parentId": "topic.129.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`instanceof`"
+        },
+        {
+          "kind": "text",
+          "value": " operator 不同，这种方法执行严格的 type testing，并且不会把 subclass objects 视为 superclass 的 instances。"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.40",
+      "parentId": "topic.129.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "还有另一种检查 types 的方法。表示该 class 的 object 有一个 method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`isInstance`"
+        },
+        {
+          "kind": "text",
+          "value": "，它类似于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`instanceof`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword。"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.41",
+      "parentId": "topic.129.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们再次测试 object "
+        },
+        {
+          "kind": "markdown",
+          "value": "`circle`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.42",
+      "parentId": "topic.129.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "boolean isInstanceOfCircle = Circle.class.isInstance(circle); // true\nboolean isInstanceOfShape = Shape.class.isInstance(circle); // true\nboolean isInstanceOfRectangle = Rectangle.class.isInstance(circle); // false "
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.43",
+      "parentId": "topic.129.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`instanceof`"
+        },
+        {
+          "kind": "text",
+          "value": " operator 类似，这个 method 会把一个 subclass object 视为其 superclass 的 instance。然而，与该 operator 不同，下面的 example 可以成功 compile："
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.44",
+      "parentId": "topic.129.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Circle c = new Circle();\nboolean circleIsRect = Rectangle.class.isInstance(c); // false"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.45",
+      "parentId": "topic.129.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你可以使用所描述的任何一种方法来判定所引用 object 的实际 type。"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.46",
+      "parentId": "topic.129",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "何时使用它"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.47",
+      "parentId": "topic.129.body.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你把一个 superclass object cast 为其 subclass，那么如果该 object 具有另一种 type，你可能会得到一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ClassCastException`"
+        },
+        {
+          "kind": "text",
+          "value": "。在 casting 之前，你可以使用本 topic 中我们考虑过的其中一种方法来检查实际 type。"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.48",
+      "parentId": "topic.129.body.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面的 example 演示了这一点。"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.49",
+      "parentId": "topic.129.body.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Shape shape = new Circle();\n\nif (shape.getClass() == Circle.class) {\n    Circle circle = (Circle) shape;\n\n    // now we can process it as a circle\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.129.body.50",
+      "parentId": "topic.129.body.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "请记住，程序中大量的 runtime checks 可能表明设计不佳。使用 runtime "
+        },
+        {
+          "kind": "markdown",
+          "value": "**polymorphism**"
+        },
+        {
+          "kind": "text",
+          "value": " 来减少它们。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3571",
+    "upstreamTopicId": 129,
+    "originalContentSha256": "9b860b0dc8853c2728c8f9a954b9fb9c9649ac3a048db97a30887f7a9657747d"
+  }
+}

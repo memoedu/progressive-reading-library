@@ -1,0 +1,94 @@
+<p>正如你已经知道的，Java 主要是一种 <a class="theory-lookup not-relevant" href="/learn/step/11635" target="_blank" title="In Java, object-oriented programming (OOP) is a programming paradigm that revolves around the concept of objects, which can represent real-world entities or abstract concepts. | Each object has its own state, which is stored in fields, and behavior, which is defined by methods. Objects are instances of classes, which serve as blueprints that define the properties and methods of their corresponding objects. OOP emphasizes encapsulation, inheritance, and polymorphism, making software design more reusable and maintainable. It is a good practice to use interface-oriented design, which means relying on interfaces instead of concrete implementations. Interfaces define a contract that classes must adhere to, allowing for greater flexibility and modularity in programming. Java is primarily an object-oriented programming language, but it also supports other programming paradigms, such as functional programming. OOP provides a way to create well-structured and readable programs by allowing developers to define the behavior of objects and classes using methods.">object-oriented</a> programming language。它支持 classes、methods、fields 以及这个 paradigm 中的其他概念。Methods 是表示 objects、classes 以及整个程序的行为的主要方式。你可以在它们的 bodies 内编写绝对任何代码，然后使用这些 methods 的名称从程序的其他部分 invoke 这段代码。这种方法让开发者能够创建非常有结构且易读的程序，但有时这还不够，我们应该使用其他方式来表示行为，而不是 methods。</p>
+<h5 id="functional-programming-in-java">Java 中的 Functional programming</h5>
+<p>本主题开始解释另一种称为 <strong>functional programming (FP)</strong> 的 programming paradigm，它使用 <strong>functions</strong> 作为主要概念，为许多编程挑战提供另一种解决方式。与 methods 一样，functions 用于将代码分解成小块。然而，与 methods 不同，functions 也可以像常规 Java objects 一样行为（例如，被 passed to/returned from 一个 method）。</p>
+<p>当然，不可能一次性解释整个 paradigm，所以会有很多引人入胜的主题。我们将学习的第一个概念是 <strong><a class="theory-lookup not-relevant" href="/learn/step/11635" target="_blank" title="In Java, a lambda expression is a function that is not bound to a name (an anonymous function) and can be assigned to a variable. | It consists of a list of parameters followed by the body that can return a value. Lambda expressions are often used to pass a block of code as data to a method. They allow for more readable and concise code, and can be used in place of method references. Lambda expressions have a special type, and there are several types of lambda expressions defined in the Java standard library, such as Function and Predicate, both located in the java.util.function package.">lambda expressions</a></strong>，它是最接近标准 Java methods 的一个。让我们看看它们是什么以及我们为什么使用它们。</p>
+<h5 id="lambda-expressions">Lambda expressions</h5>
+<p>所谓 <strong>a</strong> <strong>lambda expression</strong>（或简称 "a lambda"），我们指的是一个不绑定到其名称的 <strong>function</strong>（一个 <a class="theory-lookup not-relevant" href="/learn/step/11635" target="_blank" title="In Java, an anonymous function is also known as an anonymous class. | It is a class without a name identifier and is declared and instantiated in a single statement. Anonymous classes enable you to override methods of another class or interface only once, and they are useful when a class is needed for a single use. The syntax of an anonymous class is similar to a constructor call, and it always implements an interface or extends another class (concrete or abstract). Anonymous classes are declared and instantiated at the same time, and they can override methods of the interface.">anonymous function</a>），但可以被 assigned 到一个 variable。</p>
+<p>lambda expression 最一般的形式看起来像这样：<code class="language-java">(parameters) -&gt; { body };</code>。这里，<code class="language-java">-&gt;</code> 之前的部分是 parameters 列表（就像在 methods 中那样），而之后的部分是 body，它可以 return 一个值。括号 <code class="language-java">{ }</code> 仅对多行 lambda expressions 是必需的。</p>
+<p></p>
+<div class="alert alert-primary"><p>有时，lambdas 没有 parameters 或 return values，甚至两者都没有。即使一个 lambda 没有要 return 的值，它也有一个 body，会执行一些有用的动作（例如打印或保存某些东西）。你将在后续主题中遇到带有此类 lambdas 的实际示例。</p></div>
+<p></p>
+<p>另一件重要的事——像常规 Java object 一样，lambda expression 总是有一个特殊 type。Java Standard Library 中提供了很多 types。在本主题中，我们只提及其中两个：<code class="language-java">Function</code> 和 <code class="language-java">BiFunction</code>。这两个 classes 都位于 <code class="language-java">java.util.function</code> package 中，与其他一些一起。</p>
+<p></p>
+<div class="alert alert-primary"><p>你不需要一次性找到并记住所有可能的 lambda expressions types。你会在学习过程中逐渐做到这一点。</p></div>
+<p></p>
+<p>让我们考虑一个单行 lambda expression，它只是检查第一个数字是否能被第二个整除。</p>
+<pre><code class="language-java">BiFunction&lt;Integer, Integer, Boolean&gt; isDivisible = (x, y) -&gt; x % y == 0;</code></pre>
+<p>这个 expression 的 type 是 <code class="language-java">BiFunction&lt;Integer, Integer, Boolean&gt;</code>，这意味着它接受两个 <code class="language-java">Integer</code> 值并 return 一个 <code class="language-java">Boolean</code> 值。</p>
+<p>有很多方式可以编写 lambda expressions。让我们考虑更多示例。</p>
+<pre><code class="language-java">// if it has only one argument "()" are optional
+Function&lt;Integer, Integer&gt; adder1 = x -&gt; x + 1;
+
+// with type inference
+Function&lt;Integer, Integer&gt; mult2 = (Integer x) -&gt; x * 2;
+
+// with multiple statements
+Function&lt;Integer, Integer&gt; adder5 = (x) -&gt; {
+    x += 2;
+    x += 3;
+    return x;
+};</code></pre>
+<p></p>
+<div class="alert alert-primary"><p>尽管 Java 提供了很多方式来编写 lambda expressions，但你总是需要选择最短且最易读的方式来做这件事。</p></div>
+<p></p>
+<p> </p>
+<h5 id="invoking-lambda-expressions">Invoking lambda expressions</h5>
+<p>一旦一个 lambda expression 被创建，它就可以像常规 Java object 一样在你的程序的其他地方使用。你可以使用像 <code class="language-java">apply</code> 这样的特殊 methods 来 invoke 一个 expression 的 body，次数随你需要。这个 method 的名称取决于 lambda expression 的 type。</p>
+<pre><code class="language-java">boolean result4Div2 = isDivisible.apply(4, 2); // true
+boolean result3Div5 = isDivisible.apply(3, 5); // false</code></pre>
+<p>所以，我们可以像常规 method 一样 invoke 一个 lambda expression，传递 arguments 并获得 results！</p>
+<h5 id="passing-lambda-expressions-to-methods">Passing lambda expressions to methods</h5>
+<p>最常见的情况之一是将一个 lambda expression pass 给一个 method，然后在那里 call 它。</p>
+<p>看看下面的 method。它接受一个标准泛型 <code class="language-java">Function</code> type 的 object。</p>
+<pre><code class="language-java">private static void printResultOfLambda(Function&lt;String, Integer&gt; function) {
+    System.out.println(function.apply("HAPPY NEW YEAR 3000!"));
+}</code></pre>
+<p>这个 function 可以接收一个 <code class="language-java">String</code> argument 并返回一个 <code class="language-java">Integer</code> result。为了 test 这个方法，让我们创建一个 object 并将它传入这个方法：</p>
+<pre><code class="language-java">// it returns the length of a string
+Function&lt;String, Integer&gt; f = s -&gt; s.length();
+printResultOfLambda(f); // it prints 20
+</code></pre>
+<p>你也可以直接将一个 lambda expression 传给这个方法，而不需要中间 reference：</p>
+<pre><code class="language-java">// passing without a reference
+printResultOfLambda(s -&gt; s.length()); // the result is the same: 20</code></pre>
+<p>如你所见，如果这个方法接收该类型的 object，我们可以将我们的 function 作为一个 object 呈现，并把它作为它的 argument 传给一个方法。然后，在这个方法内部，给定的 function 将被 invoked。</p>
+<p>但为什么我们需要它？首先，让我们看另一个 example，它使用一个更复杂的 lambda expression 并计算 string 中 digits 的数量。</p>
+<pre><code class="language-java">// It prints the number of digits: 4
+printResultOfLambda(s -&gt; {
+    int count = 0;
+    for (char c : s.toCharArray()) {
+        if (Character.isDigit(c)) {
+            count++;
+        }
+    }
+    return count;
+});</code></pre>
+<p>这里重要的是什么？我们不是将 data 传给 <code class="language-java">printResultOfLambda</code>，而是将某段 code 作为 data 传入。因此，我们可以在 runtime 用不同的 behavior 参数化同一个 method。这就是 lambda expressions 的典型用法。许多 standard methods 可以接收 lambda expressions。这将在后续 topics 中更详细地讨论。</p>
+<p>让我们根据这些 examples 引入一个重要的 term。在 functional programming theory 中，一个接收或返回另一个 function 的 function 被称为 <strong><a class="theory-lookup not-relevant" href="/learn/step/11635" target="_blank" title="In Java, a higher-order function is a function or method that accepts or returns another function or method as a parameter or result. | This concept is an essential part of functional programming, where functions are treated as first-class citizens, meaning they can be passed as arguments, returned as values, or assigned to variables. In the context of Java, higher-order functions can be implemented using functional interfaces, which are interfaces with a single abstract method. These interfaces can be used as types for lambda expressions, allowing for the creation of higher-order functions. For example, a higher-order function in Java could be a method that accepts a function as an argument and returns a new function that combines the behavior of the original function with some additional behavior. This technique is known as function composition and is a powerful tool for creating more complex functions from simpler ones.">higher-order function</a></strong>。就 Java 而言，我们说的是接收 / 返回 <code class="language-java">Function&lt;T, R&gt;</code>、<code class="language-java">BiFunction&lt;T, U, R&gt;</code> 或我们很快会考虑的其他 types 的 methods 或 functions。</p>
+<h5 id="closures">Closures</h5>
+<p>lambda expressions 的另一个重要技巧是能够从定义 lambda 的 context 中 capture values，并在 body 内使用这些 values。这种 technique 被称为 <strong>closure</strong>。</p>
+<p></p>
+<div class="alert alert-warning"><p>只有当 <a class="theory-lookup not-relevant" href="/learn/step/11635" target="_blank" title="In Java, a context variable refers to a local variable or a final variable that is accessible within an anonymous class or a lambda expression. | These variables are captured and can be used within the body of the anonymous class or lambda expression, even if they are not explicitly passed as parameters. This feature allows for the creation of compact, self-contained classes that can encapsulate behavior and be easily passed around in an application or library.">context variable</a> 具有 <code class="language-java">final</code> keyword 或者它是 <strong><a class="theory-lookup not-relevant" href="/learn/step/11635" target="_blank" title="In Java, an effectively final variable is a variable that is not declared with the final keyword, but is assigned only once and never changed after that. | This concept is related to the use of lambda expressions in Java, where only effectively final variables can be captured and used within the lambda body. This is because lambda expressions are designed to be immutable and side-effect free, and using effectively final variables helps ensure this behavior. However, the use of the final keyword is not always necessary or desirable, as it can lead to increased boilerplate code and reduced readability.">effectively final</a></strong> 时，capturing 才是可能的，也就是说，该 variable 在后续 code 中不会被改变。否则，就会发生 error。</p></div>
+<p></p>
+<p>让我们看一个 example。</p>
+<pre><code class="language-java">final String hello = "Hello, ";
+Function&lt;String, String&gt; helloFunction = (name) -&gt; hello + name;
+
+System.out.println(helloFunction.apply("John"));
+System.out.println(helloFunction.apply("Anastasia"));
+</code></pre>
+<p>这个 lambda expression captured 了 final variable <code class="language-java">hello</code>。</p>
+<p>这段 code 的 result 是：</p>
+<pre><code class="language-java">Hello, John
+Hello, Anastasia
+</code></pre>
+<p>让我们考虑一个带有 effective <a class="theory-lookup not-relevant" href="/learn/step/11635" target="_blank" title="In Java, a final variable is a variable that is declared with the final keyword and cannot be modified once it has been initialized. | Final variables can be of any data type, including primitive types and reference types. They are typically used for values that should remain constant throughout the execution of a program. Once a final variable is assigned a value, it cannot be reassigned. However, if the final variable is a reference type, the state of the object it references can still be modified, as long as the reference itself remains unchanged. If a final variable is not initialized at the time of declaration, it must be assigned a value in a constructor of the class.">final variable</a> 的 example。</p>
+<pre><code class="language-java">int constant = 100;
+Function&lt;Integer, Integer&gt; adder100 = x -&gt; x + constant;
+
+System.out.println(adder100.apply(200)); // 300
+System.out.println(adder100.apply(300)); // 400
+</code></pre>
+<p>这个 variable <code class="language-java">constant</code> 是 effectively final，并且被这个 lambda expression captured。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>在这个 topic 中，你开始学习一种新的 programming paradigm。你已经看到了 lambda expressions 的 <a class="theory-lookup not-relevant" href="/learn/step/11635" target="_blank" title="In Java, syntax refers to a set of rules that define how a program needs to be written in order to be valid. | It includes the order of components, such as statements written from top to bottom in a sequential manner, and the use of specific symbols, such as semicolons to terminate a statement. Java has its own specific syntax, which includes the use of keywords, identifiers, literals, operators, and separators. These tokens must adhere to the specific rules of the Java syntax and are separated by whitespace.">syntax</a>，以及如何将它们传给 methods 以在 runtime 改变它们的 behavior。你还学习了 lambda expressions 如何在 body 内使用 context variables。虽然你仍处于 functional programming 世界旅程的开端，但你很快就会看到这种 paradigm 为解决复杂 practical problems 带来了多少新的 possibilities。</p>

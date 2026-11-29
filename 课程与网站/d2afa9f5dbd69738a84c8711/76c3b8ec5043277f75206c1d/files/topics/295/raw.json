@@ -1,0 +1,101 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/4875",
+  "knowledge_graph": {
+    "current_topic_id": 295,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      79,
+      1278,
+      295
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Multithreading / Basics of threads / Threads as objects",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 79,
+        "parent_id": 1215,
+        "title": "Multithreading",
+        "url": "https://hyperskill.org/knowledge-map/79"
+      },
+      {
+        "id": 1278,
+        "parent_id": 79,
+        "title": "Basics of threads",
+        "url": "https://hyperskill.org/knowledge-map/1278"
+      }
+    ]
+  },
+  "topic": {
+    "id": 295,
+    "title": "Threads as objects",
+    "theory": 4875,
+    "parent_id": 1278,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      96,
+      812
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 4875,
+    "title": "Threads as objects",
+    "topic": 295,
+    "topic_theory": 4875,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:46:08.030000Z",
+    "content_updated_at": "2025-02-13T11:11:36.163000Z",
+    "block": {
+      "name": "text",
+      "text": "<h5 id=\"threads-in-java\">Threads in Java</h5>\n<p>Java was originally designed with built-in multithreading support. Threads are supported at the level of the JVM, at the level of the language by special keywords, and at the level of the standard library. Every Java program has at least one thread, which is called <strong>main,</strong> created automatically by the JVM process to execute <a class=\"theory-lookup not-relevant\" href=\"/learn/step/4875\" target=\"_blank\" title=\"In Java, a statement is a unit of code that performs a specific action. | It can be a standalone instruction or a part of a larger block of code. A statement can take various forms, such as assignment statements, object creation statements, method invocation statements, or control flow statements. Control flow statements, such as if-else statements or switch statements, allow for decision-making and conditional execution of code based on certain conditions. A statement's execution order is determined by the program's control flow, which can be affected by blocks, loops, and other control structures.\">statements</a> inside the <code class=\"language-java\">main</code> method. All Java programs have some other default threads as well (for example, a separate thread for the garbage collector).</p>\n<p>Throughout the stages of development of the Java language, the approach to multithreading has changed from the use of low-level threads to the use of some high-level abstractions. However, understanding the fundamental base remains very important for a good developer.</p>\n<h5 id=\"a-class-for-threads\">A class for threads</h5>\n<p>Each thread is represented by an object that is an instance of the <code class=\"language-java\">java.lang.Thread</code> class (or its subclass). This class has a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/4875\" target=\"_blank\" title=\"In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.\">static method</a> named <code class=\"language-java\">currentThread</code> to obtain a reference to the currently executing thread object:</p>\n<pre><code class=\"language-java\">Thread thread = Thread.currentThread(); // the current thread</code></pre>\n<p>Any thread has a name, an identifier (<code class=\"language-java\">long</code>), a priority, and some other characteristics that can be obtained through its methods.</p>\n<h5 id=\"the-information-about-the-main-thread\">The information about the main thread</h5>\n<p>The example below demonstrates how to obtain the characteristics of the <strong>main </strong>thread by obtaining a reference to it through an object of the <code class=\"language-java\">Thread</code>class.</p>\n<pre><code class=\"language-java\">public class MainThreadDemo {\n    public static void main(String[] args) {\n        Thread t = Thread.currentThread(); // main thread\n\n        System.out.println(\"Name: \" + t.getName());\n        System.out.println(\"ID: \" + t.getId());\n        System.out.println(\"Alive: \" + t.isAlive());\n        System.out.println(\"Priority: \" + t.getPriority());\n        System.out.println(\"Daemon: \" + t.isDaemon());\n\n        t.setName(\"my-thread\");\n        System.out.println(\"New name: \" + t.getName());\n    }\n}</code></pre>\n<p>All statements in this program are executed by the <strong>main</strong> thread.</p>\n<p><br/>The invocation <code class=\"language-java\">t.isAlive()</code> returns whether the thread has been started and hasn't died yet. Every thread has a <strong>priority</strong>, and the <code class=\"language-java\">getPriority()</code> method returns the priority of a given thread. Threads with a higher priority are executed in preference to threads with lower priorities. The invocation <code class=\"language-java\">t.isDaemon()</code> checks whether the thread is a <strong>daemon</strong>. A daemon thread (which comes from UNIX terminology) is a low-priority thread that runs in the background to perform tasks such as garbage collection and so on. JVM does not wait for daemon threads before exiting whereas it waits for non-daemon threads.</p>\n<p>The output of the program will look like this:</p>\n<pre><code class=\"language-java\">Name: main\nID: 1\nAlive: true\nPriority: 5\nDaemon: false\nNew name: my-thread</code></pre>\n<p>The same code can be applied to any current thread, not just <strong>main</strong>.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "threads-in-java",
+          "title": "Threads in Java"
+        },
+        {
+          "id": "a-class-for-threads",
+          "title": "A class for threads"
+        },
+        {
+          "id": "the-information-about-the-main-thread",
+          "title": "The information about the main thread"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,165 @@
+<p>你是否厌倦了处理 multi-threaded applications 中的 race conditions 和 synchronization problems？不用再找了，看看 <strong><a class="theory-lookup not-relevant" href="/learn/step/29304" target="_blank" title="In Java, an atomic variable is a type of variable that is guaranteed to be updated atomically, meaning that it will be treated as a single, indivisible unit of work in a concurrent or multi-threaded environment. | The Java API provides atomic classes and methods, such as AtomicInteger, AtomicLong, and AtomicReference, that allow developers to create and manipulate atomic variables. By using these atomic variables, developers can ensure that their code is safe and correct in the face of concurrent modification, while also achieving better performance and scalability.">atomic variables</a></strong> 吧。无需 explicit synchronization，atomic variables 就提供了一种快速而有效的方式来执行 <a class="theory-lookup not-relevant" href="/learn/step/29304" target="_blank" title="In Java, thread-safety refers to the ability of a program to function correctly when accessed by multiple threads concurrently. | When shared data is accessed by multiple threads, there can be issues related to visibility and atomicity. To address these issues, Java provides the concept of a monitor, which is a special mechanism that controls concurrent access to an object. Each object in Java has an associated implicit monitor, and a thread can acquire a monitor, preventing other threads from acquiring it until the owner releases it. When it comes to collections, classic collections like ArrayList, HashMap, and HashSet are not thread-safe, which means that they do not provide thread-safety guarantees. As a result, when multiple threads access and modify these collections concurrently, it can lead to problems such as data inconsistency or runtime exceptions. To address this, Java provides synchronized collections like Vector, Hashtable, and Collections.synchronizedList, which are thread-safe but have lower performance.">thread-safe</a> operations。<br/>
+在本主题中，我们将了解 Java 中的 atomic variables、它们如何工作，以及它们为何对 concurrent programming 如此重要。到本章结束时，你将牢固掌握如何使用 atomic variables 来创建更可靠、更高效的多线程程序。让我们开始吧！</p>
+<h5 id="problem-with-non-atomic-operations">non-atomic operations 的问题</h5>
+<p>在多线程系统中，多个线程可能同时访问并修改相同的 variables，从而导致 race conditions 和其他 synchronization problems。像 increment 和 decrement operations 这样的常规 <a class="theory-lookup not-relevant" href="/learn/step/29304" target="_blank" title="In Java, a non-atomic operation is an operation that consists of multiple steps. | This means that a non-atomic operation is not indivisible and can be broken down into smaller parts. Because of this, a thread may operate on an intermediate value of a non-atomic operation performed by another thread, leading to a problem called thread interference. This occurs when the sequence of steps of a non-atomic operation performed by several threads may overlap. For example, increment is a non-atomic operation, and even the reading and writing of a 64-bit value may not be atomic on some platforms. To make these operations atomic, fields should be declared using the volatile keyword in Java.">non-atomic operations</a> 并不是 <strong>thread-safe</strong>，这意味着如果多个线程试图同时访问同一个 variable，它们可能导致存储错误的值。<br/>
+考虑一个 counter 程序示例，其中多个线程试图增加一个共享的 counter variable。</p>
+<p>一个不是 thread-safe 的糟糕 counter class 可能看起来像这样：</p>
+<pre><code class="language-java">public class BadCounter {
+    private int count = 0;
+
+    public void increment() {
+        count++;
+    }
+
+    public int getCount() {
+        return count;
+    }
+}
+</code></pre>
+<p>这个实现的问题在于 <code class="language-java">increment()</code> method 不是 atomic。为了更新一个 variable 的值，我们必须先从 memory 中读取当前值，更新读取到的值，然后再把更新后的值写回 memory。如果这不是以 atomic 方式完成的，两个线程可能并发执行 <code class="language-java">increment()</code>，最终互相覆盖对方的修改。取决于线程的时序，如果初始 count 是 0 且两个线程同时使用 <code class="language-java">increment()</code>，那么 count 最终可能是 1 而不是 2。</p>
+<h5 id="atomic-operations-to-the-rescue">atomic operations 来救场</h5>
+<p>使用 atomic variables，你可以在没有 explicit synchronization 的情况下执行 thread-safe operations。一个 <strong>atomic operation</strong> 是作为一个单一的、不可分割的工作单元执行的操作。换句话说，一个 atomic operation 要么完全执行，要么完全不执行。对 atomic variables 的所有操作都保证是 thread-safe 的。当一个线程执行操作时，它会获得 atomic variable 上的一个 <strong>lock </strong>，以防止其他线程的 concurrent modification。这确保了 atomic variable 的值始终准确且一致。</p>
+<p>让我们考虑前面那个基本 counter 的例子。为了使这个 counter thread-safe，我们可以使用 atomic variable 而不是普通的 integer。下面是一个使用 <code class="language-java">AtomicInteger</code> 的 thread-safe counter 示例：</p>
+<pre><code class="language-java">import java.util.concurrent.atomic.AtomicInteger;
+
+public class GoodCounter {
+    private AtomicInteger count = new AtomicInteger(0);
+
+    public void increment() {
+        count.incrementAndGet();
+    }
+
+    public int getCount() {
+        return count.get();
+    }
+}
+</code></pre>
+<p>在这种情况下，<code class="language-java">AtomicInteger</code> class 的 <code class="language-java">incrementAndGet()</code> method 是一个 atomic operation。当一个线程调用这个 method 时，它会获取 <code class="language-java">count</code> variable 上的一个 lock，以确保没有其他线程能同时修改它。这保证了 <code class="language-java">count</code> variable 始终被正确 increment，即使多个线程同时访问它也是如此。</p>
+<h5 id="atomics-api">Atomics API</h5>
+<p>Java <code class="language-java">java.util.concurrent.atomic</code> package 提供了一组 classes，它们对各种类型的 variables 实现 atomic operations。这些 classes 是：</p>
+<ul>
+<li><code class="language-java">AtomicBoolean</code>：对一个 <code class="language-java">boolean</code> value 提供 atomic operations。</li>
+<li><code class="language-java">AtomicInteger</code>：对一个 <code class="language-java">int</code> value 提供 atomic operations。</li>
+<li><code class="language-java">AtomicLong</code>：对一个 <code class="language-java">long</code> value 提供 atomic operations。</li>
+<li><code class="language-java">AtomicReference</code>：对一个 object reference 提供 atomic operations。</li>
+</ul>
+<p>这些 classes 中的每一个都提供了一组 methods，用于对其对应类型执行 atomic operations。让我们聚焦于 <code class="language-java">AtomicInteger</code> class 并探索它的 methods：</p>
+<ul>
+<li><code class="language-java">get()</code> 返回 <code class="language-java">AtomicInteger</code> 的当前值。</li>
+</ul>
+<pre><code class="language-java">// create an AtomicInteger with an initial value of 0
+AtomicInteger atomicInt = new AtomicInteger(0);
+
+// get the current value of the AtomicInteger
+int currentValue = atomicInt.get();
+
+System.out.println(currentValue); // = 0</code></pre>
+<ul>
+<li><code class="language-java">getAndAdd(int delta)</code> 将 <code class="language-java">delta</code> 加到 <code class="language-java">AtomicInteger</code> 的当前值上，并返回旧值。</li>
+</ul>
+<pre><code class="language-java">int oldValue = atomicInt.getAndAdd(10);
+
+System.out.println(atomicInt); // = 10
+System.out.println(oldValue); // = 0
+</code></pre>
+<ul>
+<li><code class="language-java">getAndDecrement()</code> 将 <code class="language-java">AtomicInteger</code> 的当前值 decrement 1，并返回旧值。</li>
+</ul>
+<pre><code class="language-java">oldValue = atomicInt.getAndDecrement();
+
+System.out.println(atomicInt); // = 9
+System.out.println(oldValue); // = 10
+</code></pre>
+<ul>
+<li><code class="language-java">getAndIncrement()</code> 将 <code class="language-java">AtomicInteger</code> 的当前值 increment 1，并返回旧值。</li>
+</ul>
+<pre><code class="language-java">oldValue = atomicInt.getAndIncrement();
+
+System.out.println(atomicInt); // = 10
+System.out.println(oldValue); // = 9
+</code></pre>
+<ul>
+<li><code class="language-java">getAndSet(int newValue)</code> 将 <code class="language-java">AtomicInteger</code> sets 为 <code class="language-java">newValue</code> 并返回 old value。</li>
+</ul>
+<pre><code class="language-java">oldValue = atomicInt.getAndSet(42);
+
+System.out.println(atomicInt); // = 42
+System.out.println(oldValue); // = 10</code></pre>
+<ul>
+<li><code class="language-java">addAndGet(int delta)</code> 将 <code class="language-java">delta</code> adds 到 <code class="language-java">AtomicInteger</code> 的 current value，并返回 new value。</li>
+</ul>
+<pre><code class="language-java">int newValue = atomicInt.addAndGet(5);
+
+System.out.println(atomicInt); // = 47
+System.out.println(newValue); // = 47</code></pre>
+<ul>
+</ul>
+<ul>
+<li><code class="language-java">decrementAndGet()</code> 将 <code class="language-java">AtomicInteger</code> 的 current value decrements 了 1，并返回 new value。</li>
+</ul>
+<pre><code class="language-java">newValue = atomicInt.decrementAndGet();
+
+System.out.println(newValue); // = 46</code></pre>
+<ul>
+<li><code class="language-java">incrementAndGet()</code> 将 <code class="language-java">AtomicInteger</code> 的 current value increments 了 1，并返回 new value</li>
+</ul>
+<pre><code class="language-java">newValue = atomicInt.incrementAndGet();
+
+System.out.println(newValue); // = 47</code></pre>
+<ul>
+<li>如果 current value 等于 <code class="language-java">expect</code>，<code class="language-java">compareAndSet(int expect, int update)</code> 会 atomically sets 该 value 为 <code class="language-java">update</code>。</li>
+</ul>
+<pre><code class="language-java">boolean success = atomicInt.compareAndSet(10, 20);
+
+System.out.println(atomicInt); // = 47
+System.out.println(success); // = false</code></pre>
+<ul>
+<li><code class="language-java">weakCompareAndSet(int expect, int update)</code> atomically sets 该 value 为 <code class="language-java">update</code> 如果 current value 等于 <code class="language-java">expect</code>. 
+
+	<p><code class="language-java">compareAndSet()</code> 与 <code class="language-java">weakCompareAndSet()</code> 之间的 main difference 在于它们的 memory semantics。<code class="language-java">compareAndSet()</code> 方法提供了 strong memory consistency guarantee，这意味着一个 thread 在调用它之前所做的任何 changes，对之后其他 threads 对它的任何调用都是 visible 的。</p>
+<p>另一方面，<code class="language-java">weakCompareAndSet()</code> 提供的 memory consistency 较少。它只确保一个 thread 在调用 <code class="language-java">weakCompareAndSet()</code> 之前所做的 modifications，对同一 thread 后续对 <code class="language-java">weakCompareAndSet()</code> 的调用是 visible 的。这种方法对其他 threads 所做的 modifications 的 visibility 不作任何承诺。</p>
+</li>
+<li><code class="language-java">set(int newValue)</code> 将该 value sets 为 <code class="language-java">newValue</code>。</li>
+</ul>
+<pre><code class="language-java">atomicInt.set(50);
+
+System.out.println(atomicInt); // = 50</code></pre>
+<ul>
+<li><code class="language-java">lazySet(int newValue)</code>：该 value 最终会被 updated 为 <code class="language-java">newValue</code>，但这并不保证任何执行 <code class="language-java">get()</code> 的 thread 会看到 new value。操作的 order 也可能被改变。这种 ordering guarantees 的缺失可能带来某些 performance advantages。由于无需与其他 threads 进行 synchronize，该 operation 可以比其他提供 ordering guarantees 的 atomic operations 更 <strong>rapidly </strong>且以更少的 overhead 完成。</li>
+</ul>
+<p></p>
+<div class="alert alert-primary"> The names of the methods listed above were chosen with care, and the order of the words in the names reflects the functionality of the methods. When creating your own method, try to give it a meaningful name that gives the user a clear idea of what the method does without constantly looking up its documentation. </div>
+<h5 id="optimistic-vs-pessimistic-locking">Optimistic vs. pessimistic locking</h5>
+<p>上面提到的 <code class="language-java">compareAndSet(expectedValue, newValue)</code> 方法可用于一种称为 <strong><a class="theory-lookup not-relevant" href="/learn/step/29304" target="_blank" title="In Java, optimistic locking is a concurrent programming pattern that allows multiple threads to access and modify a shared resource without acquiring a full lock, thus improving performance and scalability. | The basic idea is to read the current value of the resource, perform some computation or modification, and then attempt to atomically set the modified value back into the resource using a compare-and-set operation. If the operation succeeds, the alteration is finished, and the thread can proceed. If it fails, another thread has already modified the resource, and the thread must handle the failure, typically by retrying the operation or using a different approach. Optimistic locking is generally faster and more scalable than pessimistic locking, but it may cause conflicts and retries, which can slow down the system's overall throughput if the conflict rate is significant.">optimistic locking</a></strong> 的 pattern。在这种 pattern 中，多个 threads 可以并发地访问和修改一个 shared resource，而无需 full lock 或阻塞其他 threads。</p>
+<p>optimistic locking 的基本思想是读取该 resource 的 current value，对该 value 执行一些 computations 或 modifications，然后尝试使用 <code class="language-java">compareAndSet()</code> 将 modified value atomically set 回该 resource。如果 <code class="language-java">compareAndSet()</code> operation 成功，则 alteration 完成，该 thread 可以继续。如果失败，则另一个 thread 已经修改了该 resource，该 thread 必须以某种方式处理该 failure。</p>
+<p>下面是一个如何实现这种 pattern 的示例：</p>
+<pre><code class="language-java">AtomicInteger sharedResource = new AtomicInteger(0);
+
+while (true) {
+    int currentValue = sharedResource.get();
+    int modifiedValue = computeNewValue(currentValue); //do some work on the obtained value
+    
+    if (sharedResource.compareAndSet(currentValue, modifiedValue)) {
+        // The modification was successful, we can continue
+        break;
+    } else {
+        // Another thread modified the shared resource in the meantime,
+        // we must start over from the beginning
+        continue;
+    }
+}
+</code></pre>
+<p>在这个示例中，该 loop 会一直继续，直到 <code class="language-java">compareAndSet</code> operation 成功，这意味着 modification 已成功，该 thread 可以继续。 </p>
+<p><code class="language-java">compareAndSet()</code> 函数利用了 CPU 的低层 <strong>Compare-And-Swap</strong>（CAS）operation。该 operation 允许将一个 value 写入一个 memory address，但仅当该位置的 current value 与一个 expected value 匹配时才行。CAS operation 在 concurrent programming 中经常被用于执行 atomic operations，例如 <code class="language-java">compareAndSet()</code>。</p>
+<p>相比之下，<strong><a class="theory-lookup not-relevant" href="/learn/step/29304" target="_blank" title="In Java, pessimistic locking is a concurrent programming technique where a thread obtains a full lock on a shared resource before accessing or modifying it. | This approach guarantees better consistency, but it is more costly and can cause contention and blocking of other threads. Pessimistic locking is in contrast to optimistic locking, which allows multiple threads to access and alter a shared resource concurrently without requiring a full lock or blocking other threads. However, optimistic locking can cause conflicts and retries, slowing down the system's overall throughput if the conflict rate is significant.">pessimistic locking</a></strong> 是指一个 thread 在访问或修改一个 shared resource 之前先获得其 <strong>full lock</strong>。pessimistic locking 成本更高，并可能导致 contention 和其他 threads 的 blocking，但它提供更好的 consistency guarantees，在某些情况下可能更合适。</p>
+<p>在 performance 方面，optimistic locking 通常比 pessimistic locking 更快且更具 scalable，因为它避免了 acquiring 和 releasing locks 的 overhead。然而，optimistic locking 可能引起 conflicts 和 retries，如果 conflict rate 显著，则会拖慢系统的整体 throughput。</p>
+<p>最后，optimistic locking 与 pessimistic locking 之间的选择应取决于该 application 的独特需求以及所期望的 performance 与 consistency 之间的平衡。理解这两种方法之间的 trade-offs 使你能够选择最适合你的 application 的 locking strategy。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>让我们总结一下你在这个 topic 中学到的内容：</p>
+<ul>
+<li>你了解了 atomic 与 non-atomic operations 之间的区别，以及为什么 atomic operations 对 concurrent programming 是 essential 的。</li>
+<li>我们涵盖了 Java 中 atomic variables 的概念，以及如何使用它们对 shared resources 进行 safe、concurrent 的 modification。</li>
+<li>我们介绍了 <code class="language-java">Atomics</code> API，它提供了一组用于处理 atomic variables 的 classes 和 methods，并探讨了这些 classes 和 methods 的一些关键 features 和 use cases。</li>
+<li>在 optimistic locking 与 pessimistic locking 之间的选择取决于 application 的具体 requirements，以及 performance 与 consistency 之间可接受的 trade-offs。</li>
+</ul>
+<p>总体而言，Atomics API 是任何从事 concurrent 或 multi-threaded programming 的 Java developer 的 essential tool。通过使用 atomic variables 以及该 API 提供的 atomic classes 和 methods，developers 可以确保他们的 code 在面对 concurrent modification 时是 safe 且 correct 的，同时还能获得更好的 performance 和 scalability。</p>

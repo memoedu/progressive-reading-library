@@ -1,0 +1,57 @@
+<p>当你在 YouTube 上发布新视频、在 Facebook 上更新你的 profile info 或在 Instagram 上分享照片时，所有这些信息都会被自动发送给你的 subscribers 和 friends。这意味着一个 <a class="theory-lookup not-relevant" href="/learn/step/5519" rel="noopener noreferrer nofollow" target="_blank" title="In Java, an observable is a design pattern that defines a one-to-many dependency between objects, allowing the state of one object (the observable) to automatically notify and update all dependent objects (observers) when it changes. | This pattern is used to reduce coupling between objects and increase maintainability by separating the initiator of an event from its handler. The observable interface describes the operations to add, remove, and notify observers. A concrete implementation of the observable interface, such as a YouTube channel, maintains a list of observers (subscribers) and notifies them when a new video is released. The observer interface, on the other hand, defines an update action that is executed when the observable makes a notification to its observers. A concrete observer, such as a YouTube subscriber, reacts to this notification by taking a specific action, such as watching the new video. The observer pattern is applicable in cases where changing one object requires updating multiple other objects.">observable</a> state 被改变，并且这些 observers 被通知。如果你订阅一个 mailing list，你就会从 observable domain 收到关于 new goods 和 stocks 的消息。</p><h5 id="observer">Observer</h5><p>这个<strong> </strong><a class="theory-lookup not-relevant" href="/learn/step/5519" rel="noopener noreferrer nofollow" target="_blank" title="In Java, the Observer pattern is a behavioral design pattern that defines a one-to-many dependency between objects, so that when one object (the observable) changes its state, all its dependent objects (observers) are notified and updated automatically. | This pattern is used to reduce coupling between objects and increase maintainability by separating the initiator of an event from its handlers. The Observer pattern consists of four components: Observable (concrete observable), Observer, and Concrete Observer. Observable subscribes, removes, and notifies observers about changes, while Concrete Observer implements Observer and handles notifications."><strong>observer pattern</strong></a> 与 <a class="theory-lookup not-relevant" href="/learn/step/5519" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a behavioral pattern is a design pattern that is concerned with the interaction between objects. | There are about 12 design patterns that belong to this category, with the command pattern being one of the most commonly used. The purpose of the command pattern is to decouple the logic between a command and its consumer. It encapsulates all the data related to a command in one object, which typically consists of a set of methods, their parameters, and one or more objects that these methods belong to. This decoupling allows for flexibility, as changing a command does not affect its consumer. Other behavioral patterns include the state pattern, which is useful when the behavior of a class depends on its current state and changes during runtime.">behavioral patterns</a> 相关。它被用来定义 publisher-subscriber dependencies 和 subscription mechanism，以便当一个 object 改变它的 state 时，所有它的 dependents 都被通知并自动更新。</p><p>这个 observer 就一个已经发生的 event 或它 state 中的变化通知所有 interested parties。在许多情况下，observer pattern 被用来构建 low coupling——通过破坏某个 event 的 initiator 与其 handlers 的连接来降低一个 class 与其 dependencies 的 coherence。</p><p>这个 observer pattern 具有以下 components：</p><ul><li><p>Observable</p></li><li><p>Concrete Observable</p></li><li><p>Observer</p></li><li><p>Concrete Observer</p></li></ul><p style="text-align: center"><picture><source media="(max-width: 480px)" srcset="https://ucarecdn.com/dbed6e9b-4e98-44cd-b4ae-f055255bbd82/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/dbed6e9b-4e98-44cd-b4ae-f055255bbd82/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/dbed6e9b-4e98-44cd-b4ae-f055255bbd82/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/dbed6e9b-4e98-44cd-b4ae-f055255bbd82/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/dbed6e9b-4e98-44cd-b4ae-f055255bbd82/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/dbed6e9b-4e98-44cd-b4ae-f055255bbd82/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/dbed6e9b-4e98-44cd-b4ae-f055255bbd82/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/dbed6e9b-4e98-44cd-b4ae-f055255bbd82/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/dbed6e9b-4e98-44cd-b4ae-f055255bbd82/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><img alt="The observer pattern" height="434" src="https://ucarecdn.com/dbed6e9b-4e98-44cd-b4ae-f055255bbd82/" width="733"/></picture></p><p>这四个 components 执行不同的 functions：</p><ol><li><p>Observable subscribes observers、removes 它们，并 notifies 它们关于这些 changes；</p></li><li><p>Concrete Observable implements Observable operations 并描述一些 states；</p></li><li><p>Observer subscribes to Observable 并 listens to 它的 notification；</p></li><li><p>Concrete Observer implements Observer interface 并对 updating（Observable notification）reacts。</p></li></ol><p>JDK 中的 observer pattern 可在 <code class="language-java">java.util.Observer</code> 和 <code class="language-java">java.util.EventListener</code> 中使用。</p><h5 id="practice-example">Practice example</h5><p>YouTube 是 Observer pattern 的一个很好的演示。我们有一个 YouTube channel（Observable）及其 subscribers（Observers）。当一个新 video 被发布时，每个 subscriber 都会被通知。</p><p>这个 Observable interface 描述了 add、remove 和 notify 这些 observers 的 operation：</p><pre><code class="language-java">public interface Observable {
+    void addObserver(Observer observer);
+    void removeObserver(Observer observer);
+    void notifyObservers();
+}</code></pre><p>YouTubeChannel 是 Observable interface 的具体实现，带有一个 observers 列表。Generic &lt;Observer&gt; 在 objects 之间提供 low coupling：</p><pre><code class="language-java">public class YoutubeChannel implements Observable {
+    private ArrayList&lt;Observer&gt; observers = new ArrayList&lt;&gt;();
+
+    @Override
+    public void addObserver(Observer observer) {
+        observers.add(observer);
+    } 
+
+    @Override
+    public void removeObserver(Observer observer) {
+        observers.remove(observer);
+    }
+
+    public void releaseNewVideo(String video) {
+        System.out.println("Release new video : " + video);
+        notifyObservers();
+    }
+
+    @Override
+    public void notifyObservers() {
+        for(Observer observer: observers) {
+            observer.update();
+        }
+    }
+}</code></pre><p>Observer interface 在 Observable 向其 observers 发出 notifications 时 updates action：</p><pre><code class="language-java">public interface Observer {
+    void update(); 
+}</code></pre><p>Youtube Subscriber (Concrete Observer) 会收到关于该 channel 上一个 new video 的 notification：</p><pre><code class="language-java">public class YoutubeSubscriber implements Observer {
+
+    private Observable observable;
+    
+    public YoutubeSubscriber(Observable observable) {
+        this.observable = observable;
+    }
+
+    @Override
+    public void update() {
+        System.out.println("New video on channel!");
+    } 
+}
+</code></pre><p>这里是 Observer pattern 的一个 demo：</p><pre><code class="language-java">public class Main {
+    public static void main(String[] args) {
+        YoutubeChannel youtubeChannel = new YoutubeChannel();
+        YoutubeSubscriber subscriberA = new YoutubeSubscriber(youtubeChannel);
+        YoutubeSubscriber subscriberB = new YoutubeSubscriber(youtubeChannel);
+        YoutubeSubscriber subscriberC = new YoutubeSubscriber(youtubeChannel);
+        youtubeChannel.addObserver(subscriberA);
+        youtubeChannel.addObserver(subscriberB);
+        youtubeChannel.addObserver(subscriberC);
+        youtubeChannel.releaseNewVideo("Design Patterns : Factory Method");
+        youtubeChannel.releaseNewVideo("Design Patterns : Proxy");
+        youtubeChannel.releaseNewVideo("Design Patterns : Visitor");
+    }
+}</code></pre><h5 id="conclusion">Conclusion</h5><p>observer pattern 适用于以下情况：</p><ul><li><p>当改变一个 component 会影响到其他 objects 时；</p></li><li><p>当存在 subscriber-publisher dependencies 时；</p></li><li><p>当你需要在 components 之间保持 low coupling 时。</p></li></ul>

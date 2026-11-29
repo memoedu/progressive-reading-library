@@ -1,0 +1,37 @@
+<p>正如你可能记得的，一个 <strong>Stack</strong> 是一种 abstract data type，其中 elements 按照 <strong>last-in-first-out (LIFO)</strong> 原则被 inserted 和 removed。最简单的现实例子是一摞书。一次只能 removed 放在顶部的一本书，但新书总是 added 到 stack 的顶部。</p><p>在下面的例子中，我们通过将 <code class="language-java">Deque</code> 用作 stack 来 illustrate 它的一些 operations。</p><pre><code class="language-java">Deque&lt;String&gt; stack = new ArrayDeque&lt;&gt;();
+
+stack.offerLast("first");
+stack.offerLast("second");
+stack.offerLast("third");
+
+System.out.println(stack); // [first, second, third]
+
+System.out.println(stack.pollLast()); // third
+System.out.println(stack.pollLast()); // second
+System.out.println(stack.pollLast()); // first
+
+System.out.println(stack.pollLast()); // null</code></pre><p>如你所见，它确实 works。此外，<code class="language-java">ArrayDeque</code> implementation 对于 representing 大型 stacks 相当 efficient。</p><p>让我们看看在使用 deque 时有用的一些不同 methods。</p><p></p><h5 id="push-peek-and-pop-methods">Push、Peek 和 Pop methods</h5><p>在 <code class="language-java">push(E e)</code> method 中，element 被 inserted 到 deque 的开头。它 corresponds 到 <code class="language-java">addFirst()</code> method。</p><pre><code class="language-java">Deque&lt;Integer&gt; deque = new ArrayDeque&lt;&gt;();
+deque.add(1);
+deque.add(2);
+deque.add(3);
+deque.add(4);
+System.out.println(deque);
+deque.push(5);
+System.out.println(deque);
+</code></pre><p>以下 code 的 output 将是：</p><pre><code class="language-java">[1, 2, 3, 4]
+[5, 1, 2, 3, 4]</code></pre><p>在 <code class="language-java">peek()</code> method 中，位于 deque 头部的 element 被 returned 但未从 deque 中 removed，或者如果 deque 为空则返回 <strong>null </strong>。</p><pre><code class="language-java">System.out.println(deque.peek());
+</code></pre><p>这段 code 的 result 如下：</p><pre><code class="language-java">5</code></pre><p>在 <code class="language-java">pop()</code> method 中，位于 deque 头部的 element 被 returned 并从 deque 中 removed。它 equivalent 于 <code class="language-java">removeFirst()</code> method。</p><pre><code class="language-java">System.out.println(deque.pop());
+System.out.println(deque);</code></pre><p>这段 code 将 output 的内容如下：</p><pre><code class="language-java">5
+[1, 2, 3, 4]</code></pre><h5 id="the-old-stack-class">旧的 Stack class</h5><p>有时，在 legacy source code 中可以找到带有更精简 API 的旧 <code class="language-java">Stack&lt;E&gt;</code> class。它不 implement <code class="language-java">Deque</code> 或 <code class="language-java">Queue</code> interfaces。这里有一个简单的例子。</p><pre><code class="language-java">Stack&lt;String&gt; stack = new Stack&lt;&gt;();
+
+stack.push("first");
+stack.push("second");
+stack.push("third");
+
+System.out.println(stack); // [first, second, third]
+
+System.out.println(stack.pop()); // "third"
+System.out.println(stack.pop()); // "second"
+System.out.println(stack.pop()); // "first"
+
+System.out.println(stack.pop()); // throws EmptyStackException</code></pre><p>如果 stack 为空，method <code class="language-java">pop()</code> 总是 throws 一个 exception。</p><p>不要忘记，根据官方 Java documentation，最好使用 <code class="language-java">Deque</code> interface 的 implementations 作为 stacks。</p><h5 id="using-deque-instead-of-stack">使用 Deque 而不是 Stack</h5><p>在单线程环境中使用 Stack class 是 inefficient 的，因此最好将 Deque 用于 stack，这也正如官方 documentation 所 prescribed 的。此外，<code class="language-java">Stack</code> 是一个 class，而 <code class="language-java">Deque</code> 是一个 interface。我们只能 inherit 一个 class，但可以 implement 多个 interfaces。</p><p>此外，stacks 和 deques 具有不同的 reverse iteration orders。deque 按正确顺序返回 elements 上的 iterator。elements 将按从 first（head）到 last（tail）的顺序被 returned。</p><div class="alert alert-primary"><p><strong><em>The Standard Class Library</em></strong> 提供了一个 <code class="language-java">Stack</code> class，但是，根据 Java Doc，更完整且一致的 <strong>LIFO</strong> stack operations 集合由 <code class="language-java">Deque</code> interface 及其 implementations 提供，应优先于这个 class 使用。因此，建议将 <code class="language-java">Deque</code> 用于 stacks。</p></div><h5 id="conclusion">Conclusion</h5><p>我们已经考虑过 Deque，它是 <code class="language-java">Queue</code> interface 的一个 subtype。推荐对 stacks 使用 <code class="language-java">Deque</code>，因为官方文档也这样规定。<code class="language-java">ArrayDeque</code> implementation 在表示 large stacks 时相当高效。有三个方法对操作 deques 相当有用：<code class="language-java">pop()</code>、<code class="language-java">peek()</code> 和 <code class="language-java">push()</code>。有时你会在 source code 中找到一个旧的 <code class="language-java">Stack</code> class，但建议在新代码中避免使用它。</p>

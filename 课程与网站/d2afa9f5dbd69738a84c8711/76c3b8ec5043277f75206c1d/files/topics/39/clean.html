@@ -1,0 +1,104 @@
+<p>这个<strong><em> Java Collections Framework</em></strong><em> </em>包含用于创建和处理 collections 的 <a class="theory-lookup not-relevant" href="/learn/step/3573" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a utility class is a class that contains a collection of static methods, called utility methods, which provide common functionality that can be used across a project. | These methods are typically independent of any specific object's state and are used to perform operations on the data passed to them. They help in reducing code duplication and improving code readability. Utility classes are associated with a class rather than an instance of a class and can be invoked directly using the class name, without requiring an object to be created. Class methods, which are the methods in a utility class, can only access static variables and call other static methods of the same class. They are typically used for utility functions that don't depend on the state of an object. The Java library itself contains a lot of utility methods for different classes, such as math, array, etc.">utility class</a> <code class="language-java">Collections</code>，它包含许多 <a class="theory-lookup not-relevant" href="/learn/step/3573" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.">static methods</a>。其中一些 methods 代表 generic algorithms，这意味着它们可以处理不同类型的 collections。</p>
+<p>程序员常常会忘记这个 class，并从零开始重新发明它的 methods。显然，更好的做法是记住这个 class，并检查它是否包含你需要对 collection 执行的 operations。</p>
+<p>让我们考虑所提供 methods 的几组。完整的 method 列表可在<a href="https://docs.oracle.com/en/java/javase/13/docs/api/java.base/java/util/Collections.html" rel="noopener noreferrer nofollow" target="_blank">the official documentation</a>中找到。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-warning"><p>请不要混淆 <code class="language-java">Collections</code> class 和<strong> </strong><code class="language-java">Collection</code> interface。它们都属于 <code class="language-java">java.util</code> package，但代表完全不同的东西。</p></div>
+<p></p>
+<p> </p>
+<h5 id="creating-immutable-collections">创建 immutable collections</h5>
+<p>第一组是用于创建空的和单元素的 <strong>immutable</strong> collections 的一组 <a class="theory-lookup not-relevant" href="/learn/step/3573" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a set is a collection of unique elements, similar to a mathematical set. | It is fundamentally different from arrays or lists because it is not possible to access an element by its index. Sets are used when you need to keep only unique elements within a collection, get rid of duplicates in a sequence, or perform mathematical operations. The Java Collection Framework provides the Set interface to represent a set as an abstract data type. Some commonly used set implementations include HashSet, LinkedHashSet, and TreeSet, which are mutable and have different rules for ordering elements and are optimized for different types of operations. Immutable sets, whose names are not important for programmers, also implement the Set interface.">set</a> methods。</p>
+<pre><code class="language-java">List&lt;String&gt; emptyList = Collections.emptyList();
+Set&lt;Integer&gt; emptySet = Collections.emptySet();
+
+List&lt;Integer&gt; singletonList = Collections.singletonList(100);
+Set&lt;String&gt; singletonSet = Collections.singleton("Hello");</code></pre>
+<p>使用这些 methods 看起来相当直接。但为什么我们需要空的和单元素的 collections？例如，空 collections 常被用作 methods 的返回值，而不是 <code class="language-java">null</code>，以避免 NPE。</p>
+<pre><code class="language-java">public static Collection&lt;Integer&gt; algorithm(Collection&lt;Integer&gt; numbers) {
+    // lots of lines of code
+    if (some_condition) {
+        return Collections.emptyList(); // instead of null
+    }
+    // lots of lines of code
+}</code></pre>
+<p>Singleton collections 经过极度优化以处理单个值。例如，class <code class="language-java">SingletonList&lt;E&gt;</code> 看起来像这样：</p>
+<pre><code class="language-java">class SingletonList&lt;E&gt; extends .. implements ... {
+
+    private final E element;  // storing a single element
+
+    SingletonList(E obj) {
+        element = obj;
+    }
+
+    // some fields and methods
+}</code></pre>
+<p>除此之外，这个 class 还提供从其他 collections 创建 immutable collections 的 methods：</p>
+<pre><code class="language-java">List&lt;Integer&gt; numbers = new ArrayList&lt;&gt;();
+numbers.add(10);
+numbers.add(12);
+List&lt;Integer&gt; immutableList = Collections.unmodifiableList(numbers);</code></pre>
+<p>有类似的 methods：<code class="language-java">unmodifiableSet(set)</code> 等等。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-warning"><p>记住，不可能更改 immutable collections 中的 elements。更改 elements 的 methods（<code class="language-java">add</code>、<code class="language-java">clear</code> 等等）在被调用时会抛出 <code class="language-java">UnsupportedOperationException</code>。</p></div>
+<p></p>
+<p> </p>
+<pre><code class="language-java">List&lt;Integer&gt; singletonList = Collections.singletonList(10);
+singletonList.add(20); // throws UnsupportedOperationException</code></pre>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p>从 Java 9 开始，有一种创建 immutable collections 的替代方式：<code class="language-java">List.of()</code>、<code class="language-java">List.of(1, 2)</code>、<code class="language-java">Set.of("Hello")</code>。但了解之前的做法仍然有用，因为它经常出现在现有代码中。</p></div>
+<p></p>
+<p> </p>
+<p>我们跳过了创建 maps 的 methods，但它们看起来非常相似。如果你需要它们，只需查看<a href="https://docs.oracle.com/en/java/javase/13/docs/api/java.base/java/util/Map.html" rel="noopener noreferrer nofollow" target="_blank">documentation</a>。</p>
+<h5 id="processing-lists">处理 lists</h5>
+<p>还有一些用于执行 list 特定 operations 的 methods：<strong>sorting</strong>、<strong>reversing</strong>、<strong>rotating,</strong> 和 <strong>shuffling</strong> lists。</p>
+<p>在下面的示例中查看它们：</p>
+<pre><code class="language-java">var numbers = new ArrayList&lt;&gt;(List.of(1, 2, 3, 2, 3, 4)); // getting a mutable list
+
+Collections.sort(numbers);    // [1, 2, 2, 3, 3, 4]
+Collections.reverse(numbers); // [4, 3, 3, 2, 2, 1]
+Collections.shuffle(numbers); // randomly permutes the list
+
+System.out.println(numbers);  // a result can be any: [4, 2, 3, 2, 3, 1]</code></pre>
+<p><code class="language-java">rotate</code> method 将指定 list 中的 elements 按给定 distance 移动。</p>
+<pre><code class="language-java">List&lt;Integer&gt; numbers = new ArrayList&lt;&gt;(List.of(1, 2, 3, 2, 3, 4));
+
+Collections.rotate(numbers, 1); // [4, 1, 2, 3, 2, 3]
+Collections.rotate(numbers, 2); // [2, 3, 4, 1, 2, 3]</code></pre>
+<p>这些 methods 在许多应用中非常有用。所列出的 methods 也有重载版本。</p>
+<h5 id="calculations-on-collections">对 collections 的 calculations</h5>
+<p>有一些 methods 可以应用于任何 collections，因为这些 methods 接受 <code class="language-java">Collection</code> interface 作为参数。</p>
+<ul><li><p><code class="language-java">frequency</code> counts 等于一个 specified object 的 elements 的 number；</p></li><li><p><code class="language-java">min</code> 和 <code class="language-java">max</code> 根据 elements 的 <a class="theory-lookup not-relevant" href="/learn/step/3573" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a natural order is the order defined by the `compareTo` method of the `Comparable` interface. | It is used to sort objects of a class that have a natural or inherent order, such as numbers or dates. When a class has an obvious natural ordering, implementing the `Comparable` interface is a suitable choice. The `Comparable` interface defines the natural ordering for objects of a class implementing it, making it ideal for comparing objects that inherently have a certain natural order, such as numbers or dates.">natural order</a> finds 最小和最大的 elements；</p></li><li><p><code class="language-java">disjoint</code> checks 这两个 collections 不包含 common elements。</p></li></ul>
+<p>这里是一个应用所列 methods 的 example。</p>
+<pre><code class="language-java">List&lt;Integer&gt; numbers = List.of(1, 2, 3, 2, 3, 4);
+
+System.out.println(Collections.frequency(numbers, 3)); // 2
+System.out.println(Collections.min(numbers)); // 1
+System.out.println(Collections.max(numbers)); // 4
+
+System.out.println(Collections.disjoint(numbers, List.of(1, 2))); // false
+System.out.println(Collections.disjoint(numbers, List.of(5, 6))); // true</code></pre>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p>如果这个 collection 是 empty，那么 finding <strong>min</strong> 和 <strong>max</strong> 的 methods 将 throw <code class="language-java">NoSuchElementException</code>。但 <code class="language-java">frequency</code> 只会 return 0。</p></div>
+<p></p>
+<p> </p>
+<p><code class="language-java">Collections</code> class 还包含一些其他用于 working with collections 的 methods。</p>
+<h5 id="a-tricky-example">一个 tricky example</h5>
+<p>我们想用一个 tricky 且 interesting 的 example 来演示对 <strong>immutable</strong> collections 的一些 modifying operations。只需看看下面的 code：</p>
+<pre><code class="language-java">List&lt;Integer&gt; singletonList = Collections.singletonList(1);
+
+Collections.sort(singletonList);    // it doesn't throw an exception
+Collections.shuffle(singletonList); // it doesn't throw an exception
+
+List&lt;Integer&gt; numbers = Collections.unmodifiableList(List.of(2, 1, 3));
+Collections.shuffle(numbers); // it throws UnsupportedOperationException</code></pre>
+<p>第一个和第二个 operations 在不 throw exception 的情况下 work，因为一个只包含单个 element 的 list 不需要任何 modifications 就能被 sorted 或 shuffled，而不像有三个 elements 的 list。但如果你把 <code class="language-java">Collections.singletonList(1)</code> 替换为 <code class="language-java">List.of(1)</code>，第一个和第二个 operations 也会 fail。即使是 immutable collections 也有 behavioral peculiarities。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-warning"><p>为了不混淆其他 programmers，最好在你的 solutions 中不要依赖 Java 这些有点 counterintuitive 的 features，即使它们足够 fun。过一段时间，你也会忘记这样的 code 为什么能 work。</p></div>
+<p></p>
+<p> </p>
+<h5 id="conclusion">Conclusion</h5>
+<p>我们已经考虑了 <code class="language-java">Collections</code> class，它为 collections 提供了一组 useful methods。当你在处理与 processing collections 相关的问题时，在开始写 code 之前，最好检查这个 class 中合适的 methods。这将让你不必 reinvent a wheel，并使用 standard methods 达到 good performance。</p>

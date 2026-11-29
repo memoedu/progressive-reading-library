@@ -1,0 +1,1328 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-1351",
+  "title": "Comparator",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.47",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collections"
+        }
+      ]
+    },
+    {
+      "id": "category.1256",
+      "parentId": "category.47",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collections framework"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351",
+      "parentId": "category.1256",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Comparator"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.1",
+      "parentId": "topic.1351",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "每次我们需要 sort 一个 data 的 collection 时，都需要将其 elements 相互 compare，以确定其中哪些应该排在前面、哪些应该排在后面。如果只是 compare numbers 或 dates，这不算什么大问题，但对于许多其他 real-world 例子，比如 school students、social media posts 或 bank accounts，就会变得稍微复杂一些。这正是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " 发挥作用的地方，我们将在本主题中详细讨论如何使用它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.2",
+      "parentId": "topic.1351",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Custom data types"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.3",
+      "parentId": "topic.1351.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们创建一个 class，对一个 general message 进行建模。为简单起见，我们假设这样一条 message 的 content 可以用一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`String`"
+        },
+        {
+          "kind": "text",
+          "value": " 表示："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.4",
+      "parentId": "topic.1351.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Message {\n\n    private final String content;\n\n    public Message(String content) {\n        this.content = content;\n    }\n\n    public String getContent() {\n        return content;\n    }\n\n    @Override\n    public String toString() {\n        return content;\n   }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.5",
+      "parentId": "topic.1351.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在我们需要把几条这样的 messages 放入一个 collection 中以便操作："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.6",
+      "parentId": "topic.1351.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Message> messages = new ArrayList<>();\n\nmessages.add(new Message(\"Hello\"));\nmessages.add(new Message(\"humans!\"));\nmessages.add(new Message(\"We\"));\nmessages.add(new Message(\"came\"));\nmessages.add(new Message(\"in\"));\nmessages.add(new Message(\"peace!\"));"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.7",
+      "parentId": "topic.1351.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果我们尝试 sort 这些 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Message`"
+        },
+        {
+          "kind": "text",
+          "value": " objects 组成的 list，就会得到一个 compilation error，因为我们的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Message`"
+        },
+        {
+          "kind": "text",
+          "value": " class 不支持任何允许 compare 其 instances 的 methods。为了解决这个问题，让我们创建一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": "，它将为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Message`"
+        },
+        {
+          "kind": "text",
+          "value": " class 的 objects 定义一个 sorting order。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.8",
+      "parentId": "topic.1351",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Comparator"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.9",
+      "parentId": "topic.1351.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Comparator<T>`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个 generic interface，它有一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[abstract method](https://hyperskill.org/learn/step/12966)"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "`compare`"
+        },
+        {
+          "kind": "text",
+          "value": " 以及相当多的 non-abstract methods，我们稍后会看看它们。要创建一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": "，我们需要定义一个 class，它 implements "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 并 overrides 其唯一的 abstract method："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.10",
+      "parentId": "topic.1351.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class MessageContentComparator implements Comparator<Message> {\n\n    @Override\n    public int compare(Message message1, Message message2) {\n        // here we should define how these two arguments will be compared\n        return 0;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.11",
+      "parentId": "topic.1351.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们需要按照以下规则 implement 这个方法："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.12",
+      "parentId": "topic.1351.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果两个 arguments 相等，它应该 return 0；"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.13",
+      "parentId": "topic.1351.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果第一个 argument 大于第二个，它应该 return 一个正数；"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.14",
+      "parentId": "topic.1351.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果第一个 argument 小于第二个，它应该 return 一个负数。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.15",
+      "parentId": "topic.1351.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这样我们甚至可以 override 任何 implements "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 的类型的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[natural ordering](https://hyperskill.org/learn/step/12966)"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.16",
+      "parentId": "topic.1351.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 Java 的语境中，natural order 是由 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`compareTo`"
+        },
+        {
+          "kind": "text",
+          "value": " method 定义的 order。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.17",
+      "parentId": "topic.1351.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这个例子中，我们想根据 messages 的 content 的 length 来 sort 它们："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.18",
+      "parentId": "topic.1351.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class MessageContentComparator implements Comparator<Message> {\n\n    @Override\n    public int compare(Message message1, Message message2) {\n        int firstLength = message1.getContent().length();\n        int secondLength = message2.getContent().length();\n        return Integer.compare(firstLength, secondLength);\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.19",
+      "parentId": "topic.1351.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里我们使用了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Integer`"
+        },
+        {
+          "kind": "text",
+          "value": " class 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`compare`"
+        },
+        {
+          "kind": "text",
+          "value": " static method 来安全地 compare 两个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`int`"
+        },
+        {
+          "kind": "text",
+          "value": " numbers。让我们使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`MessageContentComparator`"
+        },
+        {
+          "kind": "text",
+          "value": " 来 sort 这个 message list："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.20",
+      "parentId": "topic.1351.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "messages.sort(new MessageContentComparator());\nmessages.forEach(System.out::println);"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.21",
+      "parentId": "topic.1351.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下是输出："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.22",
+      "parentId": "topic.1351.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "We\nin\ncame\nHello\npeace!\nhumans!"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.23",
+      "parentId": "topic.1351.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这些 messages 是按照其 content 的 length 的顺序打印的，而不是按照它们被添加到 list 的顺序。此外，我们可以为我们的 class 拥有多个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " classes，并根据需要按照不同的 orderings 来 sort 其 instances。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.24",
+      "parentId": "topic.1351",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Multiple fields"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.25",
+      "parentId": "topic.1351.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "首先，让我们 extend "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Message`"
+        },
+        {
+          "kind": "text",
+          "value": " class，然后看看如何 implement sorting："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.26",
+      "parentId": "topic.1351.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Message {\n\n    private final String from;\n    private final String content;\n    private final LocalDate created;\n    private int likes;\n\n    public Message(String from, String content, int likes, String created) {\n        this.from = from;\n        this.content = content;\n        this.likes = likes;\n        this.created = LocalDate.parse(created);\n    }\n\n    // getters\n\n    @Override\n    public String toString() {\n        return created.toString() + \" \" + from + \" wrote: \" + \n                content + \" (\" + likes + \")\";\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.27",
+      "parentId": "topic.1351.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "之后，我们需要创建一个新的 messages list，以尝试不同的 sorting criteria。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.28",
+      "parentId": "topic.1351.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Message> messages = new ArrayList<>();\n\nmessages.add(new Message(\"Alien\", \"Hello humans!\", \n        32, \"2034-03-25\"));\nmessages.add(new Message(\"Pirate\", \"All hands on deck!\", \n        -2, \"2034-01-05\"));\nmessages.add(new Message(\"User765214\", \"Bump!\", \n        1, \"2033-02-17\"));\nmessages.add(new Message(\"Unregistered\", \"This message was marked as spam\", \n        -18, \"2033-01-14\"));"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.29",
+      "parentId": "topic.1351.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "除了我们已经有的 comparator 之外，我们还会再创建一些："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.30",
+      "parentId": "topic.1351.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class MessageDateComparator implements Comparator<Message> {\n\n    @Override\n    public int compare(Message message1, Message message2) {\n        return message1.getCreated().compareTo(message2.getCreated());\n    }\n}\n\nclass MessageAuthorComparator implements Comparator<Message> {\n\n    @Override\n    public int compare(Message message1, Message message2) {\n        return message1.getFrom().compareTo(message2.getFrom());\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.31",
+      "parentId": "topic.1351.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在我们可以用这些 classes 按不同的 criteria 来 sort "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Message`"
+        },
+        {
+          "kind": "text",
+          "value": " instances 的 list，例如："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.32",
+      "parentId": "topic.1351.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "按 date："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.33",
+      "parentId": "topic.1351.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "messages.sort(new MessageDateComparator());"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.34",
+      "parentId": "topic.1351.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Output："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.35",
+      "parentId": "topic.1351.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "2033-01-14 Unregistered wrote: This message was marked as spam (-18)\n2033-02-17 User765214 wrote: Bump! (1)\n2034-01-05 Pirate wrote: All hands on deck! (-2)\n2034-03-25 Alien wrote: Hello humans! (32)"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.36",
+      "parentId": "topic.1351.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "按 author's name："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.37",
+      "parentId": "topic.1351.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "messages.sort(new MessageAuthorComparator());"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.38",
+      "parentId": "topic.1351.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Output："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.39",
+      "parentId": "topic.1351.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "2034-03-25 Alien wrote: Hello humans! (32)\n2034-01-05 Pirate wrote: All hands on deck! (-2)\n2033-01-14 Unregistered wrote: This message was marked as spam (-18)\n2033-02-17 User765214 wrote: Bump! (1)"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.40",
+      "parentId": "topic.1351.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，借助一个合适的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": "，我们可以对任何 class 应用任何 sorting logic。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.41",
+      "parentId": "topic.1351",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 8 features"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.42",
+      "parentId": "topic.1351.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "由于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " 只有一个 abstract method（SAM），因此是一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[functional interface](https://hyperskill.org/learn/step/12966)"
+        },
+        {
+          "kind": "text",
+          "value": "，我们可以用 lambda functions 来创建 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " instances。例如，不用完整的 class "
+        },
+        {
+          "kind": "markdown",
+          "value": "[declaration](https://hyperskill.org/learn/step/12966)"
+        },
+        {
+          "kind": "text",
+          "value": "，我们可以把 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`MessageDateComparator`"
+        },
+        {
+          "kind": "text",
+          "value": " 重写如下："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.43",
+      "parentId": "topic.1351.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Comparator<Message> dateComparator = (m1, m2) -> \n        m1.getCreated().compareTo(m2.getCreated());\nmessages.sort(dateComparator);"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.44",
+      "parentId": "topic.1351.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们甚至可以避免使用具名的 declaration，而把 lambda 直接作为 argument 传给 sort method："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.45",
+      "parentId": "topic.1351.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "messages.sort((m1, m2) -> m1.getCreated().compareTo(m2.getCreated()));"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.46",
+      "parentId": "topic.1351.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你不打算复用某个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " object，把它声明为独立的 class 就没有必要，所以你只需把它定义为一个 lambda function 并立即使用。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.47",
+      "parentId": "topic.1351",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Utility methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.48",
+      "parentId": "topic.1351.body.47",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " 还有几个 non-abstract methods，可用于组合 comparators 以创建用于比较 objects 的复杂 conditions。我们来看其中一些。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.49",
+      "parentId": "topic.1351.body.47",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Comparator.naturalOrder`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回一个适用类型的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": "，它按 natural order 比较 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " objects。这意味着，如果你想用这个 method 比较的 class 没有实现 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " interface，你就会得到一个 compilation error。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.50",
+      "parentId": "topic.1351.body.47",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Comparator.reverseOrder`"
+        },
+        {
+          "kind": "text",
+          "value": " 与上面类似，但使用 natural ordering 的 reverse 来比较 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " objects。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.51",
+      "parentId": "topic.1351.body.47",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`reversed`"
+        },
+        {
+          "kind": "text",
+          "value": " 在一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " 上被调用，并返回一个新的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": "，它施加受影响的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 reverse ordering。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.52",
+      "parentId": "topic.1351.body.47",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Comparator.comparing`"
+        },
+        {
+          "kind": "text",
+          "value": " 接受一个提取 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " sort key 的 function，并返回一个按该 key 比较 objects 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.53",
+      "parentId": "topic.1351.body.47",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`thenComparing`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回一个带有提取 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " sort key 的 function 的 lexicographic-order comparator。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.54",
+      "parentId": "topic.1351.body.47",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`reversed()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 时要小心：它会 reverse 前面整个 comparators 链。如有需要，用 parentheses 来限制它的 scope。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.55",
+      "parentId": "topic.1351.body.47",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下是一些示例，说明我们如何用这些 methods 按自己的需要来 sort 一个 collection："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.56",
+      "parentId": "topic.1351.body.47",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "按 date，new first，使用一个 method reference 来 pass 这个 sort key extractor function："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.57",
+      "parentId": "topic.1351.body.47",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "messages.sort(Comparator.comparing(Message::getCreated).reversed());"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.58",
+      "parentId": "topic.1351.body.47",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Output："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.59",
+      "parentId": "topic.1351.body.47",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "2034-03-25 Alien wrote: Hello humans! (32)\n2034-01-05 Pirate wrote: All hands on deck! (-2)\n2033-02-17 User765214 wrote: Bump! (1)\n2033-01-14 Unregistered wrote: This message was marked as spam (-18)"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.60",
+      "parentId": "topic.1351.body.47",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "按 number of likes，以 descending order，然后，对于 likes 数量相等的 messages，按 author's name，以 ascending order："
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.61",
+      "parentId": "topic.1351.body.47",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "messages.sort(Comparator.comparing(Message::getLikes)\n        .reversed()\n        .thenComparing(Message::getFrom));"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.62",
+      "parentId": "topic.1351.body.47",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以此类推。在一个更大的 collection 上试试，看看它如何工作。这样你就可以在 message board 上实现任何 messages 的 sorting。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.63",
+      "parentId": "topic.1351",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Comparator vs Comparable"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.64",
+      "parentId": "topic.1351.body.63",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这两个 interfaces 提供相似的功能：它们允许 comparing 同一个 class 的 objects。你应该选择哪一个？这取决于许多因素。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.65",
+      "parentId": "topic.1351.body.63",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " 为 implementing 它的 class 的 objects 定义 natural ordering。因此，它非常适合我们 compare 那些本身具有某种 natural order 的 objects 的情况，例如 numbers 或 dates。如果你的 class 有一个明显的 natural ordering，那么使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " 就是正确做法。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.66",
+      "parentId": "topic.1351.body.63",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在其他情况下，当你的 class 有多个 properties 时，例如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`name`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`age`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`price`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`userRating`"
+        },
+        {
+          "kind": "text",
+          "value": "，你可能无法为这样的 objects 定义 natural order。此外，可能存在这样的情况：其 instances 要被 compared 的 class 没有 implement "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " interface，而你无法修改那个 class 的 source code。在所有这些情况下，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 就是你的选择。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.67",
+      "parentId": "topic.1351.body.63",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "此外，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " 充当一种 extension，并允许 customizing 这个 sorting process。借助它，你可以轻松地 redefine natural ordering 或为 sorting objects 添加新规则。进一步说，它使得可以 combine sorting orderings，以基于 objects 的不同 properties 创建复杂的 sorting logic。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.68",
+      "parentId": "topic.1351",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.69",
+      "parentId": "topic.1351.body.68",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个 generic interface，类似于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": "，它可以定义 comparing Java objects 的规则。它有一个单一的 abstract method，因此是一个 functional interface，允许你利用 lambda functions 来 override 它的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`compare`"
+        },
+        {
+          "kind": "text",
+          "value": " method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1351.body.70",
+      "parentId": "topic.1351.body.68",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 相对，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " 可用于 compare 一个没有 implement 任何 default ordering 的 class 的 objects。此外，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " 提供了几个 non-abstract methods，你可以用它们来 combine 不同的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " objects 或 extract "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " sort keys。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/12966",
+    "upstreamTopicId": 1351,
+    "originalContentSha256": "1ed224b871d807cc2df0ce12cbb683f138539a92b744399584a2ac729f630953"
+  }
+}

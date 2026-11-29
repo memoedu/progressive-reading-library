@@ -1,0 +1,100 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/23429",
+  "knowledge_graph": {
+    "current_topic_id": 2459,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      2459
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Introduction to NIO",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      }
+    ]
+  },
+  "topic": {
+    "id": 2459,
+    "title": "Introduction to NIO",
+    "theory": 23429,
+    "parent_id": 1215,
+    "depth": 4,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      812,
+      356,
+      875
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 23429,
+    "title": "Introduction to NIO",
+    "topic": 2459,
+    "topic_theory": 23429,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-23T00:01:27.108000Z",
+    "content_updated_at": "2025-02-06T11:18:18.619000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>This topic is the beginning of your journey into the <strong>NIO (New I/O)</strong>, an API introduced in Java 4 version that is located in the <code class=\"language-java\">java.nio</code> package. You will learn how data writing and reading are organized here, which classes are involved in it, and how they are related to each other. In the end, you will see an example of working with a file using these classes.</p>\n<h5 id=\"fundamental-concepts\">Fundamental concepts</h5>\n<p>While in the standard I/O you work with <strong>byte</strong> and <strong>char</strong> streams, this API operates on channels and a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/23429\" target=\"_blank\" title=\"In Java, a buffer is a temporary location, typically a byte or character array, used in the process of buffering. | Buffering is an optimization technique that minimizes the number of interactions with a source or destination by accumulating data in a buffer before it is moved to the destination. In the context of output streams, data is written to the stream and stored in a buffer. Once the buffer is full, the stored data is written to the destination.\">buffer</a>. It provides the functionality of operating not only with files but also network sockets. In this topic, you'll read about three fundamental components of NIO. They are:</p>\n<ul>\n<li><strong>Buffer</strong></li>\n<li><strong>Channel</strong></li>\n<li><strong>Selector</strong></li>\n</ul>\n<p>The main idea of this new API is the possibility of non-blocking operations and the reuse of threads for working with multiple data sources. Let's explore its components one by one to understand the role of each of them.</p>\n<h5 id=\"buffer\">Buffer</h5>\n<p>In this API, a program doesn't contact a data source directly. It reads and writes the data via buffers, which in their turn communicate with the data source. They are intermediate containers between a program and a data source, acting as a data holder.<br/>\nA buffer itself is a block of memory stored in a buffer<strong> </strong>object of a specific primitive type. Classes representing buffer types in Java 19 are:</p>\n<ul>\n<li><code class=\"language-java\">ByteBuffer</code>/<code class=\"language-java\">MappedByteBuffer</code></li>\n<li><code class=\"language-java\">CharBuffer</code></li>\n<li><code class=\"language-java\">DoubleBuffer</code></li>\n<li><code class=\"language-java\">FloatBuffer</code></li>\n<li><code class=\"language-java\">IntBuffer</code></li>\n<li><code class=\"language-java\">LongBuffer</code></li>\n<li><code class=\"language-java\">ShortBuffer</code></li>\n</ul>\n<p>All these classes are located in the <code class=\"language-java\">java.nio</code> package and extend the <code class=\"language-java\">Buffer</code> class, except for <code class=\"language-java\">MappedByteBuffer</code>, which extends the <code class=\"language-java\">ByteBuffer</code> class.</p>\n<p><picture><img alt=\"Hierarchy of the ByteBuffer class\" height=\"475\" name=\"1 (1).svg\" src=\"https://ucarecdn.com/c32a26ab-2154-44b8-a1d0-9fbff8224f66/\" width=\"1474\"/></picture></p>\n<p></p>\n<div class=\"alert alert-primary\">Note that, besides extending the <code class=\"language-java\">Buffer</code> class, these classes also implement several interfaces.</div>\n<h5 id=\"channel\">Channel</h5>\n<p>Channels are responsible for providing buffers with a connection to the data source. While a regular API has a separate <code class=\"language-java\">InputStream</code> and <code class=\"language-java\">OutputStream</code> to read from the data source or write the data, channels can operate in both directions.</p>\n<p style=\"text-align: center;\"><picture><img alt=\"channel between buffer and data\" height=\"238\" name=\"2.svg\" src=\"https://ucarecdn.com/eddf21da-f772-4d1d-aa8e-bb0808f606bc/\" width=\"400\"/></picture></p>\n<p>The diagram above shows what role the channel plays when communicating with the data source. If the program wants to write data to a data source, it writes it to the buffer, and the channel reads the data from the buffer to then write it to the source. When you need to read from a data source, the channel connects to it, reads the required information, writes it to the buffer, and the program reads that data.<br/>\nChannel implementations are:</p>\n<ul>\n<li><code class=\"language-java\">FileChannel</code><strong> </strong>for connecting to files.</li>\n<li><code class=\"language-java\">DatagramChannel</code> for operating with data over the network using the <strong>UDP</strong> protocol.</li>\n<li><code class=\"language-java\">SocketChannel</code> provides the functionality to operate with data over the network using the <strong>TCP </strong>protocol. It implements a client socket. </li>\n<li><code class=\"language-java\">ServerSocketChannel </code>provides the functionality to operate with data over the network using the <strong>TCP </strong>protocol. It implements a server socket.</li>\n</ul>\n<p>All classes and interfaces involved in channel operation are located in the <code class=\"language-java\">java.nio.channels</code> package.</p>\n<p><picture><img alt=\"the core hierarchy\" height=\"335\" name=\"3.svg\" src=\"https://ucarecdn.com/753ca4f0-2d95-4e16-b5f5-01b3d6b27b7f/\" width=\"1474\"/></picture></p>\n<p>Their hierarchy is more complex than that of buffers: the core hierarchy is shown in the diagram above. Of course, these classes also implement interfaces. </p>\n<h5 id=\"selector\">Selector</h5>\n<p>At the beginning of the topic, we mentioned that this API can perform non-blocking I/O operations. This feature is implemented using selectors and selection keys. They let you perform input and output operations through multiple channels using a single thread. It is achieved by monitoring channel states and notifying the thread about any changes.</p>\n<p style=\"text-align: center;\"><picture><img alt=\"selector diagram\" height=\"366\" name=\"4.svg\" src=\"https://ucarecdn.com/79fb8bce-06eb-47fa-887e-459c35f2b13a/\" width=\"500\"/></picture></p>\n<p>Classes implementing selector behavior are located in the same <code class=\"language-java\">java.nio.channels</code> package, just like channels.</p>\n<p>In traditional I/O, we need a thread for each data source. Considering that most of the time these threads are waiting for input, the idea of reusing a single thread makes sense if there are many data sources.</p>\n<h5 id=\"nio-usage-example\">NIO usage example</h5>\n<p>Now let's look at a small basic example of working with files. We won't go into details, the goal is just to show you the difference between regular I/O and NIO when connecting to a file.</p>\n<pre><code class=\"language-java\">public static void main(String[] args) throws IOException {\n    try (RandomAccessFile file = new RandomAccessFile(\"file.txt\", \"r\")) {\n        FileChannel channel = file.getChannel();\n\n        ByteBuffer buffer = ByteBuffer.allocate(20);\n        int bytes;\n        while ((bytes = channel.read(buffer)) &gt; 0) {\n            System.out.printf(\"%2d bytes read: \", bytes);\n            buffer.flip();\n\n            while (buffer.hasRemaining()) {\n                System.out.print((char) buffer.get());\n            }\n            System.out.println();\n\n            buffer.clear();\n        }\n    }\n}</code></pre>\n<p> As you can see, the code here is more complex than it could be when using the old I/O API. In the future, you will have a better understanding of how this code works.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>In this topic, you learned about the fundamental operation structure of the NIO API. You got an idea of its key components and what role each of them performs. This is only the first step towards mastering the I/O approach. There is much more to come for a full understanding of the topic — stay tuned!</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "fundamental-concepts",
+          "title": "Fundamental concepts"
+        },
+        {
+          "id": "buffer",
+          "title": "Buffer"
+        },
+        {
+          "id": "channel",
+          "title": "Channel"
+        },
+        {
+          "id": "selector",
+          "title": "Selector"
+        },
+        {
+          "id": "nio-usage-example",
+          "title": "NIO usage example"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

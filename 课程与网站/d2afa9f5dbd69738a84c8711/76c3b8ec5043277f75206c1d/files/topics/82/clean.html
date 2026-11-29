@@ -1,0 +1,78 @@
+<p>Generics 以其 type safety 著称，这显然是件好事。然而，它也有另一面。正如我们已经讨论过的，<a class="theory-lookup not-relevant" href="/learn/step/10087" target="_blank" title="In Java, type erasure is the process of replacing generic type parameters with their bounds or Object if the type parameters are unbounded. | This means that information about the generic type is erased during the compilation process, resulting in bytecode that contains only ordinary non-generic classes and interfaces. For example, a generic class like `Box&lt;T&gt;` would be replaced by `Box` during type erasure. This is because `T` is an unbounded type. If `Box` were parameterized by a bounded type like `&lt;T extends Number&gt;`, then `T` would be replaced by `Number` during type erasure. This process can affect the accuracy of operations that depend on the generic type. Type parameters that are replaced during type erasure are called non-reifiable, while types that are available at runtime and compile-time are called reifiable.">type erasure</a> —— 那个 preserves type safety 的 compiler process —— 会使 program logic 复杂化。现在是时候讨论另一个与 generics 相关的概念了：reification。</p>
+<h5 id="what-is-reification">什么是 reification</h5>
+<p>Type erasure 只影响某些 data types —— 其他 types 不受影响，并在 byte code 中保留它们的 type data。在 type erasure 期间保存自身信息的 types 被称为 <em>reifiable</em>，而信息被擦除的 types 被称为 <em>non-reifiable</em>。术语 reification 指的是使某些 type parameters 在 runtime 以及 compile-time 都可用的过程。</p>
+<h5 id="the-two-groups">这两组</h5>
+<p>让我们回顾一下哪些 types 在 type erasure 期间被替换、可以被称为 non-reifiable。Non-reifiable types 包括：</p>
+<ul>
+<li>
+<p>像 <code class="language-java">&lt;T&gt;</code> 这样的 <a class="theory-lookup not-relevant" href="/learn/step/10087" target="_blank" title="In Java, a parameterized type is a type that is defined with a parameter enclosed in angle brackets, which is used to specify the type of data that the class or interface can handle. | This allows for the reuse of the same code while processing different concrete types. When a developer creates an object of the class or invokes the method, a concrete type is determined. This enables the writing of more abstract code and the development of reusable software libraries. A generic type is a generic class or interface that is parameterized over type.">parameterized types</a>，它们被替换为 <code class="language-java">Object</code>。</p>
+</li>
+<li>
+<p>bounded generics 或 wildcards。例如，<code class="language-java">&lt;T extends Number&gt;</code> 和 <code class="language-java">&lt;? extends Number&gt;</code> 被替换为 <code class="language-java">Number</code>。</p>
+</li>
+</ul>
+<p>Reifiable types 范围更广。它们包括：</p>
+<ul>
+<li>
+<p>像 <code class="language-java">int</code> 和 <code class="language-java">double</code> 这样的 <a class="theory-lookup not-relevant" href="/learn/step/10087" target="_blank" title="In Java, a primitive type is one of eight built-in data types provided by the language. | They are represented by keywords and are not objects, unlike reference types. Primitive types are divided into groups based on their meaning, and each group operates similarly but has different sizes and ranges of value. The most commonly used primitive type is `int`, which represents an integer number. Java also provides several types for integer and fractional numbers, which are often used in arithmetic expressions. Primitive types store their value directly, unlike reference types that store a reference to an object located elsewhere.">primitive types</a>。</p>
+</li>
+<li>
+<p>像 <code class="language-java">String</code>、<code class="language-java">Number</code> 以及其他非 <a class="theory-lookup not-relevant" href="/learn/step/10087" target="_blank" title="In Java, a generic class is a class that is parameterized over a type, allowing it to handle different data types in a uniform manner. | The type parameter is specified within angle brackets following the class name, and it can be used within the class body for fields, method arguments, return values, and local variables. The concrete type is determined when an object of the class is created or a method is invoked. Only reference types, such as arrays, standard classes, or custom classes, can be used as concrete types for generic classes. This approach enables the writing of more abstract and reusable code, as the same class or method can process multiple types in the same way.">generic classes</a> 这样的 non-parameterized types。</p>
+</li>
+<li>
+<p>更复杂的 reifiable types，它们在技术上等价于 <code class="language-java">Object</code>。第一种是 <em>raw </em>type。它是那种可以被 parameterized 但并未如此的 type。例如，如果 class <code class="language-java">Box&lt;T&gt;</code> 被声明为 <code class="language-java">Box box = new Box()</code>，那么它就是 raw type。第二种是 unbounded <a class="theory-lookup not-relevant" href="/learn/step/10087" target="_blank" title="In Java, a wildcard type is a feature that allows for compatibility between different generic objects. | It is represented by the ? symbol and is used to indicate that a class, method, or field can accept different type parameters. Wildcards are commonly used with type bounding, which allows for the implementation of inheritance for generic objects. There are three types of wildcards: unbounded wildcards, upper bounded wildcards, and lower bounded wildcards. Upper bounded wildcards are used when you want to set an upper bound for the wildcard, and it is set with the keyword `extends`. However, it is important to note that there is no method for extracting the bound of a wildcard parameter.">wildcard type</a>，例如 <code class="language-java">Box&lt;?&gt;</code>。它也包括其 component type 为 reifiable 的 arrays。</p>
+</li>
+</ul>
+<h5 id="non-reifiable-limitations">Non-reifiable 的限制</h5>
+<p>Non-reifiable types 在 runtime 不存在这一事实导致了一些限制：</p>
+<p>1）禁止创建 non-reifiable type 的 instance。</p>
+<p>假设你需要在 parameterized class 内部创建 <code class="language-java">T</code> type 的 class 的 instance。调用 generic constructor 看起来没问题，然而，它会导致 compilation error</p>
+<pre><code class="language-java">class Box&lt;T&gt; {
+    private T instance;
+
+    public void init() {
+        instance = new T(); // compile-time error: Type parameter T cannot be instantiated directly
+    }
+}</code></pre>
+<p>这个限制是合理的，因为我们无法保证 <code class="language-java">T</code> 会实现任何特定的 constructor。</p>
+<p>2）non-reifiable type 的另一个限制包括使用 <code class="language-java">instanceof</code> operator。</p>
+<pre><code class="language-java">class Box&lt;T&gt; {
+    ...
+    public boolean isIntegerSuperType() {
+        return Integer.valueOf(0) instanceof T; // compile-time error: Illegal generic type for instanceof
+    }
+}</code></pre>
+<p>这个操作被禁止，因为 run-time bytecode 不包含关于 non-reifiable types 的信息，使得无法验证某个 object 是否是这种 type 的 instance。</p>
+<p>3）只有 reifiable types 才能 extend <code class="language-java">java.lang.Throwable</code>。</p>
+<p>假设有一个 generic class extend <code class="language-java">Throwable</code>。</p>
+<pre><code class="language-java">class MyException&lt;T&gt; extends Exception {}</code></pre>
+<p>给定这段 code，这个 compiler 会抛出消息 <code class="language-java">Generic class may not extend java.lang.Throwable</code>。为了说明这个问题，假设这个 compiler 忽略了 this error 并运行了以下 code：</p>
+<pre><code class="language-java">try {
+    ...
+} catch (MyException&lt;String&gt; e) {
+    System.out.println("String");
+} catch (MyException&lt;Long&gt; e) {
+    System.out.println("Long");
+}</code></pre>
+<p>在 type erasure 之后，两个 caught types 都会被转换为单个无参数的 <code class="language-java">MyException</code> type。结果，我们在如何处理 <code class="language-java">MyException</code> 上陷入两难——程序将不知道要打印哪条 exception message。因此，<code class="language-java">Throwable</code> 的任何 generic extensions 都是被禁止的。</p>
+<p>4）创建一个 array 的 instance 需要一个 reifiable type。这个限制也与 <code class="language-java">Varargs</code> 有关，它把 parameters 转换为一个 array。</p>
+<p>让我们看看 <code class="language-java">Collection</code> class 中 <code class="language-java">&lt;T&gt; T[] toArray(T[] a)</code> method 的 <a class="theory-lookup not-relevant" href="/learn/step/10087" target="_blank" title="In Java, a method signature is a unique identifier for a method that comprises the method's name and its argument type. | It specifies the number, type, and order of parameters that a method expects as input. For example, the signature of the sum method that takes two integer parameters named a and b indicates that the sum function accepts two integer inputs. Method signatures are used to distinguish between methods with the same name that take various kinds or quantities of parameters and may be overloaded as a result.">signature</a>。作为 argument 传入的 array 的主要任务是在 runtime 提供 type information。</p>
+<p>记住，由于 type erasure，这段 code</p>
+<pre><code class="language-java">Collection&lt;Integer&gt; col = new ArrayList&lt;Integer&gt;();
+Integer[] array = col.toArray(new Integer[0]);</code></pre>
+<p>等价于：</p>
+<pre><code class="language-java">Collection col = new ArrayList();
+
+// col has no type parameter information at runtime. 
+// Which array type should we create inside toArray() method without a parameter?
+Integer[] array = (Integer[]) col.toArray();</code></pre>
+<p>由于 type erasure 处理了 <a class="theory-lookup not-relevant" href="/learn/step/10087" target="_blank" title="In Java, type casting is the process of converting a value from one data type to another. | This can be done explicitly, which means the programmer manually specifies the conversion using parentheses, or implicitly, where the conversion is automatically done by the compiler. Explicit casting is used when converting to a narrower type, which can result in loss of information or precision. Implicit casting, on the other hand, occurs when the target type is wider than the source type, such as converting a smaller integer type to a larger integer type.">type casting</a>，以下面这种方式调用这个 method 是完全可以的：</p>
+<pre><code class="language-java">Collection&lt;Integer&gt; col = ... initializing of this Collection
+
+// toArray will create array of appropriate size 
+Integer[] array = col.toArray(new Integer[0]);
+</code></pre>
+<p>以这种方式，使用像 Integer 这样的 reifiable type 会在 runtime 保留 type information。</p>
+<p>5）Casting 到 non-reifiable types 通常会产生一个 warning，通知程序员这种做法可能导致 exceptions。</p>
+<h5 id="conclusion">结论</h5>
+<p>认识到 non-reifiable 与 reifiable types 之间的区别，可以帮助你在实现 generics 和 wildcards 时避免 errors。Non-reifiable types 有限制，禁止某些涉及创建 instances 和 arrays、使用 <code class="language-java">instanceof</code> operator 以及创建 parameterized successors 的 operations。此外，casting 到 non-reifiable types 可能导致 type safety 的损失。</p>

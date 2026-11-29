@@ -1,0 +1,76 @@
+<p>我们已经了解了 annotations 是什么以及它们何时被使用。你还记得其中任何一个吗？Java library 中最常用的是 <code class="language-java">@Deprecated</code> 和 <code class="language-java">@Override</code>，但 third-party libraries 中还有许多其他 annotations。例如，Spring library 中有很多，还有一个用于 testing Java classes 的有用 <code class="language-java">@Test</code> annotation。你可以快速浏览<a href="https://dzone.com/articles/key-java-annotations-to-build-full-spring-boot-res" rel="noopener noreferrer nofollow" target="_blank">这个页面的 code examples</a>，只是为了看看它们在实践中可能被使用的频率。现在让我们弄清楚它们实际上如何工作，以及当它们存在时会发生什么 magic。</p><h5 id="getdeclaredannotations-method"><code class="language-java">getDeclaredAnnotations</code> method</h5><p>实际上，annotations 只是 markers：它们表明某个 class、method 或 field 具有 special properties。这些 annotations 在 compiling 或 running 程序时借助 reflection 被进一步 analyzed。</p><p>让我们看看下面的 class：</p><pre><code class="language-java">class Item {
+    @Deprecated
+    public static final int maxItems = 100;
+    public static int inStock = 19;
+
+    private String name;
+    protected int basePrice;
+
+    public Item(String name, int basePrice) {
+        this.name = name;
+        this.basePrice = basePrice;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getPrice() {
+        return (int) (basePrice * getMarkUp());
+    }
+
+    public boolean haveSuchAmount(@Deprecated int amount) {
+        return inStock &gt;= amount;
+    }
+
+    @Deprecated
+    protected double getMarkUp() {
+        double markUp = 0.1;
+        // ... connecting to the remote server
+        return 1 + markUp;
+    }
+
+    @Override
+    public String toString() {
+        return getName() + " " + getPrice();
+    }
+}</code></pre><div class="alert alert-primary"><p>为了清晰起见，建议 deprecate 一个 method 而不是它的 parameters。</p></div><p>它有 三个 <code class="language-java">@Deprecated</code> annotations 和 一个 <code class="language-java">@Override</code> annotation。让我们尝试通过使用 reflection 来 analyze 它们。</p><p>为了处理 annotations，<code class="language-java">Class</code>、<code class="language-java">Method</code>、<code class="language-java">Field</code> 和 <code class="language-java">Constructor</code> classes 具有 <code class="language-java">getDeclaredAnnotations()</code> method，它 returns 一个 <code class="language-java">Annotation</code> objects 的 array。这个 method returns 一个 array，而不是一个 object，因为多个 annotations 可以被 applied 到单个 field 或 method。如果你点击上面的链接，那里的第一个示例会在 class 之前包含一大堆六个 annotations！</p><p><code class="language-java">Annotation</code> class 提供了一个有用的 method，叫做 <code class="language-java">annotationType</code>，它 returns 一个表示该 annotation 的 <code class="language-java">Class</code> object。如果你需要访问该 annotation 的所有 elements 或只是获取它的 name，它会很有用。</p><h5 id="code-example">Code example</h5><p>让我们执行以下代码。这里我们遍历我们的 <code class="language-java">Item</code> class 的所有 methods 和 fields 的 names，并 apply <code class="language-java">getDeclaredAnnotations()</code> method 来获取它们的 annotations，并将它们打印在相应 names 旁边：</p><pre><code class="language-java">Class itemClass = Item.class;
+
+for (Field field : itemClass.getDeclaredFields()) {
+    for (Annotation annotation : field.getDeclaredAnnotations()) {
+        System.out.print(annotation + " - ");
+    }
+    System.out.println(field.getName());
+}
+
+for (Method method : itemClass.getDeclaredMethods()) {
+    for (Annotation annotation : method.getDeclaredAnnotations()) {
+        System.out.print(annotation + " - ");
+    }
+    System.out.println(method.getName());
+}</code></pre><p>看看 output：</p><pre><code class="language-no-highlight">@java.lang.Deprecated(forRemoval=false, since="") - maxItems
+inStock
+name
+basePrice
+toString
+getName
+@java.lang.Deprecated(forRemoval=false, since="") - getMarkUp
+getPrice
+haveSuchAmount</code></pre><p>你可以看到，尽管我们的 class 中有三个 annotations 的 instances，我们却只 output 了其中两个。<code class="language-java">@Deprecated</code> 如我们所料地出现在 <code class="language-java">maxItems</code> field 和 <code class="language-java">getMarkUp</code> method 所在的行中。然而，由于某种原因，这里没有 <code class="language-java">@Override toString</code> 行。让我们自己试着找出原因，并以此方式更多地了解 annotations 和 reflection。我们可以假设 @Override 的缺失与它的 method 有关：实际上，<code class="language-java">toString</code> 不是在这个 class 中 declared 的，而是在 <code class="language-java">Object</code> 中。为了检验我们的假设，让我们使用另一个 method 来获取 <a class="theory-lookup not-relevant" href="/learn/step/8112" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a class method, also known as a static method, is a method that is associated with a class rather than an instance of a class. | It can be invoked directly using the class name and does not require an object to be created. Class methods are typically used for utility functions that don't depend on the state of an object. They can only access static variables and call other static methods of the same class. A utility method in Java is an example of a static method that provides a common functionality which can be used across the project.">class methods</a> <code class="language-java">getMethods</code>。你可能还记得，它 returns 该 class 的所有 public methods，包括 inherited 的那些。</p><pre><code class="language-java">for (Method method : itemClass.getMethods()) {
+    for (Annotation annotation : method.getDeclaredAnnotations()) {
+        System.out.print(annotation + " - ");
+    }
+    System.out.println(method.getName());
+}
+</code></pre><p>如果我们的 conjecture 是正确的，这一次我们将得到 <code class="language-java">toString </code> method 的 <code class="language-java">@Override</code> annotation。但看看我们通过上面的 snippet 得到了什么：</p><pre><code class="language-no-highlight">toString
+getName
+getPrice
+haveSuchAmount
+wait
+wait
+wait
+equals
+@jdk.internal.HotSpotIntrinsicCandidate() - hashCode
+@jdk.internal.HotSpotIntrinsicCandidate() - getClass
+@jdk.internal.HotSpotIntrinsicCandidate() - notify
+@jdk.internal.HotSpotIntrinsicCandidate() - notifyAll</code></pre><p>不过，有些地方还是不对！如你所见，我们现在得到了四个带有不熟悉 annotations 的 methods，而 <code class="language-java">toString</code> method 仍然没有 annotation。我们不要关注那些包含 <em>jdk </em>和 <em>internal</em> 这些词的，我们目前无意去那里，只是为了可信度而将它们 reproduce 出来。注意，这一次我们根本没有得到 <code class="language-java">getMarkUp</code> method，因为它是 <em>protected</em>。</p><p>因此我们可以得出结论，原因在于 annotation 本身的性质。确实，<code class="language-java">@Override</code> annotation 是一个 compile-time annotation，在 compilation 之后不存在于 class file 中。而 <code class="language-java">@Deprecated</code> 在程序的 execution 期间存在，这意味着它是一个 runtime annotation。</p><h5 id="conclusion">Conclusion</h5><p>Reflection package 提供了从 source code 中 retrieve annotations 的功能。<code class="language-java">Class</code>、<code class="language-java">Field</code> 和 <code class="language-java">Method</code> classes 具有 <code class="language-java">getDeclaredAnnotations</code> method，它 returns 一个 configured runtime annotations 的 list。其他 annotations 在 runtime 不可用，因为 compiler 会 erases 它们。</p>

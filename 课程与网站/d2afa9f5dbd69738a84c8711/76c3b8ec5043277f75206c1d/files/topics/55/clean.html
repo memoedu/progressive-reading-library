@@ -1,0 +1,85 @@
+<p>既然 functions 可以被视为<strong> </strong>objects，它们就可以作为 results 从其他 functions 中 returned。这让我们可以使用一种特殊的 programming 风格，在这种风格中我们逐个向一个 function 传递 arguments，并获得 functions 作为 intermediate results。这是一项相当 advanced 的 technique，所以你不必在每次可以的时候都使用它，但了解这样一个 option 是有用的。</p>
+<h5 id="returning-functions">Returning functions</h5>
+<p>当我们将一个 function 视为一个 object 时，我们可以接受它作为一个 argument，并将它作为一个 value 返回。</p>
+<p>这里有一个 example：</p>
+<pre><code class="language-java">public static IntBinaryOperator sumF(IntUnaryOperator f) {
+    return (a, b) -&gt; f.applyAsInt(a) + f.applyAsInt(b);
+} </code></pre>
+<p><code class="language-java">sumF</code> method 接受一个带 integer argument 的 operator <code class="language-java">f</code>，并返回另一个带两个 integer arguments 的 operator。在 method body 中，构造并返回一个接受两个 arguments 的 <a class="theory-lookup not-relevant" href="/learn/step/3579" target="_blank" title="In Java, an anonymous function is also known as an anonymous class. | It is a class without a name identifier and is declared and instantiated in a single statement. Anonymous classes enable you to override methods of another class or interface only once, and they are useful when a class is needed for a single use. The syntax of an anonymous class is similar to a constructor call, and it always implements an interface or extends another class (concrete or abstract). Anonymous classes are declared and instantiated at the same time, and they can override methods of the interface.">anonymous function</a>。这个 function 将 <code class="language-java">f</code> 应用于它的每个 arguments，并对 results 进行汇总。</p>
+<p>现在我们可以做什么？我们只需从 method 中返回这个 function，将它保存到 <code class="language-java">sumOfSquares</code> variable，并向它应用一些 values：</p>
+<pre><code class="language-java">// build a new sumOfSquares operator
+IntBinaryOperator sumOfSquares = sumF(x -&gt; x * x);
+
+// the sum is equal to 125 (5 * 5 + 10 * 10)
+long sum = sumOfSquares.applyAsInt(5, 10);</code></pre>
+<p>这里还有一些 examples：</p>
+<pre><code class="language-java">// sum of two identities: 0 + 10 = 10
+long sumOfIdentities = sumF(x -&gt; x).applyAsInt(0, 10);
+
+// sum with coefficients: 10 * 2 + 11 * 2 = 42
+long sumWithCoefficient = sumF(x -&gt; x * 2).applyAsInt(10, 11);
+
+// sum of two cubes: 3 * 3 * 3 + 8 * 8 * 8 = 539
+long sumOfCubes = sumF(x -&gt; x * x * x).applyAsInt(3, 8);</code></pre>
+<p>如你所见，返回 functions 的可能性提供了一种构建复杂且通用 functions 的简便方式。</p>
+<h5 id="currying-functions">Currying functions</h5>
+<p><strong>Currying</strong> 是一种 technique，用于将一个接受多个 parameters 的 function 的 evaluation 转换为对一系列 functions 的 evaluating，每个 function 只有一个 argument。这项 technique 以最初开发它的数学家 <a href="https://en.wikipedia.org/wiki/Haskell_Curry" rel="noopener noreferrer nofollow" target="_blank">Haskell Curry</a> 命名。让我们看看如何在 Java 中使用它。</p>
+<p>首先，让我们比较一个 regular function 和一个 curried function：</p>
+<pre><code class="language-java">IntBinaryOperator notCurriedFun = (x, y) -&gt; x + y; // not a curried function
+
+IntFunction&lt;IntUnaryOperator&gt; curriedFun = x -&gt; y -&gt; x + y; // a curried function
+</code></pre>
+<p>我们可以定义一个带三个 arguments 的 curried function，然后逐个应用 arguments：</p>
+<pre><code class="language-java">// curried function
+IntFunction&lt;IntFunction&lt;IntFunction&lt;Integer&gt;&gt;&gt; fff = x -&gt; y -&gt; z -&gt; x * y + z;
+
+// fff returns a curried function y -&gt; z -&gt; 2 * y + z
+IntFunction&lt;IntFunction&lt;Integer&gt;&gt; ff = fff.apply(2);
+
+// ff returns a curried function z -&gt; 2 * 3 + z
+IntFunction&lt;Integer&gt; f = ff.apply(3);
+
+// f returns 7
+int result = f.apply(1);
+</code></pre>
+<p>一个更短的 example：</p>
+<pre><code class="language-java">// here the result is equal to 153
+int anotherResult = fff.apply(10).apply(15).apply(3);</code></pre>
+<p>让我们重写前面 example 中的 <code class="language-java">sumF</code> method。与其从中返回一个 function，我们可以编写一个 curried function，然后以同样的方式使用它：</p>
+<pre><code class="language-java">Function&lt;IntUnaryOperator, IntBinaryOperator&gt; sumF = 
+        (f) -&gt; (a, b) -&gt; f.applyAsInt(a) + f.applyAsInt(b);
+
+// build a new sumOfSquares operator in terms of sumF
+IntBinaryOperator sumOfSquares = sumF.apply(x -&gt; x * x);
+
+// the sum is equal to 125 again
+long sum = sumOfSquares.applyAsInt(5, 10);
+</code></pre>
+<p>如你所见，<strong>returning functions</strong> 和 <strong>currying</strong> 是非常接近的概念，两者都基于 <strong>closures</strong>。</p>
+<h5 id="an-example-of-currying">一个 currying 的 example</h5>
+<p>假设我们想对我们的朋友们说 <code class="language-java">"Hi"</code>，对我们的 business partners 说 <code class="language-java">"Hello"</code>。我们可以创建一个带两个 arguments 的 function：<code class="language-java">what</code><strong> </strong>和 <code class="language-java">who</code>。这个 function 将根据 context 应用 <code class="language-java">what</code>。</p>
+<pre><code class="language-java">Function&lt;String, Consumer&lt;String&gt;&gt; say = what -&gt; who -&gt; System.out.println(what + ", " + who);</code></pre>
+<p>朋友们这一 context：</p>
+<pre><code class="language-java">List&lt;String&gt; friends = Arrays.asList("John", "Neal", "Natasha");
+Consumer&lt;String&gt; sayHi = say.apply("Hi");
+
+// many lines of code...
+
+friends.forEach(sayHi);
+</code></pre>
+<p>partners 这一 context：</p>
+<pre><code class="language-java">List&lt;String&gt; partners = Arrays.asList("Randolph Singleton", "Jessie James");
+Consumer&lt;String&gt; sayHello = say.apply("Hello");
+
+// many lines of code...
+
+partners.forEach(sayHello);</code></pre>
+<p>result：</p>
+<pre><code class="language-java">Hi, John
+Hi, Neal
+Hi, Natasha
+Hello, Randolph Singleton
+Hello, Jessie James</code></pre>
+<p>在真实情况下，我们可以从 database 中获取 persons 的 list，并从我们程序的另一部分将 consumer 作为 argument 传入。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>我们学习了如何从其他 functions 中 return functions，以及什么是 currying。你可以运用这些知识来创建 general functions，并根据你的需求对它们进行 detail。</p>

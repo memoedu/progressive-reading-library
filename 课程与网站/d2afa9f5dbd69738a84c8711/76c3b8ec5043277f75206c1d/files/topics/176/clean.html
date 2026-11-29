@@ -1,0 +1,91 @@
+<p>正如你已经知道的，<code class="language-java">java.io.File</code> 表示一个指向文件或目录的 abstract path，该文件或目录甚至可能并不存在。除了仅仅 traversing 这个 <a class="theory-lookup not-relevant" href="/learn/step/3648" target="_blank" title="In Java, a file hierarchy refers to the organization of files and directories in a hierarchical structure, where directories can contain other directories (also known as subdirectories) or files. | This hierarchy allows for a logical and structured way to store and access files within an application. For instance, in a Linux file system, there is a root directory that includes all other files and directories, even if they are stored on different physical devices. In Java, you can iterate through a file hierarchy using various methods provided by the File class, such as getting the parent directory or subdirectories of a file.">file hierarchy</a> 之外，我们还能够通过 creating、deleting 和 renaming 来 manage files and directories。让我们考虑几种实现它的方法。你能够在不同的 operating systems 中使用所考虑的方法，但在下面的例子中，我们使用的是 UNIX-like OS。</p>
+<h5 id="creating-files">Creating files</h5>
+<p>要在 file system 中 create 一个 file，我们必须做以下事情：</p>
+<ol><li><p>用指定的 abstract path 创建一个 <code class="language-java">java.io.File</code> 的 instance。</p></li><li><p>Invoke 这个 instance 的 <code class="language-java">createNewFile</code> method。</p></li></ol>
+<p>在创建一个 <a class="theory-lookup not-relevant" href="/learn/step/3648" target="_blank" title="In Java, an instance refers to an object that is created from a class blueprint. | It represents a specific entity with its own set of attributes and behaviors. For example, in the context of comparing two instances of the class, it means comparing two objects created from the same class but possibly with different values. Instances have access to instance methods, which are methods that belong to each object created from the class. This means that each instance can have its own unique state, and the instance method can access and manipulate this state. To create an instance of a class, you can either call the constructor directly or use the `new` keyword. Additionally, you can obtain an instance of a class by having a reference to a class, such as through an object or a class literal.">instance of</a> <code class="language-java">File</code> 之后，我们应该 invoke method <code class="language-java">createNewFile</code>。如果 file 被成功 created，该 method 返回 <code class="language-java">true</code>；如果它已经存在，则返回 <code class="language-java">false</code>。它不会 erase 现有 file 的 content。</p>
+<pre><code class="language-java">File file = new File("/home/username/Documents/file.txt");
+try {
+    boolean createdNew = file.createNewFile();
+    if (createdNew) {
+        System.out.println("The file was successfully created.");
+    } else {
+        System.out.println("The file already exists.");
+    }
+} catch (IOException e) {
+    System.out.println("Cannot create the file: " + file.getPath());
+} </code></pre>
+<p>为了更好地理解，试着自己 play 一下这段 code。</p>
+<p>你可能会问：“为什么当 file 已经存在时，该 method 返回 false 而不是 throwing 一个 exception”？答案是，有时对于 program 来说，file 是刚刚被 created 还是已经存在并不重要。</p>
+<h5 id="creating-directories">Creating directories</h5>
+<p>要 create 一个 directory，我们同样需要先创建一个 <code class="language-java">java.io.File</code> 的 instance。之后，我们应该 call 这个 instance 的两个 methods 之一：</p>
+<ul><li><p><code class="language-java">boolean mkdir</code> creates 这个 directory；只有当 directory 被 created 时它才返回 <code class="language-java">true</code>，否则它返回 <code class="language-java">false</code>。</p></li><li><p><code class="language-java">boolean mkdirs</code> creates 这个 directory，包括所有必要的 non-existing parent directories；只有当 directory 连同所有指定的 parent directories 一起被 created 时它才返回 <code class="language-java">true</code>。</p></li></ul>
+<p>这两个 methods 都不会 throw <code class="language-java">IOException</code>，与 <code class="language-java">createNewFile</code> method 不同。</p>
+<p>下面的例子演示了 <code class="language-java">mkdir</code> method。</p>
+<pre><code class="language-java">File file = new File("/home/art/Documents/dir");
+
+boolean createdNewDirectory = file.mkdir();
+if (createdNewDirectory) {
+    System.out.println("It was successfully created.");
+} else {
+    System.out.println("It was not created.");
+}</code></pre>
+<p>我们建议你在自己的 computer 上指定不同的 paths to the file 来 try 这段 code。</p>
+<p>一般来说，这段 code 的工作方式如下：如果 directory 不存在，这段 code 会 create 它。如果 directory 存在，这段 code 不会 create 它。如果 path 中存在一个 non-existing parent directory，这个 directory 也不会被 created。任何情况下都不会发生 exceptions。</p>
+<p>这里是另一个例子，演示了 <code class="language-java">mkdirs</code> method。它会 create 目标 directory 以及所有 parent directories（如果它们不存在的话）。</p>
+<pre><code class="language-java">File file = new File("/home/art/Documents/dir/dir/dir");
+
+boolean createdNewDirectory = file.mkdirs();
+if (createdNewDirectory) {
+    System.out.println("It was successfully created.");
+} else {
+    System.out.println("It was not created.");
+}</code></pre>
+<p>如果目标 directory 被 created，则这个 boolean variable 为 <code class="language-java">true</code>，无论 parent directories 是否存在。</p>
+<h5 id="removing-files-and-directories">Removing files and directories</h5>
+<p>既然我们知道了如何 create 一个 directory，让我们弄清楚如何 remove 一个。有一个名为 <code class="language-java">delete</code> 的 method 用于 remove 一个 file 或 directory。当且仅当 file 或 directory 被成功 deleted 时它返回 <code class="language-java">true</code>，否则它返回 <code class="language-java">false</code>。如果 file 或 directory 不存在，该 method 返回 <code class="language-java">false</code>。重要的是要记住，如果 directory 包含 subdirectories 或 files，它也会返回 <code class="language-java">false</code>。这意味着该 method 不会 remove 一个 hierarchy，只会 remove 一个特定的 file 或一个 empty directory。</p>
+<pre><code class="language-java">File file = new File("/home/art/Documents/dir/dir/dir");
+        
+if (file.delete()) {
+    System.out.println("It was successfully removed.");
+} else {
+    System.out.println("It was not removed.");
+}</code></pre>
+<p>要 delete 一个不是空的 directory，首先你必须 delete 所有 nested files 和 directories。看一下下面的 code。它递归地 deletes directories 及其 content。注意，这个方法假设传入的 directory <code class="language-java">dir</code> 确实存在。否则，会抛出 <code class="language-java">children == null</code> 和 <code class="language-java">NullPointerException</code>。</p>
+<pre><code class="language-java">public void deleteDirRecursively(File dir) {
+    File[] children = dir.listFiles();
+    for (File child : children) {
+        if (child.isDirectory()) {
+            deleteDirRecursively(child);
+        } else {
+            child.delete();
+        }
+    }
+
+    dir.delete();
+}</code></pre>
+<p>方法 <code class="language-java">delete</code> 从不抛出 <code class="language-java">IOException</code>。</p>
+<p>还有另一个用于 removing files 的方法。它叫做 <code class="language-java">deleteOnExit</code>，当你的程序停止时它会 removes 一个 file 或一个 directory。注意，一旦请求了 deletion，就无法取消它。</p>
+<h5 id="renaming-and-moving-files-and-directories">Renaming 和 moving files 和 directories</h5>
+<p>现在，让我们看一下 renaming files 和 directories。</p>
+<p>方法 <code class="language-java">renameTo</code> 通过在 abstract path 中编辑 file 来 changes 它的 name。当且仅当 renaming 成功时它返回 <code class="language-java">true</code>，否则返回 <code class="language-java">false</code>。</p>
+<pre><code class="language-java">File file = new File("/home/art/Documents/dir/filename.txt");
+
+boolean renamed = file.renameTo(new File("/home/art/Documents/dir/newname.txt"));</code></pre>
+<p>同一个方法可以用来将 file 或 directory 从当前位置 move 到另一个位置：</p>
+<pre><code class="language-java">File file = new File("/home/art/Documents/dir/file.txt");
+
+boolean renamed = file.renameTo(new File("/home/art/Documents/another/file.txt"));</code></pre>
+<p>这个方法行为的许多方面仍然 platform-dependent。它可能无法将 file 从一个 filesystem move 到另一个，并且如果具有相同 destination 的 file 已经存在，它可能不会成功。应始终检查 return value 以确保 operation 成功。</p>
+<pre><code class="language-java">File file = new File("/home/art/Documents/dir/filename.txt");
+File renamedFile = new File("/home/art/Documents/dir/newname.txt");
+
+boolean renamed = file.renameTo(renamedFile);
+if (renamed) {
+    System.out.println("It was successfully renamed.");
+} else {
+    System.out.println("It was not renamed.");
+}</code></pre>
+<p>当 destination file 为 null 时，方法 <code class="language-java">renameTo</code> 抛出 <code class="language-java">NullPointerException</code>。</p>
+<p>大多数所考虑的方法在你没有权限执行相应 operation 的情况下返回 false：rename、move 或 remove files 和 directories。然而，create 方法在类似情况下抛出 java.io.IOException。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>我们已经考虑了一组用于管理 files 和 directories 的方法：creating、deleting 和 renaming。这些方法返回一个 boolean value，它取决于 operation 的成功与否。现在你可以使用 Java programs 管理 file system 中的 files！</p>

@@ -1,0 +1,154 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/52408",
+  "knowledge_graph": {
+    "current_topic_id": 4676,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      47,
+      1257,
+      5390,
+      4676
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Collections / Collection implementations / The Collection hierarchy implementations / LinkedList",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 47,
+        "parent_id": 1215,
+        "title": "Collections",
+        "url": "https://hyperskill.org/knowledge-map/47"
+      },
+      {
+        "id": 1257,
+        "parent_id": 47,
+        "title": "Collection implementations",
+        "url": "https://hyperskill.org/knowledge-map/1257"
+      },
+      {
+        "id": 5390,
+        "parent_id": 1257,
+        "title": "The Collection hierarchy implementations",
+        "url": "https://hyperskill.org/knowledge-map/5390"
+      }
+    ]
+  },
+  "topic": {
+    "id": 4676,
+    "title": "LinkedList",
+    "theory": 52408,
+    "parent_id": 5390,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      166
+    ],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 52408,
+    "title": "LinkedList",
+    "topic": 4676,
+    "topic_theory": 52408,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": null,
+    "content_updated_at": null,
+    "block": {
+      "name": "text",
+      "text": "<p>Linked list is a great choice when you need a flexible collection that allows frequent insertions and deletions without shifting elements in memory. Unlike arrays, a linked list stores data in nodes that are linked to one another, allowing efficient memory usage for dynamic changes. This is especially helpful when you don’t know how many elements you’ll need to manage or when you frequently add/remove data from the beginning or end of a collection.</p><p>You may consider a linked list as a chain of elements (nodes), where each node is connected to its previous and next neighbor. All elements are not stored sequentially in memory, but they are logically connected. In Java, the linked list class is implemented as a <em>doubly linked list</em> and belongs to the <code class=\"language-java\">java.util</code> package. It is also a part of the Java Collections Framework.</p><p>All elements in a linked list are objects that have three fields: the element itself, the previous, and the next node. The size of a linked list can grow or shrink dynamically as needed, making it more flexible than arrays in scenarios involving frequent additions or removals.</p><h5 id=\"characteristics\">Characteristics</h5><p>In Java, a linked list has the following important characteristics:</p><ul><li><p>It implements the List, Deque, and Queue interfaces, allowing it to be used as a list, stack, or queue.</p></li><li><p>It maintains the order in which elements are inserted, ensuring predictable iteration. This means that when you iterate through a linked list, you'll encounter the elements in the same sequence they were added.</p></li><li><p>It allows duplicate elements, meaning the same value can appear multiple times.</p></li><li><p>It supports null values, so <code class=\"language-java\">null</code> can be stored as a valid element just like any other valid data type.</p></li><li><p>It is not thread-safe; it's not designed to be accessed and modified by multiple threads simultaneously without causing data corruption or unexpected behaviour.</p></li><li><p>Synchronisation is required for linked list to be used in multi-threaded contexts (e.g., via <code class=\"language-java\">Collections.synchronizedList()</code>):</p></li></ul><pre><code class=\"language-java\">  List&lt;String&gt; synchronizedList = Collections.synchronizedList(new LinkedList&lt;&gt;());</code></pre><ul><li><p>Its elements are not stored contiguously in memory; instead, each element is contained in a separate node connected via links.</p><div class=\"alert alert-primary\"><p>Non-contiguous memory allocation means each element occupies separate blocks rather than a single sequence, allowing nodes to reside anywhere in RAM without requiring one large free block.</p></div></li><li><p>Each node maintains references to both the next and previous nodes, supporting bidirectional traversal and efficient insertions/removals at both ends.</p></li><li><p>It is not optimized for index-based access, as accessing an element by index requires linear traversal from the head or tail.</p></li></ul><h5 id=\"node-structure\">Node structure</h5><p>Internally, a linked list is made up of small objects called nodes, and each node holds a piece of data (called the item) and two references: one to the next node and one to the previous node in the list. These nodes are defined using a private static inner class inside the <code class=\"language-java\">LinkedList</code> class. The following diagram illustrates a doubly linked list, where each node stores data and a reference to both the next and previous nodes, allowing bidirectional traversal.</p><p style=\"text-align: center\"><picture><img alt=\"LinkedList data structure\" height=\"141\" src=\"https://ucarecdn.com/18c8bec4-b03f-4927-aee9-86db5180dcd7/\" width=\"867\"/></picture></p><p>The structure of looks like this:</p><pre><code class=\"language-java\">private static class Node&lt;E&gt; {\n    E item;\n    Node&lt;E&gt; next;\n    Node&lt;E&gt; prev;\n}</code></pre><p>Here, <code class=\"language-java\">E item</code> is the actual value stored in the node. It can be any object or data type, depending on the type specified for your list. <code class=\"language-java\">Node&lt;E&gt; next</code> refers to the node that comes after the current one, and <code class=\"language-java\">Node&lt;E&gt; prev</code> refers to the node that comes before the current one. This setup makes it a doubly linked list, which means you can move through the list in both directions — from the first node to the last (forward), and from the last to the first (backwards).</p><h5 id=\"declaring-a-linkedlist\">Declaring a LinkedList</h5><p>In Java, <code class=\"language-java\">LinkedList</code> is a generic class, which means you specify the type of elements it will store using angle brackets (<code class=\"language-java\">&lt;&gt;</code>). This ensures type safety, allowing only elements of the specified type. Here's a simple example of declaring a linked list of integers:</p><pre><code class=\"language-java\">LinkedList&lt;Integer&gt; numbers = new LinkedList&lt;&gt;();</code></pre><h5 id=\"creating-a-linkedlist-from-an-existing-collection\">Creating a LinkedList from an existing collection</h5><p>Besides creating an empty linked list, you can also initialise a linked list with elements from any collection that implements the <code class=\"language-java\">Collection&lt;E&gt;</code> interface by passing it to the <code class=\"language-java\">LinkedList</code> constructor. This approach is especially useful when you already have data stored in an <code class=\"language-java\">ArrayList</code>, a fixed-size list from <code class=\"language-java\">List.of()</code>, or any other type. The newly created LinkedList will automatically contain all the elements from the provided collection in their insertion order.</p><pre><code class=\"language-java\">import java.util.LinkedList;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        // Example 1: Copying from an ArrayList\n        ArrayList&lt;String&gt; arrayList = new ArrayList&lt;&gt;(List.of(\"X\", \"Y\", \"Z\"));\n        LinkedList&lt;String&gt; linkedFromArray = new LinkedList&lt;&gt;(arrayList);\n        System.out.print(linkedFromArray);  // Output: [X, Y, Z]\n\n        // Example 2: Using List.of() directly\n        LinkedList&lt;String&gt; linkedFromListOf = new LinkedList&lt;&gt;(List.of(\"A\", \"B\", \"C\"));\n        System.out.print(linkedFromListOf);  // Output: [A, B, C]\n    }\n}</code></pre><p>This technique lets you seamlessly convert between collection types or bootstrap a linked list with known values in a single step, avoiding multiple <code class=\"language-java\">add()</code> calls.</p><h5 id=\"operations\">Operations</h5><p><code class=\"language-java\">LinkedList</code> supports a variety of core operations—adding, accessing, modifying, removing, and searching elements. Below are the most common methods for each category.</p><h5 id=\"adding-elements-to-a-linkedlist\">Adding elements to a LinkedList</h5><p>We can insert elements into the list using several methods provided by the <code class=\"language-java\">LinkedList</code> class:</p><ul><li><p><code class=\"language-java\">add(E element)</code>: adds the element to the end of the list.</p></li><li><p><code class=\"language-java\">addFirst(E element)</code>: adds the element at the beginning of the list.</p></li><li><p><code class=\"language-java\">addLast(E element)</code>: adds the element at the end (same as add()).</p></li><li><p><code class=\"language-java\">add(int index, E element)</code>: inserts the element at the specified position in the list.</p></li></ul><p>Here is an example using the <code class=\"language-java\">names</code> linked list that we declared earlier:</p><pre><code class=\"language-java\">import java.util.LinkedList;\n\npublic class Main {\n    public static void main(String[] args) {\n        LinkedList&lt;String&gt; names = new LinkedList&lt;&gt;();\n        names.add(\"Alice\");  // [Alice]\n        names.addFirst(\"Bob\");  // [Bob, Alice]\n        names.addLast(\"Charlie\");  // [Bob, Alice, Charlie]\n        names.add(1, \"David\");  // [Bob, David, Alice, Charlie]\n        System.out.print(\"After adds: \" + names);\n    }\n}</code></pre><p>Each method changes the position of the elements within the list according to where the new element is inserted.</p><h5 id=\"accessing-elements-in-a-linkedlist\">Accessing elements in a LinkedList</h5><p>Similar to adding elements to the list, we can use multiple methods to get elements.</p><ul><li><p><code class=\"language-java\">get(int index)</code>: Returns the element at the specified index.</p></li><li><p><code class=\"language-java\">getFirst()</code>: Retrieves the first element in the list.</p></li><li><p><code class=\"language-java\">getLast()</code>: Retrieves the last element in the list.</p></li></ul><p>Here is an example using the <code class=\"language-java\">names</code> linked list (considering our list has the names we added previously):</p><pre><code class=\"language-java\">import java.util.LinkedList;\n\npublic class Main {\n    public static void main(String[] args) {\n        LinkedList&lt;String&gt; names = new LinkedList&lt;&gt;();\n        names.add(\"Bob\");\n        names.add(\"David\");\n        names.add(\"Alice\");\n        names.add(\"Charlie\");\n        System.out.print(names.get(2));  // Alice\n        System.out.print(names.getFirst());  // Bob\n        System.out.print(names.getLast());  // Charlie\n    }\n}</code></pre><h5 id=\"modifying-elements-in-a-linkedlist\">Modifying elements in a LinkedList</h5><p>To modify an element in linked list, we can use <code class=\"language-java\">set(int index, E element)</code>. It replaces the element at the specified index with a new value. Here is an example using <code class=\"language-java\">names</code> linked list:</p><pre><code class=\"language-java\">import java.util.LinkedList;\n\npublic class Main {\n    public static void main(String[] args) {\n        LinkedList&lt;String&gt; names = new LinkedList&lt;&gt;();\n        names.add(\"Bob\");\n        names.add(\"David\");\n        names.add(\"Alice\");\n        names.add(\"Charlie\");\n        names.set(1, \"Max\");\n        System.out.print(names);  // [Bob, Max, Alice, Charlie]\n    }\n}</code></pre><p>When you use <code class=\"language-java\">names.set(1, \"Max\");</code>it replaces the element at index 1 with <code class=\"language-java\">\"Max\"</code>.</p><h5 id=\"removing-elements-in-a-linkedlist\">Removing elements in a LinkedList</h5><p>The following are a few methods we can use to remove an element from a linked list:</p><ul><li><p><code class=\"language-java\">remove()</code>: Removes the first element of the list.</p></li><li><p><code class=\"language-java\">removeFirst()</code>: Removes and returns the first element.</p></li><li><p><code class=\"language-java\">removeLast()</code>: Removes and returns the last element.</p></li></ul><p>Here is an example of remove methods in action:</p><pre><code class=\"language-java\">import java.util.LinkedList;\n\npublic class Main {\n    public static void main(String[] args) {\n        LinkedList&lt;String&gt; names = new LinkedList&lt;&gt;();\n        names.add(\"Bob\");\n        names.add(\"Max\");\n        names.add(\"Alice\");\n        names.add(\"Charlie\");\n        names.remove();  // removes first\n        names.removeLast();  // removes last\n        System.out.print(names);  // [Max, Alice]\n    }\n}</code></pre><h5 id=\"searching-elements-in-a-linkedlist\">Searching elements in a LinkedList</h5><p>To search for elements, use:</p><ul><li><p><code class=\"language-java\">contains(Object o)</code>: checks each node’s item using <code class=\"language-java\">equals(o)</code> and returns <code class=\"language-java\">true</code> as soon as a match is found, or <code class=\"language-java\">false</code> if the entire list is scanned without a match.</p></li><li><p><code class=\"language-java\">indexOf(Object o)</code>: checks each node's item, comparing each node’s <code class=\"language-java\">item</code> with <code class=\"language-java\">o</code> via <code class=\"language-java\">equals(o)</code>. Returns the zero-based index of the first matching element, or <code class=\"language-java\">-1</code> if not present.</p></li></ul><pre><code class=\"language-java\">import java.util.LinkedList;\n\npublic class Main {\n    public static void main(String[] args) {\n        LinkedList&lt;String&gt; names = new LinkedList&lt;&gt;();\n        names.add(\"Alice\");\n        names.add(\"Bob\");\n        names.add(\"Charlie\");\n\n        System.out.print(names.contains(\"Bob\"));  // true\n        System.out.print(names.contains(\"David\"));  // false\n\n        System.out.print(names.indexOf(\"Alice\"));  // 0\n        System.out.print(names.indexOf(\"David\"));  // -1\n    }\n}</code></pre><h5 id=\"traversal-in-a-linkedlist\">Traversal in a LinkedList</h5><p>You can traverse a <code class=\"language-java\">LinkedList</code> using simple loops, enhanced for-loops, or more powerful tools like <code class=\"language-java\">Iterator</code> and <code class=\"language-java\">ListIterator</code>. Forward traversal is commonly done using <code class=\"language-java\">Iterator</code>, which allows moving from the first element to the last. In the following example, we create a new list and iterate through its elements using an Iterator.</p><pre><code class=\"language-java\">import java.util.LinkedList;\nimport java.util.Iterator;\n\npublic class Main {\n    public static void main(String[] args) {\n        LinkedList&lt;String&gt; list = new LinkedList&lt;&gt;();\n        list.add(\"One\");\n        list.add(\"Two\");\n        list.add(\"Three\");\n\n        Iterator&lt;String&gt; it = list.iterator();\n        while (it.hasNext()) {\n            // Output: One Two Three\n            System.out.print(it.next() + \" \");\n        }\n    }\n}</code></pre><p>Similarly, forward and backwards traversal can be done using <code class=\"language-java\">ListIterator</code>, which supports moving in both directions. Using the declared list in the previous example:</p><pre><code class=\"language-java\">import java.util.LinkedList;\nimport java.util.ListIterator;\n\npublic class Main {\n    public static void main(String[] args) {\n        LinkedList&lt;String&gt; list = new LinkedList&lt;&gt;();\n        // Add elements to the list\n        list.add(\"One\");\n        list.add(\"Two\");\n        list.add(\"Three\");\n\n        // Create a ListIterator\n        ListIterator&lt;String&gt; it = list.listIterator();\n\n        // Forward traversal\n        System.out.println(\"Forward traversal:\");\n        while (it.hasNext()) {\n            System.out.print(it.next());\n        }\n\n        // Backward traversal\n        System.out.println(\"Backward traversal:\");\n        while (it.hasPrevious()) {\n            System.out.print(it.previous());\n        }\n    }\n}</code></pre><h5 id=\"practical-wrap-up\">Practical wrap-up</h5><p>Now that we've covered individual linked list operations, here's a complete example that demonstrates how to use them together in a small task manager app:</p><pre><code class=\"language-java\">import java.util.LinkedList;\n\npublic class LinkedListDemo {\n    public static void main(String[] args) {\n        // Create a LinkedList of Strings\n        LinkedList&lt;String&gt; tasks = new LinkedList&lt;&gt;();\n\n        // Check if the list is empty initially\n        if (tasks.isEmpty()) {\n            System.out.println(\"Task list is empty.\\n\");\n        }\n\n        // Add elements to the LinkedList\n        tasks.add(\"Buy groceries\");\n        tasks.add(\"Pay bills\");\n        tasks.addFirst(\"Check email\");  // Add to the beginning\n        tasks.addLast(\"Read book\");  // Add to the end\n\n        // Print all tasks\n        System.out.println(\"Task List:\");\n        for (String task : tasks) {\n            System.out.println(\"- \" + task);\n        }\n\n        // Access first and last elements\n        System.out.println(\"\\nFirst task: \" + tasks.getFirst());\n        System.out.println(\"Last task: \" + tasks.getLast());\n\n        // Modify a task\n        tasks.set(1, \"Respond to emails\");\n        System.out.println(\"\\nAfter modifying task at index 1: \" + tasks);\n\n        // Check if a task exists\n        if (tasks.contains(\"Pay bills\")) {\n            System.out.println(\"\\nFound task: Pay bills\");\n        } else {\n            System.out.println(\"\\nTask 'Pay bills' not found\");\n        }\n\n        // Remove tasks\n        tasks.remove(\"Pay bills\");  // Remove by value\n        tasks.removeFirst();  // Remove first task (head)\n        System.out.println(\"\\nAfter removing tasks: \" + tasks);\n\n        // Clear all tasks\n        tasks.clear();\n\n        // Confirm the list is now empty\n        System.out.println(\"\\nList cleared.\");\n        if (tasks.isEmpty()) {\n            System.out.println(\"Task list is now empty.\");\n        }\n    }\n}</code></pre><p>This example demonstrates how to use various Linked list methods to manage a list of tasks, including adding, modifying, accessing, and removing tasks. You can easily adapt this structure for other applications that require dynamic data handling and sequential operations.</p><h5 id=\"when-to-use-linkedlist\">When to use LinkedList</h5><ul><li><p><code class=\"language-java\">LinkedList</code> is ideal when your application frequently adds or removes elements from the beginning or end, as these operations have constant-time complexity O(1) because they do not require shifting elements, unlike arrays or <code class=\"language-java\">ArrayList</code>.</p></li><li><p><code class=\"language-java\">LinkedList</code> supports operations at both ends, making it a natural fit for implementing abstract data types such as queues (FIFO), stacks (LIFO), and deques (double-ended queues) using <code class=\"language-java\">addFirst()</code>, <code class=\"language-java\">addLast()</code>, <code class=\"language-java\">removeFirst()</code>, and <code class=\"language-java\">removeLast()</code>.</p></li><li><p>Simple traversal is not faster in a <code class=\"language-java\">LinkedList</code> compared to an <code class=\"language-java\">ArrayList</code>. However, <code class=\"language-java\">LinkedList</code> is more efficient when you need to insert or remove elements while iterating through the list using an iterator.</p></li></ul><h5 id=\"limitations-and-considerations\">Limitations and considerations</h5><ul><li><p>Accessing an element by its index requires traversal from the beginning or end of the list until the index is reached, making it inefficient for large lists where random access is frequent.</p></li><li><p>Each node in a <code class=\"language-java\">LinkedList</code> stores two additional references (to the previous and next node), which increases the memory footprint compared to arrays that only store values.</p></li><li><p>Because elements are spread out in memory rather than placed next to each other, accessing them sequentially is slower compared to arrays, which benefit from CPU caching.</p></li><li><p>Unlike arrays or ArrayList, where elements can be accessed instantly by index, <code class=\"language-java\">LinkedList</code> requires walking through the list to find the desired element, making it unsuitable for use cases that demand fast lookups.</p></li></ul><h5 id=\"conclusion\">Conclusion</h5><p>The linked list is a dynamic data structure that excels in scenarios requiring frequent, fast insertions and deletions. While it may not be suitable for all use cases—especially those needing fast index-based access—it provides great flexibility and efficiency for sequential operations and complex data handling patterns. With its implementation of List, Deque, and Queue, it is a powerful utility in Java’s collection toolbox.</p>",
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "characteristics",
+          "title": "Characteristics"
+        },
+        {
+          "id": "node-structure",
+          "title": "Node structure"
+        },
+        {
+          "id": "declaring-a-linkedlist",
+          "title": "Declaring a LinkedList"
+        },
+        {
+          "id": "creating-a-linkedlist-from-an-existing-collection",
+          "title": "Creating a LinkedList from an existing collection"
+        },
+        {
+          "id": "operations",
+          "title": "Operations"
+        },
+        {
+          "id": "adding-elements-to-a-linkedlist",
+          "title": "Adding elements to a LinkedList"
+        },
+        {
+          "id": "accessing-elements-in-a-linkedlist",
+          "title": "Accessing elements in a LinkedList"
+        },
+        {
+          "id": "modifying-elements-in-a-linkedlist",
+          "title": "Modifying elements in a LinkedList"
+        },
+        {
+          "id": "removing-elements-in-a-linkedlist",
+          "title": "Removing elements in a LinkedList"
+        },
+        {
+          "id": "searching-elements-in-a-linkedlist",
+          "title": "Searching elements in a LinkedList"
+        },
+        {
+          "id": "traversal-in-a-linkedlist",
+          "title": "Traversal in a LinkedList"
+        },
+        {
+          "id": "practical-wrap-up",
+          "title": "Practical wrap-up"
+        },
+        {
+          "id": "when-to-use-linkedlist",
+          "title": "When to use LinkedList"
+        },
+        {
+          "id": "limitations-and-considerations",
+          "title": "Limitations and considerations"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

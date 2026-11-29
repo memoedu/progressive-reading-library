@@ -1,0 +1,37 @@
+<p>如果你的 program 的其中一个 thread throws 一个 exception，而这个 exception 没有被 invocation stack 内的任何 method caught，那么这个 thread 将被 terminated。如果这样的 exception 发生在 single-threaded program 中，整个 program 将停止，因为一旦没有更多 <strong>non-daemon</strong> threads 剩下，JVM 就会 terminates 正在运行的 program。</p>
+<p>这里有一个小例子：</p>
+<pre><code class="language-java">public class SingleThreadProgram {
+    public static void main(String[] args) {
+        System.out.println(2 / 0);
+    }
+}</code></pre>
+<p>这个 program outputs：</p>
+<pre><code class="language-java">Exception in thread "main" java.lang.ArithmeticException: / by zero
+  at org.example.multithreading.exceptions.SingleThreadProgram.main(SingleThreadProgram.java:6)
+
+Process finished with exit code 1</code></pre>
+<p>code <code class="language-java">1</code> 意味着这个 process 以 error 结束。</p>
+<p>如果在我们创建的一个 new thread 内部发生 error，整个 process 不会被停止：</p>
+<pre><code class="language-java">public class ExceptionInThreadExample {
+    public static void main(String[] args) throws InterruptedException {
+        Thread thread = new CustomThread();
+        thread.start();
+        thread.join(); // wait for thread with exception to terminate
+        System.out.println("I am printed!"); // this line will be printed
+    }
+}
+
+class CustomThread extends Thread {
+
+    @Override
+    public void run() {
+        System.out.println(2 / 0);
+    }
+}</code></pre>
+<p>尽管有 uncaught exception，这个 program 仍将 successfully completed。</p>
+<pre><code class="language-java">Exception in thread "Thread-0" java.lang.ArithmeticException: / by zero  at org.example.multithreading.exceptions.CustomThread.run(ExceptionInThreadExample.java:15)
+I am printed!
+
+Process finished with exit code 0</code></pre>
+<p>code <code class="language-java">0</code> 意味着这个 process successfully finished。</p>
+<p>不同 threads 中的 exceptions 是独立处理的。当这个 process 有一个存活的 non-<a class="theory-lookup not-relevant" href="/learn/step/4882" target="_blank" title="In Java, a daemon thread is a low-priority thread that runs in the background to perform tasks such as garbage collection. | Unlike non-daemon threads, the Java Virtual Machine (JVM) does not wait for daemon threads to finish before exiting. Instead, the JVM exits when all non-daemon threads have completed execution. Daemon threads are often used for performing tasks that do not require user interaction or a specific order of execution. When creating a custom thread, you can designate it as a daemon by calling the `setDaemon()` method before starting the thread.">daemon thread</a> 时，如果发生 uncaught exception，它不会被停止。不过，良好的做法仍然是处理 threads 中的 exceptions。</p>

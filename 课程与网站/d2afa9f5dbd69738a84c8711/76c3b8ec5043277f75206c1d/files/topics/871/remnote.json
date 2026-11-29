@@ -1,0 +1,1351 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-871",
+  "title": "Optional",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.950",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functional programming"
+        }
+      ]
+    },
+    {
+      "id": "category.951",
+      "parentId": "category.950",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functions"
+        }
+      ]
+    },
+    {
+      "id": "topic.871",
+      "parentId": "category.951",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Optional"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.1",
+      "parentId": "topic.871",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 billion-dollar mistake"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.2",
+      "parentId": "topic.871.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "像许多 programming languages 一样，Java 使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " 来表示一个 value 的缺失。有时这种做法会导致像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**NPEs**"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 exceptions，因为 non-null checks 会让 code 的可读性降低。英国计算机科学家 Tony Hoare——"
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " 概念的发明者——甚至将引入 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " 描述为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**\"billion-dollar mistake\"**"
+        },
+        {
+          "kind": "text",
+          "value": "，因为它导致了无数的 errors、vulnerabilities 和 system crashes。为了避免与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " 相关的问题，Java 提供了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Optional`"
+        },
+        {
+          "kind": "text",
+          "value": " class，它是标准 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " references 的更安全替代方案。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.3",
+      "parentId": "topic.871",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Optional values"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.4",
+      "parentId": "topic.871.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Optional<T>`"
+        },
+        {
+          "kind": "text",
+          "value": " class 表示指定 type "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": " 的一个 value 的存在或缺失。这个 class 的一个 object 可以是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**empty**"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**non-empty**"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.5",
+      "parentId": "topic.871.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们看一个例子。在下面的 code 中，我们创建了两个名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`absent`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`present`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 Optional objects。第一个 object 表示一个 empty value（例如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "），第二个则保存一个真实的 string value。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.6",
+      "parentId": "topic.871.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Optional<String> absent = Optional.empty();\nOptional<String> present = Optional.of(\"Hello\");"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.7",
+      "parentId": "topic.871.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`isPresent`"
+        },
+        {
+          "kind": "text",
+          "value": " method 检查一个 object 是否为空："
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.8",
+      "parentId": "topic.871.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "System.out.println(absent.isPresent()); // false\nSystem.out.println(present.isPresent()); // true"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.9",
+      "parentId": "topic.871.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "从 Java 11 开始，我们也可以调用相反的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`isEmpty`"
+        },
+        {
+          "kind": "text",
+          "value": " method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.10",
+      "parentId": "topic.871.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你将 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " object 传给 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`of`"
+        },
+        {
+          "kind": "text",
+          "value": " method，它会导致 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**NPE**"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.11",
+      "parentId": "topic.871",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Optionals 与 nullable objects"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.12",
+      "parentId": "topic.871.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在你不知道一个 variable 是否为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " 的情况下，你应该将它传给 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ofNullable`"
+        },
+        {
+          "kind": "text",
+          "value": " method 而不是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`of`"
+        },
+        {
+          "kind": "text",
+          "value": " method。如果传入的 value 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "，它会创建一个 empty Optional。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.13",
+      "parentId": "topic.871.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`nullable`"
+        },
+        {
+          "kind": "text",
+          "value": " 这个词意味着一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[variable](https://hyperskill.org/learn/step/9699)"
+        },
+        {
+          "kind": "text",
+          "value": " 是潜在的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.14",
+      "parentId": "topic.871.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在下面的例子中，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`getRandomMessage`"
+        },
+        {
+          "kind": "text",
+          "value": " method 可能返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " 或某个 string message。取决于返回的内容，结果会有所不同。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.15",
+      "parentId": "topic.871.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "String message = getRandomMessage(); // it may be null\n\nOptional<String> optMessage = Optional.ofNullable(message);\n\nSystem.out.println(optMessage.isPresent()); // true or false"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.16",
+      "parentId": "topic.871.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`message`"
+        },
+        {
+          "kind": "text",
+          "value": " 不是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "（例如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`\"Hello\"`"
+        },
+        {
+          "kind": "text",
+          "value": "），code 将打印 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "。否则，它将打印 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "，因为 Optional object 是 empty 的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.17",
+      "parentId": "topic.871.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在某种意义上，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Optional`"
+        },
+        {
+          "kind": "text",
+          "value": " 就像一个盒子，里面要么包含某个 value，要么什么都没有。它包装一个 value 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "，保留了通过特殊 methods 检查它的可能性。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.18",
+      "parentId": "topic.871.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "image",
+          "assetId": "image-31eed89c8c5edfaddaa895cac3f2ed330abb15c0d32cc05415094f1b8b0e5009"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.19",
+      "parentId": "topic.871.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，这个想法相当简单。让我们考虑一下我们可以对 Optionals 做什么。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.20",
+      "parentId": "topic.871.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "重要的是，将 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " value 赋值给 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Optional`"
+        },
+        {
+          "kind": "text",
+          "value": " type 的 variable 是可能的，但这被视为一种糟糕的 programming practice。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.21",
+      "parentId": "topic.871",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "从 Optional 获取 value"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.22",
+      "parentId": "topic.871.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "对 Optional 来说最明显的事情就是获取它的 value。目前，我们将讨论三个用于此目的的 methods："
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.23",
+      "parentId": "topic.871.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`get`"
+        },
+        {
+          "kind": "text",
+          "value": " 不接受任何 parameters。然而，如果 instance 的 value 存在，它返回该 value，否则抛出一个 exception。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.24",
+      "parentId": "topic.871.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`orElse`"
+        },
+        {
+          "kind": "text",
+          "value": " 接受任何 parameter。如果 instance 的 value 存在，它返回该 value，否则它返回提供给该 method 的 parameter。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.25",
+      "parentId": "topic.871.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`orElseGet`"
+        },
+        {
+          "kind": "text",
+          "value": " 接受一个返回对象的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[functional interface](https://hyperskill.org/learn/step/9699)"
+        },
+        {
+          "kind": "text",
+          "value": "。如果这个 instance 是 present，它就返回这个 instance 的 value，否则就 invokes 这个 functional interface 并返回 result。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.26",
+      "parentId": "topic.871.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们看看它们如何工作。首先，我们使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`get`"
+        },
+        {
+          "kind": "text",
+          "value": " method 来 obtain 这个 present value："
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.27",
+      "parentId": "topic.871.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Optional<String> optName = Optional.of(\"John\");\nString name = optName.get(); // \"John\""
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.28",
+      "parentId": "topic.871.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这段代码运行良好，并从 Optional 中返回 name "
+        },
+        {
+          "kind": "markdown",
+          "value": "`\"John\"`"
+        },
+        {
+          "kind": "text",
+          "value": "。但如果一个 Optional object 是 empty，程序就会 throws "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NoSuchElementException`"
+        },
+        {
+          "kind": "text",
+          "value": " exception。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.29",
+      "parentId": "topic.871.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Optional<String> optName = Optional.ofNullable(null);\nString name = optName.get(); // throws NoSuchElementException"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.30",
+      "parentId": "topic.871.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这并不完全是我们对一个旨在减少 exception 数量的 class 所期望的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.31",
+      "parentId": "topic.871.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "自 Java 10 起，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`get`"
+        },
+        {
+          "kind": "text",
+          "value": " method 的首选替代是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`orElseThrow`"
+        },
+        {
+          "kind": "text",
+          "value": " method，它的 behavior 相同，但 name 更好地描述了它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.32",
+      "parentId": "topic.871.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "其他 methods 允许我们处理 empty Optional 的情况。让我们考虑它们。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.33",
+      "parentId": "topic.871.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`orElse`"
+        },
+        {
+          "kind": "text",
+          "value": " method 用于 extract 一个 Optional object 内部 wrapped 的 value，或者在 Optional 是 empty 时返回某个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[default value](https://hyperskill.org/learn/step/9699)"
+        },
+        {
+          "kind": "text",
+          "value": "。这个 default value 作为它的 argument 被 passed 给这个 method："
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.34",
+      "parentId": "topic.871.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "String nullableName = null;\nString name = Optional.ofNullable(nullableName).orElse(\"unknown\");\n        \nSystem.out.println(name); // unknown"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.35",
+      "parentId": "topic.871.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "与上一个例子不同，这个例子不会 throws 一个 exception，而是返回一个 default value。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.36",
+      "parentId": "topic.871.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`orElseGet`"
+        },
+        {
+          "kind": "text",
+          "value": " method 相当相似，但它接受一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**supplier function**"
+        },
+        {
+          "kind": "text",
+          "value": " 来 produce 一个 result，而不是接受某个 value 来返回："
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.37",
+      "parentId": "topic.871.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "String name = Optional\n        .ofNullable(nullableName)\n        .orElseGet(SomeClass::getDefaultResult);"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.38",
+      "parentId": "topic.871.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这个例子中，我们使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`getDefaultResult`"
+        },
+        {
+          "kind": "text",
+          "value": " method 来 produce 一个 default result。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.39",
+      "parentId": "topic.871",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conditional actions"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.40",
+      "parentId": "topic.871.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "还有一些方便的 methods，它们接受 functions 作为 arguments，并对 Optional 内部 wrapped 的 values 执行某些 actions："
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.41",
+      "parentId": "topic.871.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`ifPresent`"
+        },
+        {
+          "kind": "text",
+          "value": " 用这个 value 执行给定的 action，否则什么也不做；"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.42",
+      "parentId": "topic.871.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`ifPresentOrElse`"
+        },
+        {
+          "kind": "text",
+          "value": " 用这个 value 执行给定的 action，否则执行给定的 empty-based action。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.43",
+      "parentId": "topic.871.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`ifPresent`"
+        },
+        {
+          "kind": "text",
+          "value": " method 允许我们在 Optional 不是 empty 时对这个 value 运行一些 code。这个 method 接受一个可以处理这个 value 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**consumer function**"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.44",
+      "parentId": "topic.871.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面的例子通过使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ifPresent`"
+        },
+        {
+          "kind": "text",
+          "value": " 来 prints 一个 company 的 name 的 length。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.45",
+      "parentId": "topic.871.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Optional<String> companyName = Optional.of(\"Google\");\ncompanyName.ifPresent((name) -> System.out.println(name.length())); // 6"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.46",
+      "parentId": "topic.871.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "然而，下面的代码不会 prints 任何东西，因为这个 Optional object 是 empty。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.47",
+      "parentId": "topic.871.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Optional<String> noName = Optional.empty();\nnoName.ifPresent((name) -> System.out.println(name.length()));"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.48",
+      "parentId": "topic.871.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它不会 throws 一个 exception，因为执行了内部的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " check。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.49",
+      "parentId": "topic.871.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这两个 code snippets 的“classic”等价形式如下所示："
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.50",
+      "parentId": "topic.871.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "String companyName = ...;\nif (companyName != null) {\n    System.out.println(companyName.length());\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.51",
+      "parentId": "topic.871.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这段代码更容易出错，因为有可能忘记显式地 perform "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " check，然后得到 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**NPE**"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.52",
+      "parentId": "topic.871.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ifPresentOrElse`"
+        },
+        {
+          "kind": "text",
+          "value": " 是比整个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`if-else`"
+        },
+        {
+          "kind": "text",
+          "value": " statement 更安全的 alternative。它执行两个 functions 中的一个，取决于这个 value 是否存在于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Optional`"
+        },
+        {
+          "kind": "text",
+          "value": " 中。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.53",
+      "parentId": "topic.871.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Optional<String> optName = Optional.ofNullable(/* some value goes here */);\n\noptName.ifPresentOrElse(\n        (name) -> System.out.println(name.length()), \n        () -> System.out.println(0)\n);"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.54",
+      "parentId": "topic.871.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`optName`"
+        },
+        {
+          "kind": "text",
+          "value": " 包含某个 value（比如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`\"Google\"`"
+        },
+        {
+          "kind": "text",
+          "value": "），那么 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[lambda expression](https://hyperskill.org/learn/step/9699)"
+        },
+        {
+          "kind": "text",
+          "value": " 会被 called，并且它 prints 这个 name 的 length。如果 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`optName`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 empty，第二个 function 会 prints "
+        },
+        {
+          "kind": "markdown",
+          "value": "`0`"
+        },
+        {
+          "kind": "text",
+          "value": " 作为 default value。有时，developers 把第二个 lambda expression 称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**fallback,**"
+        },
+        {
+          "kind": "text",
+          "value": "，它是当某处出错（no value）时的 alternative plan。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.55",
+      "parentId": "topic.871",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.56",
+      "parentId": "topic.871.body.55",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Optional`"
+        },
+        {
+          "kind": "text",
+          "value": " class 的 objects 以比 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " 更安全的方式 represent 一个 value 的 presence 或 absence。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.57",
+      "parentId": "topic.871.body.55",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 class："
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.58",
+      "parentId": "topic.871.body.57",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让 programmers 能够避免可能导致 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**NPE**"
+        },
+        {
+          "kind": "text",
+          "value": " 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " references；"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.59",
+      "parentId": "topic.871.body.57",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "减少用于 checking "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 boilerplate code（比如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`if (something == null)`"
+        },
+        {
+          "kind": "text",
+          "value": "）；"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.60",
+      "parentId": "topic.871.body.57",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "提供一组丰富的 functional methods。"
+        }
+      ]
+    },
+    {
+      "id": "topic.871.body.61",
+      "parentId": "topic.871.body.55",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在，除了使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " 之外，你可以选择最合适的方式来 represent 一个可能缺失的 value。在本 topic 中，我们还没有考虑一些 advanced functional methods，比如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`map`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`filter`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`flatMap`"
+        },
+        {
+          "kind": "text",
+          "value": "，但它们会在后面被考虑。"
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "image-31eed89c8c5edfaddaa895cac3f2ed330abb15c0d32cc05415094f1b8b0e5009": {
+      "mime": "image/png",
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAUwAAAD8CAYAAAAc052eAAAE6nRFWHRteGZpbGUAJTNDbXhmaWxlJTIwaG9zdCUzRCUyMmFwcC5kaWFncmFtcy5uZXQlMjIlMjBtb2RpZmllZCUzRCUyMjIwMjAtMDUtMDdUMTclM0E1NyUzQTAyLjUzMFolMjIlMjBhZ2VudCUzRCUyMjUuMCUyMChYMTEpJTIyJTIwdmVyc2lvbiUzRCUyMjEzLjAuMSUyMiUyMGV0YWclM0QlMjJTWnBPYzlxM0lKcXJQa1FDVjlvWCUyMiUyMHR5cGUlM0QlMjJkZXZpY2UlMjIlM0UlM0NkaWFncmFtJTIwaWQlM0QlMjJWLTVvZE1UWklrbDhDcFpjeTFXRiUyMiUzRTdWaE5qOW93RVAwMUhJdnlRVUk0c3JCdEQ2Mm94S0ZuRXclMkJKaFJPbmpyTkFmMzF0WWljeHlYYlpGU0JWSlplWTUlMkZIWTg5NWt4bUxrTDdMREY0Nks5RHZEUUVlZWd3OGpmem55UE5mMVp2S2xrR09OaEpOcERTU2NZRzNVQW12eUd6VG9hTFFpR0VyTFVEQkdCU2xzTUdaNURyR3dNTVE1Mjl0bVcwYnRYUXVVUUE5WXg0ajIwWjhFaTdSR284QnA4YTlBa3RUczdEcDZKa1BHV0FObGlqRGJkeUQlMkZlZVF2T0dPaUhtV0hCVkJGbnVHbFh2ZjVsZG5tWUJ4eWNja0NyMTd3Z21pbFk5UG5Fa2NUYk1KWlZXZ3o0QUlPUXhTampURjMlMkJrZHdtOEJrUmdETFFQQ2pOTkdPekFxZEM3N2hhdDh5NiUyRnNhU3p1c2VvWnVwTlZNR3RkdHdIS2dZeDZPM3glMkJJUDZSeWg2Y3RrOGZ2RWhIJTJCcXBpWiUyQkZTZWNuSXVEZHl3T0xTVGNwU29kJTJCMVF1NUtIcUwzVmN6MkdaUklVYWhoWEclMkZsNjJxZEV3THBBc2NMMjhndVNXQ295R2NMU2xjTU5xM0lNJTJCTnVtQVZDOFV5TGxlRlVKU25MUU9FWjh0NUp1aUZEVU9tTW5zRUh2aENyTExhRjB3U2pqcCUyRlA0R0VHMGpTVmVDczUyMEprSjR3ZzIyeWFHZ1h6bzZ1NzlYWGYzWFBpZTdxNDNvSHQwQmRrbk41SWRza0tTJTJGWkQ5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",
+      "sha256": "31eed89c8c5edfaddaa895cac3f2ed330abb15c0d32cc05415094f1b8b0e5009"
+    }
+  },
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/9699",
+    "upstreamTopicId": 871,
+    "originalContentSha256": "93e7c67d5c9a4b9a3681ac9d5df6f9a2b2f15c0cc8b66446fb316e5bd372ba03"
+  }
+}

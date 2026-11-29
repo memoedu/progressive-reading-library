@@ -1,0 +1,117 @@
+<p>一个 list 是一个 <em>ordered </em>的 elements collection：每个 element 在 list 中都有一个由 integer index 指定的 position，就像在 regular arrays 中一样。然而，与 arrays 的 size 不同，lists 的 size 可以动态地改变。此外，lists 提供比 arrays 更 advanced 的 behavior。在本主题中，你将加深对 lists 及其与 Collections Framework 关系的了解。</p>
+<h5 id="the-list-interface">这个 List interface</h5>
+<p>这个 <code class="language-java">List&lt;E&gt;</code> interface 将一个 list 表示为一个 abstract data type。它 extends 这个 <code class="language-java">Collection&lt;E&gt;</code> interface，获得其 methods 并添加一些新的 methods：</p>
+<ul>
+<li>
+<p><code class="language-java">E set(int index, E element)</code> 用指定的 element 替换这个 list 中指定 position 处的 element，并返回被替换的 element；</p>
+</li>
+<li>
+<p><code class="language-java">E get(int index)</code> 返回这个 list 中指定 position 处的 element；</p>
+</li>
+<li>
+<p><code class="language-java">int indexOf(Object obj)</code> 返回这个 element 在 list 中第一次出现的 index，如果没有这样的 element 则返回 <code class="language-java">-1</code>；</p>
+</li>
+<li>
+<p><code class="language-java">int lastIndexOf(Object obj)</code> 返回这个 element 在 list 中最后一次出现的 index，如果没有这样的 element 则返回 <code class="language-java">-1</code>；</p>
+</li>
+<li>
+<p><code class="language-java">List&lt;E&gt; subList(int fromIndex, int toIndex)</code> 返回这个 list 的一个 sublist，从 <code class="language-java">fromIndex</code> included 到 <code class="language-java">toIndex</code> excluded。</p>
+</li>
+</ul>
+<p>这些 methods 假定一个 list 是一个 ordered collection。</p>
+<p>你无法创建 <code class="language-java">List</code> interface 的 instance，但你可以创建其某个 implementation 的 instance：<code class="language-java">ArrayList</code> 或 <code class="language-java">LinkedList</code> 或一个 <em>immutable </em>list，然后通过共同的 <code class="language-java">List</code> interface 使用它。你将可以访问 <code class="language-java">List&lt;E&gt;</code> 和 <code class="language-java">Collection&lt;E&gt;</code> interfaces 中声明的所有 methods。</p>
+<p> </p>
+<p>通过 <code class="language-java">List</code> interface 来操作 lists 在编程中被认为是 good practice，因为你的代码将不依赖于某个特定 implementation 的内部 mechanisms。</p>
+<p> </p>
+<h5 id="immutable-lists">Immutable lists</h5>
+<p>创建一个 list 最简单的方式是调用 <code class="language-java">List</code> interface 的 <code class="language-java">of</code> method。</p>
+<pre><code class="language-java">List&lt;String&gt; emptyList = List.of(); // 0 elements
+List&lt;String&gt; names = List.of("Larry", "Kenny", "Sabrina"); // 3 elements
+List&lt;Integer&gt; numbers = List.of(0, 1, 1, 2, 3, 5, 8, 13);  // 8 elements</code></pre>
+<p>它返回一个包含所有传入的 elements 或一个空 list 的 <strong>immutable </strong>list。在创建一个 constants 的 list 或测试某些代码时，使用这个 method 很方便。</p>
+<p>让我们执行一些 operations：</p>
+<pre><code class="language-java">List&lt;String&gt; daysOfWeek = List.of(
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+);
+
+System.out.println(daysOfWeek.size()); // 7
+System.out.println(daysOfWeek.get(1)); // Tuesday
+System.out.println(daysOfWeek.indexOf("Sunday")); // 6
+
+List&lt;String&gt; weekDays = daysOfWeek.subList(0, 5);
+System.out.println(weekDays); // [Monday, Tuesday, Wednesday, Thursday, Friday]</code></pre>
+<p>由于它是 <strong>immutable，</strong>只有不改变 list 中 elements 的 methods 才会起作用，其他的将 throw 一个 exception。</p>
+<pre><code class="language-java">daysOfWeek.set(0, "Funday"); // throws UnsupportedOperationException
+daysOfWeek.add("Holiday");   // throws UnsupportedOperationException</code></pre>
+<p>这种情况说明了何时需要 <a class="theory-lookup not-relevant" href="/learn/step/3581" rel="noopener noreferrer nofollow" target="_blank" title="In Java, an immutable list is a type of list that, once created, cannot be modified. | This means that once elements are added to the list, they cannot be removed, replaced, or have their order changed. This is in contrast to a mutable list, which can be modified after it is created. Immutable lists are useful in situations where the list's contents need to be protected from being changed, such as when creating a list of constant values or testing code. They can be created using the `Collections.unmodifiableList()` method, which returns an immutable list containing the passed elements.">immutable lists</a>。很难想象有人会重命名一天或再添加一天！</p>
+<p> </p>
+<p>在操作 immutable lists 时要小心：有时即使是经验丰富的 developers 也会得到一个 <code class="language-java">UnsupportedOperationException</code>。</p>
+<p> </p>
+<p>另一种创建 unmodifiable lists 的方式在 Java 9 之前就被引入了，如下所示：</p>
+<pre><code class="language-java">List&lt;Integer&gt; numbers = Arrays.asList(1, 2, 3, 4, 5); // fixed-size list
+numbers = Collections.unmodifiableList(numbers); // unmodifiable list</code></pre>
+<p>要使用它，必须 import <code class="language-java">java.util.Arrays</code> 和 <code class="language-java">java.util.Collections</code> 这两个 classes。</p>
+<h5 id="mutable-lists">Mutable lists</h5>
+<p>当你需要使用一个 mutable list 时，你可以采用 <code class="language-java">List</code> interface 的两种常用 mutable implementations 之一。</p>
+<p>其中之一对你来说很熟悉：<code class="language-java">ArrayList&lt;E&gt;</code> class。它表示一个 <a class="theory-lookup not-relevant" href="/learn/step/3581" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a resizable array is represented by the ArrayList class in the Java class library. | Unlike a standard array, it can dynamically grow or shrink after the addition or removal of elements. This behavior is useful when the size of the array is not known in advance or if it needs to change size over the course of a program. The ArrayList class is built on top of a standard Java array, extending it with convenient operations while still allowing for getting the current number of elements (its size) and accessing elements by their index.">resizable array</a>。除了 implementing <code class="language-java">List</code> interface 之外，它还提供 methods 来 manipulate 内部所使用的 array 的 size。这些 methods 在程序中并不经常需要，所以最好通过 <code class="language-java">List</code> interface 来使用这个 class 的一个 object。</p>
+<pre><code class="language-java">List&lt;Integer&gt; numbers = new ArrayList&lt;&gt;();
+
+numbers.add(15);
+numbers.add(10);
+numbers.add(20);
+
+System.out.println(numbers); // [15, 10, 20]
+
+numbers.set(0, 30); // no exceptions here
+
+System.out.println(numbers); // [30, 10, 20]</code></pre>
+<p>如果你有一个 immutable list，你可以使用以下代码从中取得 mutable version：</p>
+<pre><code class="language-java">List&lt;String&gt; immutableList = List.of("one", "two", "three");
+List&lt;String&gt; mutableList = new ArrayList&lt;&gt;(immutableList); </code></pre>
+<p><code class="language-java">List</code> interface 的另一种 mutable implementation 是 <code class="language-java">LinkedList</code> class。它表示一个基于相连 nodes 的 <strong>doubly-<a class="theory-lookup not-relevant" href="/learn/step/3581" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a linked list is an ordered collection of elements that can be dynamically resized and provides more advanced behavior than arrays. | It is an implementation of the List interface, which is a part of the Collection framework. The linked list interface extends the Collection interface and adds new methods, such as replace() and get(). Unlike arrays, which store data in a contiguous block of memory, linked lists store data in separate nodes, where each node contains a data element and a reference to the next node. This structure allows for efficient insertion and deletion of elements but may result in slower access to elements at a specific position.">linked list</a></strong>。所有对 list 进行 index 的 operations 都会从开头或结尾 traverse 这个 list，取决于哪一端更接近指定的 index。</p>
+<pre><code class="language-java">List&lt;Integer&gt; numbers = new LinkedList&lt;&gt;();
+        
+numbers.add(10);
+numbers.add(20);
+numbers.add(30);
+
+System.out.println(numbers); // [10, 20, 30]</code></pre>
+<p>对 list 的第一个和最后一个 element 的 access 总是在 constant time <code class="language-java">O(1)</code> 内完成，因为到第一个和最后一个 element 的 links 被存储了。所以，向 list 的末尾添加一个 item 并不意味着你必须 iterate 整个 list 来寻找最后一个 element。然而，对 linked list 来说，按 index 来 accessing/setting 一个 element 需要 <code class="language-java">O(n)</code> time。</p>
+<p> </p>
+<p>在一般情况下，<code class="language-java">LinkedList</code> 在内存消耗和操作速度上不如 <code class="language-java">ArrayList</code>，但这取决于你试图解决的问题。</p>
+<p> </p>
+<h5 id="iterating-over-a-list">Iterating over 一个 list</h5>
+<p>iterate 一个 list 的 elements 没有任何问题。</p>
+<pre><code class="language-java">List&lt;String&gt; names = List.of("Larry", "Kenny", "Sabrina");</code></pre>
+<p>1) 使用 "for-each" loop：</p>
+<pre><code class="language-java">// print every name
+for (String name : names) {
+    System.out.println(name);
+}</code></pre>
+<p>2) 使用 indexes 和 <code class="language-java">size()</code> method：</p>
+<pre><code class="language-java">// print every second name
+for (int i = 0; i &lt; names.size(); i += 2) {
+    System.out.println(names.get(i));
+}</code></pre>
+<p>当你需要 go through 一个 list 的所有 elements 时，我们建议选择第一种 iterate 的方式。第二种方式在你需要根据 elements 在 list 中的 positions 跳过某些 elements 时很好用。</p>
+<h5 id="list-equality">List equality</h5>
+<p>最后一个问题是 lists 如何被比较。当两个 lists 以相同的顺序包含相同的 elements 时，它们是 equal 的。equality 并不取决于 lists 本身的 types（<code class="language-java">ArrayList</code>、<code class="language-java">LinkedList</code> 或其他）。</p>
+<pre><code class="language-java">Objects.equals(List.of(1, 2, 3), List.of(1, 2, 3));    // true
+Objects.equals(List.of(1, 2, 3), List.of(1, 3, 2));    // false
+Objects.equals(List.of(1, 2, 3), List.of(1, 2, 3, 1)); // false
+
+List&lt;Integer&gt; numbers = new ArrayList&lt;&gt;();
+        
+numbers.add(1);
+numbers.add(2);
+numbers.add(3);
+
+Objects.equals(numbers, List.of(1, 2, 3)); // true
+</code></pre>
+<p>我们已经完成了对 <code class="language-java">List</code> interface 以及所有 lists 的 common features 的讨论。如果还有你尚未理解的地方，试着练习，并在产生疑问时回到理论。</p>

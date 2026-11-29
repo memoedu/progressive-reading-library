@@ -1,0 +1,585 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-160",
+  "title": "Encapsulating object creation",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.158",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Design patterns"
+        }
+      ]
+    },
+    {
+      "id": "category.1763",
+      "parentId": "category.158",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Creational patterns"
+        }
+      ]
+    },
+    {
+      "id": "topic.160",
+      "parentId": "category.1763",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Encapsulating object creation"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.1",
+      "parentId": "topic.160",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 factories 中创建 objects"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.2",
+      "parentId": "topic.160.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有时我们有一个 classes 的 hierarchy，其中有一个 base class（或 interface）和几个 subclasses，而我们需要根据它的 type 创建一个新的 subclass object。与其在我们将使用这些 objects 的 client code 中写一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`new`"
+        },
+        {
+          "kind": "text",
+          "value": " operator，不如把创建 objects 的代码封装在一个单独的地方，并从 client code 中调用它。这些地方被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**factories**"
+        },
+        {
+          "kind": "text",
+          "value": "，它们产生与同一 hierarchy 相关的 classes 的 instances。它们让我们能够简化 client code，并在新的 classes 被添加到 hierarchy 时保护它免受 changes。"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.3",
+      "parentId": "topic.160.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "所以，一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**factory**"
+        },
+        {
+          "kind": "text",
+          "value": " 是一种创建 objects 的方式，此时程序的一部分（一个 class 或一个 method）创建 objects，而另一部分处理它们。"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.4",
+      "parentId": "topic.160.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有几种 factories："
+        },
+        {
+          "kind": "markdown",
+          "value": "**[static factory](https://hyperskill.org/learn/step/3577)**"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "**[simple factory](https://hyperskill.org/learn/step/3577)**"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "**[factory method](https://hyperskill.org/learn/step/3577)**"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**[abstract factory](https://hyperskill.org/learn/step/3577)**"
+        },
+        {
+          "kind": "text",
+          "value": "。在本主题中，我们只研究前两个；它们通常被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*idioms*"
+        },
+        {
+          "kind": "text",
+          "value": " 而不是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[design patterns](https://hyperskill.org/learn/step/3577)"
+        },
+        {
+          "kind": "text",
+          "value": "。但后两个是真正的 design patterns，它们依赖与那些 idioms 相似的原则。"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.5",
+      "parentId": "topic.160",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Static factory idiom"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.6",
+      "parentId": "topic.160.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "作为一个例子，我们将考虑以下 computers 的 hierarchy："
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.7",
+      "parentId": "topic.160.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Computer {\n    \n    private long ram;\n    private long cpu;\n    \n    // getters and setters\n}\n\nclass PC extends Computer { \n    \n    // additional members\n}\n\nclass Laptop extends Computer { \n    \n    // additional members\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.8",
+      "parentId": "topic.160.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**The static factory**"
+        },
+        {
+          "kind": "text",
+          "value": " 是我们可以写的最简单的 factory。它有一个 static method，用于创建 hierarchy 的 objects。这个 method 接受一个 required type 作为 string 或 enum argument，并通过 base class 返回一个对应的 subclass instance。"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.9",
+      "parentId": "topic.160.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了创建新的 computers，我们调用 static factory 并传入一个 required type："
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.10",
+      "parentId": "topic.160.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class ComputerStaticFactory {\n    \n    public static Computer newInstance(String type) {\n        if (type.equals(\"Computer\")) {\n            return new Computer();\n        } else if (type.equals(\"PC\")) {\n            return new PC();\n        } else if (type.equals(\"Laptop\")) {\n            return new Laptop();\n        }\n        return null; // if not a suitable type\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.11",
+      "parentId": "topic.160.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "根据传入的 type，一个合适的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[branch](https://hyperskill.org/learn/step/3577)"
+        },
+        {
+          "kind": "text",
+          "value": " 将会生效。我们也可以用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`switch`"
+        },
+        {
+          "kind": "text",
+          "value": " 写同样的内容。"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.12",
+      "parentId": "topic.160.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下 client code 创建两个 computers：一个 laptop 和一个 PC："
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.13",
+      "parentId": "topic.160.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class FactoryClient {\n    \n    public static void main(String args[]) {\n        \n        Computer pc = ComputerStaticFactory.newInstance(\"PC\");\n        System.out.println(pc instanceof PC); // prints \"true\"\n       \n        Computer laptop = ComputerStaticFactory.newInstance(\"Laptop\");\n        System.out.println(laptop instanceof Laptop); // prints \"true\"\n    }\n} "
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.14",
+      "parentId": "topic.160.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "声明一个 extends "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Computer`"
+        },
+        {
+          "kind": "text",
+          "value": " 的新 class，并修改 factory 以创建新 class 的 instances，这并不困难。"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.15",
+      "parentId": "topic.160.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有几种可能的 implementation features："
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.16",
+      "parentId": "topic.160.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`ComputerStaticFactory`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`newInstance`"
+        },
+        {
+          "kind": "text",
+          "value": " 接受一个 enum type 来限制可能的值；"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.17",
+      "parentId": "topic.160.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果传入一个不合适的 type，method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`newInstance`"
+        },
+        {
+          "kind": "text",
+          "value": " 会抛出一个 exception，而不是返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "；"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.18",
+      "parentId": "topic.160.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "将 method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`newInstance`"
+        },
+        {
+          "kind": "text",
+          "value": " 直接移到 hierarchy 的 base："
+        },
+        {
+          "kind": "markdown",
+          "value": "`Computer`"
+        },
+        {
+          "kind": "text",
+          "value": " class；"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.19",
+      "parentId": "topic.160.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 factory 可以有多个 methods，它们产生不同 classes 的 instances 或一个 default class 的 instance。"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.20",
+      "parentId": "topic.160",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Simple factory idiom"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.21",
+      "parentId": "topic.160.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "simple factory idioms 与 static factory 不同，因为用于创建 objects 的 method 是 non-static。"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.22",
+      "parentId": "topic.160.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class ComputerFactory {\n    \n    // it may contain some fields\n    \n    public Computer newInstance(String type) {\n        if (type.equals(\"Computer\")) {\n            return new Computer();\n        } else if (type.equals(\"PC\")) {\n            return new PC();\n        } else if (type.equals(\"Laptop\")) {\n            return new Laptop();\n        }\n        return null;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.23",
+      "parentId": "topic.160.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 client code 中，我们应该创建一个 factory 的 instance，然后调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*newInstance*"
+        },
+        {
+          "kind": "text",
+          "value": "，如下所示："
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.24",
+      "parentId": "topic.160.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "ComputerFactory factory = new ComputerFactory();\nComputer pc = factory.newInstance(\"PC\");"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.25",
+      "parentId": "topic.160.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "simple factory idiom 具有与 static factory 相同的 features。但是，与 static factory 不同，可以创建多个以不同方式 parameterized 的 factories 来控制 instantiating。你还可以 subclass 这个 factory 并 override 它用于创建其他 factories 的 non-static method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.26",
+      "parentId": "topic.160",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.27",
+      "parentId": "topic.160.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们已经考察了两种 factory idioms 的实际应用："
+        },
+        {
+          "kind": "markdown",
+          "value": "**static factory**"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**simple factory**"
+        },
+        {
+          "kind": "text",
+          "value": "。它们并不是真正的 design patterns，但两者在实践中都很有用；其他 factories 基本上依赖相同的 principles。"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.28",
+      "parentId": "topic.160.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "根据这些 principles，我们将用于创建 hierarchy 中 objects 的代码封装在一个特殊位置（factory）。一个 factory 有一个 method，它接收所需 object 的 type 作为其 parameter，并向 client code 返回一个合适的 instance。它保护 client code 免受 class hierarchy 变化的影响，并使其更易于理解和维护。"
+        }
+      ]
+    },
+    {
+      "id": "topic.160.body.29",
+      "parentId": "topic.160.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "另一件需要记住的事情是，一个 factory 可能有多个需要创建 objects 的 clients。它们不需要重复调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`new`"
+        },
+        {
+          "kind": "text",
+          "value": " operator 来创建 instance 的相同代码。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3577",
+    "upstreamTopicId": 160,
+    "originalContentSha256": "8fe1d9c48f28ed169deff7b159369744ef6d28fea9e78334846ad08901b155a1"
+  }
+}

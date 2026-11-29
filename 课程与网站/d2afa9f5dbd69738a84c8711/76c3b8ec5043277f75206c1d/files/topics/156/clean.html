@@ -1,0 +1,70 @@
+<p>有时我们需要让一个 class 只有一个 instance 在整个 application 中共享。有一种特殊的设计模式叫做 <strong>Singleton</strong>，它把 class 的 <a class="theory-lookup not-relevant" href="/learn/step/3555" target="_blank" title="In Java, instantiation is the process of creating an object from a class blueprint. | This is done using the 'new' keyword followed by the class name, which allocates memory for the object and calls its constructor to initialize the object's state. Instantiated objects have their own identity and state, allowing them to interact with other objects and methods in the program. It's important to note that instantiation is a fundamental concept in object-oriented programming, as it enables the creation of multiple instances of a class, each with its own unique characteristics and behavior.">instantiation</a> 限制为一个 object。这个 pattern 确保这个 class 只有一个 instance，并为外部世界提供对它的 global access。</p>
+<p style="text-align: center;"><picture><img alt="singleton instance" height="195" src="https://ucarecdn.com/c4c50aab-5b46-4d4d-81c4-4699808d8ffa/" width="437"/></picture></p>
+<p style="text-align: center;">同一个 instance 被不同的 clients（classes、methods）使用</p>
+<p>Singletons 常常控制对 resources 的 access，例如 database connections 或 sockets。</p>
+<p>例如，一个保持与 database 的 connection 的 class 可以写成 singleton：一次又一次地创建 connection object 在 memory 方面会相当 bulky。如果它是 singleton，那么你的 application 会运行得更好、更快。</p>
+<p>另一个例子是一个为 application 提供 universal logger 的 class。它把共享的 log-file 作为 resource 保持。</p>
+<p>在本 topic 中，我们只考虑基本的 singleton implementation。</p>
+<h5 id="basic-singleton-in-java" style="text-align: center;">Java 中的 basic singleton</h5>
+<p>按照 singleton pattern 编写一个 class 的标准方式包括：</p>
+<ul>
+<li>一个 private constructor，用来阻止使用关键字 <code class="language-java">new</code> 创建 instances；</li>
+<li>这个 class 的一个 private static variable，它是这个 class 唯一的 instance；</li>
+<li>一个 public <a class="theory-lookup not-relevant" href="/learn/step/3555" target="_blank" title="In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.">static method</a>，用来返回这个 class 的同一个 instance；这是一个对 instance 的 global access point。</li>
+</ul>
+<p>下面的 code 实现了这些 concepts：</p>
+<pre><code class="language-java">class Singleton {
+
+    private static final Singleton INSTANCE = new Singleton();
+
+    private Singleton() { }
+
+    public static Singleton getInstance() {
+        return INSTANCE;
+    }
+}</code></pre>
+<p>那个 class 相当简单，但让我们更仔细地看看它。</p>
+<p>class <code class="language-java">Singleton</code> 是所考虑 pattern 的一个 basic implementation。field <code class="language-java">INSTANCE</code> 只存储这个 class 的一个 instance。constructor 被声明为 <code class="language-java">private</code> 以阻止 instantiation。static method <code class="language-java">getInstance</code> 返回这个 class 的同一个 instance。</p>
+<p>让我们创建三个 variables，给它们各自 assign 一个 instance，然后按 references 比较这些 variables：</p>
+<pre><code class="language-java">Singleton s1 = Singleton.getInstance();
+Singleton s2 = Singleton.getInstance();
+Singleton s3 = Singleton.getInstance();
+        
+System.out.println(s1 == s2); // true because s1 and s2 refer the same object
+System.out.println(s2 == s3); // true because s2 and s3 refer the same object</code></pre>
+<p> </p>
+<p>如你所见，variables <code class="language-java">s1</code><code class="language-java">s2</code> 和 <code class="language-java">s3</code> refer 存储在 <code class="language-java">Singleton</code> 的 <a class="theory-lookup not-relevant" href="/learn/step/3555" target="_blank" title="In Java, a static field is a field declared with the `static` keyword that is shared by all objects of a class, rather than belonging to an individual instance. | It can hold any primitive or reference type, and all instances of the class share the same value for a static field. Static fields are useful for storing global variables that all instances of a class should share, as they help save memory by not creating separate copies for each instance. However, it's typically not recommended to declare non-final public static fields, as they can be accessed and modified by any code that has access to the class. Additionally, it's important to note that static fields cannot access instance fields or methods, as there is no instance context.">static field</a> 中的同一个 object。</p>
+<p>通常，singletons 有额外的 <a class="theory-lookup not-relevant" href="/learn/step/3555" target="_blank" title="In Java, an instance field is a field declared with the keyword instance variable that is associated with an object (instance) of a class, rather than the class itself. | It can hold any primitive or reference type, and each object of the class has its own unique instance field value, which can be different from other objects of the same class. Instance fields can be accessed within the class using the this keyword. They are often used to store and manipulate the state of an object, and provide more functionality compared to static fields.">instance fields</a> 来存储 values（<a class="theory-lookup not-relevant" href="/learn/step/3555" target="_blank" title="In Java, a global variable is also known as a class variable or a static variable. | It is declared in a class, typically written in uppercase letters with words separated by underscores, and is associated with the class itself rather than with individual instances of the class. This means that there is only one copy of the class variable that is shared among all instances of the class. Class variables can be accessed directly using the class name, and their value can also be accessed through an instance of the class. Class variables are often used for values that are shared across multiple instances of a class, such as mathematical constants or configuration settings.">global variables</a>），以便在你的 application 中共享它们，以及 methods 来具有 behavior。</p>
+<h5 id="lazy-initialization" style="text-align: center;">Lazy initialization</h5>
+<p>上面的 singleton 在 class 被加载时就加载 instance。但有时 singleton 的 initialization 可能花费很多时间：例如，从 file 或 database 加载 fields 的 values。</p>
+<p>下面的 implementation 只在 client（调用 <code class="language-java">getInstance</code> 的那个）需要时才加载 instance：</p>
+<pre><code class="language-java">class Singleton {
+    
+    private static Singleton instance;
+    
+    private Singleton () { }
+
+    public static Singleton getInstance() {
+        if (instance == null) {
+            instance = new Singleton();
+        }
+        return instance;
+    }
+}</code></pre>
+<p> </p>
+<p>尽管 singleton pattern 的 implementation 只包含几行代码，但它有一个重要的 feature：<a class="theory-lookup not-relevant" href="/learn/step/3555" target="_blank" title="In Java, lazy initialization is a design pattern that delays the creation of an object or the execution of a method until it is actually needed. | This approach can be useful when the initialization process is time-consuming or resource-intensive, as it allows you to postpone the cost of initialization until the point of use. In the context of the provided text, lazy initialization is used in the implementation of a singleton pattern. The singleton pattern ensures that a class has only one instance throughout the application and provides a global point of access to it. By using lazy initialization, the singleton instance is not created until the method that returns the instance is called for the first time. This can improve performance by avoiding unnecessary initialization. It's important to note that lazy initialization can introduce thread-safety issues, especially in a multi-threaded environment.">lazy initialization</a>。它意味着 singleton instance 直到 <code class="language-java">getInstance</code> method 第一次被调用时才被创建。这种 technique 确保 singleton instances 只在需要时才被创建。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-warning"> Note that you should use the provided singleton class only in one-thread environments because it is prone to multithreading issues. In other topics, we will consider techniques to write thread-safe singletons. </div>
+<p> </p>
+<h5 id="singleton-pattern-in-java-libraries" style="text-align: center;">Java libraries 中的 Singleton pattern</h5>
+<p>Java Class Library 中有很多 Singleton examples：</p>
+<ul>
+<li><a href="http://docs.oracle.com/javase/8/docs/api/java/lang/Runtime.html#getRuntime--" rel="nofollow noopener noreferrer" target="_blank"><code class="language-java">java.lang.Runtime.getRuntime()</code></a></li>
+<li><a href="http://docs.oracle.com/javase/8/docs/api/java/awt/Desktop.html#getDesktop--" rel="nofollow noopener noreferrer" target="_blank"><code class="language-java">java.awt.Desktop.getDesktop()</code></a></li>
+<li><code class="language-java"><a href="http://docs.oracle.com/javase/8/docs/api/java/lang/System.html#getSecurityManager--" rel="nofollow noopener noreferrer" target="_blank" title="Link: http://docs.oracle.com/javase/8/docs/api/java/lang/System.html#getSecurityManager--">java.lang.System.getSecurityManager()</a></code></li>
+</ul>
+<p>要判断一个 singleton，请看一个 static creational method，它总是返回同一个 class 的 instance。</p>
+<p>用于开发 enterprise applications 的流行 frameworks（例如 Spring、Java EE）也使用 singletons。</p>
+<h5 id="criticism" style="text-align: center;">Criticism</h5>
+<p>有些人批评 singleton pattern，并认为它是一种 anti-pattern：它经常被用在没有益处的地方，在某些情况下强加不必要的 restrictions，并向 application 引入 global state。因此有这样的智慧：当你真正需要一个 singleton 时，要明智地使用这个 pattern。</p>

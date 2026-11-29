@@ -1,0 +1,74 @@
+<p>一个 thread 在它的 <code class="language-java">run</code> method stops 时 terminates。有时你可能不得不 terminate 一个正在被 executed 的 task，例如在 shutting down 一个带有多个 threads 的 application 时。Java 提供了一种称为 <strong>interruptions</strong> 的 mechanism，用于 requesting 一个 thread 去 stop 或去做别的事情。Interruption 并不 force 一个 thread 立即 react，而是 notifies 它关于这样的 demand。</p>
+<h5 id="interrupt-and-isinterrupted">interrupt() 和 isInterrupted()</h5>
+<p>在一个 <code class="language-java">Thread</code> class 的 instance 上 Invoking <code class="language-java">interrupt()</code> method 会把它的 interrupted flag 设置为 <code class="language-java">true</code>。</p>
+<pre><code class="language-java">Thread thread = ...
+thread.interrupt(); // interrupt this thread
+</code></pre>
+<p>对这个 event 的 reaction 由被 interrupted 的 thread 自身决定。一个常见的情况是 stop 这个 execution，尽管一个 thread 可能直接 ignore 它。</p>
+<p>取决于一个 thread 的当前 state，interruptions 会被不同地 handled。Invoking <code class="language-java">thread.interrupt()</code> 会导致一个<code class="language-java">InterruptedException</code>，如果这个 thread 正在 sleeping 或 joining 另一个 thread。否则，唯一会发生的事情就是 interrupted flag 会被设置为 <code class="language-java">true</code>。</p>
+<p>这里是一个关于一个 thread 可能如何处理一个 interruption 的 example：</p>
+<pre><code class="language-java">public class CustomThread extends Thread {
+
+    @Override
+    public void run() {
+        while (!isInterrupted()) {
+            try {
+                doAction();
+                Thread.sleep(1000); // it may throw InterruptedException
+            } catch (InterruptedException e) {
+                System.out.println("sleeping was interrupted");
+                break; // stop the loop
+            }
+        }
+        System.out.printf("%s finished", getName());
+    }
+
+    private void doAction() {
+        // something useful
+    }
+}</code></pre>
+<p><br/>当这个 thread 正在 running 时，一个 interruption 可能发生在 run method 内的任何 statement 上，包括 checking 这个 loop 的 condition、performing <code class="language-java">doAction</code> 以及 during sleep。如果这个 thread 正在 sleeping，<code class="language-java">Thread.sleep(1000)</code> 会 throws 一个被 handled 的 <code class="language-java">InterruptedException</code>。在其他情况下，这个 loop 会根据 condition 在下一个 iteration 被 stopped。</p>
+<p>如果你更倾向于 implementing <code class="language-java">Runnable</code> 而不是直接 extending <code class="language-java">Thread</code>，你可以在 run method 内使用 <a class="theory-lookup not-relevant" href="/learn/step/4881" target="_blank" title="In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.">static method</a> <code class="language-java">Thread.interrupted()</code>。这与前一个 method 之间的主要区别在于，这个 static method 会把 interruption status 重置为 <code class="language-java">false</code>。</p>
+<h5 id="an-example-counting-with-interruption">一个 example：带 interruption 的 counting</h5>
+<p>作为一个 example，我们将考虑一个 task，它在这个 thread 未被 interrupted 时 counts numbers。</p>
+<pre><code class="language-java">class CountingTask implements Runnable {
+
+    @Override
+    public void run() {
+        System.out.println("Start counting");
+        int i = 1; // the first number to print
+
+        try {
+            while (!Thread.interrupted()) {
+                System.out.println(i);
+                i++;
+                Thread.sleep(1000); 
+            }
+        } catch (InterruptedException e) {
+            System.out.println("Sleeping was interrupted");
+        }
+        System.out.println("Finishing");
+    }
+}</code></pre>
+<p>在这个 implementation 中，<code class="language-java">sleep</code> 几乎占用了全部时间，interruption 常常会在 sleeping 期间发生。如果这个 program 没有打印字符串 <strong>"Sleeping was interrupted"</strong>，那就意味着这个 thread 是在 work 期间被 interrupted 的，而不是在 sleep 期间。</p>
+<p>在 <code class="language-java">main</code> method 中，我们创建一个 thread 来 perform 这个 task，然后 interrupt 这个 thread。</p>
+<pre><code class="language-java">public class InterruptionDemo {
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread counter = new Thread(new CountingTask());
+        counter.start();
+        Thread.sleep(5000L);
+        counter.interrupt();
+        counter.join();
+    }
+}
+</code></pre>
+<p><strong>Note </strong>在 <code class="language-java">main</code> method 中，sleep 和 join methods 在被 interrupted 时都可能 throws 一个<code class="language-java">InterruptedException</code>。这里省略对它的 handling 只是为了简洁。</p>
+<p>这个 program 的 output 是：</p>
+<pre><code class="language-java">Start counting
+1
+2
+3
+4
+Sleeping was interrupted
+Finishing</code></pre>

@@ -1,0 +1,841 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-39",
+  "title": "The utility class Collections",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.47",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collections"
+        }
+      ]
+    },
+    {
+      "id": "category.1256",
+      "parentId": "category.47",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collections framework"
+        }
+      ]
+    },
+    {
+      "id": "topic.39",
+      "parentId": "category.1256",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "The utility class Collections"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.1",
+      "parentId": "topic.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个"
+        },
+        {
+          "kind": "markdown",
+          "value": "***Java Collections Framework***"
+        },
+        {
+          "kind": "text",
+          "value": " 包含用于创建和处理 collections 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[utility class](https://hyperskill.org/learn/step/3573)"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collections`"
+        },
+        {
+          "kind": "text",
+          "value": "，它包含许多 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[static methods](https://hyperskill.org/learn/step/3573)"
+        },
+        {
+          "kind": "text",
+          "value": "。其中一些 methods 代表 generic algorithms，这意味着它们可以处理不同类型的 collections。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.2",
+      "parentId": "topic.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "程序员常常会忘记这个 class，并从零开始重新发明它的 methods。显然，更好的做法是记住这个 class，并检查它是否包含你需要对 collection 执行的 operations。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.3",
+      "parentId": "topic.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们考虑所提供 methods 的几组。完整的 method 列表可在"
+        },
+        {
+          "kind": "markdown",
+          "value": "[the official documentation](https://docs.oracle.com/en/java/javase/13/docs/api/java.base/java/util/Collections.html)"
+        },
+        {
+          "kind": "text",
+          "value": "中找到。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.4",
+      "parentId": "topic.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "请不要混淆 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collections`"
+        },
+        {
+          "kind": "text",
+          "value": " class 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collection`"
+        },
+        {
+          "kind": "text",
+          "value": " interface。它们都属于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.util`"
+        },
+        {
+          "kind": "text",
+          "value": " package，但代表完全不同的东西。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.5",
+      "parentId": "topic.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "创建 immutable collections"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.6",
+      "parentId": "topic.39.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "第一组是用于创建空的和单元素的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**immutable**"
+        },
+        {
+          "kind": "text",
+          "value": " collections 的一组 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[set](https://hyperskill.org/learn/step/3573)"
+        },
+        {
+          "kind": "text",
+          "value": " methods。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.7",
+      "parentId": "topic.39.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<String> emptyList = Collections.emptyList();\nSet<Integer> emptySet = Collections.emptySet();\n\nList<Integer> singletonList = Collections.singletonList(100);\nSet<String> singletonSet = Collections.singleton(\"Hello\");"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.8",
+      "parentId": "topic.39.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用这些 methods 看起来相当直接。但为什么我们需要空的和单元素的 collections？例如，空 collections 常被用作 methods 的返回值，而不是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "，以避免 NPE。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.9",
+      "parentId": "topic.39.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static Collection<Integer> algorithm(Collection<Integer> numbers) {\n    // lots of lines of code\n    if (some_condition) {\n        return Collections.emptyList(); // instead of null\n    }\n    // lots of lines of code\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.10",
+      "parentId": "topic.39.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Singleton collections 经过极度优化以处理单个值。例如，class "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SingletonList<E>`"
+        },
+        {
+          "kind": "text",
+          "value": " 看起来像这样："
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.11",
+      "parentId": "topic.39.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class SingletonList<E> extends .. implements ... {\n\n    private final E element;  // storing a single element\n\n    SingletonList(E obj) {\n        element = obj;\n    }\n\n    // some fields and methods\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.12",
+      "parentId": "topic.39.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "除此之外，这个 class 还提供从其他 collections 创建 immutable collections 的 methods："
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.13",
+      "parentId": "topic.39.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Integer> numbers = new ArrayList<>();\nnumbers.add(10);\nnumbers.add(12);\nList<Integer> immutableList = Collections.unmodifiableList(numbers);"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.14",
+      "parentId": "topic.39.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有类似的 methods："
+        },
+        {
+          "kind": "markdown",
+          "value": "`unmodifiableSet(set)`"
+        },
+        {
+          "kind": "text",
+          "value": " 等等。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.15",
+      "parentId": "topic.39.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "记住，不可能更改 immutable collections 中的 elements。更改 elements 的 methods（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`add`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`clear`"
+        },
+        {
+          "kind": "text",
+          "value": " 等等）在被调用时会抛出 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`UnsupportedOperationException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.16",
+      "parentId": "topic.39.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Integer> singletonList = Collections.singletonList(10);\nsingletonList.add(20); // throws UnsupportedOperationException"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.17",
+      "parentId": "topic.39.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "从 Java 9 开始，有一种创建 immutable collections 的替代方式："
+        },
+        {
+          "kind": "markdown",
+          "value": "`List.of()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`List.of(1, 2)`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Set.of(\"Hello\")`"
+        },
+        {
+          "kind": "text",
+          "value": "。但了解之前的做法仍然有用，因为它经常出现在现有代码中。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.18",
+      "parentId": "topic.39.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们跳过了创建 maps 的 methods，但它们看起来非常相似。如果你需要它们，只需查看"
+        },
+        {
+          "kind": "markdown",
+          "value": "[documentation](https://docs.oracle.com/en/java/javase/13/docs/api/java.base/java/util/Map.html)"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.19",
+      "parentId": "topic.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "处理 lists"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.20",
+      "parentId": "topic.39.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "还有一些用于执行 list 特定 operations 的 methods："
+        },
+        {
+          "kind": "markdown",
+          "value": "**sorting**"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "**reversing**"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "**rotating,**"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**shuffling**"
+        },
+        {
+          "kind": "text",
+          "value": " lists。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.21",
+      "parentId": "topic.39.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在下面的示例中查看它们："
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.22",
+      "parentId": "topic.39.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "var numbers = new ArrayList<>(List.of(1, 2, 3, 2, 3, 4)); // getting a mutable list\n\nCollections.sort(numbers);    // [1, 2, 2, 3, 3, 4]\nCollections.reverse(numbers); // [4, 3, 3, 2, 2, 1]\nCollections.shuffle(numbers); // randomly permutes the list\n\nSystem.out.println(numbers);  // a result can be any: [4, 2, 3, 2, 3, 1]"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.23",
+      "parentId": "topic.39.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`rotate`"
+        },
+        {
+          "kind": "text",
+          "value": " method 将指定 list 中的 elements 按给定 distance 移动。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.24",
+      "parentId": "topic.39.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Integer> numbers = new ArrayList<>(List.of(1, 2, 3, 2, 3, 4));\n\nCollections.rotate(numbers, 1); // [4, 1, 2, 3, 2, 3]\nCollections.rotate(numbers, 2); // [2, 3, 4, 1, 2, 3]"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.25",
+      "parentId": "topic.39.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这些 methods 在许多应用中非常有用。所列出的 methods 也有重载版本。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.26",
+      "parentId": "topic.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "对 collections 的 calculations"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.27",
+      "parentId": "topic.39.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有一些 methods 可以应用于任何 collections，因为这些 methods 接受 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collection`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 作为参数。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.28",
+      "parentId": "topic.39.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`frequency`"
+        },
+        {
+          "kind": "text",
+          "value": " counts 等于一个 specified object 的 elements 的 number；"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.29",
+      "parentId": "topic.39.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`min`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`max`"
+        },
+        {
+          "kind": "text",
+          "value": " 根据 elements 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[natural order](https://hyperskill.org/learn/step/3573)"
+        },
+        {
+          "kind": "text",
+          "value": " finds 最小和最大的 elements；"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.30",
+      "parentId": "topic.39.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`disjoint`"
+        },
+        {
+          "kind": "text",
+          "value": " checks 这两个 collections 不包含 common elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.31",
+      "parentId": "topic.39.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里是一个应用所列 methods 的 example。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.32",
+      "parentId": "topic.39.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Integer> numbers = List.of(1, 2, 3, 2, 3, 4);\n\nSystem.out.println(Collections.frequency(numbers, 3)); // 2\nSystem.out.println(Collections.min(numbers)); // 1\nSystem.out.println(Collections.max(numbers)); // 4\n\nSystem.out.println(Collections.disjoint(numbers, List.of(1, 2))); // false\nSystem.out.println(Collections.disjoint(numbers, List.of(5, 6))); // true"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.33",
+      "parentId": "topic.39.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果这个 collection 是 empty，那么 finding "
+        },
+        {
+          "kind": "markdown",
+          "value": "**min**"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**max**"
+        },
+        {
+          "kind": "text",
+          "value": " 的 methods 将 throw "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NoSuchElementException`"
+        },
+        {
+          "kind": "text",
+          "value": "。但 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`frequency`"
+        },
+        {
+          "kind": "text",
+          "value": " 只会 return 0。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.34",
+      "parentId": "topic.39.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Collections`"
+        },
+        {
+          "kind": "text",
+          "value": " class 还包含一些其他用于 working with collections 的 methods。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.35",
+      "parentId": "topic.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 tricky example"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.36",
+      "parentId": "topic.39.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们想用一个 tricky 且 interesting 的 example 来演示对 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**immutable**"
+        },
+        {
+          "kind": "text",
+          "value": " collections 的一些 modifying operations。只需看看下面的 code："
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.37",
+      "parentId": "topic.39.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Integer> singletonList = Collections.singletonList(1);\n\nCollections.sort(singletonList);    // it doesn't throw an exception\nCollections.shuffle(singletonList); // it doesn't throw an exception\n\nList<Integer> numbers = Collections.unmodifiableList(List.of(2, 1, 3));\nCollections.shuffle(numbers); // it throws UnsupportedOperationException"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.38",
+      "parentId": "topic.39.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "第一个和第二个 operations 在不 throw exception 的情况下 work，因为一个只包含单个 element 的 list 不需要任何 modifications 就能被 sorted 或 shuffled，而不像有三个 elements 的 list。但如果你把 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collections.singletonList(1)`"
+        },
+        {
+          "kind": "text",
+          "value": " 替换为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List.of(1)`"
+        },
+        {
+          "kind": "text",
+          "value": "，第一个和第二个 operations 也会 fail。即使是 immutable collections 也有 behavioral peculiarities。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.39",
+      "parentId": "topic.39.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了不混淆其他 programmers，最好在你的 solutions 中不要依赖 Java 这些有点 counterintuitive 的 features，即使它们足够 fun。过一段时间，你也会忘记这样的 code 为什么能 work。"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.40",
+      "parentId": "topic.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.39.body.41",
+      "parentId": "topic.39.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们已经考虑了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collections`"
+        },
+        {
+          "kind": "text",
+          "value": " class，它为 collections 提供了一组 useful methods。当你在处理与 processing collections 相关的问题时，在开始写 code 之前，最好检查这个 class 中合适的 methods。这将让你不必 reinvent a wheel，并使用 standard methods 达到 good performance。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3573",
+    "upstreamTopicId": 39,
+    "originalContentSha256": "7f57e58306c2f401cd641d57daf2b954b2312bed7ee62e78f48c1df802eab133"
+  }
+}

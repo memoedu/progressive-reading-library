@@ -1,0 +1,1651 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-40",
+  "title": "The Set interface",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.47",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collections"
+        }
+      ]
+    },
+    {
+      "id": "category.1257",
+      "parentId": "category.47",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collection implementations"
+        }
+      ]
+    },
+    {
+      "id": "topic.40",
+      "parentId": "category.1257",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "The Set interface"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.1",
+      "parentId": "topic.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当你需要在一个 collection 中只保留 unique elements、去除一个 sequence 中的 duplicates，或者打算执行一些 mathematical operations 时，你可以使用一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**set**"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.2",
+      "parentId": "topic.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**set**"
+        },
+        {
+          "kind": "text",
+          "value": " 是"
+        },
+        {
+          "kind": "markdown",
+          "value": "<u>a collection of unique elements</u>"
+        },
+        {
+          "kind": "text",
+          "value": "，就像 mathematical set 一样。set 与 array 或 list 有显著不同，因为不可能通过 index 获取 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.3",
+      "parentId": "topic.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在本主题中，我们将考虑 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**mutable**"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**immutable**"
+        },
+        {
+          "kind": "text",
+          "value": " sets 及其差异。我们所有的示例都将使用 strings 和 numbers，因为将 custom classes 的 objects 作为 elements 存储有一些 significant points。这将在其他主题中考虑。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.4",
+      "parentId": "topic.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Set interface"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.5",
+      "parentId": "topic.40.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "*The Collections framework*"
+        },
+        {
+          "kind": "text",
+          "value": " 提供 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Set<E>`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 来将 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**set**"
+        },
+        {
+          "kind": "text",
+          "value": " 表示为 abstract data type。它继承 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collection<E>`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 的所有 methods，但不添加任何新的 methods。最广泛使用的 methods 包括 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`contains`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`add`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`addAll`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`remove`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`removeAll`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`size`"
+        },
+        {
+          "kind": "text",
+          "value": "，以及我们在前面关于 Collections framework 的主题中考虑过的其他 methods。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.6",
+      "parentId": "topic.40.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`add`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`addAll`"
+        },
+        {
+          "kind": "text",
+          "value": " methods 仅当那些 elements 尚未在 set 中时才将 elements 添加到 set。一个 set 始终只包含 unique elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.7",
+      "parentId": "topic.40.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在谈论 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Set<E>`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 时，有一个 method 值得特别注意，因为它经常与 sets 一起使用："
+        },
+        {
+          "kind": "markdown",
+          "value": "`retainAll(Collection<E> coll)`"
+        },
+        {
+          "kind": "text",
+          "value": "。它仅保留那些包含在 specified collection 中的 set elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.8",
+      "parentId": "topic.40.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "要开始使用一个 set，你需要实例化它的一个 implementations："
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashSet`"
+        },
+        {
+          "kind": "text",
+          "value": "。这些是 mutable sets，它们使用不同的 rules 来 ordering elements，并有一些 additional methods。它们还针对不同类型的 operations 进行了优化。还有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**immutable**"
+        },
+        {
+          "kind": "text",
+          "value": " sets，它们的 names 对 programmers 来说并不重要。它们也实现 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Set<E>`"
+        },
+        {
+          "kind": "text",
+          "value": " interface。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.9",
+      "parentId": "topic.40.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "此外，还有一种针对 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`enum`"
+        },
+        {
+          "kind": "text",
+          "value": " types 的高性能 implementation "
+        },
+        {
+          "kind": "markdown",
+          "value": "`EnumSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 。我们不会在本主题中考虑它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.10",
+      "parentId": "topic.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Immutable sets"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.11",
+      "parentId": "topic.40.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "创建一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**set**"
+        },
+        {
+          "kind": "text",
+          "value": " 的最简单方式是调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Set`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`of`"
+        },
+        {
+          "kind": "text",
+          "value": " method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.12",
+      "parentId": "topic.40.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Set<String> emptySet = Set.of();\nSet<String> people = Set.of(\"Larry\", \"Kenny\", \"Sabrina\");\nSet<Integer> numbers = Set.of(100, 200, 300, 400);"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.13",
+      "parentId": "topic.40.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它返回一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**immutable**"
+        },
+        {
+          "kind": "text",
+          "value": " set，包含所有传入的 elements 或一个 empty set。在创建 set constants 或测试一些 code 时，使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`of`"
+        },
+        {
+          "kind": "text",
+          "value": " method 很方便。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.14",
+      "parentId": "topic.40.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**immutable**"
+        },
+        {
+          "kind": "text",
+          "value": " sets 的 elements 的 order 不是固定的："
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.15",
+      "parentId": "topic.40.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "System.out.println(emptySet); // []\nSystem.out.println(people);  // [Kenny, Larry, Sabrina] or another order\nSystem.out.println(numbers);  // [400, 200, 300, 100] or another order"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.16",
+      "parentId": "topic.40.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "最广泛使用的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[set operations](https://hyperskill.org/learn/step/3575)"
+        },
+        {
+          "kind": "text",
+          "value": " 之一是检查一个 set 是否包含一个 element。这里有一个示例："
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.17",
+      "parentId": "topic.40.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "System.out.println(emptySet.contains(\"hello\")); // false\nSystem.out.println(people.contains(\"Sabrina\")); // true\nSystem.out.println(people.contains(\"John\")); // false\nSystem.out.println(numbers.contains(300)); // true"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.18",
+      "parentId": "topic.40.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "对于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**immutable**"
+        },
+        {
+          "kind": "text",
+          "value": " sets，只能调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`contains`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`size`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`isEmpty`"
+        },
+        {
+          "kind": "text",
+          "value": " methods。所有其他 methods 将抛出 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`UnsupportedOperationException`"
+        },
+        {
+          "kind": "text",
+          "value": "，因为它们试图更改 set。如果你想添加/删除 elements，请使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 之一。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.19",
+      "parentId": "topic.40.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "接下来，我们将考虑 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Set`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 的三个主要 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**mutable**"
+        },
+        {
+          "kind": "text",
+          "value": " implementations。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.20",
+      "parentId": "topic.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "HashSet"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.21",
+      "parentId": "topic.40.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " class 表示一个由 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**[hash table](https://hyperskill.org/learn/step/3575)**"
+        },
+        {
+          "kind": "text",
+          "value": " 支持的 set。它使用 elements 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[hash codes](https://hyperskill.org/learn/step/3575)"
+        },
+        {
+          "kind": "text",
+          "value": " 来有效地存储它们。它不保证 set 的 iteration order；特别是，它不保证 order 随时间保持不变。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.22",
+      "parentId": "topic.40.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下示例演示了创建一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 并向其中添加 countries（带有一个 duplicate）。输出结果不包含 duplicates。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.23",
+      "parentId": "topic.40.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Set<String> countries = new HashSet<>();\n\ncountries.add(\"India\");\ncountries.add(\"Japan\");\ncountries.add(\"Switzerland\");\ncountries.add(\"Japan\");\ncountries.add(\"Brazil\");\n\nSystem.out.println(countries); // [Japan, Brazil, Switzerland, India]\nSystem.out.println(countries.contains(\"Switzerland\")); // true"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.24",
+      "parentId": "topic.40.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "尽管从技术上讲，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 order 在某种程度上由 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode`"
+        },
+        {
+          "kind": "text",
+          "value": " 决定，但依赖这样的 features 是一种 bad practice，因为这种 dependency 相当复杂。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 应被视为一个 unordered set。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.25",
+      "parentId": "topic.40.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你不得依赖这个 set 中 elements 的 order，即使使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**for-each**"
+        },
+        {
+          "kind": "text",
+          "value": " loop 也是如此。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.26",
+      "parentId": "topic.40.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " class 为 basic operations（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`add`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`remove`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`contains`"
+        },
+        {
+          "kind": "text",
+          "value": "）提供 constant time 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`O(1)`"
+        },
+        {
+          "kind": "text",
+          "value": " performance，前提是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[hash function](https://hyperskill.org/learn/step/3575)"
+        },
+        {
+          "kind": "text",
+          "value": " 将 elements 正确地分散到 buckets 中。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.27",
+      "parentId": "topic.40.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在实践中，sets 常被用来检查某些 elements 是否属于它们。对于这类情况，特别推荐 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " class，因为它的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`contains`"
+        },
+        {
+          "kind": "text",
+          "value": " operation 经过了高度优化。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.28",
+      "parentId": "topic.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "TreeSet"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.29",
+      "parentId": "topic.40.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " class 表示一个对 elements 的 order 提供保证的 set。它对应于由 elements 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[natural order](https://hyperskill.org/learn/step/3575)"
+        },
+        {
+          "kind": "text",
+          "value": "（如果它们实现 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " interface）或由特定的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " implementation 所确定的 sorting order。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.30",
+      "parentId": "topic.40.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "elements 被 sorted 的 order 与你对包含这些 elements 的 array 或 list 使用 sort algorithm 时相同。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.31",
+      "parentId": "topic.40.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " class 实现 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SortedSet`"
+        },
+        {
+          "kind": "text",
+          "value": " interface，后者扩展了基础 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Set`"
+        },
+        {
+          "kind": "text",
+          "value": " interface。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`SortedSet`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 提供了一些与 elements 的 comparisons 相关的新 methods："
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.32",
+      "parentId": "topic.40.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Comparator<? super E> comparator()`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回用于对 set 中 elements 进行 order 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**comparator**"
+        },
+        {
+          "kind": "text",
+          "value": "，如果该 set 使用其 elements 的 natural ordering，则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "；"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.33",
+      "parentId": "topic.40.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`SortedSet<E> headSet(E toElement)`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回一个 subset，其中包含严格小于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toElement`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 elements；"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.34",
+      "parentId": "topic.40.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`SortedSet<E> tailSet(E fromElement)`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回一个 subset，其中包含大于或等于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`fromElement`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 elements；"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.35",
+      "parentId": "topic.40.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`SortedSet<E> subSet(E fromElement, E toElement)`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回一个 subset，其中包含范围 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`fromElement`"
+        },
+        {
+          "kind": "text",
+          "value": "（inclusive）到 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toElement`"
+        },
+        {
+          "kind": "text",
+          "value": "（exclusive）内的 elements；"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.36",
+      "parentId": "topic.40.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`E first()`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回 set 中的第一个（最低的）element；"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.37",
+      "parentId": "topic.40.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`E last()`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回 set 中的最后一个（最高的）element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.38",
+      "parentId": "topic.40.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面的示例演示了所列出的部分 methods："
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.39",
+      "parentId": "topic.40.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SortedSet<Integer> sortedSet = new TreeSet<>();\n\nsortedSet.add(10);\nsortedSet.add(15);\nsortedSet.add(13);\nsortedSet.add(21);\nsortedSet.add(17);\n\nSystem.out.println(sortedSet); // [10, 13, 15, 17, 21]\n\nSystem.out.println(sortedSet.headSet(15)); // [10, 13]\nSystem.out.println(sortedSet.tailSet(15)); // [15, 17, 21]\n \nSystem.out.println(sortedSet.subSet(13,17)); // [13, 15] \n\nSystem.out.println(sortedSet.first()); // minimum is 10\nSystem.out.println(sortedSet.last());  // maximum is 21"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.40",
+      "parentId": "topic.40.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "注意，虽然 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 比 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 快得多：大多数 operations 是 constant-time 对 log-time，但它不提供任何 ordering guarantees。如果你需要使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SortedSet`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 中的 operations，或者需要 value-ordered iteration，请使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": "；否则，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 会是更好的选择。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.41",
+      "parentId": "topic.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "LinkedHashSet"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.42",
+      "parentId": "topic.40.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " class 表示一个带有 linked elements 的 set。它与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 的不同之处在于，它保证 elements 的 order 与它们被插入 set 的 order 相同。重新插入一个已经在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 中的 element 不会改变这个 order。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.43",
+      "parentId": "topic.40.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在某种意义上，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 介于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 之间。它实现为一个带有贯穿其中的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[linked list](https://hyperskill.org/learn/step/3575)"
+        },
+        {
+          "kind": "text",
+          "value": " 的 hash table，这个 set 提供 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*insertion-ordered*"
+        },
+        {
+          "kind": "text",
+          "value": " iteration，并且运行速度几乎与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 一样快。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.44",
+      "parentId": "topic.40.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面的示例演示了这一点。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.45",
+      "parentId": "topic.40.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Set<Character> characters = new LinkedHashSet<>();\n\nfor (char c = 'a'; c <= 'k'; c++) {\n    characters.add(c);\n}\n        \nSystem.out.println(characters); // [a, b, c, d, e, f, g, h, i, j, k]"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.46",
+      "parentId": "topic.40.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这段代码中，characters 的 order 始终相同，并且与它们被插入 set 的 order 一致。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.47",
+      "parentId": "topic.40.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " implementation 使它的 clients 免受 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 提供的 chaotic ordering 影响，而不会 incur 与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 相关的 operations 的 increased time cost。但 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 需要更多 memory 来 storing elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.48",
+      "parentId": "topic.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Set operations"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.49",
+      "parentId": "topic.40.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你已经见过一些 sets 上的 operations。现在让我们看看通常被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**set theoretic operations**"
+        },
+        {
+          "kind": "text",
+          "value": " 的、来自 math 的 operations。有趣的是，在 Java 中它们对所有 collections 都是常见的，而不仅是对 sets。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.50",
+      "parentId": "topic.40.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里有一个此类 operations 的例子。首先，我们创建一个 mutable set。然后，我们对它 apply operations，改变 elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.51",
+      "parentId": "topic.40.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "// getting a mutable set from an immutable one\nSet<String> countries = new HashSet<>(List.of(\"India\", \"Japan\", \"Switzerland\"));\n\ncountries.addAll(List.of(\"India\", \"Germany\", \"Algeria\"));\nSystem.out.println(countries); // [Japan, Algeria, Switzerland, Germany, India]\n\ncountries.retainAll(List.of(\"Italy\", \"Japan\", \"India\", \"Germany\"));\nSystem.out.println(countries); // [Japan, Germany, India]\n\ncountries.removeAll(List.of(\"Japan\", \"Germany\", \"USA\"));\nSystem.out.println(countries); // [India]"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.52",
+      "parentId": "topic.40.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在执行 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`addAll`"
+        },
+        {
+          "kind": "text",
+          "value": " 之后，set "
+        },
+        {
+          "kind": "markdown",
+          "value": "`countries`"
+        },
+        {
+          "kind": "text",
+          "value": " 不包含 duplicate countries。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`retainAll`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`removeAll`"
+        },
+        {
+          "kind": "text",
+          "value": " operations 只影响那些在传入的 sets 中指定的 elements。对这些 methods 也可以使用任何实现 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collection`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 的 class（例如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ArrayList`"
+        },
+        {
+          "kind": "text",
+          "value": "）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.53",
+      "parentId": "topic.40.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 math 和其他 programming languages 中，所演示的 set operations 被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**union**"
+        },
+        {
+          "kind": "text",
+          "value": "（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`addAll`"
+        },
+        {
+          "kind": "text",
+          "value": "）、"
+        },
+        {
+          "kind": "markdown",
+          "value": "**intersection**"
+        },
+        {
+          "kind": "text",
+          "value": "（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`retainAll`"
+        },
+        {
+          "kind": "text",
+          "value": "）和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**difference**"
+        },
+        {
+          "kind": "text",
+          "value": "（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`removeAll`"
+        },
+        {
+          "kind": "text",
+          "value": "）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.54",
+      "parentId": "topic.40.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "还有一个 method 允许我们检查一个 set 是否是另一个 set 的 subset（即 contained in）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.55",
+      "parentId": "topic.40.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Set<String> countries = new HashSet<>(List.of(\"India\", \"Japan\", \"Algeria\"));\n\nSystem.out.println(countries.containsAll(Set.of())); // true\nSystem.out.println(countries.containsAll(Set.of(\"India\", \"Japan\")));   // true\nSystem.out.println(countries.containsAll(Set.of(\"India\", \"Germany\"))); // false\nSystem.out.println(countries.containsAll(Set.of(\"Algeria\", \"India\", \"Japan\"))); // true"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.56",
+      "parentId": "topic.40.body.48",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，即使对于一个 empty set 和一个与初始 set 完全相等的 set，这个 method 也返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.57",
+      "parentId": "topic.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Set equality"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.58",
+      "parentId": "topic.40.body.57",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "最后但同样重要的是 sets 如何被比较。两个 sets 在包含相同 elements 时是 equal 的。Equality 不取决于 sets 本身的 types。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.59",
+      "parentId": "topic.40.body.57",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Objects.equals(Set.of(1, 2, 3), Set.of(1, 3));    // false\nObjects.equals(Set.of(1, 2, 3), Set.of(1, 2, 3)); // true\nObjects.equals(Set.of(1, 2, 3), Set.of(1, 3, 2)); // true\n\nSet<Integer> numbers = new HashSet<>();\n\nnumbers.add(1);\nnumbers.add(2);\nnumbers.add(3);\n\nObjects.equals(numbers, Set.of(1, 2, 3)); // true"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.60",
+      "parentId": "topic.40.body.57",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们假设给定的 examples 不需要任何 comments。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.61",
+      "parentId": "topic.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Summary"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.62",
+      "parentId": "topic.40.body.61",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们完成了对 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Set`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 以及所有 sets 的 common features 的考察。记住，有 immutable 和 mutable sets。它们既可以是无序的也可以是有序的，并且从不包含 duplicates。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 通过有效地 storing elements 对某些 operations 进行了高度优化，但它不保证它们的 order。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 基于 elements 的 value 保证它们的 order，但 operations 的 time cost 更高。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 保持 elements 被插入时的 order，并且需要更多 memory 来 storing。每种 set 类型最适合于特定的目的。我们希望你对如何有效地使用它们有了基本的理解。"
+        }
+      ]
+    },
+    {
+      "id": "topic.40.body.63",
+      "parentId": "topic.40.body.61",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 Hyperskill Blog 上的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[A Hands-on Guide to Building Your First Decentralized Application](https://hyperskill.org/blog/post/a-hands-on-guide-to-building-your-first-decentralized-application)"
+        },
+        {
+          "kind": "text",
+          "value": " 中阅读更多关于此主题的内容。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3575",
+    "upstreamTopicId": 40,
+    "originalContentSha256": "93111884c600155b42bb5334493c8e84203610fea09a2c9bd743eddeb9bcbcdb"
+  }
+}

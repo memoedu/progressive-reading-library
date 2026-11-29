@@ -1,0 +1,120 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/11845",
+  "knowledge_graph": {
+    "current_topic_id": 1126,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      251,
+      1268,
+      1085,
+      1126
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Object-oriented programming / Other concepts / Nested classes / Nested classes",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 251,
+        "parent_id": 1258,
+        "title": "Object-oriented programming",
+        "url": "https://hyperskill.org/knowledge-map/251"
+      },
+      {
+        "id": 1268,
+        "parent_id": 251,
+        "title": "Other concepts",
+        "url": "https://hyperskill.org/knowledge-map/1268"
+      },
+      {
+        "id": 1085,
+        "parent_id": 1268,
+        "title": "Nested classes",
+        "url": "https://hyperskill.org/knowledge-map/1085"
+      }
+    ]
+  },
+  "topic": {
+    "id": 1126,
+    "title": "Nested classes",
+    "theory": 11845,
+    "parent_id": 1085,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      571,
+      1086
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 11845,
+    "title": "Nested classes",
+    "topic": 1126,
+    "topic_theory": 11845,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T22:02:16.040000Z",
+    "content_updated_at": "2025-02-13T11:09:53.201000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>As you know, there are <a class=\"theory-lookup not-relevant\" href=\"/learn/step/11845\" target=\"_blank\" title=\"In Java, an inner class is a class that is defined within another class or interface. | They are non-static nested classes, which means they have access to the members (variables and methods) of the outer class, including private ones. This increases encapsulation as the inner class can hide some code from other classes. Inner classes can be of two types: local and member. Local inner classes are defined within a block and have a scope restricted to that block. They are used when you need a class for a specific task within a method. Member inner classes are defined within a class but outside any method.\">inner classes</a> that you create inside <a class=\"theory-lookup not-relevant\" href=\"/learn/step/11845\" target=\"_blank\" title=\"In Java, an outer class is a top-level class that contains one or more nested classes. | It provides a logical grouping of classes and increases encapsulation of the code. A nested class is a member of an outer class and can be either a non-static nested class (also known as an inner class) or a static nested class. An outer class can have fields, methods, and constructors like any other class. Nested classes have access to the members of the outer class, including private members, making them useful for encapsulating related functionality and data.\">outer classes</a>. But have you wondered if there are any other ways to create a new class inside the other? Today you will meet the different two types of <a class=\"theory-lookup not-relevant\" href=\"/learn/step/11845\" target=\"_blank\" title=\"In Java, a nested class is a class that is declared inside another class, also known as the outer class. | Nested classes can help organize code logically and increase encapsulation. They are commonly referred to as inner classes and can be further divided into two types: static nested classes and local inner classes. Static nested classes have a static scope and can be accessed without creating an instance of the outer class. On the other hand, local inner classes are defined within a method or a code block and have a limited scope, only existing within the method or code block they are defined in.\">nested classes</a>. Our lovely heroes are called <strong>static nested class </strong>and <strong>local inner class.</strong> What's more, after completing this topic, you'll have the whole picture of the hierarchy of nested classes.</p>\n<h5 id=\"types-of-nested-classes\" style=\"text-align: center;\">Types of nested classes</h5>\n<p>As you remember, a class is called <strong>nested</strong> when it's declared within another class. Let's look into the types of nested classes. There are four types of nested classes.</p>\n<p>You can find the hierarchy in the picture, where the blue ones are these types. </p>\n<p><picture><img alt=\"Types of nested classes\" height=\"363\" src=\"https://ucarecdn.com/ca82ed31-d283-48c2-992a-0b3fb28adee2/\" width=\"550\"/></picture></p>\n<p>First, all nested classes are divided into static and non-static ones. As you can see, only one type has the <code class=\"language-java\">static</code> keyword. </p>\n<p>In the Java documentation, you also may see that the non-static group includes local inner classes and anonymous inner classes along with the inner classes you know about.</p>\n<p>Let's now take a closer look at <strong>static nested classes</strong> and<strong> local inner classes</strong>.</p>\n<h5 id=\"static-nested-class\" style=\"text-align: center;\">Static nested class</h5>\n<p>Imagine, that one day you woke up and decided to draw. Obviously, you would do so with the help of some Java code. Your ultimate goal is to draw a painting. But how to create a masterpiece? That'll require doing some sketches first.</p>\n<p>How would you organize your code? It's a good idea to use a nested class here. But if you choose to employ an inner class then a <code class=\"language-java\">Sketch</code> would only exist if the <code class=\"language-java\">Painting</code> was instantiated previously. So, we'd prefer something different. And the <strong>static nested class</strong> is going to help us. </p>\n<p>It allows us to create a <code class=\"language-java\">Sketch</code> first, and then, only if you're ready to become an author of a masterpiece, you can create a <code class=\"language-java\">Painting</code>. </p>\n<pre><code class=\"language-java\">public class Painting {\n\n    private String name;\n\n    public static class Sketch {\n        \n        private int id; \n\n        public Sketch(int id) {\n            this.id = id;\n        }\n\n        public void drawSketch() {\n            drawForest();\n            drawBear();\n        }\n\n        private void drawForest() {\n             System.out.println(\"Forest was drawn in a sketch!\");\n            }\n        }\n\n        private void drawBear() {\n            System.out.println(\"Bear was drawn in a sketch!\");\n        }\n    }\n}\n</code></pre>\n<p>Let's try it:</p>\n<pre><code class=\"language-java\">public class Main {\n    public static void main(String[] args) {\n\n        Painting.Sketch sketch = new Painting.Sketch(0);\n\n        sketch.drawSketch();\n    }\n}</code></pre>\n<p>Greetings to our bear in a forest!</p>\n<pre><code class=\"language-java\">Forest was drawn in a sketch!\nBear was drawn in a sketch!</code></pre>\n<h5 id=\"scope-of-a-static-nested-class\" style=\"text-align: center;\">Scope of a static nested class</h5>\n<p>Let's modify our example a little bit with <code class=\"language-java\">Sketch</code> and <code class=\"language-java\">Painting</code> and talk about their scope.</p>\n<pre><code class=\"language-java\">public class Painting {\n\n    private String name;\n\n    private static double length;\n    private static double width;\n\n    public static void setLength(double length) {\n        Painting.length = length;\n    }\n\n    public static void setWidth(double width) {\n        Painting.width = width;\n    }\n\n    public static class Sketch {\n\n        private int id;\n\n        public Sketch(int id) {\n            this.id = id;\n        }\n\n        public void drawSketch() {\n            drawForest();\n            drawBear();\n        }\n\n        private void drawForest() {\n            if (Painting.length &gt; 5 &amp;&amp; Painting.width &gt; 3) {\n                System.out.println(\"Big forest was drawn in a sketch!\");\n            } else {\n                System.out.println(\"Small forest was drawn in a sketch!\");\n            }\n        }\n\n        private void drawBear() {\n            System.out.println(\"Bear was drawn in a sketch!\");\n        }\n    }\n}\n</code></pre>\n<p>We've added two <code class=\"language-java\">static</code> fields to the <code class=\"language-java\">Painting</code> class, namely <code class=\"language-java\">length</code> and <code class=\"language-java\">width</code>. And we've also added a condition to the method <code class=\"language-java\">drawForest</code> of the class <code class=\"language-java\">Sketch</code>.</p>\n<p>With setters, we decide what sizes our <code class=\"language-java\">Painting</code> will be and then use that information inside the method <code class=\"language-java\">drawForest</code>.</p>\n<pre><code class=\"language-java\">public class Main {\n\n    public static void main(String[] args) {\n\n        Painting.setLength(10);\n        Painting.setWidth(7);\n\n        Painting.Sketch sketch = new Painting.Sketch(1);\n        sketch.drawSketch();\n    }\n}\n</code></pre>\n<p>And here is a big forest with a bear:</p>\n<pre><code class=\"language-java\">Big forest was drawn in a sketch!\nBear was drawn in a sketch!</code></pre>\n<p>So, we've got access to<strong> </strong><code class=\"language-java\">private static</code> fields from a static nested class!</p>\n<p>And is there anything that we <em>can't </em>see? Yes, instance <a class=\"theory-lookup not-relevant\" href=\"/learn/step/11845\" target=\"_blank\" title=\"In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.\">variables</a> and methods of an outer class, including the field <code class=\"language-java\">name</code> in our example.</p>\n<p>From the outside everything<strong> </strong>works as usual: we create an instance of a static nested class and good luck! Just mind the syntax:</p>\n<pre><code class=\"language-java\">OuterClass.NestedClass nested = new OuterClass.NestedClass();</code></pre>\n<p>Remember about<strong> </strong><em>access modifiers</em><strong>:</strong>  if you make a static nested class <code class=\"language-java\">private</code>, then it can only be accessed inside the outer class. The same works with fields and methods.</p>\n<h5 id=\"local-inner-class\" style=\"text-align: center;\">Local inner class</h5>\n<p>In real life, you won't face local inner classes often, but it is worth knowing how to use them if you want to be a proper programmer.</p>\n<p>You can define a local inner class<em> inside any block</em>. But, usually, local inner classes are defined inside a method body.<br/>\nLet's move to an example now:</p>\n<pre><code class=\"language-java\">public class Outer {\n\n    private int number = 10;\n\n    void someMethod() {\n\n        class LocalInner {\n\n            private void print() {\n                System.out.println(\"number = \" + Outer.this.number);\n            }\n        }\n\n        LocalInner inner = new LocalInner();\n        inner.print();\n    }\n\n    public static void main(String[] args) {\n        Outer outer = new Outer();\n        outer.someMethod();\n    }\n}</code></pre>\n<p>Here we have an outer class <code class=\"language-java\">Outer</code> and a method <code class=\"language-java\">someMethod</code> in it. We define our local inner class inside <code class=\"language-java\">someMethod</code> and we also create an instance of <code class=\"language-java\">LocalInner</code> there.</p>\n<p>Have you noticed that our class <code class=\"language-java\">LocalInner</code> <em>doesn't have</em> an <a class=\"theory-lookup not-relevant\" href=\"/learn/step/11845\" target=\"_blank\" title=\"In Java, access modifiers are special keywords that specify who is allowed to use your code or a part of it. | They can be placed in front of any field, method, or class. There are four different access modifiers in Java: private, package-private (also known as default), protected, and public. The private access modifier is only accessible within the class itself. The package-private access modifier is accessible to classes from the same package. The protected access modifier is accessible to classes from the same package and any extending class. The public access modifier can be accessed from anywhere.\">access modifier</a>? And it can't!</p>\n<p>There are other restrictions<strong>. </strong>Inside a local inner class you <em>cannot</em><strong> </strong>define any <a class=\"theory-lookup not-relevant\" href=\"/learn/step/11845\" target=\"_blank\" title=\"In Java, a static member is a class-level variable or method declared with the static keyword. | It is shared among all instances of the class, rather than being tied to individual objects, and can be accessed directly using the class name. Static members are useful for storing common values or utility methods applicable to the entire project. However, they cannot directly access non-static object fields because there is no instance context. Declaring non-final public static fields is generally not recommended as it can lead to issues with data consistency and visibility.\">static members</a>, enums or interfaces.</p>\n<h5 id=\"scope-of-a-local-inner-class\" style=\"text-align: center;\">Scope of a Local Inner class</h5>\n<p>The scope of the local inner class is restricted to its containing block, which is <code class=\"language-java\">someMethod</code> in our example.</p>\n<pre><code class=\"language-java\">public class Outer {\n\n    private int number = 10;\n\n    void someMethod() {\n        final int x = 5;\n\n        class Inner {\n            private void print() {\n                System.out.println(\"x = \" + x);\n                System.out.println(\"number = \" + Outer.this.number);\n            }\n        }\n\n        Inner inner = new Inner();\n        inner.print();\n    }\n\n    public static void main(String[] args) {\n        Outer outer = new Outer();\n        outer.someMethod();\n    }\n}</code></pre>\n<p>What can we<em> </em>see inside the local inner class? Members of the outer class, including the field <code class=\"language-java\">number</code>. And local variables of the enclosing block, such as void <code class=\"language-java\">someMethod</code>.  Local variables must be declared as <code class=\"language-java\">final</code> or be effectively final, the latter means their value is never changed after initialization and there's no need for the keyword <code class=\"language-java\">final</code>.<br/>\n<br/>\nRemember, a local inner class can be instantiated only <em>within the block</em> where the inner class is defined.<br/>\nSo other parts of the code <em>don't know</em> that it exists.</p>\n<h5 id=\"summary\" style=\"text-align: center;\">Summary</h5>\n<p>If you want something close to a nested class, but don't want to instantiate an outer class — a static nested class is always there for you!<br/>\nStatic nested classes add functionality to an outer class and may be used for different purposes: usually, as a special structure that is connected with the outer class.</p>\n<ul>\n</ul>\n<p>And have you heard about a class in a block? Yeah, you are a good student and you know, that it is called a local inner class and its scope is restricted within a block.</p>\n<p>Finally, nested classes <strong>organize </strong>code and help your package be more reasonable, increase <strong>encapsulation</strong>, since you can hide some code in a nested class, and the last point is that small classes may provide more <strong>readable</strong> code.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "types-of-nested-classes",
+          "title": "Types of nested classes"
+        },
+        {
+          "id": "static-nested-class",
+          "title": "Static nested class"
+        },
+        {
+          "id": "scope-of-a-static-nested-class",
+          "title": "Scope of a static nested class"
+        },
+        {
+          "id": "local-inner-class",
+          "title": "Local inner class"
+        },
+        {
+          "id": "scope-of-a-local-inner-class",
+          "title": "Scope of a Local Inner class"
+        },
+        {
+          "id": "summary",
+          "title": "Summary"
+        }
+      ]
+    }
+  }
+}

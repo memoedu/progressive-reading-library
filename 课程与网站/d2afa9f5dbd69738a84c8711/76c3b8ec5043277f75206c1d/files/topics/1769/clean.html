@@ -1,0 +1,135 @@
+<p>有时你需要对某个 object 的 state 进行 take a snapshot，以实现 undo 或 rollback mechanism。如果你正在处理一个 text、一个 graphical editor 或一个 turn-based game，这会很有用。</p>
+<p>通常，objects 会 encapsulate 它们的 internal state，使其无法从外部访问，这意味着你不能只是复制某个 object 的 <a class="theory-lookup not-relevant" href="/learn/step/16528" target="_blank" title="In Java, a private field is a field that is declared with the access modifier 'private', which restricts access to that field to the class in which it is declared. | This means that other classes, even if they are in the same package, cannot directly access or modify the private field of the class. By using the private access modifier, you can encapsulate the implementation details of a class and provide a controlled interface for other classes to interact with it. Private fields are typically not exposed directly to other classes. Instead, they are made accessible through accessor methods, also known as getter and setter methods. These methods provide encapsulation, which allows you to hide implementation details and control data access, ensuring security. According to the data encapsulation principle, the field of a class should not be directly accessed from other classes. Instead, the field can be accessed only through the methods of that particular class. To access a hidden field, programmers write special types of methods called getters and setters. Getters can only read the field, and setters can only write to the field. For example, a class may have four fields, each of which is declared as private to hide the field from direct access from other classes. The class may also have public getters and setters for accessing the fields through these methods.">private fields</a> 并保存到外部。为了解决这个任务并避免这个问题以及其他一些潜在问题，有一种 design pattern 叫做 <strong>Memento</strong>。</p>
+<h5 id="memento">Memento</h5>
+<p>Memento 是经典的 <a class="theory-lookup not-relevant" href="/learn/step/16528" target="_blank" title="In Java, a behavioral pattern is a design pattern that is concerned with the interaction between objects. | There are about 12 design patterns that belong to this category, with the command pattern being one of the most commonly used. The purpose of the command pattern is to decouple the logic between a command and its consumer. It encapsulates all the data related to a command in one object, which typically consists of a set of methods, their parameters, and one or more objects that these methods belong to. This decoupling allows for flexibility, as changing a command does not affect its consumer. Other behavioral patterns include the state pattern, which is useful when the behavior of a class depends on its current state and changes during runtime.">behavioral patterns</a> 之一，它旨在便于 saving 和 restoring 某个 object 的 state，而不破坏 <a class="theory-lookup not-relevant" href="/learn/step/16528" target="_blank" title="In Java, encapsulation is the practice of wrapping data and the methods that manipulate that data within a single unit, typically a class. | This allows for increased security and control over the data, as well as a more organized code structure. By hiding the implementation details of a class from the outside world, encapsulation promotes modular programming and reduces the risk of data corruption. Additionally, encapsulation can increase code readability and maintainability by providing a clear separation of concerns. Typically, a class does not expose its fields to other classes. Instead, it makes them accessible through special methods called accessor methods, also known as getter and setter methods. These methods provide encapsulation by allowing you to hide implementation details and control data access, ensuring security. According to the data encapsulation principle, a class's fields cannot be directly accessed from other classes. They can be accessed only through the methods of that particular class. To access hidden fields, programmers write special types of methods called getters and setters.">encapsulation</a> principle。这个 pattern 引入了三个 objects，即 <strong>Originator</strong>、<strong>Caretaker, </strong>和 <strong>Memento</strong>，<strong> </strong>如下图所示，它们各自负责执行一项特定的任务。</p>
+<p><picture><img alt="diagram of the Memento pattern" height="434" src="https://ucarecdn.com/2e63f5a9-c81d-49b4-bda5-778aeac7966d/" width="1474"/></picture></p>
+<p>根据这个 diagram，Originator 是那个其 state（由若干 private fields 表示）要被 save 的 object。Originator 可以 take snapshots 它的 state 并将它们 save 到名为 Mementos 的特殊 objects 中。它还可以从提供的 Memento restore 它之前的状态。</p>
+<p>Memento 是一个 data object，它包含 Originator 的 state 的一个 snapshot。它不会 expose 已保存的 state，因此除了 Originator 之外没有其他 object 可以访问它。此外，Memento 的 fields 可以是 immutable 的，这可以防止已保存的 state 被意外修改。</p>
+<p>Caretaker 是一个 object，负责调用 Originator 的相应 methods 来 create Mementos，并从已保存的 snapshot restore Originator 的 state。Caretaker 还可以将 Originator 的 state changes 的历史保存为 Memento objects 的 collection。</p>
+<p>如你所见，Originator 的 state 保持 encapsulated，并且 Originator 的 internal logic 被简化了，因为它不必决定如何以及何时 save 和 restore 它的 state。这种方法的一个缺点是，当 Originator 必须 create 大的 Mementos 来 save 它的 state，并且 Caretaker 必须保留 Originator 的 state changes 的长历史时，会出现高内存消耗。</p>
+<h5 id="implementation">Implementation</h5>
+<p>让我们看看在实践中如何 implement Memento pattern。让我们创建一个简单的 text editor：</p>
+<pre><code class="language-java">class Editor {
+    private String text = "";
+    private int textSize = 12;
+    private int textColor = 0x000000;
+
+    public void setText(String text) {
+        this.text = text;
+    }
+
+    public void setTextSize(int textSize) {
+        this.textSize = textSize;
+    }
+
+    public void setTextColor(int textColor) {
+        this.textColor = textColor;
+    }
+
+    @Override
+    public String toString() {
+        return "Editor{" +
+                "text='" + text + '\'' +
+                ", textSize=" + textSize +
+                ", textColor=" + String.format("0x%06X", textColor) +
+                '}';
+    }
+}</code></pre>
+<p>使用我们的 editor，我们可以更改 text，以及 text size 和 color。此外，我们可以使用被重写的 <code class="language-java">toString</code> method 来 peek 这个 editor 的 state。<code class="language-java">Editor</code> class 将是我们的 Originator。</p>
+<p>接下来，我们需要创建一个将充当 Memento 的 class。我们称它为 <code class="language-java">EditorState</code>。为了 preserve encapsulation，我们可以让它成为 <code class="language-java">Editor</code> class 内部的 nested static class，并将其 fields 和 constructor 设为 private，以便只有 <code class="language-java">Editor</code> 可以访问它们。此外，我们必须向 <code class="language-java">Editor</code> class 添加所需的方法，以便能够 create snapshots 并 restore 它的 state。</p>
+<pre><code class="language-java">class Editor {
+    private String text = "";
+    private int textSize = 12;
+    private int textColor = 0x000000;
+
+    public void setText(String text) { this.text = text; }
+
+    public void setTextSize(int textSize) { this.textSize = textSize; }
+
+    public void setTextColor(int textColor) { this.textColor = textColor; }
+
+    @Override
+    public String toString() {...}
+
+    public EditorState getState() {
+        return new EditorState(text, textSize, textColor);
+    }
+
+    public void setState(EditorState state) {
+        this.text = state.text;
+        this.textSize = state.textSize;
+        this.textColor = state.textColor;
+    }
+
+    static class EditorState {
+        private final String text;
+        private final int textSize;
+        private final int textColor;
+
+        private EditorState(String text, int textSize, int textColor) {
+            this.text = text;
+            this.textSize = textSize;
+            this.textColor = textColor;
+        }
+    }
+}</code></pre>
+<p>作为下一步，让我们创建一个将充当 Caretaker 的 class：</p>
+<pre><code class="language-java">import java.util.ArrayDeque;
+import java.util.Deque;
+
+class EditorHistory {
+    private final Editor editor;
+    private final Deque&lt;Editor.EditorState&gt; history = new ArrayDeque&lt;&gt;();
+
+    EditorHistory(Editor editor) {
+        this.editor = editor;
+    }
+
+    public void save() {
+        history.push(editor.getState());
+    }
+
+    public void undo() {
+        if (!history.isEmpty()) {
+            editor.setState(history.pop());
+        }
+    }
+}</code></pre>
+<p>它有一个对我们 <code class="language-java">Editor</code> class 的 reference、一个 <code class="language-java">EditorState</code> objects 的 collection，以及两个 methods：<code class="language-java">save</code> 和 <code class="language-java">undo</code>，用于 manipulate <code class="language-java">Editor</code> 的 state。</p>
+<h5 id="running-the-code">Running the code</h5>
+<p>现在是时候测试我们的代码了：</p>
+<pre><code class="language-java">class Main {
+    public static void main(String[] args) {
+        Editor editor = new Editor();
+        EditorHistory history = new EditorHistory(editor);
+
+        history.save();
+        editor.setText("Hello, world!");
+
+        history.save();
+        editor.setTextSize(24);
+
+        history.save();
+        editor.setTextColor(0x00FF00);
+
+        System.out.println(editor);
+    }
+}</code></pre>
+<p>我们创建了 <code class="language-java">Editor</code> 和 <code class="language-java">EditorHistory</code> 的 instances，并对 <code class="language-java">editor</code> 的 state 做了一系列更改，在每次更改之前 save 它的一个 snapshot。如果我们运行这段代码，我们将得到以下输出：</p>
+<pre><code class="language-no-highlight">Editor{text='Hello, world!', textSize=24, textColor=0x00FF00}</code></pre>
+<p>现在让我们尝试逐步 undo 这些更改：</p>
+<pre><code class="language-java">history.undo();
+System.out.println(editor);
+
+history.undo();
+System.out.println(editor);
+
+history.undo();
+System.out.println(editor);</code></pre>
+<p>以下是我们得到的结果：</p>
+<pre><code class="language-no-highlight">Editor{text='Hello, world!', textSize=24, textColor=0x000000}
+Editor{text='Hello, world!', textSize=12, textColor=0x000000}
+Editor{text='', textSize=12, textColor=0x000000}</code></pre>
+<p>所有更改都被逐一 undone！</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>Memento 是一种 behavioral pattern，用于 save 一个 object 的 state，同时 preserving 它的 encapsulation。由于直接访问 state 会暴露它的 implementation details，所以当你需要对一个 object 或 object 的一部分的 state 进行 snapshot，以便之后 restore 该 state 时，可以使用它。这个 pattern 的经典实现由三个 objects 组成：state 被 save 的 Originator、存储 state 的 Memento，以及负责 save Memento 但无法访问其 internal state 的 Caretaker。<br/>保留许多 snapshots 可能需要大量 memory，但可以通过限制同时保留的 snapshots 数量来避免这个问题。</p>

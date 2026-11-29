@@ -1,0 +1,75 @@
+<p>有时你有一组 fields 和 methods，需要在 hierarchy 中的所有 classes 里复用。可以把所有 common members 放到一个特殊的 base class 中，然后声明可以访问这些 members 的 subclasses。同时，你不需要创建 base class 的 objects。要做到这一点，你可以在 hierarchy 中使用一个 <strong><a class="theory-lookup not-relevant" href="/learn/step/3597" target="_blank" title="In Java, an abstract class is a class declared with the keyword abstract that represents an abstract concept and is used as a base class for subclasses. | It can have fields, constructors, and abstract methods, which are declared by adding the keyword abstract and have a declaration (modifier, a return type, and a signature) but don't have an implementation. Each concrete (non-abstract) subclass must implement these abstract methods. An abstract class cannot be instantiated, and its abstract method's implementation is provided by concrete subclasses.">abstract class</a></strong> 作为 base class。</p>
+<h5 id="what-is-an-abstract-class" style="text-align: center;">什么是 abstract class？</h5>
+<p>一个 <strong>abstract class</strong> 是用关键字 <strong><code class="language-java">abstract</code></strong> 声明的 class。它表示一个 abstract concept，被用作 subclasses 的 base class。</p>
+<p>Abstract classes 有一些特殊特性：</p>
+<ul>
+<li>不可能创建 abstract class 的 instance；</li>
+<li>一个 abstract class 可以包含 <a class="theory-lookup not-relevant" href="/learn/step/3597" target="_blank" title="In Java, an abstract method is a method that is declared in an abstract class but does not contain an implementation. | It only includes a method signature, return type, and modifiers. The abstract keyword is used to declare an abstract method. Concrete subclasses of the abstract class must provide an implementation for these abstract methods. Since an abstract class cannot be instantiated, the purpose of an abstract method is to provide a common interface for its subclasses. If a class contains an abstract method, the class must be declared abstract as well.">abstract methods</a>，这些 methods 必须在 non-abstract subclasses 中实现；</li>
+<li>它可以包含 fields 和 non-abstract methods（包括 static）；</li>
+<li>一个 abstract class 可以 extend 另一个 class，包括 abstract 的；</li>
+<li>它可以包含一个 constructor。</li>
+</ul>
+<p> </p>
+<p></p>
+<div class="alert alert-warning">As you can see, an abstract class has two main differences from regular (concrete) classes: <strong>no instances</strong> and <strong>abstract methods</strong>.</div>
+<p> </p>
+<p><strong>Abstract methods</strong> 是通过添加关键字 <strong><code class="language-java">abstract</code></strong> 来 <a class="theory-lookup not-relevant" href="/learn/step/3597" target="_blank" title="In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifier, return type (for method), and initial value (for variable). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. In the context of variables, a declaration specifies the type, name, and initial value of a variable. The type of a variable determines what possible operations can be performed on the variable and which value can be stored in it. Every variable has a name (also known as an identifier) to distinguish it from others. Before using a variable, it must be declared. The general form of a variable declaration is: `type identifier = value;`
+
+It's important to note that a declaration is not the same as an assignment.">declared</a> 的。它们有一个 <a class="theory-lookup not-relevant" href="/learn/step/3597" target="_blank" title="In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifiers, return type (for methods), and initial values (for variables). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. Java 10 introduced type inference, which allows developers to use the var keyword instead of a specific type, and the type is automatically inferred based on the assigned value.">declaration</a>（modifiers、一个 return type 和一个 signature），但没有 implementation。每个 concrete（non-abstract）subclass 必须实现这些 methods。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary">Note, static methods can't be abstract!</div>
+<p> </p>
+<h5 id="example" style="text-align: center;">示例</h5>
+<p>这里有一个 abstract class <code class="language-java">Pet</code>：</p>
+<pre><code class="language-java">public abstract class Pet {
+
+    protected String name;
+    protected int age;
+
+    protected Pet(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    public abstract void say(); // an abstract method
+}</code></pre>
+<p>这个 class 有两个 fields、一个 constructor 和一个 abstract method。</p>
+<p>由于 <code class="language-java">Pet</code> 是一个 abstract class，我们无法创建这个 class 的 instances：</p>
+<pre><code class="language-java">Pet pet = new Pet("Unnamed", 5); // this throws a compile time error</code></pre>
+<p>method <code class="language-java">say()</code> 被声明为 abstract，因为在这个 abstraction 层次上，它的 implementation 是未知的。这个 class <code class="language-java">Pet</code> 的 <a class="theory-lookup not-relevant" href="/learn/step/3597" target="_blank" title="In Java, a concrete subclass is a concrete implementation of an abstract class that contains the implementation of all its abstract methods. | An abstract class is a class with abstract methods, which are methods without implementation. These abstract methods must be implemented by any non-abstract (concrete) subclass. Concrete subclasses can also add new fields and methods, and they can be instantiated and used to call the implemented methods. A class can only extend one abstract class due to Java's single inheritance feature.">Concrete subclasses</a> 应该具有这个 method 的 implementation。</p>
+<p>下面是 <code class="language-java">Pet</code> 的两个 concrete subclasses。你可以看到它们 override 了这个 abstract method：</p>
+<pre><code class="language-java">class Cat extends Pet {
+
+    // It can have additional fields as well
+
+    public Cat(String name, int age) {
+        super(name, age);
+    }
+
+    @Override
+    public void say() {
+        System.out.println("Meow!");
+    }
+}
+
+class Dog extends Pet {
+
+    // It can have additional fields as well
+
+    public Dog(String name, int age) {
+        super(name, age);
+    }
+
+    @Override
+    public void say() {
+        System.out.println("Woof!");
+    }
+}</code></pre>
+<p>我们可以创建这些 classes 的 instances 并调用 <code class="language-java">say()</code> method。</p>
+<pre><code class="language-java">Dog dog = new Dog("Boss", 5);
+Cat cat = new Cat("Tiger", 2);
+        
+dog.say(); // it prints "Woof!"
+cat.say(); // it prints "Meow!"</code></pre>
+<p>不要忘记 Java 不支持 classes 的 <a class="theory-lookup not-relevant" href="/learn/step/3597" target="_blank" title="In Java, multiple inheritance refers to the ability of a class to inherit properties and methods from multiple interfaces. | A class can implement multiple interfaces by using the implements keyword, allowing it to adopt the methods and constants declared in those interfaces. This is useful when a class needs to exhibit behaviors from multiple sources, such as an amphibian animal that can live both in water and on land. However, Java does not support multiple inheritance from classes due to the single inheritance feature, where a class can only have one direct parent class.">multiple inheritance</a>。因此，一个 class 只能 extend 一个 abstract class。</p>

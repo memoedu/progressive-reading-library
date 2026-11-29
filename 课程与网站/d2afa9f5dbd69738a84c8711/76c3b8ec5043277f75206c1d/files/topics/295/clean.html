@@ -1,0 +1,33 @@
+<h5 id="threads-in-java">Java 中的 Threads</h5>
+<p>Java 最初设计时就带有 built-in multithreading support。Threads 在 JVM 的层面、在语言的层面通过 special keywords、以及在 standard library 的层面得到支持。每个 Java program 至少有一个 thread，它被称为 <strong>main,</strong>，由 JVM process 自动创建以执行 <code class="language-java">main</code> method 内的 <a class="theory-lookup not-relevant" href="/learn/step/4875" target="_blank" title="In Java, a statement is a unit of code that performs a specific action. | It can be a standalone instruction or a part of a larger block of code. A statement can take various forms, such as assignment statements, object creation statements, method invocation statements, or control flow statements. Control flow statements, such as if-else statements or switch statements, allow for decision-making and conditional execution of code based on certain conditions. A statement's execution order is determined by the program's control flow, which can be affected by blocks, loops, and other control structures.">statements</a>。所有 Java programs 也有一些其他 default threads（例如，为 garbage collector 单独的一个 thread）。</p>
+<p>在 Java 语言发展的各个阶段中，multithreading 的方法已从使用 low-level threads 转变为使用一些 high-level abstractions。然而，理解 fundamental base 对一位优秀的 developer 来说仍然非常重要。</p>
+<h5 id="a-class-for-threads">用于 threads 的一个 class</h5>
+<p>每个 thread 由一个 object 表示，该 object 是 <code class="language-java">java.lang.Thread</code> class（或其 subclass）的一个 instance。这个 class 有一个名为 <code class="language-java">currentThread</code> 的 <a class="theory-lookup not-relevant" href="/learn/step/4875" target="_blank" title="In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.">static method</a>，用于获取对当前正在执行的 thread object 的一个 reference：</p>
+<pre><code class="language-java">Thread thread = Thread.currentThread(); // the current thread</code></pre>
+<p>任何 thread 都有一个 name、一个 identifier（<code class="language-java">long</code>）、一个 priority，以及一些其他 characteristics，这些都可以通过它的 methods 获得。</p>
+<h5 id="the-information-about-the-main-thread">关于 main thread 的信息</h5>
+<p>下面的示例演示了如何通过一个 <code class="language-java">Thread</code>class 的 object 获取对 <strong>main </strong>thread 的一个 reference，从而获得它的 characteristics。</p>
+<pre><code class="language-java">public class MainThreadDemo {
+    public static void main(String[] args) {
+        Thread t = Thread.currentThread(); // main thread
+
+        System.out.println("Name: " + t.getName());
+        System.out.println("ID: " + t.getId());
+        System.out.println("Alive: " + t.isAlive());
+        System.out.println("Priority: " + t.getPriority());
+        System.out.println("Daemon: " + t.isDaemon());
+
+        t.setName("my-thread");
+        System.out.println("New name: " + t.getName());
+    }
+}</code></pre>
+<p>这个 program 中的所有 statements 都由 <strong>main</strong> thread 执行。</p>
+<p><br/>调用 <code class="language-java">t.isAlive()</code> 返回该 thread 是否已经 started 且尚未 died。每个 thread 都有一个 <strong>priority</strong>，而 <code class="language-java">getPriority()</code> method 返回给定 thread 的 priority。具有较高 priority 的 threads 优先于具有较低 priorities 的 threads 执行。调用 <code class="language-java">t.isDaemon()</code> 检查该 thread 是否为一个 <strong>daemon</strong>。一个 daemon thread（源自 UNIX 术语）是一个 low-priority thread，它在后台运行以执行诸如 garbage collection 等任务。JVM 在退出前不会等待 daemon threads，而会等待 non-daemon threads。</p>
+<p>这个 program 的输出将如下所示：</p>
+<pre><code class="language-java">Name: main
+ID: 1
+Alive: true
+Priority: 5
+Daemon: false
+New name: my-thread</code></pre>
+<p>同样的 code 可以应用于任何当前 thread，而不仅仅是 <strong>main</strong>。</p>

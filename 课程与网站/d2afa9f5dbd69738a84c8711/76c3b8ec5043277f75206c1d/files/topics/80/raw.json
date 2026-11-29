@@ -1,0 +1,121 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/10088",
+  "knowledge_graph": {
+    "current_topic_id": 80,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      76,
+      1273,
+      80
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Generic programming / Generics internals / Generics and Reflection",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 76,
+        "parent_id": 1258,
+        "title": "Generic programming",
+        "url": "https://hyperskill.org/knowledge-map/76"
+      },
+      {
+        "id": 1273,
+        "parent_id": 76,
+        "title": "Generics internals",
+        "url": "https://hyperskill.org/knowledge-map/1273"
+      }
+    ]
+  },
+  "topic": {
+    "id": 80,
+    "title": "Generics and Reflection",
+    "theory": 10088,
+    "parent_id": 1273,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      108,
+      84
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 10088,
+    "title": "Generics and Reflection",
+    "topic": 80,
+    "topic_theory": 10088,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T21:42:35.679000Z",
+    "content_updated_at": "2025-02-13T11:12:19.533000Z",
+    "block": {
+      "name": "text",
+      "text": "<p><a class=\"theory-lookup not-relevant\" href=\"/learn/step/10088\" target=\"_blank\" title=\"In Java, type erasure is the process of replacing generic type parameters with their bounds or Object if the type parameters are unbounded. | This means that information about the generic type is erased during the compilation process, resulting in bytecode that contains only ordinary non-generic classes and interfaces. For example, a generic class like `Box&lt;T&gt;` would be replaced by `Box` during type erasure. This is because `T` is an unbounded type. If `Box` were parameterized by a bounded type like `&lt;T extends Number&gt;`, then `T` would be replaced by `Number` during type erasure. This process can affect the accuracy of operations that depend on the generic type. Type parameters that are replaced during type erasure are called non-reifiable, while types that are available at runtime and compile-time are called reifiable.\">Type erasure</a> removes information about parameter types of <a class=\"theory-lookup not-relevant\" href=\"/learn/step/10088\" target=\"_blank\" title=\"In Java, a generic class is a class that is parameterized over a type, allowing it to handle different data types in a uniform manner. | The type parameter is specified within angle brackets following the class name, and it can be used within the class body for fields, method arguments, return values, and local variables. The concrete type is determined when an object of the class is created or a method is invoked. Only reference types, such as arrays, standard classes, or custom classes, can be used as concrete types for generic classes. This approach enables the writing of more abstract and reusable code, as the same class or method can process multiple types in the same way.\">generic classes</a> at compile time. If you are given an object of a generic class at runtime, normally it is not possible to examine which parameter is actually used. However, if you have access to an object's reference, the reflection feature may provide information about the parameters of the object.</p>\n<p>Reflection involves a set of classes describing the internal workings of a class <code class=\"language-java\">Class</code>, <code class=\"language-java\">Method</code> and <code class=\"language-java\">Field</code>. Given a reference for an object, you can access these classes to retrieve information about generic <a class=\"theory-lookup not-relevant\" href=\"/learn/step/10088\" target=\"_blank\" title=\"In Java, a type parameter is a placeholder for a specific type used in a class or method declaration. | It is defined within angle brackets following the class or method name. Once declared, a type parameter can be used within the class or method body as an ordinary type. The advantage of using type parameters is that they enable you to write more abstract code and develop reusable software libraries. At the time of creating an object of the class or invoking the method, a concrete type is determined for the type parameter.\">type parameters</a>. </p>\n<pre><code class=\"language-java\">void testArgument(SomeClass object) throws Exception {\n    Class clazz = object.getClass();\n    Field field = clazz.getDeclaredField(\"fieldName\");\n    Method method = clazz.getDeclaredMethod(\"methodName\");\n}</code></pre>\n<h5 id=\"print-parameters\">Print parameters</h5>\n<p>The simplest way to obtain full information about parameters is through the <code class=\"language-java\">toGenericString</code> method, common to <code class=\"language-java\">Field</code>, <code class=\"language-java\">Method</code> and <code class=\"language-java\">Class</code>. Consider the following class:</p>\n<pre><code class=\"language-java\">class SomeClass&lt;T&gt; {\n    public Map&lt;String, Integer&gt; map;\n    public List&lt;? extends Number&gt; getList(T obj){\n        return List.of();\n    }\n}</code></pre>\n<p>The following code snippet shows how to print the details of a class at runtime:</p>\n<pre><code class=\"language-java\">System.out.println(SomeClass.class.toGenericString()); // class SomeClass&lt;T&gt;\n\nField mapField = SomeClass.class.getDeclaredField(\"map\");\nSystem.out.println(mapField.toGenericString()); // public java.util.Map&lt;java.lang.String, java.lang.Integer&gt; SomeClass.map\n\nMethod method = SomeClass.class.getDeclaredMethod(\"getList\", Object.class);\nSystem.out.println(method.toGenericString()); // public java.util.List&lt;? extends java.lang.Number&gt; SomeClass.getList(T)</code></pre>\n<h5 id=\"parameterized-type\">Parameterized type</h5>\n<p>The <code class=\"language-java\">toGenericString</code> method is quite useful, but sometimes you need to fetch parameters one by one instead of getting a summary string. For such cases, reflection classes have the <code class=\"language-java\">ParameterizedType</code> interface. It describes <a class=\"theory-lookup not-relevant\" href=\"/learn/step/10088\" target=\"_blank\" title=\"In Java, a parameterized type is a type that is defined with a parameter enclosed in angle brackets, which is used to specify the type of data that the class or interface can handle. | This allows for the reuse of the same code while processing different concrete types. When a developer creates an object of the class or invokes the method, a concrete type is determined. This enables the writing of more abstract code and the development of reusable software libraries. A generic type is a generic class or interface that is parameterized over type.\">parameterized types</a> and provides an array of parameter types through the method <code class=\"language-java\">getActualTypeArguments</code>.</p>\n<p>To illustrate how to use the <code class=\"language-java\">ParameterizedType</code> interface, let's consider the following class:</p>\n<pre><code class=\"language-java\">public class DataHolder {\n    public Map&lt;String, Integer&gt; data;\n\n    public void setData(Map&lt;String, Integer&gt; data) {\n        this.data = data;\n    }\n\n    public Map&lt;String, Integer&gt; getData() {\n        return data;\n    }\n}</code></pre>\n<p>Suppose you want to discover which parameter is used by the data field. The <code class=\"language-java\">getGenericType</code> method of the <code class=\"language-java\">Field</code> class produces a <code class=\"language-java\">ParameterizedType</code> object that contains such information.</p>\n<pre><code class=\"language-java\">Field field = DataHolder.class.getDeclaredField(\"data\");\nParameterizedType parameterizedType = (ParameterizedType) field.getGenericType();\n\nType rawType = parameterizedType.getRawType(); // interface java.util.Map\nType[] argumentTypes = parameterizedType.getActualTypeArguments(); // class java.lang.String, class java.lang.Integer\n\n// or you can get type name as a String\nString arg1TypeName = argumentTypes[0].getTypeName(); // java.lang.String\nString arg2TypeName = argumentTypes[1].getTypeName(); // java.lang.Integer</code></pre>\n<p>A method may have a parameterized argument and return type. For both cases, the <code class=\"language-java\">Method</code> class also provides <code class=\"language-java\">ParameterizedType</code>. For instance, it is possible to examine the return type of the <code class=\"language-java\">getData</code> method</p>\n<pre><code class=\"language-java\">Method method = DataHolder.class.getMethod(\"getData\");\nParameterizedType parameterizedType = (ParameterizedType) method.getGenericReturnType();</code></pre>\n<p>or arguments of the <code class=\"language-java\">setData</code> method.</p>\n<pre><code class=\"language-java\">Method method = DataHolder.class.getMethod(\"setData\", Map.class);\nType[] parameterTypes = method.getGenericParameterTypes();\nParameterizedType parameterizedType = (ParameterizedType) parameterTypes[0]; // method has a single parameter</code></pre>\n<h5 id=\"wildcard-type\">Wildcard type</h5>\n<p><code class=\"language-java\">ParameterizedType</code> allows us to extract parameters of types like <code class=\"language-java\">List&lt;String&gt;</code> or <code class=\"language-java\">Map&lt;K, V&gt;</code>, but it has no methods for extracting the bounds of wildcard parameters. </p>\n<p>Take the following example of a field containing a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/10088\" target=\"_blank\" title=\"In Java, a wildcard type is a feature that allows for compatibility between different generic objects. | It is represented by the ? symbol and is used to indicate that a class, method, or field can accept different type parameters. Wildcards are commonly used with type bounding, which allows for the implementation of inheritance for generic objects. There are three types of wildcards: unbounded wildcards, upper bounded wildcards, and lower bounded wildcards. Upper bounded wildcards are used when you want to set an upper bound for the wildcard, and it is set with the keyword `extends`. However, it is important to note that there is no method for extracting the bound of a wildcard parameter.\">wildcard type</a>: <code class=\"language-java\">List&lt;? extends Number&gt; wildcardField</code>. Using <code class=\"language-java\">ParameterizedType</code>, we can obtain the <code class=\"language-java\">? extends Number</code> parameter, but not its upper or lower bounds:</p>\n<pre><code class=\"language-java\">Field field = ...\nParameterizedType parameterizedType = (ParameterizedType) field.getGenericType();\nType type = parameterizedType.getActualTypeArguments()[0]; // ? extends Number</code></pre>\n<p>To examine the bounds of wildcard types, reflection provides the WildcardType interface:</p>\n<pre><code class=\"language-java\">WildcardType wildcardType = (WildcardType) parameterizedType.getActualTypeArguments()[0]; // There is a single parameter\nSystem.out.println(wildcardType.getLowerBounds()); // empty\nSystem.out.println(wildcardType.getUpperBounds()); // Number</code></pre>\n<h5 id=\"type-variable\">Type variable</h5>\n<p>We have covered how to analyze the parameterized class <code class=\"language-java\">DataHolder</code>. Let's take a look at its generic version:</p>\n<pre><code class=\"language-java\">class GenericDataHolder&lt;K extends String, V extends Number&gt; {\n    public Map&lt;K, V&gt; data;\n\n    public void setData(Map&lt;K, V&gt; data) {\n        this.data = data;\n    }\n\n    public Map&lt;K, V&gt; getData() {\n        return data;\n    }\n}</code></pre>\n<p>For classes that contain <a class=\"theory-lookup not-relevant\" href=\"/learn/step/10088\" target=\"_blank\" title=\"In Java, a type variable is a type parameter that is declared in a class or method and is used to represent a concrete type that will be specified when an instance of the class or method is created. | Type variables are used for fields, method arguments, return values, and local variables within the class. They allow for flexibility and reusability by enabling the creation of classes and methods that can process different types in the same way. Only reference types, such as arrays, standard classes, or custom classes, can be used as concrete types for generic type variables.\">type variables</a> (e.g. <code class=\"language-java\">&lt;K extends String, V extends Number&gt;</code>), the <code class=\"language-java\">TypeVariable</code> class allows us to retrieve detailed information about types. Similarly to the <code class=\"language-java\">WildcardType</code> interface, this class provides a method for retrieving information on type bounds.  We can initialize a list of <code class=\"language-java\">TypeVariable</code> objects by calling the <code class=\"language-java\">getTypeParameters</code> method from a <code class=\"language-java\">Class</code> or <code class=\"language-java\">Method</code> object.  </p>\n<pre><code class=\"language-java\">TypeVariable&lt;Class&lt;GenericDataHolder&gt;&gt;[] typeVariables = GenericDataHolder.class.getTypeParameters();\nSystem.out.println(\"Type variables count \" + typeVariables.length);\n\nSystem.out.println(typeVariables[0]); // K\nSystem.out.println(\"First type var upper bound \" + typeVariables[0].getBounds()[0]); // java.lang.String\n\nSystem.out.println(typeVariables[1]); // V\nSystem.out.println(\"Second type var upper  bound \" + typeVariables[1].getBounds()[0]); // java.lang.Number</code></pre>\n<h5 id=\"generic-array-type\">Generic Array type</h5>\n<p>The <code class=\"language-java\">GenericArrayType</code> interface provides a way to analyze generic arrays. Let's apply it to retrieve the type of a <code class=\"language-java\">T[] genericArrayField</code> field:</p>\n<pre><code class=\"language-java\">Field field = DataHolder.class.getDeclaredField(\"genericArrayField\");\nGenericArrayType arrayType = (GenericArrayType) field.getGenericType();\nSystem.out.println(arrayType); // T[]\nSystem.out.println(arrayType.getGenericComponentType()); // T</code></pre>\n<h5 id=\"generic-ancestor-and-interfaces\">Generic ancestor and interfaces</h5>\n<p>Reflection also allows us to obtain types of generic interfaces. Let's consider the example:</p>\n<pre><code class=\"language-java\">// Generic interface\ninterface GenericInterface&lt;T&gt; {}\n\n// Class that implements generic interface with some type argument\nclass SomeClass implements GenericInterface&lt;Boolean&gt; {}\n\nSomeClass.class.getGenericInterfaces(); // GenericInterface&lt;java.lang.Boolean&gt;</code></pre>\n<p>The same approach works for fetching the parameters of a parent generic class. The only difference is that we would use the <code class=\"language-java\">getGenericSuperclass</code> method, rather than the <code class=\"language-java\">getGenericInterfaces()</code> method.</p>\n<h5 id=\"bridge-method\">Bridge method</h5>\n<p>Let's recall the  generic class:</p>\n<pre><code class=\"language-java\">class Data&lt;T&gt; {\n    private T data;\n\n    public T get() {\n        return data;\n    }\n\n    public void set(T data) {\n        this.data = data;\n    }\n}</code></pre>\n<p>and it's successor:</p>\n<pre><code class=\"language-java\">public class NumberData extends Data&lt;Number&gt; {\n    public void set(Number number) {\n        System.out.println(\"NumberData set\");\n        super.set(number);\n    }\n}</code></pre>\n<p>As explained in <a href=\"https://hyperskill.org/learn/step/10086\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Type Erasure</a>, the compiler generates <a class=\"theory-lookup not-relevant\" href=\"/learn/step/10088\" target=\"_blank\" title=\"In Java, a bridge method is a synthetic method created by the compiler as a part of the type erasure process. | It exists in byte code only and is not available for direct usage from Java code. Type erasure is a process where the Java Virtual Machine (JVM) replaces generic type parameters with their upper bound during the compilation of source code to byte code. It also inserts type casting and generates bridge methods to preserve type safety. Bridge methods are generated to solve problems that may arise due to type erasure, such as invoking a method from an instance of a class with arbitrary type.\">bridge methods</a> for <code class=\"language-java\">get</code> and <code class=\"language-java\">set</code> to preserve type safety. We can check whether a runtime method is a bridge method via the <code class=\"language-java\">isBridge</code> method in the <code class=\"language-java\">Method</code> class:</p>\n<pre><code class=\"language-java\">for (Method method : NumberData.class.getMethods()) {\n    if (method.isBridge()) {\n        System.out.println(method.getName());\n    }\n}</code></pre>\n<p>The code snippet prints the names of bridge methods only.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>During compilation, type erasure removes information about parameters. A generic object does not contain information on what parameters it uses. A reference to such an object, however, will still hold this information. We can retrieve type information through a feature known as reflection. Reflection consists of a set of classes and interfaces that provide details about parameters. Reflection can also reveal methods generated by the compiler such as bridge methods.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "print-parameters",
+          "title": "Print parameters"
+        },
+        {
+          "id": "parameterized-type",
+          "title": "Parameterized type"
+        },
+        {
+          "id": "wildcard-type",
+          "title": "Wildcard type"
+        },
+        {
+          "id": "type-variable",
+          "title": "Type variable"
+        },
+        {
+          "id": "generic-array-type",
+          "title": "Generic Array type"
+        },
+        {
+          "id": "generic-ancestor-and-interfaces",
+          "title": "Generic ancestor and interfaces"
+        },
+        {
+          "id": "bridge-method",
+          "title": "Bridge method"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

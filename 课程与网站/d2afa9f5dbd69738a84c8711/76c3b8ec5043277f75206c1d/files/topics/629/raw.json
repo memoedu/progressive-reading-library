@@ -1,0 +1,108 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/8112",
+  "knowledge_graph": {
+    "current_topic_id": 629,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      251,
+      1268,
+      1270,
+      629
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Object-oriented programming / Other concepts / Annotations / Detecting annotations",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 251,
+        "parent_id": 1258,
+        "title": "Object-oriented programming",
+        "url": "https://hyperskill.org/knowledge-map/251"
+      },
+      {
+        "id": 1268,
+        "parent_id": 251,
+        "title": "Other concepts",
+        "url": "https://hyperskill.org/knowledge-map/1268"
+      },
+      {
+        "id": 1270,
+        "parent_id": 1268,
+        "title": "Annotations",
+        "url": "https://hyperskill.org/knowledge-map/1270"
+      }
+    ]
+  },
+  "topic": {
+    "id": 629,
+    "title": "Detecting annotations",
+    "theory": 8112,
+    "parent_id": 1270,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      78,
+      628
+    ],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 8112,
+    "title": "Detecting annotations",
+    "topic": 629,
+    "topic_theory": 8112,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T21:20:30.041000Z",
+    "content_updated_at": "2025-02-13T11:13:01.952000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>We've already learned what annotations are and when they are used. Do you remember any of them? The most used ones in the Java library are <code class=\"language-java\">@Deprecated</code> and <code class=\"language-java\">@Override</code>, but there are many other annotations in third-party libraries. For example, the Spring library has lots of them, and there's a useful <code class=\"language-java\">@Test</code> annotation for testing Java classes. You can quickly go through <a href=\"https://dzone.com/articles/key-java-annotations-to-build-full-spring-boot-res\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">this page's code examples</a> just to see how often they might be used in practice. Now let's find out how they actually work and what magic happens when they are present.</p><h5 id=\"getdeclaredannotations-method\"><code class=\"language-java\">getDeclaredAnnotations</code> method</h5><p>Actually, annotations are just markers: they indicate that some class, method, or field has special properties. These annotations are further analyzed with the help of reflection when compiling or running the program.</p><p>Let's look at the following class:</p><pre><code class=\"language-java\">class Item {\n    @Deprecated\n    public static final int maxItems = 100;\n    public static int inStock = 19;\n\n    private String name;\n    protected int basePrice;\n\n    public Item(String name, int basePrice) {\n        this.name = name;\n        this.basePrice = basePrice;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public int getPrice() {\n        return (int) (basePrice * getMarkUp());\n    }\n\n    public boolean haveSuchAmount(@Deprecated int amount) {\n        return inStock &gt;= amount;\n    }\n\n    @Deprecated\n    protected double getMarkUp() {\n        double markUp = 0.1;\n        // ... connecting to the remote server\n        return 1 + markUp;\n    }\n\n    @Override\n    public String toString() {\n        return getName() + \" \" + getPrice();\n    }\n}</code></pre><div class=\"alert alert-primary\"><p>It is recommended to deprecate a method instead of its parameters for the sake of clarity.</p></div><p>It has three <code class=\"language-java\">@Deprecated</code> annotations and one <code class=\"language-java\">@Override</code> annotation. Let's try to analyze them by using reflection.</p><p>For working with annotations, <code class=\"language-java\">Class</code>, <code class=\"language-java\">Method</code>, <code class=\"language-java\">Field</code> and <code class=\"language-java\">Constructor</code> classes have the <code class=\"language-java\">getDeclaredAnnotations()</code> method, that returns an array of <code class=\"language-java\">Annotation</code> objects. This method returns an array, not an object because multiple annotations can be applied to a single field or method. If you follow the link above, the first example there will contain a huge pile of six annotations before the class!</p><p>The <code class=\"language-java\">Annotation</code> class provides a useful method called <code class=\"language-java\">annotationType</code> that returns a <code class=\"language-java\">Class</code> object representing the annotation. It can be useful if you need to access all elements of the annotation or just get its name.</p><h5 id=\"code-example\">Code example</h5><p>Let’s execute the following code. Here we go through all the names of methods and fields of our <code class=\"language-java\">Item</code> class and apply the <code class=\"language-java\">getDeclaredAnnotations()</code> method to get their annotations and print them next to the respective names:</p><pre><code class=\"language-java\">Class itemClass = Item.class;\n\nfor (Field field : itemClass.getDeclaredFields()) {\n    for (Annotation annotation : field.getDeclaredAnnotations()) {\n        System.out.print(annotation + \" - \");\n    }\n    System.out.println(field.getName());\n}\n\nfor (Method method : itemClass.getDeclaredMethods()) {\n    for (Annotation annotation : method.getDeclaredAnnotations()) {\n        System.out.print(annotation + \" - \");\n    }\n    System.out.println(method.getName());\n}</code></pre><p>Take a look at the output:</p><pre><code class=\"language-no-highlight\">@java.lang.Deprecated(forRemoval=false, since=\"\") - maxItems\ninStock\nname\nbasePrice\ntoString\ngetName\n@java.lang.Deprecated(forRemoval=false, since=\"\") - getMarkUp\ngetPrice\nhaveSuchAmount</code></pre><p>You can see that though we had three instances of annotations in our class, we manage to output only two of them. <code class=\"language-java\">@Deprecated</code> appeared in line with <code class=\"language-java\">maxItems</code> field and <code class=\"language-java\">getMarkUp</code> method as we might have expected. However, for some reason, there is no <code class=\"language-java\">@Override toString</code> line in here. Let’s try to find out why by ourselves and this way learn more about annotations and reflection. We may suppose that the absence of @Override has to do with its method: actually, <code class=\"language-java\">toString</code> is not declared in this class, but in the <code class=\"language-java\">Object</code>. To check our hypotheses let’s use another method for getting <a class=\"theory-lookup not-relevant\" href=\"/learn/step/8112\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, a class method, also known as a static method, is a method that is associated with a class rather than an instance of a class. | It can be invoked directly using the class name and does not require an object to be created. Class methods are typically used for utility functions that don't depend on the state of an object. They can only access static variables and call other static methods of the same class. A utility method in Java is an example of a static method that provides a common functionality which can be used across the project.\">class methods</a> <code class=\"language-java\">getMethods</code>. As you probably remember, it returns all public methods of the class, including the inherited ones.</p><pre><code class=\"language-java\">for (Method method : itemClass.getMethods()) {\n    for (Annotation annotation : method.getDeclaredAnnotations()) {\n        System.out.print(annotation + \" - \");\n    }\n    System.out.println(method.getName());\n}\n</code></pre><p>If our conjecture is correct, this time we will get the <code class=\"language-java\">@Override</code> annotation for <code class=\"language-java\">toString </code>method. But look what we get by the above snippet:</p><pre><code class=\"language-no-highlight\">toString\ngetName\ngetPrice\nhaveSuchAmount\nwait\nwait\nwait\nequals\n@jdk.internal.HotSpotIntrinsicCandidate() - hashCode\n@jdk.internal.HotSpotIntrinsicCandidate() - getClass\n@jdk.internal.HotSpotIntrinsicCandidate() - notify\n@jdk.internal.HotSpotIntrinsicCandidate() - notifyAll</code></pre><p>Still, something is not right! As you see, we now got four methods with unfamiliar annotations, and the <code class=\"language-java\">toString</code> method still has no annotation. Let’s not focus on the ones containing the words <em>jdk </em>and <em>internal</em>, we have no intention to go there for now and just reproduce them for the sake of credibility. Note that this time we didn’t get <code class=\"language-java\">getMarkUp</code> method at all since it is <em>protected</em>.</p><p>Hence we may conclude that the reason lies in the nature of the annotation itself. Indeed, <code class=\"language-java\">@Override</code> annotation is a compile-time annotation and is not present in the class file after compilation. While <code class=\"language-java\">@Deprecated</code> is present during the execution of the program, which means that it is a runtime annotation.</p><h5 id=\"conclusion\">Conclusion</h5><p>Reflection package provides functionality to retrieve annotations from the source code. <code class=\"language-java\">Class</code>, <code class=\"language-java\">Field</code> and <code class=\"language-java\">Method</code> classes have the <code class=\"language-java\">getDeclaredAnnotations</code> method, which returns a list of configured runtime annotations. Other annotations are not available at runtime because the compiler erases them.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "getdeclaredannotations-method",
+          "title": "getDeclaredAnnotations method"
+        },
+        {
+          "id": "code-example",
+          "title": "Code example"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

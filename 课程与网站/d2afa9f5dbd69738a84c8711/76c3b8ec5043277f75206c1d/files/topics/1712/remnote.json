@@ -1,0 +1,758 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-1712",
+  "title": "Switch expression",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.252",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Basics"
+        }
+      ]
+    },
+    {
+      "id": "category.3",
+      "parentId": "category.252",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Control flow statements"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712",
+      "parentId": "category.3",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Switch expression"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.1",
+      "parentId": "topic.1712",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 12 将一项特性引入 Java 语言，称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[switch expressions](https://hyperskill.org/learn/step/16036)"
+        },
+        {
+          "kind": "text",
+          "value": "，它可以用来简化许多 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[switch statements](https://hyperskill.org/learn/step/16036)"
+        },
+        {
+          "kind": "text",
+          "value": "。switch statements 常被用来避免冗长的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`if`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`else if`"
+        },
+        {
+          "kind": "text",
+          "value": " statements 链，通常让你的代码更可读。话虽如此，switch statements 本身也可能很冗长，而且对放置 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`break`"
+        },
+        {
+          "kind": "text",
+          "value": " statements 的严格要求常常使它们容易出错。switch expressions 的设计目的就是为 switch statements 提供一种更简洁、更不易出错的替代方案。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.2",
+      "parentId": "topic.1712",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Switch statements vs switch expressions"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.3",
+      "parentId": "topic.1712.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "switch expression 与 switch statement 之间的主要区别在于：switch statement 可以用来更新一个预定义的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[variable](https://hyperskill.org/learn/step/16036)"
+        },
+        {
+          "kind": "text",
+          "value": " 的值，而 switch expression 则是被赋值给一个 variable。这是可行的，因为 switch expression 会求值为一个特定的值。此外，switch expressions 引入了一种新的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**arrow syntax**"
+        },
+        {
+          "kind": "text",
+          "value": "，它压缩了代码、使其更可读，并消除了对 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`break`"
+        },
+        {
+          "kind": "text",
+          "value": " statements 的需求。让我们看一个演示这些差异的例子。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.4",
+      "parentId": "topic.1712.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们从一个枚举开始，其中包含各种将要进行 taste-tested 的东西。我们的 switch statement 和 switch expressions 将把一个 taste rating 赋值为从 1 到 10 的 integer，其中 1 表示 utterly disgusting，10 表示 absolutely delicious。首先，我们来看看这通常如何写成一个 switch statement："
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.5",
+      "parentId": "topic.1712.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "private enum ThingsToTaste {PIZZA, BROCCOLI, STEAK, SUGAR, DIRT, MEATBALLS, CHOCOLATE}\n\nint tasteValue = 0;\nThingsToTaste taste = ThingsToTaste.DIRT;\n\nswitch (taste) {\n    case SUGAR:\n    case PIZZA:\n    case CHOCOLATE:\n        tasteValue = 10;\n        break;\n    case MEATBALLS:\n    case STEAK:\n        tasteValue = 7;\n        break;\n    case BROCCOLI:\n        tasteValue = 4;\n        break;\n    case DIRT:\n        tasteValue = 1;\n        break;\n    default:\n        throw new IllegalStateException(\"Invalid tastable object: \" + taste);\n}\nSystem.out.println(taste + \": \" + tasteValue);"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.6",
+      "parentId": "topic.1712.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在让我们把它与一个 switch expression 进行对比。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.7",
+      "parentId": "topic.1712.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "int tasteValue = switch (taste) {\n    case SUGAR, PIZZA, CHOCOLATE -> 10;\n    case MEATBALLS, STEAK -> 7;\n    case BROCCOLI -> 4;\n    case DIRT -> 1;\n    default -> throw new IllegalStateException(\"Invalid tastable object: \" + taste);\n};"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.8",
+      "parentId": "topic.1712.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，这要短得多。让我们逐一看看发生了什么变化！首先，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`tasteValue`"
+        },
+        {
+          "kind": "text",
+          "value": " variable 不必在 switch 之前被初始化。相反，整个 switch expression 被赋值给 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`tasteValue`"
+        },
+        {
+          "kind": "text",
+          "value": " 的值。这之所以可行，是因为 switch expression 最终会 yield 一个 integer 值。下一个主要区别是，当多个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`case`"
+        },
+        {
+          "kind": "text",
+          "value": " statements yield 相同的值时，它们可以全部合并到一行中。SUGAR、PIZZA 和 CHOCOLATE 都 yield 10，所以我们可以简单地写成 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`case SUGAR, PIZZA, CHOCOLATE -> 10;`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.9",
+      "parentId": "topic.1712.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "接下来，注意 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`break`"
+        },
+        {
+          "kind": "text",
+          "value": " statements 不见了！新的 arrow syntax 取代了对 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`case`"
+        },
+        {
+          "kind": "text",
+          "value": " 之后的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`:`"
+        },
+        {
+          "kind": "text",
+          "value": " 以及 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[case statement](https://hyperskill.org/learn/step/16036)"
+        },
+        {
+          "kind": "text",
+          "value": " 末尾的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`break`"
+        },
+        {
+          "kind": "text",
+          "value": " 的需求。arrow 表示一旦到达该值，它就会被赋值给 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`tasteValue`"
+        },
+        {
+          "kind": "text",
+          "value": " variable，然后停止。我们不再需要显式地写出完整的 assignment expression；只写出值就足够了。JVM 知道要把这个 integer 值设为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`tasteValue`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.10",
+      "parentId": "topic.1712.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们仍然可以在末尾保留一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`default`"
+        },
+        {
+          "kind": "text",
+          "value": " case 作为 fallback option。还要注意，在这个例子中，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`default`"
+        },
+        {
+          "kind": "text",
+          "value": " case 并不 return 一个 integer，而是 throw 一个 exception。事实上，arrow 之后可以出现三种可能："
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.11",
+      "parentId": "topic.1712.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个类型为 switch expression 声明时所使用的类型的值"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.12",
+      "parentId": "topic.1712.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "throw 一个新的 exception"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.13",
+      "parentId": "topic.1712.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个求值为正确类型的值的 code block"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.14",
+      "parentId": "topic.1712.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你必须牢记的一件非常重要的事情是：由于 switch expressions 会求值为一个特定类型的特定值，你需要考虑到所有可能的情况。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.15",
+      "parentId": "topic.1712.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果数据类型是 primitive 或 object，那么你必须提供一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`default`"
+        },
+        {
+          "kind": "text",
+          "value": " case。唯一的例外是使用一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`enum`"
+        },
+        {
+          "kind": "text",
+          "value": "，因为这样更容易考虑到每一种可能性。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.16",
+      "parentId": "topic.1712",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Switch expressions 的变体"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.17",
+      "parentId": "topic.1712.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你也可以在 switch expression 中使用冒号形式的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`case`"
+        },
+        {
+          "kind": "text",
+          "value": " statements。代码中唯一真正的区别是，一个普通的旧式 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`switch`"
+        },
+        {
+          "kind": "text",
+          "value": " statement 被赋值给一个 variable，而且没有 breaks。虽然这是一个有效的选项，但它并不理想，因为它没有利用更新、更紧凑的 arrow syntax。它还让人更容易搞不清自己看的是一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`switch`"
+        },
+        {
+          "kind": "text",
+          "value": " statement 还是一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`switch`"
+        },
+        {
+          "kind": "text",
+          "value": " expression，因为除了顶部的 variable assignment 和没有 breaks 之外，代码中没有任何视觉上的指示。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.18",
+      "parentId": "topic.1712.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 13 引入了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`yield`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword，它可以在冒号形式的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`case`"
+        },
+        {
+          "kind": "text",
+          "value": " statements 内部使用，以标识 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`case`"
+        },
+        {
+          "kind": "text",
+          "value": " statement yield 的值。它还取代了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`break`"
+        },
+        {
+          "kind": "text",
+          "value": " statement，并消除了显式提及该值被赋值给哪个 variable 的需要。如果你打算在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`case`"
+        },
+        {
+          "kind": "text",
+          "value": " statements 中使用冒号，那么使用新的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`yield`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword 是最佳选择。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.19",
+      "parentId": "topic.1712.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "int tasteValue = switch (taste) {                                               \n    case SUGAR:                                                                 \n    case PIZZA:                                                                 \n    case CHOCOLATE:                                                             \n        yield 10;                                                               \n    case MEATBALLS:                                                             \n    case STEAK:                                                                 \n        yield 7;                                                                \n    case BROCCOLI:                                                              \n        yield 4;                                                                                                                                    \n    case DIRT:                                                                  \n        yield 1;                                                                \n    default:                                                                    \n        throw new IllegalStateException(\"Invalid tastable object: \" + taste);   \n};"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.20",
+      "parentId": "topic.1712.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`yield`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword 不能在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`switch`"
+        },
+        {
+          "kind": "text",
+          "value": " statement 内部使用。同样，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`break`"
+        },
+        {
+          "kind": "text",
+          "value": " 也不能用在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`switch`"
+        },
+        {
+          "kind": "text",
+          "value": " expression 中。因此，使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`yield`"
+        },
+        {
+          "kind": "text",
+          "value": " 有助于确保你代码的读者不会忘记他们正在读的是哪种 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`switch`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.21",
+      "parentId": "topic.1712.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "还有一种折中的选项，它使用新的 arrow syntax，但在 arrow 右侧放置一个包含 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`yield`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 code block。与上面展示的 arrow case syntax 的第一个例子相比，这似乎显得不必要地冗长，但在某些情况下，这种长写法有一些优势。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`yield`"
+        },
+        {
+          "kind": "text",
+          "value": " statement 必须是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[code block](https://hyperskill.org/learn/step/16036)"
+        },
+        {
+          "kind": "text",
+          "value": " 中的最后一行，但你可以在它之前的行中调用其他函数。一个简单的例子是，在 yield 某个值之前，先把即将 yield 的值打印到 console，如下面的例子所示。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.22",
+      "parentId": "topic.1712.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "tasteValue = switch (taste) {\n    case SUGAR, PIZZA, CHOCOLATE -> {\n        System.out.println(10);\n        yield 10;\n    }\n    case MEATBALLS, STEAK -> {\n        System.out.println(7);\n        yield 7;\n    }\n    case BROCCOLI -> {\n        System.out.println(4);\n        yield 4;\n    }\n    case DIRT -> {\n        System.out.println(1);\n        yield 1;\n    }\n    default -> {\n        throw new IllegalStateException(\"Invalid tastable object: \" + taste);\n    }\n};"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.23",
+      "parentId": "topic.1712",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结论"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.24",
+      "parentId": "topic.1712.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "可以用 switch expression 代替 switch statement，使代码更简洁、更不易出错。整个 switch expression 被赋值给一个 variable，因为它 yield 一个值。除非你在 switch expression 中使用一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`enum`"
+        },
+        {
+          "kind": "text",
+          "value": "，否则你必须包含一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`default`"
+        },
+        {
+          "kind": "text",
+          "value": " case。你可以 yield 单个值、throw 一个 exception，或者使用一个最终 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[evaluates](https://hyperskill.org/learn/step/16036)"
+        },
+        {
+          "kind": "text",
+          "value": " 为单个值的 code block。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1712.body.25",
+      "parentId": "topic.1712.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这个 topic 中，我们学习了 switch expression syntax 的几种 variations。新的 arrow syntax 允许我们把所有 yield 相同 result 的 cases 放在一行；arrow 取代了 colon 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`break`"
+        },
+        {
+          "kind": "text",
+          "value": "。Java 13 引入了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`yield`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword，它可以用在 switch expressions 中，但不能用在 switch statements 中。它既可以与 colon 一起使用，也可以与 arrow syntax 一起使用，但它通常用在 code block 的末尾来 return 一个 value，往往是在该 block 中较早调用其他 functions 之后。如果 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`yield`"
+        },
+        {
+          "kind": "text",
+          "value": " 与 colon syntax 一起使用，它会取代 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`break`"
+        },
+        {
+          "kind": "text",
+          "value": "，就像 arrow 在 arrow syntax 中所做的那样。区分 switch expressions 和 switch statements 的一个简单方法是，switch expressions 中不能有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`break`"
+        },
+        {
+          "kind": "text",
+          "value": "，而 switch statements 中不能有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`yield`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/16036",
+    "upstreamTopicId": 1712,
+    "originalContentSha256": "65ced176cc1ee5ece797182e46bc83d4061f1a6bc485598bd61871abf7737222"
+  }
+}

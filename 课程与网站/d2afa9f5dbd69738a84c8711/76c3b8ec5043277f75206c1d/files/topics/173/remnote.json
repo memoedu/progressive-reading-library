@@ -1,0 +1,700 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-173",
+  "title": "Reading files",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.174",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "File processing"
+        }
+      ]
+    },
+    {
+      "id": "topic.173",
+      "parentId": "category.174",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Reading files"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.1",
+      "parentId": "topic.173",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "标准的 Java class library 提供了几种从 files 中 read data 的方式。其中一些相当旧，另一些是最近才出现的。在本主题中，我们只考虑两种基本方法，目前这已经足够了。你可以选择最适合你的那一种。"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.2",
+      "parentId": "topic.173",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 Scanner 读取数据"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.3",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "可以使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.util.Scanner`"
+        },
+        {
+          "kind": "text",
+          "value": " 从 files 中 read data。这个 class 是一种读取 input data 的 high-level approach。它允许通过使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[regular expressions](https://hyperskill.org/learn/step/3636)"
+        },
+        {
+          "kind": "text",
+          "value": " 来 read primitive types 或 strings。"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.4",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "首先，我们需要创建一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.io.File`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 instance，然后创建一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Scanner`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 instance 并传入 file object。之后，我们可以通过以与从 standard input 读取相同的方式使用 scanner 来从 file 中 get data。"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.5",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "假设你有一个名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`pathToFile`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 string。它保存着指向一个 file 的 path，该 file 包含由 spaces 分隔的 numbers 序列。"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.6",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们创建一个 file object，然后创建一个 scanner 来从 file 中 read data。"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.7",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "File file = new File(pathToFile);\nScanner scanner = new Scanner(file); // it throws FileNotFoundException (checked)"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.8",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当你创建一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Scanner`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 instance 并传入一个 file 时，你必须处理 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[checked exception](https://hyperskill.org/learn/step/3636)"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "`FileNotFoundException`"
+        },
+        {
+          "kind": "text",
+          "value": "。你也可以将该 method 声明为抛出这个 exception。"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.9",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在，我们可以使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Scanner`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 methods 来将 data 读取为 strings、integers 等。"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.10",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们从 file 中读取一行"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.11",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "while (scanner.hasNext()) {\n    System.out.print(scanner.nextLine());\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.12",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这段代码从 file 中读取每一行，并将其输出到 standard output。"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.13",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 scanner 之后，我们应该 close 这个 object 以避免 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[leaks](https://en.wikipedia.org/wiki/Resource_leak)"
+        },
+        {
+          "kind": "text",
+          "value": "。close scanners 并 handle exceptions 的一种便捷方式是使用如下的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**try-with-resources**"
+        },
+        {
+          "kind": "text",
+          "value": " statement。"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.14",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Scanner`"
+        },
+        {
+          "kind": "text",
+          "value": " 用法的完整示例展示如下："
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.15",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "File file = new File(pathToFile);\n \ntry (Scanner scanner = new Scanner(file)) {\n    while (scanner.hasNext()) {\n        System.out.print(scanner.nextLine() + \" \");\n    }\n} catch (FileNotFoundException e) {\n    System.out.println(\"No file found: \" + pathToFile);\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.16",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "然后，对于一个包含以下内容的 file："
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.17",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "first line\nsecond line\nthird line"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.18",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "该 program 向 console 输出以下结果："
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.19",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "first line second line third line"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.20",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "scanner 还允许你 read integers、boolean、doubles 以及其他 types。相应的方法具有类似 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`nextInt`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`nextBoolean`"
+        },
+        {
+          "kind": "text",
+          "value": " 等名称。如果没有新的 data 可用，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`next`"
+        },
+        {
+          "kind": "text",
+          "value": " methods 会 throw "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.util.NoSuchElementException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.21",
+      "parentId": "topic.173.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "与其将读取的 data 显示在 standard output 中，你可以将其存储在一个 array 或一个 string 中。"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.22",
+      "parentId": "topic.173",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "将 file 中的所有 text 作为单个 string 读取"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.23",
+      "parentId": "topic.173.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在本主题中，我们将仅限于学习如何读取整个 text file。注意，这个方法只应用于"
+        },
+        {
+          "kind": "markdown",
+          "value": "*小的 text files*"
+        },
+        {
+          "kind": "text",
+          "value": "。所谓小，我们是指它们的大小小于 JVM 可用的 RAM。这对于学习和执行小任务来说已经绰绰有余。"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.24",
+      "parentId": "topic.173.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "首先，进行以下 imports："
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.25",
+      "parentId": "topic.173.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.nio.file.Files;\nimport java.nio.file.Paths;"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.26",
+      "parentId": "topic.173.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Files`"
+        },
+        {
+          "kind": "text",
+          "value": " class 由对 files 进行操作的 methods 组成，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Paths`"
+        },
+        {
+          "kind": "text",
+          "value": " class 包含一组 methods，这些 methods 返回一个特殊 object 来表示指向 file 的 path。"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.27",
+      "parentId": "topic.173.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下 method 返回来自指定 file 的所有 text："
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.28",
+      "parentId": "topic.173.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static String readFileAsString(String fileName) throws IOException {\n    return new String(Files.readAllBytes(Paths.get(fileName)));\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.29",
+      "parentId": "topic.173.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们尝试使用 method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`readFileAsString`"
+        },
+        {
+          "kind": "text",
+          "value": " 从 file "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HelloWorld.java`"
+        },
+        {
+          "kind": "text",
+          "value": " 中 read "
+        },
+        {
+          "kind": "markdown",
+          "value": "[source code](https://hyperskill.org/learn/step/3636)"
+        },
+        {
+          "kind": "text",
+          "value": "，并将其 print 到 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[standard output](https://hyperskill.org/learn/step/3636)"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`HelloWorld.java`"
+        },
+        {
+          "kind": "text",
+          "value": " 包含一个在最早的主题之一“The first program”中提到的 traditional basic program。"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.30",
+      "parentId": "topic.173.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.io.IOException;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class ReadingFileDemo {\n    public static String readFileAsString(String fileName) throws IOException {\n        return new String(Files.readAllBytes(Paths.get(fileName)));\n    }\n\n    public static void main(String[] args) {\n        String pathToHelloWorldJava = \"/home/username/Projects/hello-world/HelloWorld.java\";\n        try {\n            System.out.println(readFileAsString(pathToHelloWorldJava));\n        } catch (IOException e) {\n            System.out.println(\"Cannot read file: \" + e.getMessage());\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.31",
+      "parentId": "topic.173.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它 print 这个 source code："
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.32",
+      "parentId": "topic.173.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "package org.hyperskill;\n\npublic class HelloWorld {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, world!\");\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.33",
+      "parentId": "topic.173.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Note**"
+        },
+        {
+          "kind": "text",
+          "value": " ，修改上面的 code 使其从 standard input 而不是 hardcoding 来 read 目标 file 的 path 并不困难。"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.34",
+      "parentId": "topic.173",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.173.body.35",
+      "parentId": "topic.173.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.util.Scanner`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 method 便于从 file 中 read 各种 data types。当使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Scanner`"
+        },
+        {
+          "kind": "text",
+          "value": " 进行 read 时，你需要处理 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`FileNotFoundException`"
+        },
+        {
+          "kind": "text",
+          "value": " exception 或声明它。建议在使用后通过 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**try-with-resources**"
+        },
+        {
+          "kind": "text",
+          "value": " 关闭 Scanner。使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Files `"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Paths `"
+        },
+        {
+          "kind": "text",
+          "value": " classes 的 method 提供了将整个 text 从 file 中作为单个 string read 的能力。将整个 text 从 file 中作为单个 string read 适用于 small files。这些 methods 为在 Java 中处理 files 提供了便捷的工具。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3636",
+    "upstreamTopicId": 173,
+    "originalContentSha256": "9d28610e8febad288023e1a24b06f3439edbd96e06724f22849d5f69b7561efe"
+  }
+}

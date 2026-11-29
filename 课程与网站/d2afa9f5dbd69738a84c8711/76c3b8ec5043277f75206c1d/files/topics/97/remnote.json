@@ -1,0 +1,578 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-97",
+  "title": "Iterating over arrays",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.187",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Arrays"
+        }
+      ]
+    },
+    {
+      "id": "topic.97",
+      "parentId": "category.187",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Iterating over arrays"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.1",
+      "parentId": "topic.97",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当我们处理 array 的 elements 时，我们经常需要执行某种 algorithm。例如，我们可能需要 sort 它们、find 最大 element、只 print 正数、reverse 顺序、计算一系列数字的 arithmetic average，等等。"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.2",
+      "parentId": "topic.97",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 loops 处理 arrays"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.3",
+      "parentId": "topic.97.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "通过用 loop 遍历 array 来处理它相当有用。array 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`length`"
+        },
+        {
+          "kind": "text",
+          "value": " property 可以帮助你避免 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ArrayIndexOutOfBoundsException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.4",
+      "parentId": "topic.97.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你可以用其 element 的 index 的 square 来 fill 一个 array。下面的示例展示了如何做："
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.5",
+      "parentId": "topic.97.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "int n = 10; // the size of an array\nint[] squares = new int[n]; // creating an array with the specified size\n\nSystem.out.println(Arrays.toString(squares)); // [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\n\n/* iterating over the array */\nfor (int i = 0; i < squares.length; i++) {\n    squares[i] = i * i; // set the value by the element index \n}\n\nSystem.out.println(Arrays.toString(squares)); // [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.6",
+      "parentId": "topic.97.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "上面的代码创建了一个十元素的 array，初始时全为零。然后它将每个 element 的 value 设置为其 index 的 square。它将 array 转换为 string，在方括号内显示所有 elements，并在屏幕上 print 这个 string。"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.7",
+      "parentId": "topic.97.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "接下来，让我们看看如何使用 loop 来 check array 的 elements order。"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.8",
+      "parentId": "topic.97.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面的程序 verifies 所提供的 array 是否 sorted in ascending order。如果是，它 prints \"OK\"，如果不是，则 prints \"BROKEN\"。"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.9",
+      "parentId": "topic.97.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "int[] numbers = { 1, 2, 3, 4, 5, 10, 6 }; // the order is broken\n\nboolean broken = false; // suppose the array is well-ordered\n\n/* iterating over the array */\nfor (int i = 1; i < numbers.length; i++) {\n    \n    if (numbers[i] < numbers[i - 1]) { // if the order is broken\n        broken = true; // write a result\n        break;         // terminate the loop\n    }\n}\n\nif (broken) {\n    System.out.println(\"BROKEN\");\n} else {\n    System.out.println(\"OK\");\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.10",
+      "parentId": "topic.97.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这个程序中，对于所提供的 array，output 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`\"BROKEN\"`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.11",
+      "parentId": "topic.97.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你也可以使用 while 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[do-while loops](https://hyperskill.org/learn/step/3602)"
+        },
+        {
+          "kind": "text",
+          "value": " 来进行 array iterations，但这些通常不那么常用。"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.12",
+      "parentId": "topic.97",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "从 standard input 读取 array"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.13",
+      "parentId": "topic.97.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你也可以使用 loop 从 standard input 读取 array 的所有 elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.14",
+      "parentId": "topic.97.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "例如，以下 input 由两行组成。第一行是 array 的 length，第二行是它的所有 elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.15",
+      "parentId": "topic.97.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "5\n101 102 504 302 881"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.16",
+      "parentId": "topic.97.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们将使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Scanner`"
+        },
+        {
+          "kind": "text",
+          "value": " 读取这些数字（也可以使用其他读取工具），然后 output 我们读取的所有数字。"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.17",
+      "parentId": "topic.97.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Scanner scanner = new Scanner(System.in);\n        \nint len = scanner.nextInt(); // reading a length\nint[] array = new int[len];  // creating an array with the specified length\n        \nfor (int i = 0; i < len; i++) {\n    array[i] = scanner.nextInt(); // read the next number of the array\n}\n\nSystem.out.println(Arrays.toString(array)); // output the array\n\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.18",
+      "parentId": "topic.97.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "程序 outputs："
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.19",
+      "parentId": "topic.97.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "[101, 102, 504, 302, 881]"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.20",
+      "parentId": "topic.97",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 for-each loop"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.21",
+      "parentId": "topic.97.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "自从 Java 5 以来，就有一种特殊形式的 for-loop，称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**for-each**"
+        },
+        {
+          "kind": "text",
+          "value": "。它用于 iterate 遍历 array、string 或 collection 的每个 element。有了它，你就不必处理 indices。"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.22",
+      "parentId": "topic.97.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它看起来是这样的："
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.23",
+      "parentId": "topic.97.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "for (type var : array) { \n    //statements using var\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.24",
+      "parentId": "topic.97.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "而读取方式是这样的：对于 array "
+        },
+        {
+          "kind": "markdown",
+          "value": "`array`"
+        },
+        {
+          "kind": "text",
+          "value": " 中类型为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`type`"
+        },
+        {
+          "kind": "text",
+          "value": " 的每个 element "
+        },
+        {
+          "kind": "markdown",
+          "value": "`var`"
+        },
+        {
+          "kind": "text",
+          "value": "，执行 body 中的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[statements](https://hyperskill.org/learn/step/3602)"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.25",
+      "parentId": "topic.97.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们更仔细地看看这些 components。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`type`"
+        },
+        {
+          "kind": "text",
+          "value": " 指定了在每次 iteration 期间将存储一个 array element 的 variable type。通常，这个 type 与 array element 的 type 相匹配。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`var`"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "[variable](https://hyperskill.org/learn/step/3602)"
+        },
+        {
+          "kind": "text",
+          "value": " 在每次 iteration 中持有一个 array element。它的 value 随每次 iteration 变化，以存储下一个 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.26",
+      "parentId": "topic.97.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在让我们使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[**for-each loop**](https://hyperskill.org/learn/step/3602)"
+        },
+        {
+          "kind": "text",
+          "value": " 来计算给定 character array 中 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`'a'`"
+        },
+        {
+          "kind": "text",
+          "value": " letters 的数量："
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.27",
+      "parentId": "topic.97.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "char[] characters = { 'a', 'b', 'c', 'a', 'b', 'c', 'a' };\n\nint counter = 0;\nfor (char ch : characters) {\n    if (ch == 'a') {\n        counter++;\n    }\n}\n\nSystem.out.println(counter); // it outputs \"3\"\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.28",
+      "parentId": "topic.97.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们可以用标准的 for-loop 达到同样的 result："
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.29",
+      "parentId": "topic.97.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "char[] characters = {'a', 'b', 'c', 'a', 'b', 'c', 'a'};\n\nint counter = 0;\nfor (int i = 0; i < characters.length; i++) {\n    if (characters[i] == 'a') {\n        counter++;\n    }\n}\n\nSystem.out.println(counter); // it outputs \"3\""
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.30",
+      "parentId": "topic.97.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "for-each loop 确实有一些 limitations。你不能用它来 modify 一个 array，因为我们用于 iterations 的 variable 并不持有实际的 array element，只是一个 copy。你也不能通过 index 来 retrieve 一个 element，因为 index 没有被使用。最后，我们不能以每次 iteration 超过一步的方式 move through 一个 array：我们逐个 iterate through 每个 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.31",
+      "parentId": "topic.97.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "缺少 indices 让代码更 readable。for-each loop 也帮助我们避免一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ArrayIndexOutOfBoundsException`"
+        },
+        {
+          "kind": "text",
+          "value": "。这些 benefits 使它成为 array iteration 的 popular choice。"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.32",
+      "parentId": "topic.97",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.97.body.33",
+      "parentId": "topic.97.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 loops 是处理一个 array of elements 的 convenient way。Loops 让你 perform 各种 algorithms、go through 一个 array，并从 standard input 读取 inputs。for-each loop 是一种特定的 for-loop kind，经常被用来 go through 一个 array、string 或 collection 的每个 element，而不使用它们的 indices。尽管它有一些 limitations，它有助于 code readability 并防止 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ArrayIndexOutOfBoundsException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3602",
+    "upstreamTopicId": 97,
+    "originalContentSha256": "577eaf32d3df7acc6a37fa9bfcd4f93052a1ca921b19dc01bddb9bcd8e9a0d19"
+  }
+}

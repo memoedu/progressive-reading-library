@@ -1,0 +1,578 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-985",
+  "title": "Functional decomposition",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.95",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.985",
+      "parentId": "category.95",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functional decomposition"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.1",
+      "parentId": "topic.985",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你已经知道如何在 Java 中创建 simple methods。这是一项非常有用的技能，可以帮助你缩短代码、复用一些 operations，并让你的程序更易读。"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.2",
+      "parentId": "topic.985",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一步一步地，你的 programming tasks 变得越来越复杂，你的 methods 也是如此。尽管你可以创建一个被包裹在一个 solid method 甚至一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`main`"
+        },
+        {
+          "kind": "text",
+          "value": " method 中的复杂程序，但更好的做法是把程序划分为若干更具体、易于阅读和理解的 methods。把一个复杂程序划分为 subroutines 的方法称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**[functional decomposition](https://hyperskill.org/learn/step/10570)**"
+        },
+        {
+          "kind": "text",
+          "value": "。\n\n\n\n在本主题中，我们将看到如何把某个特定问题的 solution decompose 为 methods。"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.3",
+      "parentId": "topic.985",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "解决 complex tasks"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.4",
+      "parentId": "topic.985.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "把一些问题 decompose 为若干 subproblems 的想法本身相当直观。如果你想烤一个披萨，你不会只是把所有食材放进烤箱：相反，你会把这个过程拆分为一个个独立的任务——从制作面团到实际烘烤。"
+        },
+        {
+          "kind": "markdown",
+          "value": "*Functional*"
+        },
+        {
+          "kind": "text",
+          "value": " decomposition 与烤披萨无关，但它基于同样的原则：把一个 problem 拆分为称为 methods 的小块。"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.5",
+      "parentId": "topic.985.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们考虑一个例子。设想一个模拟 Smart home app 的程序。这个 app 用于控制可以远程访问的家用设备：无线音箱系统、灯、家庭安防、门锁，甚至机器人。假设我们有一个简单的 Smart home app，它可以执行三个 actions：打开或关闭音乐、开灯和关灯，以及控制门锁。让我们把这些 actions 视为我们计算机程序的组成部分。"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.6",
+      "parentId": "topic.985.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果我们 decompose 这个 task，那么它的 algorithm 大体上可以这样描述："
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.7",
+      "parentId": "topic.985.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Parse 输入数据（输入的 password）；"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.8",
+      "parentId": "topic.985.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Check 这个 password 是否正确；"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.9",
+      "parentId": "topic.985.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "询问用户他们想做什么；"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.10",
+      "parentId": "topic.985.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果这个 action 受支持，就 perform 它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.11",
+      "parentId": "topic.985.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "设想你把这个程序包裹在代码中，但没有使用任何 method。它的结构会是这样："
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.12",
+      "parentId": "topic.985.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "        // ...\n        int password = 76543210;\n        String speakersState;\n        String lampState;\n        String doorState;\n\n        // reading the password\n        System.out.println(\"Enter password: \");\n        int passwordInput = scanner.nextInt();\n\n        // checking if the password is correct\n        if (passwordInput != password) {\n            System.out.println(\"Incorrect password!\");\n        } else {\n            // asking the user what they want to do\n            System.out.println(\"Choose the object: 1 – speakers, 2 – lamp, 3 – door\");\n            String action = scanner.next();\n            \n            switch (action) {\n                case \"1\":\n                    // asking the user about speakers\n                    \n                    switch (speakersState) {\n                        case \"on\":\n                            // ...\n                        case \"off\":\n                            // ...\n                        default:\n                            // ...\n                    }\n                    break;\n                case \"2\":\n                    // asking the user about lights...\n                case \"3\":\n                    // asking the user about the door...\n                }\n        }"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.13",
+      "parentId": "topic.985.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "尽管你看到的只是一个真实程序的截断版本，这段代码看起来仍然过于臃肿。与此同时，它对我们的问题运行得完全正常，我们本可以就这样保留它。然而，之后我们可能想根据自己的需求调整它或扩展它的 functionality。"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.14",
+      "parentId": "topic.985.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果我们希望这段代码能为许多用户而不只是一个用户工作，或者扩展 actions 的数量、让它们更复杂，那该怎么办？这段代码的某些部分会有用，而某些部分可能会被删除。为了让这段代码不那么特定、更加灵活，我们可以使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*functional*"
+        },
+        {
+          "kind": "text",
+          "value": " decomposition。"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.15",
+      "parentId": "topic.985",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "把一个程序 decompose 为 methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.16",
+      "parentId": "topic.985.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Functional decomposition**"
+        },
+        {
+          "kind": "text",
+          "value": " 就是把一个 problem decompose 为若干 functions 或 methods 的过程。每个 method 完成一个特定的 task，这样我们就可以依次 perform 这些 methods 来得到我们需要的结果。当我们看一个 problem 时，我们需要思考哪些 actions 我们可能想重复多次，或者反过来，单独 perform。这就是我们得到所需 methods 的方式。结果是，这些 methods 更易于阅读、理解、复用、测试和调试。"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.17",
+      "parentId": "topic.985.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们再次看看我们的 Smart home app，弄清楚哪些步骤可以转化为独立的 methods。首先，我们可以把主要的 operations 分成三个 methods：一个 method 控制音乐，另一个开灯和关灯，第三个操作门锁。看看控制音乐的 method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`controlMusic()`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.18",
+      "parentId": "topic.985.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Methods "
+        },
+        {
+          "kind": "markdown",
+          "value": "`controlLight()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`controlDoor()`"
+        },
+        {
+          "kind": "text",
+          "value": " 遵循相同的 algorithm。"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.19",
+      "parentId": "topic.985.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "// method that turns the music on and off\n\npublic static void controlMusic() {\n    Scanner scanner = new Scanner(System.in);\n    System.out.println(\"on/off?\");\n    String tumbler = scanner.next();\n    if (tumbler.equals(\"on\")) {\n        System.out.println(\"The music is on\");\n    } else if (tumbler.equals(\"off\")) {\n        System.out.println(\"The music is off\");\n    } else {\n        System.out.println(\"Invalid operation\");\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.20",
+      "parentId": "topic.985.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这些 controlling methods perform 我们 app 提供的主要 actions。当然，这些 actions 被大大简化了，但这里的主要目标是展示修改我们程序 functionality 的过程。"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.21",
+      "parentId": "topic.985.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了让一切正常工作，我们需要创建一个检查 password 的 method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.22",
+      "parentId": "topic.985.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "// method that verifies the password and gives access to Smart home actions if the password is correct\npublic static void accessSmartHome() {\n    Scanner scanner = new Scanner(System.in);\n    final int password = 76543210;\n    System.out.println(\"Enter password: \");\n    int passwordInput = scanner.nextInt();\n    if (passwordInput == password) {\n        chooseAction();\n    } else {\n        System.out.println(\"Incorrect password!\");\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.23",
+      "parentId": "topic.985.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "此外，我们需要一个带有主菜单的 method，你可以在其中选择 action，因此我们创建了一个 method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`chooseAction()`"
+        },
+        {
+          "kind": "text",
+          "value": "。这个 method 询问用户他们想 perform 哪个 action，并把控制权交给 perform 所选 action 的 method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.24",
+      "parentId": "topic.985.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "最后，我们可以在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`main`"
+        },
+        {
+          "kind": "text",
+          "value": " method 中运行我们 decomposed 的 program，这个 method 在我们的 program 启动时被调用一次："
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.25",
+      "parentId": "topic.985.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static void main(String[] args) {\n    accessSmartHome();\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.26",
+      "parentId": "topic.985.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 method 调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`accessSmartHome`"
+        },
+        {
+          "kind": "text",
+          "value": "，它要求输入 password，并且如果它正确，就允许我们 manage 这个 Smart home。"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.27",
+      "parentId": "topic.985",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "添加 new features"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.28",
+      "parentId": "topic.985.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在，如果我们想添加另一个 action，我们所要做的就是定义带有这个 action 的 method。例如，我们有了一个新的 Smart device，一个 electric kettle。我们创建一个 method，它将它 switches on and off。为了获得对新 method 的访问，我们需要通过添加一个新的 case statement 来修改 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`chooseAction()`"
+        },
+        {
+          "kind": "text",
+          "value": " method："
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.29",
+      "parentId": "topic.985.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "// method that controls electric kettle\npublic static void controlKettle() {\n    // ...\n}\n\n// method with the main menu for choosing the action\npublic static void chooseAction() {\n    Scanner scanner = new Scanner(System.in);\n// adding case 4\n    System.out.println(\"Choose the object: 1 – speakers, 2 – lamp, 3 – door, 4 – kettle\");\n    // ...\n        case 4:\n            controlKettle();\n            break;\n    // ...\n    }"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.30",
+      "parentId": "topic.985.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，我们现在有了一个真正 functioning 的 program，如果我们决定稍微改变它，它不会 fall apart。我们可以轻松地 test 单独的 components，因为它们被定义在单独的 methods 中。这也使得将来 support 这个 program 更容易。"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.31",
+      "parentId": "topic.985",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结论"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.32",
+      "parentId": "topic.985.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在本主题中，我们学习了 functional decomposition 的重要性。它被用来将一个 program 划分为若干个 methods。这种方法有很多优点。它帮助我们："
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.33",
+      "parentId": "topic.985.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "structure 这个 code；"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.34",
+      "parentId": "topic.985.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "遵循这个 program 的 general logic；"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.35",
+      "parentId": "topic.985.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "轻松地 make changes；"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.36",
+      "parentId": "topic.985.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "test 单独的 methods。"
+        }
+      ]
+    },
+    {
+      "id": "topic.985.body.37",
+      "parentId": "topic.985.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functional decomposition 并不是一切的关键，但使用这种方法将帮助你创建整洁且易于理解的 programs，这些 programs 易于 work with。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/10570",
+    "upstreamTopicId": 985,
+    "originalContentSha256": "bf7bef8be8c1da9dc48726277a025c23e70a28ba42edbb8a1e4e9b084ed2b115"
+  }
+}

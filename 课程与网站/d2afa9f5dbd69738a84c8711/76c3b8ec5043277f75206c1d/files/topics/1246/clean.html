@@ -1,0 +1,54 @@
+<p>在之前的主题中，你已经见过两个相当相似的 class：<code class="java">ArrayList</code> 和 <code class="java">LinkedList</code>。它们都 implement 了 <code class="java">List</code> interface，并为 storing 和 accessing elements 提供了有用的 features。该用哪一个？生活的真相是，不同的问题需要不同的方法。要做出正确的选择，你需要理解在哪种情况下谁是赢家。而今天你终于会为做出这个选择做好准备：我们将踏上一段激动人心的旅程，详细比较 <code class="java">ArrayList</code> 和 <code class="java">LinkedList</code>。</p>
+<h5 id="what-is-inside">里面是什么？</h5>
+<p>让我们先快速而直观地概览一下我们的 lists 内部是什么样子。<br/>
+在内部，一个 <code class="java">ArrayList</code> 是一个 resizable array of objects，其中每个 element 都有一个 index。</p>
+<p style="text-align: center;"><picture><img alt="ArrayList data structure" height="121" src="https://ucarecdn.com/bba5a7fb-a17d-475a-b790-c44a3bdd039f/" width="518"/></picture></p>
+<p>一个 <code class="java">LinkedList</code> 是一个基于 connected nodes 的 doubly-linked list。<code class="java">LinkedList</code> 存储它的 <em>head</em> 和 <em>tail</em>。</p>
+<p style="text-align: center;"><picture><img alt="LinkedList data structure" height="141" src="https://ucarecdn.com/18c8bec4-b03f-4927-aee9-86db5180dcd7/" width="867"/></picture></p>
+<p>一个 node 是一个有三个 fields 的 class：element 本身、previous 和 next node。</p>
+<p style="text-align: center;"><picture><img alt="Node class" height="197" src="https://ucarecdn.com/974f57f9-562f-4269-ad3d-3b6257b805f6/" width="140"/></picture></p>
+<p>现在，带着这些图景，是时候思考标准操作对两者来说会有多快，以及为什么。</p>
+<h5 id="first-round-arraylist">第一轮：ArrayList</h5>
+<p>一个 <code class="java">ArrayList</code> 的逻辑很简单：因为它在内部是一个 array，所以 <code class="java">get(int index)</code> 和 <code class="java">set(int index, E element)</code> 操作会很快。换句话说，access by an index 的时间复杂度是 <em>O(1)</em>。<br/>
+<br/>
+如果你使用 <code class="java">add(E e)</code> 操作，一个新的 element 会被添加到 <code class="java">ArrayList</code> 的末尾。这也会很快，花费 constant time 来完成，所以复杂度会相同：<em>O(1)</em>。</p>
+<p>但如果你想通过 <code class="java">add(int index, E element)</code> 操作向 <code class="java">ArrayList</code> 中 insert 一个 element，情况就会不同。要把新的 element 放到特定的 index，<code class="java">ArrayList</code> 需要移动所有后续的 elements。</p>
+<p style="text-align: center;"><picture><img alt="Inserting into Array List" height="350" src="https://ucarecdn.com/276bd49d-651f-4753-abe5-1ef24087f673/" width="644"/></picture></p>
+<p>在我们的例子中，insertion 之后，element <code class="java">"Array"</code> 的 index 会是 4，element <code class="java">"List!"</code> 的 index 会是 5。如果有很多后续的 elements，这个操作会相当长，时间复杂度为 <em>O(n)</em>。</p>
+<p>让我们看看 Java 内部实际发生了什么。</p>
+<p>当你想要向 <em>full</em> 的 <code class="java">ArrayList</code> 添加一个新的 element 时，首先会创建一个更大的新 array。然后所有现有的 elements 会被复制到那个新 array。只有在那之后，你的新 element 才会被添加。所以，最坏时间复杂度会是 <em>O(n)</em>。</p>
+<p> </p>
+<p></p><div class="alert alert-primary">
+<p>一个 <code class="java">ArrayList</code> 是一个 resizable array，所以当你填满它的 initial size 时，它会变得更大，而且这会一次又一次地发生。</p>
+<p></p></div>
+<p> </p>
+<p> </p>
+<p>最后一个操作是 <code class="java">remove(int index)</code>。当你想 remove 一个 element 时，所有后续的 elements 都必须被移动。</p>
+<p style="text-align: center;"><picture><img alt="operation remove in ArrayList" height="311" src="https://ucarecdn.com/07c7f67b-3c21-451a-826f-c498c0bf49f5/" width="523"/></picture></p>
+<p>由于要移动所有后续的 elements，这个操作对于长 list 来说不会很高效，时间复杂度为 <em>O(n)</em>。</p>
+<p>现在你知道 <code class="java">ArrayList</code> 发生了什么，是时候关注一下它的对手 <code class="java">LinkedList</code> 了。</p>
+<h5 id="final-round-linkedlist">最后一轮：LinkedList</h5>
+<p>一个 <code class="java">LinkedList</code> 不是 array，所以它不支持 fast access by index。但它<em>可以</em>通过 index 到达一个 element。为了做到这一点，<code class="java">LinkedList</code> 会决定 head 或 tail 哪个离那个 index 更近。然后从 head 或 tail 出发，<code class="java">LinkedList</code> 会遍历所有 elements，直到它到达所需的那个。</p>
+<p style="text-align: center;"><code class="java">firstElement.next.next.next.next.next.next...</code></p>
+<p>让我们从 <code class="java">get(int index)</code> 和 <code class="java">set(int index, E element</code> 操作开始。</p>
+<p style="text-align: center;"><picture><img alt="linked list get element" height="144" src="https://ucarecdn.com/712cb4d1-4674-4b48-9370-b6f607c06675/" width="886"/></picture></p>
+<p>要获取一个 index 为 1 的 element <code class="java">"am"</code>，<code class="java">LinkedList</code> 会从 head 开始。在我们的例子中，<code class="java">LinkedList</code> 只需要经过一条 link：在 element <code class="java">"I"</code> 和 element <code class="java">"am"</code> 之间。但如果你有一个很长的 <code class="java">LinkedList</code>，而所需的 index 在中间，这些操作 <code class="java">get(int index)</code> 和 <code class="java">set(int index, E element</code> 会花费大量时间。所以，在糟糕的情况下，时间复杂度会是 <em>O(n)</em>。</p>
+<p>向 <code class="java">LinkedList</code> 的末尾添加一个 element 是一个 fast operation。<code class="java">LinkedList</code> 会将新的 element <code class="java">"Hello!"</code> 与最后一个 element <code class="java">"List"</code> 连接起来，并使 element <code class="java">"Hello"</code> 成为新的 tail。</p>
+<p> </p>
+<p><picture><source media="(max-width: 480px)" srcset="https://ucarecdn.com/451dc838-5ba1-4a51-adbc-6cfc81135c93/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/451dc838-5ba1-4a51-adbc-6cfc81135c93/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/451dc838-5ba1-4a51-adbc-6cfc81135c93/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/451dc838-5ba1-4a51-adbc-6cfc81135c93/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/451dc838-5ba1-4a51-adbc-6cfc81135c93/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/451dc838-5ba1-4a51-adbc-6cfc81135c93/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/451dc838-5ba1-4a51-adbc-6cfc81135c93/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/451dc838-5ba1-4a51-adbc-6cfc81135c93/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/451dc838-5ba1-4a51-adbc-6cfc81135c93/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><img alt="linked list adding tail" height="173" src="https://ucarecdn.com/451dc838-5ba1-4a51-adbc-6cfc81135c93/" width="989"/></picture></p>
+<p>所以它总是花费 constant time，而 <code class="java">add(E e)</code> 的 complexity 是 <em>O(1)</em>。</p>
+<p>除了方法 <code class="java">add(E e)</code> 之外，还有另外两个方法：<code class="java">addFirst(E e)</code> 和 <code class="java">addLast(E e)</code>。正如你可以从它们的名字中理解的那样，它们分别将 element 添加到 <code class="java">LinkedList</code> 的 head 和 tail 中。它们的内部机制与方法 <code class="java">add(E e)</code> 完全相同。而且它们的 complexity 也是 <em>O(1)</em>。方法 <code class="java">addLast(E e)</code> 等价于方法 <code class="java">add(E e)</code>。区别在于方法 <code class="java">add(E e)</code> 返回 <code class="java">boolean</code>，而方法 <code class="java">addLast(E e)</code> 返回 <code class="java">void</code>。</p>
+<p>那么用操作 <code class="java">add(int index, E element)</code> 在特定 index 插入一个 element 呢？</p>
+<p>要添加一个 element，<code class="java">LinkedList</code> 需要到达所需的位置，然后只改变新 element 邻居的 links。</p>
+<p style="text-align: center;"><picture><img alt="linked list adding element" height="113" src="https://ucarecdn.com/cfadf3d0-1020-4b63-abb7-3c5461d3f330/" width="483"/></picture></p>
+<p>就是这样：将新的 element 与前一个和后一个 element 连接起来，insertion 就完成了。不需要像在 <code class="java">ArrayList</code> 中那样移动 elements。</p>
+<p>如果你在 head 或 tail 附近添加新的 elements，它的 time complexity 会是 <em>O(1)</em>。在大多数情况下，它是一个 fast operation。但如果你的 list 非常长，那么到达中间的 element 就不会那么快。所以，在糟糕的情况下，time complexity 会是 <em>O(n)</em>。</p>
+<p>最后一个是 <code class="java">remove(int index)</code> operation。机制相同，<code class="java">LinkedList</code> 需要到达该 element 并改变 links。</p>
+<p style="text-align: center;"><picture><img alt="operation remove in LinkedList" height="229" src="https://ucarecdn.com/986a5213-bd7d-4399-9532-2d5d9537c4f0/" width="859"/></picture></p>
+<p>通过改变邻居的 links，不需要的 element 会被删除。同样，在大多数情况下，它是一个 fast operation<em>。</em>但对于从非常长的 <code class="java">LinkedList</code> 中间移除 element，time complexity 会是 <em>O(n)</em>。</p>
+<p><code class="java">LinkedList</code> 还有另外两个有用的方法：<code class="java">removeFirst()</code> 和 <code class="java">removeLast()</code>。对于它们，LinkedList 不需要 traverse 这些 elements。它只是移除第一个或最后一个 element，并分别改变 head 或 tail。这两个操作的 time complexity 都是 <em>O(1)</em>。</p>
+<h5 id="and-the-winner-is">而赢家是……</h5>
+<p>让我们用一个表格来说明要点：</p>
+<p style="text-align: center;"><picture><img alt="LinkedList and ArrayList comparison table" height="277" src="https://ucarecdn.com/c271364c-3c5e-488d-858c-9bf3074551c2/" width="690"/></picture></p>
+<p>所以，在我们的竞争中并没有绝对的赢家。是的，<code class="java">ArrayList</code> 更受欢迎，但事实上，一切都取决于你正在处理的任务。对于所有操作，无法预先判断它们是快的还是花费很长时间。这取决于你的 list 的大小以及你正在处理它的哪一部分。对你来说最重要的是理解这些操作是如何工作的。有时可能很难做出正确的选择，但有了这种理解，你一定会避免愚蠢的错误。</p>
+<p>还有一个理由让你特别关注这个话题：你很有可能在 job interview 中被问到 <code class="java">ArrayList</code> 和 <code class="java">LinkedList</code> 之间的差异。</p>

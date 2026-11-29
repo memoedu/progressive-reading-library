@@ -1,0 +1,97 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3525",
+  "knowledge_graph": {
+    "current_topic_id": 37,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      95,
+      37
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Methods / Overloading",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 95,
+        "parent_id": 1258,
+        "title": "Methods",
+        "url": "https://hyperskill.org/knowledge-map/95"
+      }
+    ]
+  },
+  "topic": {
+    "id": 37,
+    "title": "Overloading",
+    "theory": 3525,
+    "parent_id": 95,
+    "depth": 5,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      1033
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 3525,
+    "title": "Overloading",
+    "topic": 37,
+    "topic_theory": 3525,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:21:35.069000Z",
+    "content_updated_at": "2025-02-13T11:13:24.142000Z",
+    "block": {
+      "name": "text",
+      "text": "<p><strong>Method overloading</strong> is a programming concept that allows you to design numerous methods that share the same name but have distinct arguments. When a method is called, the language determines which version of the method to run based on the number, types, and order of the arguments given. With method overloading, you can declare different versions of a method with the same name, creating code that is more concise and easier to understand while still handling all sorts of inputs.</p>\n<p>Overloading allows you to change a method’s signature: the number of parameters, their type, or both. If methods have the same name, but a different number or type of parameters, they are <strong>overloaded</strong>. It means you can invoke different methods by the same name by passing different arguments.</p>\n<h5 id=\"what-is-a-method-signature\">What is a method signature?</h5>\n<p>A <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3525\" target=\"_blank\" title=\"In Java, a method signature is a unique identifier for a method that comprises the method's name and its argument type. | It specifies the number, type, and order of parameters that a method expects as input. Method signatures are used to distinguish between methods with the same name that take various kinds or quantities of parameters and may be overloaded. When a method is called, the compiler compares its signature to the method signatures of the method specifications to identify which method was called.\">method signature</a> is a unique identifier for a method that comprises the method's name and its argument types. It specifies the number, type, and order of parameters that a method expects as arguments to determine its input.</p>\n<pre><code class=\"language-java\">public int sum(int a, int b)\n</code></pre>\n<p>Here, the method name is \"sum\", and it takes two integer parameters named \"a\" and \"b\". This signature indicates that the \"sum\" function accepts two integer inputs. Method signatures are used to distinguish between methods with the same name that take various kinds or quantities of parameters and may be overloaded as a result. When a method is called, the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3525\" target=\"_blank\" title=\"In Java, a compiler is a program that takes Java source code and converts it into bytecode, which is an intermediate representation of the program. | This bytecode is stored in a .class file and can be executed by the Java Virtual Machine (JVM). The compiler is responsible for catching and reporting any compile-time errors in the source code, such as syntax errors or mismatched method declarations. Additionally, modern IDEs often include static code analyzers that work with the compiler to identify potential errors and provide suggestions for improving the code before the compilation process even begins.\">compiler</a> compares its signature to the method signature of the method specification so as to identify which method was called.</p>\n<h5 id=\"how-to-overload-methods\">How to overload methods</h5>\n<p>As an example, let's consider some overloaded methods from the standard class <code class=\"language-java\">Math</code>:</p>\n<pre><code class=\"language-java\">public static int abs(int a) { return (a &lt; 0) ? -a : a; }\n\npublic static float abs(float a) { return (a &lt;= 0.0F) ? 0.0F - a : a; }</code></pre>\n<p>Since one of these methods has an integer parameter and another has a float parameter, but they have the same name, they are using method overloading.</p>\n<p>It is impossible to declare more than one method with the same signature (method name and number, types and order of parameters). The code snippet below leads to a compilation error <code class=\"language-java\">abs(int) is already defined</code>. Despite the fact that the methods have different return types, their signatures are identical:</p>\n<pre><code class=\"language-java\">public static int abs(int a) { return (a &lt; 0) ? -a : a; } // abs(int) is already defined\n\npublic static float abs(int a) { return (a &lt; 0.0F) ? 0.0F - a : a; } // abs(int) is already defined</code></pre>\n<p>Here are four methods <code class=\"language-java\">print</code> for printing different values.</p>\n<pre><code class=\"language-java\">public static void print(String stringToPrint) {\n    System.out.println(stringToPrint);\n}\n\npublic static void print(String stringToPrint, int times) {\n    for (int i = 0; i &lt; times; i++) {\n        System.out.println(stringToPrint);\n    }\n}\n\npublic static void print(int times, String stringToPrint) {\n    for (int i = 0; i &lt; times; i++) {\n        System.out.println(stringToPrint);\n    }\n}\n\npublic static void print(int val) {\n    System.out.println(val);\n}</code></pre>\n<p>The first method prints an input string, the second and the third ones print an input string a given number of times, and the last one prints an integer value. These methods are overloaded.</p>\n<p>Let's invoke these methods:</p>\n<pre><code class=\"language-java\">print(\"some string\");\nprint(\"another string\", 2);\nprint(2, \"another string again\");\nprint(5);</code></pre>\n<p>As you can see, it's possible to call any of these methods by the same name passing suitable arguments. The code outputs:</p>\n<pre><code class=\"language-no-highlight\">some string\nanother string\nanother string\nanother string again\nanother string again\n5</code></pre>\n<p>Note that in the case where methods have the same types of parameters, changing the order of these parameters is a valid case of overloading, as you can see in the second and third methods from the example above.</p>\n<p>The overloading mechanism allows us not to write different names for methods that perform similar operations.</p>\n<h5 id=\"overloading-and-casting\">Overloading and casting</h5>\n<p>To understand how overloading deals with<strong> <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3525\" target=\"_blank\" title=\"In Java, type casting is the process of converting a value from one data type to another. | This can be done explicitly, which means the programmer manually specifies the conversion using parentheses, or implicitly, where the conversion is automatically done by the compiler. Explicit casting is used when converting to a narrower type, which can result in loss of information or precision. Implicit casting, on the other hand, occurs when the target type is wider than the source type, such as converting a smaller integer type to a larger integer type.\">type casting</a></strong>, let's consider an example of overloaded methods that only differ in the type of the single argument and see when each of them will be invoked and why.</p>\n<pre><code class=\"language-java\">public class OverloadingExample {\n\n    public static void print(short a) {\n        System.out.println(\"short arg: \" + a);\n    }\n\n    public static void print(int a) {\n        System.out.println(\"int arg: \" + a);\n    }\n\n    public static void print(long a) {\n        System.out.println(\"long arg: \" + a);\n    }\n\n    public static void print(double a) {\n        System.out.println(\"double arg: \" + a);\n    }\n\n    public static void main(String[] args) {\n        print(100);\n    }\n}</code></pre>\n<p>Now, if we call <code class=\"language-java\">print(100)</code>, the program outputs:</p>\n<pre><code class=\"language-no-highlight\">int arg: 100</code></pre>\n<p>What we see here is that 100 is treated as <code class=\"language-java\">int</code>, and the corresponding method is invoked.</p>\n<p>In the case where the method parameter type is not exactly the same as the type of the passed argument, the compiler chooses the method that has the closest argument type in order of <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3525\" target=\"_blank\" title=\"In Java, implicit casting, also known as automatic casting, is a process where the compiler automatically converts a value of one type to another type without requiring any explicit instruction from the programmer. | This occurs when the target type is wider than the source type, meaning that the target type can accommodate all possible values of the source type. An example of implicit casting includes converting a smaller integer type to a larger integer type. Implicit casting works absolutely transparently, but it's important to note that it does not work when the target type is narrower than the source type.\">implicit casting</a>.</p>\n<p>Since all integer literals are treated as <code class=\"language-java\">int</code> by default, <code class=\"language-java\">int</code> will be the starting point. The closest one will then be <code class=\"language-java\">long</code>.</p>\n<p>Let's remove or comment out the method <code class=\"language-java\">public static void print(int a)</code>, then recompile and run the program again. The result is as expected:</p>\n<pre><code class=\"language-no-highlight\">long arg: 100</code></pre>\n<p>Ok, now let's remove <code class=\"language-java\">public static void print(long a)</code> too. Since we have no method with the <code class=\"language-java\">float</code>  argument, the next type in order of the implicit type casting will be <code class=\"language-java\">double</code>. After recompiling, the program outputs:</p>\n<pre><code class=\"language-no-highlight\">double arg: 100.0</code></pre>\n<p>If we remove the method <code class=\"language-java\">public static void print(double a)</code> the only method we have left is the one with <code class=\"language-java\">short</code> type of argument. The program won't compile if we just call <code class=\"language-java\">print(100)</code> as we did before. </p>\n<p>Here is why: when we pass some value to the method, the compiler does not <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3525\" target=\"_blank\" title=\"In Java, evaluate refers to the process of determining the value of an expression or a variable. | This is particularly useful in the context of debugging, where you can use the debugger's evaluate expression tool to adjust variable values and re-run sections of code. Additionally, Java uses a concept called short-circuit evaluation in which the JVM will not evaluate certain expressions if the outcome can be determined by evaluating only a subset of it. This can help save time and resources, especially in cases where evaluating one of the expressions has a side effect or is computationally expensive.\">evaluate</a> it. All that is known is that it is an <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3525\" target=\"_blank\" title=\"In Java, an integer literal is a type of numeric literal that represents a whole number. | There are two types of integer literals in Java: int and long. The default type is int. Integer literals can be represented in different formats, including decimal, hexadecimal, octal, and binary. To indicate a long integer literal, you can add the suffix 'L' or 'l' to the end of the literal. It is recommended to use 'L' to avoid confusion with the digit '1'. It is important to note that you cannot assign a literal to a variable in Java.\">integer literal</a>, so it has the integer type. </p>\n<p>In our case, 100 is treated as an <code class=\"language-java\">int</code> by default and JVM doesn't know if the passed value can be cast to <code class=\"language-java\">short</code> safely. So, the only way to pass the <code class=\"language-java\">short</code> argument is by casting the value explicitly:</p>\n<pre><code class=\"language-java\"> public class OverloadingExample {\n\n    public static void print(short a) {\n        System.out.println(\"short arg: \" + a);\n    }\n\n    public static void main(String[] args) {\n        print((short) 100);  // explicit casting \n    }\n}</code></pre>\n<h5 id=\"conclusion\">Conclusion </h5>\n<p>Method overloading is an essential concept in <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3525\" target=\"_blank\" title=\"In Java, object-oriented programming (OOP) is a programming paradigm that revolves around the concept of objects, which can represent real-world entities or abstract concepts. | Each object has its own state, which is stored in fields, and behavior, which is defined by methods. Objects are instances of classes, which serve as blueprints that define the properties and methods of their corresponding objects. OOP emphasizes encapsulation, inheritance, and polymorphism, making software design more reusable and maintainable. It is a good practice to use interface-oriented design, which means relying on interfaces instead of concrete implementations. Interfaces define a contract that classes must adhere to, allowing for greater flexibility and modularity in programming. Java is primarily an object-oriented programming language, but it also supports other programming paradigms, such as functional programming. OOP provides a way to create well-structured and readable programs by allowing developers to define the behavior of objects and classes using methods.\">object-oriented</a> programming that makes the code more concise, easier to read and maintain, and enables its reuse. By understanding the method signature and the behavior of the compiler when matching method calls to method definitions, developers can take advantage of the flexibility of method overloading and create more versatile and reusable code.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "what-is-a-method-signature",
+          "title": "What is a method signature?"
+        },
+        {
+          "id": "how-to-overload-methods",
+          "title": "How to overload methods"
+        },
+        {
+          "id": "overloading-and-casting",
+          "title": "Overloading and casting"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion "
+        }
+      ]
+    }
+  }
+}

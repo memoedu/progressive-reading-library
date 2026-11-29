@@ -1,0 +1,121 @@
+<p>这个 topic 将涵盖一个可用于 array operations 的 useful utility class。这个 class 叫做 <code class="language-java">Arrays</code>。它属于 <code class="language-java">java.util</code> package，并为我们提供了一组 <a class="theory-lookup not-relevant" href="/learn/step/19365" target="_blank" title="In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.">static methods</a>，它们具有各种 overloads 以接受不同的 types。我们将查看它的大多数 methods，并通过 practical examples 了解它们如何工作。</p>
+<p> </p>
+<p>你可能还没有学习这里提到的一些 topics。别担心，这个 topic 完全是可选的。此外，各 paragraphs 彼此独立。如果你觉得某些 paragraphs 有难度，跳过它们，或者过一段时间再回来。</p>
+<p> </p>
+<h5 id="simple-array-operations">简单的 array operations</h5>
+<p>让我们从最基础的 methods 开始我们的旅程。它们是：</p>
+<ul><li><p><code class="language-java">Arrays.toString()</code></p></li><li><p><code class="language-java">Arrays.equals()</code></p></li><li><p><code class="language-java">Arrays.compare()</code></p></li></ul>
+<p>第一个 method 相当不言自明。它用于将一个 array 转换为一个 String 并打印结果。</p>
+<pre><code class="language-java">    byte[] arr = { 0, 1, 2, 4, 8, 16, 32, 64 };
+    String arrayAsString = Arrays.toString(arr); // [0, 1, 2, 4, 8, 16, 32, 64]
+
+    System.out.println(arrayAsString);</code></pre>
+<p>接下来的两个具有相似的作用，但它们之间有一些显著的差异。第一个检查 arrays 是否相等：</p>
+<pre><code class="language-java">    byte[] arr1 = {1, 2, 3};
+    byte[] arr2 = {1, 2, 3};
+    byte[] arr3 = {2, 1, 3};
+
+    System.out.println(Arrays.equals(arr1, arr2)); // true
+    System.out.println(Arrays.equals(arr2, arr3)); // false</code></pre>
+<p>注意，它们的 elements 必须处于相同的顺序。如果你的 arrays 具有相同的 exact elements 但顺序不同，这些 arrays 就不相等。<br/>第三个 method 也执行相等性检查。区别在于它按 <strong>lexicographically</strong> 比较 arrays。</p>
+<p>Lexicographic order 与 items 的字典顺序相同。</p>
+<p> </p>
+<pre><code class="language-java">    byte[] arr1 = {0, 1, 2};
+    byte[] arr2 = {1, 2, 3};
+    byte[] arr3 = {1, 2, 3};
+    byte[] arr4 = {0, 1, 2};
+
+    System.out.println(Arrays.compare(arr1, arr2)); // -1
+    System.out.println(Arrays.compare(arr2, arr3)); // 0
+    System.out.println(Arrays.compare(arr3, arr4)); // 1</code></pre>
+<p>它显示作为 argument 传入的第一个 array 是小于、等于还是大于第二个。如果它更小或更大，输出相应地是 <code class="language-java">-1</code> 或 <code class="language-java">1</code>。当这些 arrays 相等时，输出是 <code class="language-java">0</code>。</p>
+<h5 id="copying-arrays">Copying arrays</h5>
+<p>这个 class 表示两种用于将 <a class="theory-lookup not-relevant" href="/learn/step/19365" target="_blank" title="In Java, a copying array refers to creating a new array and copying the elements from the original array to the new one. | This is useful when you want to modify a copy of an array without affecting the original array. When you pass an array to a method, a copy of the reference is created, but the value is the same. This means that if you change the actual value (element of an array) in the body of a method, you will see these changes outside the method. However, if you create a copy of the array and modify it, the original array will remain unchanged.">copying array</a> elements 到一个新 array 的 methods：</p>
+<ul><li><p><code class="language-java">Arrays.copyOf()</code></p></li><li><p><code class="language-java">Arrays.copyOfRange()</code></p></li></ul>
+<p><code class="language-java">Arrays.copyOf()</code> 接受两个 arguments：从第一个 element 开始的 copied array，以及新 array 的 length。如果第二个 argument 的值大于原 array，缺失的 elements 将被填充为 zeros。</p>
+<pre><code class="language-java">    byte[] arr1 = {1, 2, 3};
+    byte[] arr2 = Arrays.copyOf(arr1, 3);
+    byte[] arr3 = Arrays.copyOf(arr1, 4);
+
+    System.out.println(Arrays.toString(arr2)); // [1, 2, 3]
+    System.out.println(Arrays.toString(arr3)); // [1, 2, 3, 0]</code></pre>
+<p><code class="language-java">Arrays.copyOfRange()</code> 以相同的方式工作，但在这里你可以指定用于复制 array 的 element index。如果新 array 的 length 被指定为大于被复制的那个，这个 method 也会用 zeros 填充 array：</p>
+<pre><code class="language-java">    byte[] arr1 = {1, 2, 3};
+    byte[] arr2 = Arrays.copyOfRange(arr1, 1, 3);
+    byte[] arr3 = Arrays.copyOfRange(arr1, 1, 4);
+
+    System.out.println(Arrays.toString(arr2)); // [2, 3]
+    System.out.println(Arrays.toString(arr3)); // [2, 3, 0]</code></pre>
+<p>在这个 method 中，你指定第一个 element index（包含）和最后一个 element index（不包含）。</p>
+<h5 id="sorting-arrays-and-searching">Sorting arrays 与 searching</h5>
+<p>接下来的一对重要 methods 用于 sorting 一个 array 和 searching 一个 element。这些 methods 是：</p>
+<ul><li><p><code class="language-java">Arrays.sort()</code> </p></li><li><p><code class="language-java">Arrays.binarySearch()</code></p></li></ul>
+<p>我们在本节中一起介绍它们，因为 <code class="language-java">binarySearch()</code> 要求 array 是 sorted 的，否则结果未定义。所以让我们从 sorting method 本身开始。</p>
+<pre><code class="language-java">    byte[] arr = {3, 1, 2};
+    Arrays.sort(arr);
+
+    System.out.println(Arrays.toString(arr)); // [1, 2, 3]</code></pre>
+<p>对于常规的 base types，一切都很简单，正如你在上面的 example 中看到的那样。</p>
+<p>使用 <code class="language-java">sort()</code> method 时，你可以指定要 sorted 的 elements 范围。如果你好奇它如何工作，欢迎你自己探索这个 feature，并在 comment 中分享代码！</p>
+<p><br/>现在，问自己一个问题：如果我们传入的不是 base types，而是我们 user-defined classes 呢？默认情况下，这个 method 不知道如何 sort custom types。在这种情况下，我们必须使用 <code class="language-java">Comparator</code> interface。</p>
+<p> </p>
+<pre><code class="language-java">public class ComparatorDemo {
+    public static void main(String[] args) {
+        Person[] persons = {new Person(40), new Person(30), new Person(20)};
+        Arrays.sort(persons, new PersonComparator());
+
+        System.out.println(Arrays.toString(persons));
+    }
+}
+
+class Person {
+    private int age;
+
+    public Person(int age) {
+        this.age = age;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    @Override
+    public String toString() {
+        return "Person{" +
+                "age=" + age +
+                '}';
+    }
+}
+
+class PersonComparator implements Comparator&lt;Person&gt; {
+    @Override
+    public int compare(Person p1, Person p2) {
+        return Integer.compare(p1.getAge(), p2.getAge());
+    }
+}</code></pre>
+<p>你需要做的只是实现来自 <code class="language-java">Comparator</code> interface 的 <code class="language-java">compare()</code> method，并将所需 class 的一个 instance 作为第二个 argument 传给 <code class="language-java">Arrays.sort()</code>，如上面的 code sample 所示。<br/>既然你已经知道如何 sort 一个 array，我们将用 <code class="language-java">binarySearch()</code> method 来练习。</p>
+<p>binary search 是一个具有 <strong>O(log n)</strong> complexity 的 algorithm，它运行得相当高效，因为每进行一步，search interval 中的 elements 数量就减少一半。</p>
+<p> </p>
+<pre><code class="language-java">    byte[] arr = {3, 1, 2};
+    byte key = 3;
+    Arrays.sort(arr);
+
+    System.out.println("The index is: " + Arrays.binarySearch(arr, key)); // 2</code></pre>
+<p>你需要两个 arguments：第一个是 array 本身，第二个是要 search 的 value。作为返回，你将得到指定 element 的 index。请记住，这个 algorithm 对 duplicate elements 不能正确工作。在这种情况下，无法保证会找到哪个 element。</p>
+<h5 id="converting-arrays">Converting arrays</h5>
+<p><code class="language-java">Arrays</code> class 还为我们提供了两个用于 <a class="theory-lookup not-relevant" href="/learn/step/19365" target="_blank" title="In Java, a converting array refers to the ability of the utility class called Arrays (which belongs to the java.util package) to convert an array into a different data structure or format. | The Arrays class provides two methods for converting an array: the first method converts an array into a List, and the second method converts an array into a stream. The latter method opens up the opportunity to use the power of stream to perform various operations such as finding minimum and maximum values, sum of all elements, filtering operations, and more.">converting arrays</a> 的 methods。它们是：</p>
+<ul><li><p><code class="language-java">Arrays.asList()</code></p></li><li><p><code class="language-java">Arrays.stream()</code> </p></li></ul>
+<p>第一个 method，<code class="language-java">Arrays.asList()</code>，将一个 array 转换为一个 List：</p>
+<pre><code class="language-java">    Byte[] arr = {2, 3, 4};
+    List&lt;Byte&gt; list = Arrays.asList(arr);</code></pre>
+<p>你可能已经注意到，我们使用 <code class="language-java">Byte</code> class 声明了这个 array。原因是这个 method 不接受 <a class="theory-lookup not-relevant" href="/learn/step/19365" target="_blank" title="In Java, a primitive type is one of eight built-in data types provided by the language. | They are represented by keywords and are not objects, unlike reference types. Primitive types are divided into groups based on their meaning, and each group operates similarly but has different sizes and ranges of value. The most commonly used primitive type is `int`, which represents an integer number. Java also provides several types for integer and fractional numbers, which are often used in arithmetic expressions. Primitive types store their value directly, unlike reference types that store a reference to an object located elsewhere.">primitive type</a> arrays。你应该改用它们的 wrapper classes。<br/><code class="language-java">Arrays.stream()</code>，这个 class 给我们提供的最后一个、可能也是最有用的 methods 之一，将一个 array 转换为一个 stream。</p>
+<pre><code class="language-java">    int[] arr = {2, 3, 4};
+    int max = Arrays.stream(arr).max().getAsInt();</code></pre>
+<p>这个 method 开启了利用 streams 的能力来执行 operations 的机会，例如查找 <strong>minimum</strong> 和 <strong>maximum</strong> <strong>values</strong>、所有 elements 的 <strong>sum</strong>、执行 <strong>filtering</strong> operations 等等。</p>
+<p>在 Hyperskill Blog 上的 <a href="https://hyperskill.org/blog/post/multidimensional-arrays-in-java" rel="noopener noreferrer nofollow" target="_blank">Multidimensional arrays in Java</a> 中阅读更多关于这个主题的内容。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>这个主题是对 <code class="language-java">java.util.Arrays</code> 的概述，它是一个重要的 utility class，为我们提供了用于操作 arrays 的有用 methods。了解其功能的范围将帮助我们不在冗余 methods 的 implementation 上浪费时间。把它们全部学习一遍，并且不要忘记充分利用它们！</p>

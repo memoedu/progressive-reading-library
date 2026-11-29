@@ -1,0 +1,1497 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-3495",
+  "title": "CompletableFuture",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.79",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Multithreading"
+        }
+      ]
+    },
+    {
+      "id": "category.1279",
+      "parentId": "category.79",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Task processing"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495",
+      "parentId": "category.1279",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "CompletableFuture"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.1",
+      "parentId": "topic.3495",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Asynchronous programming 是现代软件开发中一个 essential 的部分。它允许 applications 并发地 execute tasks，提升 backend services 的 throughput、speed 和 scalability 及其 resource consumption。考虑以下 examples："
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.2",
+      "parentId": "topic.3495.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "I/O-bound operations；"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.3",
+      "parentId": "topic.3495.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "到 third-party network services 的 Connections；"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.4",
+      "parentId": "topic.3495.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "File operations 等等。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.5",
+      "parentId": "topic.3495",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在系统必须继续 processing 其他 tasks 而等待 time-consuming operations 结束的情况下，它证明是 invaluable 的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.6",
+      "parentId": "topic.3495",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在本主题中，我们将更深入地探讨 asynchronous programming，并探索 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CompletableFuture`"
+        },
+        {
+          "kind": "text",
+          "value": " class，它提供了一个用于在 Java 中 crafting asynchronous code 的当代 API。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.7",
+      "parentId": "topic.3495",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "asynchronous programming 中的 Challenges"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.8",
+      "parentId": "topic.3495.body.7",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "伴随着 asynchronous programming 的巨大潜力而来的是其实现的 complexity。以下是遇到的一些 challenges："
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.9",
+      "parentId": "topic.3495.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**[Concurrency control](https://hyperskill.org/learn/step/36674)**"
+        },
+        {
+          "kind": "text",
+          "value": "：管理多个 execution threads 可能很复杂，尤其是在 sharing resources 或 data 时。proper synchronization 至关重要，以防止 race conditions、deadlocks 或 data inconsistencies 等问题。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.10",
+      "parentId": "topic.3495.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**[Error handling](https://hyperskill.org/learn/step/36674)**"
+        },
+        {
+          "kind": "text",
+          "value": "：asynchronous code 的 errors 可能比 synchronous code 中的更难管理。异步抛出的 exceptions 可能不会传播到 main execution thread，使它们难以捉摸且更难处理。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.11",
+      "parentId": "topic.3495.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Debugging**"
+        },
+        {
+          "kind": "text",
+          "value": "：由于非线性的 execution flow，Debugging asynchronous operations 可能带来挑战。conventional debugging tools 通常是为 synchronous、sequential code 设计的，可能无法全面呈现 asynchronous application 的活动。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.12",
+      "parentId": "topic.3495.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Code complexity**"
+        },
+        {
+          "kind": "text",
+          "value": "：asynchronous code 可能迅速变得复杂且难以解读，尤其是在处理 nested callbacks 时，俗称 \"callback hell\"。这种 complexity 会使 code 更难维护和理解。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.13",
+      "parentId": "topic.3495",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "\"Future\" class 的 Limitations"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.14",
+      "parentId": "topic.3495.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 中 asynchronous programming 的初始方法是通过 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Future`"
+        },
+        {
+          "kind": "text",
+          "value": " class 引入的。虽然它作为管理 asynchronous operations 的机制，但它具有若干限制，妨碍了它的便利性。以下是更仔细的观察："
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.15",
+      "parentId": "topic.3495.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Inability to manually complete**"
+        },
+        {
+          "kind": "text",
+          "value": "： "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Future`"
+        },
+        {
+          "kind": "text",
+          "value": " class 不允许手动 complete 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Future`"
+        },
+        {
+          "kind": "text",
+          "value": "。一旦你 instantiate 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Future`"
+        },
+        {
+          "kind": "text",
+          "value": " task，它的 execution 就超出你的控制。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.16",
+      "parentId": "topic.3495.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "ExecutorService executorService = Executors.newSingleThreadExecutor(); // creates a single thread\nCallable<String> asyncTask = () -> { //  task returns the string \"Hello world\" after 1 minute\n   int ONE_MINUTE = 60000;   \n   Thread.sleep(ONE_MINUTE);\n   return \"Hello from future!\";\n};\nFuture<String> future = executorService.submit(asyncTask); // hope that future will be complete\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.17",
+      "parentId": "topic.3495.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "例如，没有机制为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Future`"
+        },
+        {
+          "kind": "text",
+          "value": " set 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[default value](https://hyperskill.org/learn/step/36674)"
+        },
+        {
+          "kind": "text",
+          "value": "，或根据特定条件 complete 它。你不会找到类似 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`future.complete(\"default string value\")`"
+        },
+        {
+          "kind": "text",
+          "value": " 的方法。\n "
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.18",
+      "parentId": "topic.3495.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**No notification upon completion**"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        },
+        {
+          "kind": "markdown",
+          "value": "`Future`"
+        },
+        {
+          "kind": "text",
+          "value": " class 在 task completion 时不提供 notifications。虽然你可以使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Future.get()`"
+        },
+        {
+          "kind": "text",
+          "value": " 来 retrieve result，但这个方法会 halt 你程序的 execution。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.19",
+      "parentId": "topic.3495.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "ExecutorService executorService = Executors.newSingleThreadExecutor(); // creates a single thread\nCallable<String> asyncTask = () -> { //  task returns the string \"Hello from future\" after 10 minutes\n    int TEN_MINUTES = 600000;\n    Thread.sleep(TEN_MINUTES);\n    return \"Hello from future!\";\n};\nFuture<String> future = executorService.submit(asyncTask);\n\ntry {\n    String result = future.get(); // this will block until the result is available\n} catch (InterruptedException | ExecutionException e) {\n    // Handle exception\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.20",
+      "parentId": "topic.3495.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "此外，你无法向 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Future`"
+        },
+        {
+          "kind": "text",
+          "value": " attach 一个 callback function，以在 asynchronous task 完成后 trigger。\n "
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.21",
+      "parentId": "topic.3495.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**缺少**"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "**[exception handling](https://hyperskill.org/learn/step/36674)**"
+        },
+        {
+          "kind": "text",
+          "value": "：当一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Future`"
+        },
+        {
+          "kind": "text",
+          "value": " task 遇到 exception 时，它被封装在一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ExecutionException`"
+        },
+        {
+          "kind": "text",
+          "value": " 中，并通过 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`get()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 表现出来。唯一的 error mitigation 方法是将 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`get()`"
+        },
+        {
+          "kind": "text",
+          "value": " 包含在一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`try-catch`"
+        },
+        {
+          "kind": "text",
+          "value": " block 中并管理常见的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ExecutionException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.22",
+      "parentId": "topic.3495.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "// FutureTaskExample.java\nFuture<String> futureWithException = executorService.submit(() -> {\n    throw new RuntimeException(\"Exception while some operations!\");\n});\n\ntry {\n    String result = futureWithException.get(); // Throws ExecutionException\n} catch (InterruptedException | ExecutionException e) {\n    // Handle exception\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.23",
+      "parentId": "topic.3495.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Lack of support for merging futures**"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        },
+        {
+          "kind": "markdown",
+          "value": "`Future`"
+        },
+        {
+          "kind": "text",
+          "value": " class 不提供将多个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Futures`"
+        },
+        {
+          "kind": "text",
+          "value": " amalgamate 为一个统一实体的 utilities。如果你正在处理各种 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Futures`"
+        },
+        {
+          "kind": "text",
+          "value": "，并希望在所有原始 tasks 完成时 generate 一个新的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Future`"
+        },
+        {
+          "kind": "text",
+          "value": "，则必须手动 orchestration。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.24",
+      "parentId": "topic.3495",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "CompletableFuture API"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.25",
+      "parentId": "topic.3495.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`CompletableFuture`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个 Java class，它 simplifies 编写 asynchronous、non-blocking 和 multi-threaded code 的过程。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.26",
+      "parentId": "topic.3495.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 Java 8 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.util.concurrent`"
+        },
+        {
+          "kind": "text",
+          "value": " package 中引入，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`CompletableFuture`"
+        },
+        {
+          "kind": "text",
+          "value": " enhances 原来的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Future`"
+        },
+        {
+          "kind": "text",
+          "value": " class，addressing 我们之前讨论过的许多 limitations。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.27",
+      "parentId": "topic.3495.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们来 explore "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CompletableFuture`"
+        },
+        {
+          "kind": "text",
+          "value": " API 提供的一些 key methods。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.28",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`get()`"
+        },
+        {
+          "kind": "text",
+          "value": ", "
+        },
+        {
+          "kind": "markdown",
+          "value": "`getNow()`"
+        },
+        {
+          "kind": "text",
+          "value": ", "
+        },
+        {
+          "kind": "markdown",
+          "value": "`complete()`"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.29",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里有一个从 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CompletableFuture`"
+        },
+        {
+          "kind": "text",
+          "value": " object 中 retrieving results 的基本示例。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.30",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "CompletableFuture<String> completableFuture = new CompletableFuture<>(); // create CompletableFuture\n\ntry {\n    // block the main thread, due to no value in completableFuture\n    // completableFuture.get();\n\n    // default value, when completableFuture is not completed\n    String defaultValue = completableFuture.getNow(\"value before complete future\");\n\n    completableFuture.complete(\"value from future\");\n    String valueAfterComplete = completableFuture.get(); // get value future was completed\n\n    System.out.println(defaultValue);\n    System.out.println(valueAfterComplete);\n} catch (InterruptedException | ExecutionException e) {\n    e.printStackTrace();\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.31",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "输出将会是："
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.32",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "value before complete future\nvalue from future"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.33",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`supplyAsync()`"
+        },
+        {
+          "kind": "text",
+          "value": ", "
+        },
+        {
+          "kind": "markdown",
+          "value": "`runAsync()`"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.34",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`CompletableFuture`"
+        },
+        {
+          "kind": "text",
+          "value": " 的一个主要特性是它能够 run asynchronous operations。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`supplyAsync()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`runAsync()`"
+        },
+        {
+          "kind": "text",
+          "value": " 这两个 methods 允许 operations 在一个单独的 thread 中 execute，而不会 blocking 主线程。为了说明这一点，我们还会 display 正在执行代码的 thread："
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.35",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "System.out.println(\"Main thread: \" + Thread.currentThread().getName());\nCompletableFuture<Void> voidFuture = CompletableFuture.runAsync(() -> {\n    try {\n        int ONE_SECOND = 1000;\n        Thread.sleep(ONE_SECOND);\n        System.out.println(\"Void future thread: \" + Thread.currentThread().getName());\n    } catch (InterruptedException e) {\n        throw new RuntimeException(e);\n    }\n});\n\nCompletableFuture<String> futureWithValue = CompletableFuture.supplyAsync(() -> {\n    try {\n        int ONE_SECOND = 1000;\n        Thread.sleep(ONE_SECOND);\n        System.out.println(\"Future with value thread: \" + Thread.currentThread().getName());\n        return \"Value from future after 1 second\";\n    } catch (InterruptedException e) {\n        throw new RuntimeException(e);\n    }\n});\n\nSystem.out.println(\"Some info from main thread\");\nvoidFuture.get();\nString valueFromFuture = futureWithValue.get();\nSystem.out.println(valueFromFuture);"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.36",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "输出将会是："
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.37",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Main thread: main\nSome info from main thread\nVoid future thread: ForkJoinPool.commonPool-worker-1\nFuture with value thread: ForkJoinPool.commonPool-worker-2\nValue from future after 1 second"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.38",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`join()`"
+        },
+        {
+          "kind": "text",
+          "value": ", "
+        },
+        {
+          "kind": "markdown",
+          "value": "`isCancelled()`"
+        },
+        {
+          "kind": "text",
+          "value": ", "
+        },
+        {
+          "kind": "markdown",
+          "value": "`isDone()`"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.39",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "接下来，我们将 examine 那些 check 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CompletableFuture`"
+        },
+        {
+          "kind": "text",
+          "value": " object 状态的 methods。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`join()`"
+        },
+        {
+          "kind": "text",
+          "value": " 这个 method 的功能与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`get()`"
+        },
+        {
+          "kind": "text",
+          "value": " 类似，但如果存在 underlying exception，它会 throws 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CompletionException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`isCancelled()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`isDone()`"
+        },
+        {
+          "kind": "text",
+          "value": " 这两个 methods 指示这个 future 是否已经被 completed 或 canceled。下面是一个模拟 delayed operation 并使用这些 methods 的示例："
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.40",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "CompletableFuture<String> future = CompletableFuture.supplyAsync(() -> {\n    try {\n        int ONE_SECOND = 1000;\n        Thread.sleep(ONE_SECOND); // simulate some delay\n    } catch (InterruptedException e) {\n        e.printStackTrace();\n    }\n    return \"Hello from future after 1 second\";\n});\n\n// check if task is done or canceled\nSystem.out.println(\"Future done      -> \" + future.isDone());\nSystem.out.println(\"Future canceled -> \" + future.isCancelled());\n\n// use join() to wait when the CompletableFuture will be finished and get the result\nString result = future.join();\nSystem.out.println(\"Join result      -> \" + result);\n\n// check again if task is done or canceled\nSystem.out.println(\"Future done      -> \" + future.isDone());\nSystem.out.println(\"Future canceled -> \" + future.isCancelled());"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.41",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "输出将会是："
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.42",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Future done      -> false\nFuture canceled -> false\nJoin result      -> Hello from future after 1 second\nFuture done      -> true\nFuture canceled -> false"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.43",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`thenSupply()`"
+        },
+        {
+          "kind": "text",
+          "value": ", "
+        },
+        {
+          "kind": "markdown",
+          "value": "`thenApply()`"
+        },
+        {
+          "kind": "text",
+          "value": ", "
+        },
+        {
+          "kind": "markdown",
+          "value": "`thenRun()`"
+        },
+        {
+          "kind": "text",
+          "value": ", "
+        },
+        {
+          "kind": "markdown",
+          "value": "`thenAccept()`"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.44",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以 \"then\" 为前缀的 methods 通过 attaching callback functions 来 facilitate chaining operations。当 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CompletableFuture`"
+        },
+        {
+          "kind": "text",
+          "value": " completes 时，这些 functions 会被自动 invoked。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.45",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "CompletableFuture<String> completableFuture = CompletableFuture\n        .supplyAsync(() -> \"thenApply(): First supply, \") // creates first supply\n        .thenApply(supplyResult -> supplyResult + \"then first callback\") //apply as many callback as you need\n        .thenApply(thenApplyResult -> thenApplyResult + \"and second callback\");\n\nSystem.out.println(completableFuture.get());\n\nCompletableFuture\n        .supplyAsync(() -> \"thenAccept(): First supply, \")\n        .thenApply(supplyResult -> supplyResult + \"then first callback\")\n        .thenAccept(thenAcceptResult -> System.out.println(thenAcceptResult + \" and accept the result\"))\n        .get(); // return void CompletableFuture and apply the function with value from previous chain\n\nCompletableFuture\n        .supplyAsync(() -> \"First supply, \")\n        .thenApply(supplyResult -> supplyResult + \"then first callback\")\n        .thenRun(() -> System.out.println(\"thenRun(): Just run separate function\"))\n        .get(); // return void CompletableFuture and apply the function"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.46",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "输出将会是："
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.47",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "thenApply(): First supply, then first callbackand second callback\nthenAccept(): First supply, then first callback and accept the result\nthenRun(): Just run separate function"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.48",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`thenApplyAsync()`"
+        },
+        {
+          "kind": "text",
+          "value": ", "
+        },
+        {
+          "kind": "markdown",
+          "value": "`thenAcceptAsync()`"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.49",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "虽然前面讨论的 methods 能够 attachment 大量都在一个 thread 中 execute 的 callbacks，但有时 callbacks 需要在不同的 threads 中 run。对于这样的场景，以 \"async\" 为后缀的 methods 就派上用场了"
+        },
+        {
+          "kind": "markdown",
+          "value": "*。*"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.50",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里是对比与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`thenApply()`"
+        },
+        {
+          "kind": "text",
+          "value": " 一起使用的 threads 和与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`thenApplyAsync()`"
+        },
+        {
+          "kind": "text",
+          "value": " 一起使用的 threads："
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.51",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "System.out.println(\"Main thread: \" + Thread.currentThread().getName());\nCompletableFuture\n        .supplyAsync(() -> Thread.currentThread().getName() + \" | \")\n        .thenApply(supplyResult -> supplyResult + Thread.currentThread().getName() + \" | \")\n        .thenAccept(thenApplyResult -> System.out.println(thenApplyResult + Thread.currentThread().getName()))\n        .get();"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.52",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们观察到，在第一个示例中，所有 callbacks 都是使用同一个单独的 thread 来 executed 的："
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.53",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Main thread: main\nForkJoinPool.commonPool-worker-1 | ForkJoinPool.commonPool-worker-1 | ForkJoinPool.commonPool-worker-1"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.54",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在第二个示例中，我们 employ "
+        },
+        {
+          "kind": "markdown",
+          "value": "`thenApplyAsync()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`thenAcceptAsync()`"
+        },
+        {
+          "kind": "text",
+          "value": " 这两个 methods："
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.55",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "System.out.println(\"Main thread: \" + Thread.currentThread().getName());\nCompletableFuture\n        .supplyAsync(() -> Thread.currentThread().getName() + \" | \")\n        .thenApplyAsync(supplyResult -> supplyResult + Thread.currentThread().getName() + \" | \")\n        .thenAcceptAsync(thenApplyResult -> System.out.println(thenApplyResult + Thread.currentThread().getName()))\n        .get();"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.56",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在第二个示例的输出中，我们注意到 callback functions 使用了不同的 threads："
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.57",
+      "parentId": "topic.3495.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Main thread: main\nForkJoinPool.commonPool-worker-1 | ForkJoinPool.commonPool-worker-1 | ForkJoinPool.commonPool-worker-2"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.58",
+      "parentId": "topic.3495",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Error handling"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.59",
+      "parentId": "topic.3495.body.58",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有两个 methods 可用于 handling 在 asynchronous chain operations 期间的 exceptions。下面提供的示例详细说明了它们的用法。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.60",
+      "parentId": "topic.3495.body.58",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "int negativeNumber = -1;\n\n// example with exceptionally()\nCompletableFuture<String> future1 = CompletableFuture.supplyAsync(() -> {\n    if (negativeNumber < 0) {\n        throw new IllegalArgumentException(\"Number in future1 is negative!\");\n    } else {\n        return \"Integer is positive!\";\n    }\n}).exceptionally(e -> { // catch only exception\n    System.out.println(\"Exception message: \" + e.getMessage());\n    return \"Exceptionally: Exception is caught\";\n});\nSystem.out.println(\"Future1 response: \" + future1.get());\n\n// example with handle()\nCompletableFuture<String> future2 = CompletableFuture.supplyAsync(() -> {\n    if (negativeNumber < 0) {\n        throw new IllegalArgumentException(\"Number in future2 is negative!\");\n    } else {\n        return \"Integer is positive!\";\n    }\n}).handle((response, e) -> { // catch the response and the exception\n    if(e == null) return response; // if there is no exception, then just return response\n    System.out.println(\"Exception message: \" + e.getMessage());\n    return \"Handle: Exception is caught\";\n});\nSystem.out.println(\"Future2 response: \" + future2.get()); "
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.61",
+      "parentId": "topic.3495.body.58",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在输出中，所有 exceptions 都被 caught："
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.62",
+      "parentId": "topic.3495.body.58",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Exception message: java.lang.IllegalArgumentException: Number in future1 is negative!\nFuture1 response: Exceptionally: Exception is caught\nException message: java.lang.IllegalArgumentException: Number in future2 is negative!\nFuture2 response: Handle: Exception is caught"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.63",
+      "parentId": "topic.3495",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "带有多个 CompletableFuture 的 practical examples"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.64",
+      "parentId": "topic.3495.body.63",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们深入探讨使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CompletableFuture`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 practical examples。想象我们正在开发一个 food delivery service。我们将处理两个 scenarios：sequential asynchronous invocation 和 joining multiple instances。\n\n在第一个例子中，我们有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[main method](https://hyperskill.org/learn/step/36674)"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "`createOrder()`"
+        },
+        {
+          "kind": "text",
+          "value": "。在其中，我们创建一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CompletableFuture`"
+        },
+        {
+          "kind": "text",
+          "value": " object，以及其他模拟各个 processes 的 methods。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.65",
+      "parentId": "topic.3495.body.63",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static void main(String[] args) {\n    var futureOrder = createOrder(\"Pizza\");\n\n    System.out.println(\"Waiting for Pizza...\");\n    futureOrder.get();\n    System.out.println(\"Thread Main: \" + Thread.currentThread().getName());\n    System.out.println(\"Order is done: \" + futureOrder.isDone());\n}\n\npublic static CompletableFuture createOrder(String product) {\n    return CompletableFuture\n            .supplyAsync(() -> placeOrder(product))\n            .thenApply(order -> sendConfirmation(order))\n            .thenAccept(confirmation -> setForDelivery(confirmation));\n}\n\npublic static String placeOrder(String product) {\n    System.out.println(\"Thread place order: \" + Thread.currentThread().getName());\n    Thread.sleep(500);\n    System.out.println(\"Order placed for \" + product);\n    return product;\n}\n\npublic static boolean sendConfirmation(String orderConfirmation) {\n    System.out.println(\"Thread Confirmation: \" + Thread.currentThread().getName());\n    Thread.sleep(500);\n    System.out.println(\"Confirmation was sent for order \" + orderConfirmation);\n    return Objects.equals(orderConfirmation, \"Pizza\");\n}\n\npublic static void setForDelivery(boolean isConfirmed) {\n    System.out.println(\"Thread Delivery: \" + Thread.currentThread().getName());\n    Thread.sleep(500);\n    if (isConfirmed){\n        System.out.println(\"Order is ready for delivery!\");\n   }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.66",
+      "parentId": "topic.3495.body.63",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "输出呈现来自 methods 的 messages，并以订单被 fulfilled 时的最终 notification 结束："
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.67",
+      "parentId": "topic.3495.body.63",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Waiting for Pizza...\n\nThread place order: ForkJoinPool.commonPool-worker-1\nOrder placed for Pizza\n\nThread Confirmation: ForkJoinPool.commonPool-worker-1\nConfirmation was sent for order Pizza\n\nThread Delivery: ForkJoinPool.commonPool-worker-1\nOrder is ready for delivery!\n\nThread Main: main\nOrder is done: true"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.68",
+      "parentId": "topic.3495.body.63",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在第二个例子中，假设已经下了几个 orders。你需要在它们全部 ready 时显示一条 message。我们将利用上一个例子中的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`placeOrder()`"
+        },
+        {
+          "kind": "text",
+          "value": " method："
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.69",
+      "parentId": "topic.3495.body.63",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static void placeAllOrders() {\n    var pizza = CompletableFuture.supplyAsync(() -> placeOrder(\"Pizza\"));\n    var burger = CompletableFuture.supplyAsync(() -> placeOrder(\"Burger\"));\n    var pasta = CompletableFuture.supplyAsync(() -> placeOrder(\"Pasta\"));\n\n    var allOrders = CompletableFuture.allOf(pizza, burger, pasta);\n\n    // execute something when all \"CompletableFuture\" object will be completed\n    allOrders.thenRun(() -> System.out.println(\"All orders placed!\"));\n    allOrders.join(); // get result of combined CompletableFuture\n} "
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.70",
+      "parentId": "topic.3495.body.63",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结果，我们观察到每个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CompletableFuture`"
+        },
+        {
+          "kind": "text",
+          "value": " 都有自己的 dedicated thread，并且它们可能以不同的 sequence 结束。然而，最终的 message 只有在所有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CompletableFuture`"
+        },
+        {
+          "kind": "text",
+          "value": " objects 都结束之后才会显示。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.71",
+      "parentId": "topic.3495.body.63",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Thread place order: ForkJoinPool.commonPool-worker-2\nOrder placed for Burger\n\nThread place order: ForkJoinPool.commonPool-worker-3\nOrder placed for Pasta\n\nThread place order: ForkJoinPool.commonPool-worker-1\nOrder placed for Pizza\n\nAll orders placed!"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.72",
+      "parentId": "topic.3495",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.73",
+      "parentId": "topic.3495.body.72",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`CompletableFuture`"
+        },
+        {
+          "kind": "text",
+          "value": " class 提供了一个强大的 tool，用于在 Java 中管理 asynchronous programming。\n它超越了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Future`"
+        },
+        {
+          "kind": "text",
+          "value": " class 的 limitations，并为各种 operations 提供了一个 versatile API，例如："
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.74",
+      "parentId": "topic.3495.body.73",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`thenApply`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`thenAccept`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`thenCompose`"
+        },
+        {
+          "kind": "text",
+          "value": " 等 methods 创建一个 pipeline 来 chain operations。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.75",
+      "parentId": "topic.3495.body.73",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`allOf`"
+        },
+        {
+          "kind": "text",
+          "value": " 组合来自不同 futures 的 results。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.76",
+      "parentId": "topic.3495.body.73",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`exceptionally`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`handle`"
+        },
+        {
+          "kind": "text",
+          "value": " 处理 errors。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3495.body.77",
+      "parentId": "topic.3495.body.72",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "通过掌握 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CompletableFuture`"
+        },
+        {
+          "kind": "text",
+          "value": "，你可以通过优化应用程序 resources 的 utilization 来显著提升 performance。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/36674",
+    "upstreamTopicId": 3495,
+    "originalContentSha256": "54071974946e208306a2f680a4863831616c3de06fe7000acdf43517e276a7ef"
+  }
+}

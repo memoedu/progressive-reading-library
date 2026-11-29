@@ -1,0 +1,82 @@
+<p>这个 <strong><a class="theory-lookup not-relevant" href="/learn/step/3503" target="_blank" title="In Java, a conditional statement is a construction that allows a program to perform different computations depending on the value of a boolean expression. | If the expression is true, the program performs one computation; otherwise, if it is false, the program performs another computation. The simplest form of the conditional statement consists of the keyword `if`, a boolean expression enclosed in parentheses, and a body enclosed in curly braces. If the expression is true, the statement inside the code block is executed; otherwise, the program skips it.">conditional statement</a></strong> 是一种 construction，它允许 program 根据一个 <a class="theory-lookup not-relevant" href="/learn/step/3503" target="_blank" title="In Java, a boolean expression is an expression that evaluates to a boolean value, either true or false. | It is used to make decisions in a program based on whether a certain condition is met or not. Boolean expressions can be assigned to a boolean variable or used in control flow statements such as if-else and loop. They can be created using logical operators such as AND, OR, and NOT, which allow you to join a sequence of relational operations into one expression. An example of a boolean expression is (x &gt; 5) &amp;&amp; (y &lt; 10), which evaluates to true if both conditions x is greater than 5 and y is less than 10 are met.">Boolean expression</a> 的值来执行不同的 computations。如果它是 <code class="language-java">true</code>，program 执行一个 computation；否则，如果它是 <code class="language-java">false</code>，program 执行另一个 computation。以下是一些 Boolean expressions 的例子：<code class="language-java">a &gt; b</code>、<code class="language-java">i - j == 1</code> 等等。</p>
+<p>这个 conditional statement 有不同的 forms。我们将使用它们全部。</p>
+<h5 id="the-single-if-case">单个 if-case</h5>
+<p>这个 conditional statement 的最简 form 由关键字 <code class="language-java">if</code>、一个括在括号中的 Boolean expression 以及一个括在 <a class="theory-lookup not-relevant" href="/learn/step/3503" target="_blank" title="In Java, a curly brace is a symbol used to define the scope of a code block, such as a class, method, or control flow statement. | It is commonly used in pairs, with the opening brace appearing at the end of the line that introduces the code block, and the closing brace appearing on its own line, indented to match the level of indentation of the opening brace. Curly braces can also be used with quantifiers to specify a range of repetition for a preceding character or group in regular expressions. When using curly braces in this way, it is important to avoid using spaces inside the braces, as this can lead to unintended behavior.">curly braces</a> 中的 body 组成。</p>
+<pre><code class="language-java">if (expression) {
+    // body: do something
+}</code></pre>
+<p>如果这个 expression 是 <code class="language-java">true</code>，那么 <a class="theory-lookup not-relevant" href="/learn/step/3503" target="_blank" title="In Java, a code block is a group of statements that should be executed together. | Code blocks can be used to define methods, constructors, initializer blocks, and control structures such as loops and if-else statements. The statements within a block are executed sequentially, and any variable declared within the block is only accessible within that block. Code blocks are useful for organizing and controlling the flow of code in a Java program. They are also used to define the scope of variables and methods. In Java 15, text blocks were introduced as a new feature for handling long, multi-line strings in a more readable and visually appealing way.">code block</a> 内的 statements 会被 executed；否则，program 会跳过它们。</p>
+<p>参见以下示例。</p>
+<pre><code class="language-java">int age = ...; // it has a value
+if (age &gt; 100) {
+    System.out.println("Very experienced person");
+}</code></pre>
+<p>在这个示例中，如果 <code class="language-java">age</code> 大于 100，代码会打印 <strong>"Very experienced person"</strong>，否则它什么也不做。</p>
+<p>有时你会看到这样的情况：condition 中的 expression 是一个单独的 <code class="language-java">boolean</code> 类型 variable。与其写 <code class="language-java">b == true</code> 或 <code class="language-java">b == false</code>，不如把这个 variable（或它带 <code class="language-java">!</code> 的 negation）用作 Boolean expression：</p>
+<pre><code class="language-kotlin">boolean b = ...; // it is true or false
+if (b) { // or !b
+    // do something
+}</code></pre>
+<p>一个 conditional statement 可以用在 program 中任何期望出现 statement 的地方。它甚至可以嵌套在另一个 conditional statement 内部，以执行 multistage checks。</p>
+<h5 id="the-if-else-cases">if-else-cases</h5>
+<p>上面的 if-case 可以用关键字 <code class="language-java">else</code> 和另一个 body 来扩展，以便在 expression 为 <code class="language-java">false</code> 时执行 alternative actions。</p>
+<pre><code class="language-java">if (expression) {    
+    // do something
+} else {
+    // do something else
+} </code></pre>
+<p>在这种情况下，如果 expression 是 <code class="language-java">true</code>，那么第一个 code block 会被 executed；否则，第二个 code block 会被 executed，但两者不会同时执行。</p>
+<p>在下面的示例中，program 根据 <code class="language-java">num</code> 的值（even 或 odd）输出不同的文本。</p>
+<p> </p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary">
+<p>注意：一个 number 如果能被 2 整除，它就是 even；否则它就是 odd。</p>
+<p></p></div>
+<p> </p>
+<p> </p>
+<pre><code class="language-java">int num = ...; // the num is initialized by some value
+
+if (num % 2 == 0) {
+    System.out.println("It's an even number");
+} else {    
+    System.out.println("It's an odd number");
+}</code></pre>
+<p>由于一个 number 只能是 even 或 odd，所以只会显示一条 message。如果 <code class="language-java">num</code> 是 10，program 输出 <code class="language-java">"It's an even number"</code>。如果这个值是 11，它输出 <code class="language-java">"It's an odd number"</code>。</p>
+<h5 id="the-if-else-if-cases">if-else-if-cases</h5>
+<p>这个 conditional statement 最一般的形式由若干 conditions 和 <code class="language-java">else-if</code>-branches 组成。</p>
+<pre><code class="language-java">if (expression0) {
+    // do something
+} else if (expression1) {
+    // do something else 1
+// ...
+} else if (expressionN) {
+    // do something else N
+}</code></pre>
+<p>以下代码根据你的 budget 输出关于你需要购买什么 computer 的建议。</p>
+<pre><code class="language-java">long dollars = ...; // your budget
+
+if (dollars &lt; 1000) {
+    System.out.println("Buy a laptop");
+} else if (dollars &lt; 2000) {
+    System.out.println("Buy a personal computer");
+} else if (dollars &lt; 100_000) {
+    System.out.println("Buy a server");
+} else {
+    System.out.println("Buy a data center or a quantum computer");
+}</code></pre>
+<p>这个 conditional statement 有四个 branches：<code class="language-java">dollars &lt; 1000</code>、<code class="language-java">dollars &lt; 2000</code>、<code class="language-java">dollars &lt; 100_000</code> 和 <code class="language-java">dollars &gt;= 100_000</code>。例如，如果 <code class="language-java">dollars</code> 的值是 <code class="language-java">10_000</code>，它会打印 <code class="language-java">"Buy a server"</code>，因为 <code class="language-java">10_000</code> 大于 <code class="language-java">2000</code>，这意味着第一个和第二个 conditions 为 false，并且小于 <code class="language-java">100_000</code>，这意味着第三个 condition 为 true。</p>
+<p>一个带多个 branches 的 conditional statement 会创建一棵 <strong><a class="theory-lookup not-relevant" href="/learn/step/3503" target="_blank" title="In Java, a decision tree is a way of organizing a conditional statement with multiple branches, based on the value of a single variable. | It is often used when a program needs to perform different actions depending on the value of a variable, such as choosing an option from a game menu. The switch statement is used to implement a decision tree, and it is considered more readable, efficient, and organized than a long chain of if-else statements. Each node in the decision tree consists of a boolean expression, and each branch is marked with true or false. The true-branch leads to a block of code to be executed, while the false-branch leads to the next condition to be checked. The last false-branch means in all other cases.">decision tree</a></strong>，它的 nodes 由 boolean expressions 组成，每个 <a class="theory-lookup not-relevant" href="/learn/step/3503" target="_blank" title="In Java, a branch is a part of a conditional statement or a control flow mechanism that allows for a departure from the standard sequence of statement execution. | It enables the program to alter the flow of a loop or conditional statement based on a specific condition. The two main branching statements in Java are 'break' and 'continue'. The 'break' statement terminates the current loop or switch case, while the 'continue' statement skips the current iteration of a loop. Proper use of branching statements can make your code more efficient and readable.">branch</a> 都标记为 <em>true</em> 或 <em>false</em>。<em>true</em>-branch 通向一个要执行的 statements block，而一个 <code class="language-java">false</code>-branch 通向要检查的下一个 condition。最后一个 false-branch 意味着 <strong>"</strong><em>in all other cases</em><strong>"</strong>。</p>
+<p> </p>
+<p> </p>
+<p></p>
+<div class="alert alert-warning">
+<p>当谈论 conditions 时，programmers 经常使用术语 "<a class="theory-lookup not-relevant" href="/learn/step/3503" target="_blank" title="In Java, control flow refers to the order in which various parts of a program are executed. | It is often discussed in the context of control flow statements, which determine the order of execution based on certain conditions. For example, a loop is a control flow statement that allows for the repeated execution of a block of code a specified number of times. The while loop is a type of pre-test loop that repeatedly executes a block of code as long as a certain condition is true. The loop's body can contain any valid Java statement, including conditional statements and even other loops (known as nested loops).">control flow</a> statements"。<strong>Control flow</strong> 是 various parts of a program are executed 的顺序。你可能会在我们的 topics 和其他 external resources 中遇到这个术语。</p>
+<p></p></div>
+<p> </p>
+<p> </p>
+<p>下面的图片展示了针对 computers 示例的这样一棵 tree。</p>
+<p style="text-align: center;"><picture><img alt="decision tree" height="466" src="https://ucarecdn.com/3825c12e-3146-425b-9c1c-d3b2ecf2495b/" width="652"/></picture></p>
+<p style="text-align: center;"><strong>Decision tree for buying a computer</strong></p>
+<p><br/><br/>
+这个示例完成了我们对 conditional statements 的 examination。</p>

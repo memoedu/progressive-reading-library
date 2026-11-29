@@ -1,0 +1,123 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/52918",
+  "knowledge_graph": {
+    "current_topic_id": 4749,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      79,
+      1279,
+      4749
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Multithreading / Task processing / Virtual threads",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 79,
+        "parent_id": 1215,
+        "title": "Multithreading",
+        "url": "https://hyperskill.org/knowledge-map/79"
+      },
+      {
+        "id": 1279,
+        "parent_id": 79,
+        "title": "Task processing",
+        "url": "https://hyperskill.org/knowledge-map/1279"
+      }
+    ]
+  },
+  "topic": {
+    "id": 4749,
+    "title": "Virtual threads",
+    "theory": 52918,
+    "parent_id": 1279,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      2578
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 52918,
+    "title": "Virtual threads",
+    "topic": 4749,
+    "topic_theory": 52918,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": null,
+    "content_updated_at": null,
+    "block": {
+      "name": "text",
+      "text": "<p>Java has always provided multithreading capabilities via platform threads, which are typically thin wrappers over operating system (OS) threads. While powerful, they come with limitations. Because of this, the OpenJDK community has introduced a lightweight concurrency construct to Java via <a href=\"https://openjdk.org/projects/loom/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Project Loom</a>. This initiative aims to introduce lightweight concurrency pervasively via new features, APIs, and optimizations across the whole JDK. The main feature of Project Loom is virtual threads which we'll dive into in this topic.</p><div class=\"alert alert-primary\"><p>Virtual threads were introduced in Java 21 as a preview and stabilized in <strong>Java 22 </strong>via <a href=\"https://openjdk.org/jeps/444\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">JEP 444</a>.</p></div><h5 id=\"the-need-for-virtual-threads\">The need for virtual threads</h5><p>Before virtual threads were introduced, multithreading in Java was mostly done by creating platform threads using <code class=\"language-java\">ExecutorService</code> or extending the <code class=\"language-java\">Thread</code> class in java among other ways. Each platform thread is mapped to a single operating system thread, limiting the total number of threads we could create. Creating thousands of concurrent platform threads using <code class=\"language-java\">Thread</code> or <code class=\"language-java\">ExecutorService</code> can become expensive due to the limited number of OS threads and the memory each one consumes.</p><p>This poses a challenge for modern applications like servers or reactive APIs that must handle tens or hundreds of thousands of concurrent connections, most of which are I/O-bound and spend time waiting (for database responses or network input among many).</p><p>To address this, virtual threads were introduced as a lightweight, scalable threading model. Virtual threads behave like platform threads from the developer’s perspective, but are far more lightweight under the hood. It allows us to decouple Java threads from OS threads. Since virtual threads are managed by the JVM and not the operating system, they’re cheaper to create, and thousands or even millions can coexist in the same application.</p><h5 id=\"creating-a-virtual-thread\">Creating a virtual thread</h5><p>Creating a virtual thread is as simple as using the <code class=\"language-java\">Thread</code> API with a factory method. Here’s how to launch a basic virtual thread:</p><pre><code class=\"language-java\">Thread.startVirtualThread(() -&gt; {\n    System.out.println(\"Running in a virtual thread!\");\n});</code></pre><p>This creates and starts a virtual thread that runs the task you provide. It's very similar to creating a platform thread — but under the hood, it's lightweight and doesn’t occupy an OS thread for the entire duration.</p><p>Alternatively, you can build the thread explicitly like this:</p><pre><code class=\"language-java\">Thread virtualThread = Thread.ofVirtual().start(() -&gt; {\n    System.out.println(\"Running in a virtual thread!\");\n});</code></pre><p>Just like traditional threads, virtual threads run concurrently and execute the task passed to them.</p><h5 id=\"using-virtual-threads-with-executors\">Using virtual threads with executors</h5><p>Virtual threads shine when combined with executors, especially when running a large number of short-lived or blocking tasks.</p><p>Here’s how to use an executor that creates a new virtual thread for each task:</p><pre><code class=\"language-java\">try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {\n    for (int i = 0; i &lt; 100_000; i++) {\n        executor.submit(() -&gt; {\n            try {\n                Thread.sleep(1000);\n            } catch (InterruptedException e) {\n                throw new RuntimeException(e);\n            }\n            return \"Task completed by \" + Thread.currentThread();\n        });\n    }\n}</code></pre><p>This executor creates a fresh virtual thread per task, enabling enormous concurrency without overwhelming system resources.</p><h5 id=\"virtual-threads-vs-platform-threads\">Virtual threads vs. platform threads</h5><p>While virtual threads behave like traditional threads, their implementation is radically different. They are scheduled by the Java Virtual Machine (JVM), not the OS. This means the JVM can pause and resume them efficiently, without consuming a native thread during blocking calls (like <code class=\"language-java\">sleep()</code>, <code class=\"language-java\">Socket.read()</code>, etc.). Whereas in traditional threading, if a thread performs a blocking operation (like reading from a file or waiting on a socket), the OS thread is blocked while it does nothing and just sits idle.</p><table><tbody><tr><th><p>Feature</p></th><th><p>Platform thread</p></th><th><p>Virtual thread</p></th></tr><tr><td><p>Backed by</p></td><td><p>OS thread</p></td><td><p>Java runtime (user-mode scheduling)</p></td></tr><tr><td><p>Memory cost</p></td><td><p>Much higher than virtual thread</p></td><td><p>Minimal (stack grows on demand)</p></td></tr><tr><td><p>Creation time</p></td><td><p>Relatively slow</p></td><td><p>Very fast</p></td></tr><tr><td><p>Ideal use case</p></td><td><p>Long-running tasks</p></td><td><p>Short-lived or blocking tasks</p></td></tr><tr><td><p>Blocking behavior</p></td><td><p>Ties up OS thread</p></td><td><p>Suspends cheaply without blocking OS thread</p></td></tr></tbody></table><h5 id=\"when-to-use-virtual-threads\">When to use virtual threads</h5><p>Taking into consideration all that we have discussed, virtual threads seem to be better than Platform threads, but this isn't always the case. Here are the scenarios where virtual threads are particularly effective:</p><ol><li><p>Web servers handling thousands of concurrent HTTP requests;</p></li><li><p>Batch processing systems that perform many independent I/O operations;</p></li><li><p>Client-server models where each connection runs in its own thread;</p></li><li><p>Concurrent utilities like crawlers, job schedulers, or message brokers.</p></li></ol><p>Now let's look at a small demonstration that launches 10,000 tasks in parallel using virtual threads:</p><pre><code class=\"language-java\">public class ManyVirtualThreads {\n    public static void main(String[] args) throws InterruptedException {\n        Runnable task = () -&gt; {\n            try {\n                System.out.println(\"Hello \" + Thread.currentThread());\n                Thread.sleep(1000);\n            } catch (InterruptedException e) {\n                Thread.currentThread().interrupt();\n            }\n        };\n\n        var threads = new ArrayList&lt;&gt;();\n\n        for (int i = 0; i &lt; 10000; i++) {\n            Thread t = Thread.ofVirtual().unstarted(task);\n            t.start();\n            threads.add(t);\n        }\n\n        for (Thread t : threads) {\n            t.join();\n        }\n\n        System.out.println(\"All tasks completed\");\n    }\n}</code></pre><p>Here, we use <code class=\"language-java\">Thread.ofVirtual()</code> to create a builder for virtual threads. Only after using <code class=\"language-java\">.unstarted(task)</code> does it return a new virtual thread instance. This instance however hasn't started yet, so to start it we can call <code class=\"language-java\">start</code> method separately. Each thread runs the same task that was defined earlier.</p><p>Finally, we iterate over each virtual thread we had created and use the <code class=\"language-java\">join()</code> method on each of them. It blocks the main underlying thread until each virtual thread <code class=\"language-java\">t</code> has completed. This ensures that the program doesn’t terminate prematurely before all threads finish their sleep. This is important because the main thread has no dependency on the virtual threads unless explicitly mentioned, and the JVM doesn’t keep the process alive for background virtual threads unless they're joined or registered via structured concurrency or another management mechanism. If we do not use <code class=\"language-java\">join</code> then the main underlying thread might finish and print <code class=\"language-java\">All tasks completed</code> immediately, even though many or all virtual threads are still sleeping. In some cases, the program may even terminate before all the virtual threads get a chance to run.</p><p>Try this with platform threads, and your system will likely run out of memory. With virtual threads, it finishes easily. As a rule of thumb, use virtual threads where the bottleneck is waiting, not computing.</p><h5 id=\"best-practices-for-using-virtual-threads\">Best practices for using virtual threads</h5><p>Here are some key best practices when working with virtual threads:</p><ol><li><p>Use per-task virtual threads — don’t pool them. Virtual threads are designed to be cheap to create. Instead of reusing them in pools, you should start a fresh virtual thread per task. Avoid reusing virtual threads or creating your own pool, which defeats their purpose.</p></li><li><p>Be cautious with thread-local variables. Virtual threads may migrate across carrier threads, meaning the physical OS thread they run on can change. If you use <code class=\"language-java\">ThreadLocal</code>, the data does not automatically follow the virtual thread as it switches carriers. This can lead to bugs if thread-local state is assumed to persist across blocking calls. If you rely on <code class=\"language-java\">ThreadLocal</code>, evaluate alternatives like using scoped variables (planned in future JEPs) or passing data explicitly.</p></li><li><p>Avoid synchronization with monitors. Heavy use of <code class=\"language-java\">synchronized</code> blocks or methods can block the underlying carrier thread, reducing scalability. Prefer <code class=\"language-java\">ReentrantLock</code> or other non-blocking structures when appropriate.</p></li><li><p>Mixing virtual and platform threads in the same executor is discouraged. Keep execution models consistent. Mixing threads with vastly different performance profiles in the same executor may lead to confusing behavior and performance issues.</p></li></ol><h5 id=\"observing-virtual-threads\">Observing virtual threads</h5><p>Understanding what your threads are doing, especially in production or during performance tuning is a critical part of building concurrent applications. With traditional platform threads, tools like thread dumps or profilers are typically enough to observe how your program is using threads. But when it comes to virtual threads, things change: their behavior, visibility, and lifespan are fundamentally different.</p><p>Virtual threads are created rapidly, often by the thousands, and many of them may live only for a brief moment. This makes them highly efficient, but also makes them more challenging to monitor using conventional techniques. Observability tools that assume long-lived platform threads can quickly become overwhelmed or simply miss virtual threads entirely if those threads start and finish too quickly to be captured.</p><p>Still, Java does offer ways to inspect and analyze what your virtual threads are doing. One of the most powerful built-in tools for this is the <code class=\"language-java\">jcmd</code> utility, which allows you to interact with a running Java process by sending diagnostic commands. Among many other things, <code class=\"language-java\">jcmd</code> lets you generate thread dumps. These dumps are snapshots of all the threads currently active in the JVM, including both platform threads and virtual threads.</p><p>Here’s a common and effective way to use it:</p><pre><code class=\"language-shell\">jcmd &lt;pid&gt; Thread.dump_to_file -format=json &lt;file_name&gt;</code></pre><p>In this command:</p><ul><li><p><code class=\"language-java\">&lt;pid&gt;</code> refers to the process ID of the Java application you want to inspect.</p></li><li><p><code class=\"language-java\">Thread.dump_to_file</code> is the specific command to dump all threads.</p></li><li><p><code class=\"language-java\">-format=json</code> specifies that the thread dump is saved in JSON format but is optional.</p></li><li><p><code class=\"language-java\">filename</code> refers to the output file name where the thread dump will be saved. You can also include the path to the file here.</p></li></ul><p>You can obtain the <code class=\"language-java\">pid</code> of your Java program using <code class=\"language-java\">ProcessHandle.current().pid()</code>. While your program with virtual threads is running, execute the above command using the obtained <code class=\"language-java\">pid</code> and it will produce a detailed file which lists every live thread at the moment of capture, including their names, stack traces, and status (e.g., runnable, waiting, blocked). Virtual threads will appear in this dump, although their sheer number may be surprising if your application is handling many concurrent tasks. Here is what the result of the thread dump will look like when rendered in a JSON viewer (taken from official OpenJDK documentation <a href=\"https://openjdk.org/jeps/444\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">JEP 444</a>):</p><p style=\"text-align: center\"><picture><source media=\"(max-width: 480px)\" srcset=\"https://ucarecdn.com/cf716850-e9cd-4a22-bc44-656cd8c5491f/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/cf716850-e9cd-4a22-bc44-656cd8c5491f/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/cf716850-e9cd-4a22-bc44-656cd8c5491f/-/stretch/off/-/resize/1440x/-/format/webp/ 3x\" type=\"image/webp\"/><source media=\"(max-width: 800px)\" srcset=\"https://ucarecdn.com/cf716850-e9cd-4a22-bc44-656cd8c5491f/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/cf716850-e9cd-4a22-bc44-656cd8c5491f/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/cf716850-e9cd-4a22-bc44-656cd8c5491f/-/stretch/off/-/resize/2400x/-/format/webp/ 3x\" type=\"image/webp\"/><source srcset=\"https://ucarecdn.com/cf716850-e9cd-4a22-bc44-656cd8c5491f/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/cf716850-e9cd-4a22-bc44-656cd8c5491f/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/cf716850-e9cd-4a22-bc44-656cd8c5491f/-/stretch/off/-/resize/3000x/-/format/webp/ 3x\" type=\"image/webp\"/><img alt=\"Thread dump\" height=\"667\" src=\"https://ucarecdn.com/cf716850-e9cd-4a22-bc44-656cd8c5491f/\" width=\"500\"/></picture></p><p>Let's look at a small program that you can run to see what a thread dump looks like. The following program uses <code class=\"language-java\">ProcessBuilder</code> to launch a separate process that executes the <code class=\"language-java\">jcmd</code> command to save thread dump data in JSON format in a file named <code class=\"language-java\">ThreadDump.txt</code>. You could try running the <code class=\"language-java\">jcmd</code> command manually in a terminal but this method is easier and produces reliable results:</p><pre><code class=\"language-java\">public class Main {\n    public static void main(String[] args) throws IOException, InterruptedException {\n        // Identify process id\n        System.out.println(\"PID: \" + ProcessHandle.current().pid());\n        System.out.println(\"Press Enter to continue...\");\n        System.in.read();\n\n        // Create many virtual threads easily\n        var threads = new Thread[1_000_000];\n\n        for (int i = 0; i &lt; 1_000_000; i++) {\n            threads[i] = Thread.ofVirtual().start(() -&gt; {\n                try { Thread.sleep(1000); } \n                catch (InterruptedException e) { throw new RuntimeException(e); }\n\n                System.out.println(Thread.currentThread());\n            });\n        }\n\n        // Wait for all threads to complete\n        for (Thread t : threads) {\n            t.join();\n        }\n\n        System.out.println(\"\\nAll virtual threads have terminated!\");\n    }\n}</code></pre><p>First we identify and print the process id of the Java program. The process id will allow us to create the thread dump for that specific program instance. After the user wishes to continue by pressing any key, the program creates a million virtual threads that sleep for a second each. Sleeping for a certain time makes sure that the virtual threads are alive for long enough to appear in the thread dump. Finally, all the threads are joined so that the main program thread doesn't end before all the virtual threads finish execution. While the program is running, the process ID can be used with the <code class=\"language-java\">jcmd</code> command to create the thread dump. Let's assume the program prints <code class=\"language-java\">PID: 10056</code>, so the command will look like this:</p><pre><code class=\"language-shell\"> jcmd 10056 Thread.dump_to_file -format=json thread_dump.txt</code></pre><p>Give it a try and evaluate the results you get.</p><h5 id=\"real-world-use-case-server-style-applications\">Real-world use case: server-style applications</h5><p>Let’s say we want to write a server that handles each HTTP request in a separate thread. Virtual threads let you do this cleanly:</p><pre><code class=\"language-java\">ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();\n\ntry {\n    var server = HttpServer.create(new InetSocketAddress(8080), 0);\n    server.createContext(\"/\", exchange -&gt; {\n        executor.submit(() -&gt; {\n            try {\n                String response = \"Hello from virtual thread!\";\n                exchange.sendResponseHeaders(200, response.getBytes().length);\n                exchange.getResponseBody().write(response.getBytes());\n                exchange.close();\n            } catch (IOException e) {\n                e.printStackTrace();\n            }\n        });\n    });\n    server.start();\n} catch (IOException e) {\n    throw new RuntimeException(e);\n}</code></pre><p>Here, <code class=\"language-java\">Executors.newVirtualThreadPerTaskExecutor()</code> is used to create a new virtual thread for each request to the server. After creating the server, we define a handler for HTTP requests to root path <code class=\"language-java\">/</code> using <code class=\"language-java\">server.createContext()</code>. The <code class=\"language-java\">exchange</code> object represents the incoming HTTP request and response channel. For each request we can simply create new virtual threads, instead of using a platform thread which we would need to manage and reuse efficiently. So you don't need to worry about about managing thread pools when using virtual threads. This server will happily accept thousands of requests at once, each in its own virtual thread, with minimal memory usage.</p><h5 id=\"conclusion\">Conclusion</h5><p>Virtual threads make it easy to write scalable and maintainable code using simple, blocking logic, all while unlocking the ability to handle thousands or millions of tasks concurrently, marking a turning point in how Java handles concurrency. Overall, virtual threads can make your code more scalable and easier to reason about, especially for I/O-heavy workloads.</p>",
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "the-need-for-virtual-threads",
+          "title": "The need for virtual threads"
+        },
+        {
+          "id": "creating-a-virtual-thread",
+          "title": "Creating a virtual thread"
+        },
+        {
+          "id": "using-virtual-threads-with-executors",
+          "title": "Using virtual threads with executors"
+        },
+        {
+          "id": "virtual-threads-vs-platform-threads",
+          "title": "Virtual threads vs. platform threads"
+        },
+        {
+          "id": "when-to-use-virtual-threads",
+          "title": "When to use virtual threads"
+        },
+        {
+          "id": "best-practices-for-using-virtual-threads",
+          "title": "Best practices for using virtual threads"
+        },
+        {
+          "id": "observing-virtual-threads",
+          "title": "Observing virtual threads"
+        },
+        {
+          "id": "real-world-use-case-server-style-applications",
+          "title": "Real-world use case: server-style applications"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

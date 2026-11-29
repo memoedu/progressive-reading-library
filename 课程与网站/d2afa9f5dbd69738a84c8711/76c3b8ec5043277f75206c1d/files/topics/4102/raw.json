@@ -1,0 +1,124 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/43830",
+  "knowledge_graph": {
+    "current_topic_id": 4102,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      251,
+      195,
+      1267,
+      4102
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Object-oriented programming / Class hierarchies / Interfaces and abstract classes / Fundamentals of interfaces in Java",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 251,
+        "parent_id": 1258,
+        "title": "Object-oriented programming",
+        "url": "https://hyperskill.org/knowledge-map/251"
+      },
+      {
+        "id": 195,
+        "parent_id": 251,
+        "title": "Class hierarchies",
+        "url": "https://hyperskill.org/knowledge-map/195"
+      },
+      {
+        "id": 1267,
+        "parent_id": 195,
+        "title": "Interfaces and abstract classes",
+        "url": "https://hyperskill.org/knowledge-map/1267"
+      }
+    ]
+  },
+  "topic": {
+    "id": 4102,
+    "title": "Fundamentals of interfaces in Java",
+    "theory": 43830,
+    "parent_id": 1267,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 43830,
+    "title": "Fundamentals of interfaces in Java",
+    "topic": 4102,
+    "topic_theory": 43830,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": null,
+    "content_updated_at": null,
+    "block": {
+      "name": "text",
+      "text": "<p>In the previous topic, we learned about interfaces' usage and how a class can implement an interface with methods from it. We barely mentioned access modifications and different method types. Now let's talk about their rules and the possibilities they uncover.</p><h5 id=\"multiple-inheritance\">Multiple inheritance</h5><p>But what if we want a class to inherit from multiple interfaces. The use case is simple: animals of class amphibians can live both in water and on land so all of them must have some characteristics from these kinds. This is called <a class=\"theory-lookup not-relevant\" href=\"/learn/step/43830\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, multiple inheritance refers to the ability of a class to inherit properties and methods from multiple interfaces. | A class can implement multiple interfaces by using the implements keyword, allowing it to adopt the methods and constants declared in those interfaces. This is useful when a class needs to exhibit behaviors from multiple sources, such as an amphibian animal that can live both in water and on land. However, Java does not support multiple inheritance from classes due to the single inheritance feature, where a class can only have one direct parent class.\"><strong>multiple inheritance</strong></a>.</p><pre><code class=\"language-java\">interface Fish { }\ninterface Terrestrial { }\n    \nclass Amphibian implements Fish, Terrestrial { }</code></pre><p>Or if we know beforehand that we will need to create multiple classes from a class with multiple inheritance we can create a new interface that will extend one or more other interfaces using the keyword <code class=\"language-java\">extends</code>:</p><pre><code class=\"language-java\">interface Fish { }\ninterface Terrestrial { }\n\ninterface Amphibian extends Fish, Terrestrial { }</code></pre><p>In case you need to combine some properties a class can also extend another class and implement multiple interfaces like this:</p><pre><code class=\"language-java\">class A { }\n\ninterface B { }\ninterface C { }\n    \nclass D extends A implements B, C { }</code></pre><p>Multiple inheritances of interfaces are also often used in the Java standard class library. The class String, for example, implements three interfaces at once:</p><pre><code class=\"language-java\">public final class String \n    implements java.io.Serializable, Comparable&lt;String&gt;, CharSequence {\n// ...\n}</code></pre><p></p><p>Now let's discuss method types. There are three: <strong>abstract</strong>, <strong>default</strong>, and <strong>static.</strong></p><h5 id=\"abstract-methods\">Abstract methods</h5><p>So by default, if we do not provide a method with a body it will be <strong>abstract</strong>. Meaning it can only have a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/43830\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifiers, return type (for methods), and initial values (for variables). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. Java 10 introduced type inference, which allows developers to use the var keyword instead of a specific type, and the type is automatically inferred based on the assigned value.\">declaration</a>, not a definition. They must be defined later in the implementing classes though. Here is a simple interface example with an <a class=\"theory-lookup not-relevant\" href=\"/learn/step/43830\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, an abstract method is a method that is declared in an abstract class but does not contain an implementation. | It only includes a method signature, return type, and modifiers. The abstract keyword is used to declare an abstract method. Concrete subclasses of the abstract class must provide an implementation for these abstract methods. Since an abstract class cannot be instantiated, the purpose of an abstract method is to provide a common interface for its subclasses. If a class contains an abstract method, the class must be declared abstract as well.\">abstract method</a> breathe:</p><pre><code class=\"language-java\">interface Fish {\n    abstract void breathe();\n}</code></pre><p>You can omit the abstract keyword.</p><h5 id=\"default-methods\">Default methods</h5><p><a class=\"theory-lookup not-relevant\" href=\"/learn/step/43830\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, a default method is a method that has a default implementation in an interface, which is provided using the default modifier. | They were introduced to provide backward compatibility, allowing new methods to be added to existing interfaces without affecting the classes that implement them. If a class implements multiple interfaces with default methods having the same signature, the class must define the method to resolve the diamond problem. Default methods can be accessed from the implementing class and are a type of method along with abstract and static methods.\">Default methods</a> are defined with the <code class=\"language-java\">default</code> modifier and mean that these methods can be accessible from classes implementing the interface:</p><pre><code class=\"language-java\">interface Fish {\n    default void breathe(){\n        System.out.println(\"A breath was taken!\");\n    }\n}</code></pre><h5 id=\"static-methods\">Static methods</h5><p>In addition to default methods, you can declare and implement a <strong>static</strong> method in an interface via <code class=\"language-java\">static</code> keyword.<br/>These methods you can use by invoking it directly from an interface:</p><pre><code class=\"language-java\">interface Car {\n    static double convertToMilesPerHour(double kmh) {\n        return 0.62 * kmh;\n    }\n}\n\nCar.convertToMilesPerHour(4.5);</code></pre><p>The main purpose of <a class=\"theory-lookup not-relevant\" href=\"/learn/step/43830\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.\">static methods</a> is to define utility functionality that is common for all classes implementing the interface. They help to avoid code duplication and create additional utility classes. For example the <code class=\"language-java\">System.out.println</code> is also a static method.</p><h5 id=\"marker-interfaces\">Marker interfaces</h5><p>In some situations, an interface has no members at all. Such interfaces are called <strong>marker</strong> or <strong>tagged interfaces</strong>. For example, a well-known interface <code class=\"language-java\">Serializable</code> is a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/43830\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, a marker interface is an interface that does not contain any methods or fields, but provides essential information to the JVM. | Examples of marker interfaces include Serializable and Cloneable. They are used to inform the compiler that the class implementing them has some special behavior. For instance, if a class implements the Serializable interface, it indicates that the class and its related values can be serialized. Additionally, it is a common practice to include a version number field in classes that implement a marker interface, to ensure compatibility between the sender and receiver of a serialized object.\">marker interface</a>:</p><pre><code class=\"language-java\">public interface Serializable { \n}\n</code></pre><p>Other examples of marker interfaces are <code class=\"language-java\">Cloneable</code>, <code class=\"language-java\">Remote</code>, etc. They are used to provide essential information to the JVM.</p><h5 id=\"functional-interfaces\">Functional interfaces</h5><p>In all the rest interfaces above we implied the methods implementation.</p><p>The interfaces with only one <strong>abstract</strong> method and any number of <strong>static</strong>, <strong>default,</strong> and <strong>public</strong> are called <strong>functional </strong>otherwise we will call interfaces with multiple abstract methods normal.</p><p>There is also an annotation <em>@FunctionalInterface </em>that ensures the interface has only one abstract method although using that annotation is not mandatory. The restriction needs to be respected for the sake of properly working lambda functions.</p><pre><code class=\"language-java\">interface Fish {\n    void breathe();\n}</code></pre><p>A typical <a class=\"theory-lookup not-relevant\" href=\"/learn/step/43830\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, a functional interface is a special kind of interface that contains a single abstract method, although it can also contain default, static, and non-abstract methods. | A functional interface can be implemented and instantiated using a lambda expression or a method reference. The Java compiler automatically creates a special hidden class for lambda expressions and method references. The annotation can be used to force checking whether an interface satisfies the requirement of the functional interface. The concept of functional interfaces is an essential part of functional programming in Java, which is built on top of object-oriented programming (OOP), especially interfaces and polymorphism.\">functional interface</a> example from the default library is <strong>ActionListener </strong>which only contains the actionPerformed() method.</p><h5 id=\"access-modifiers\">Access modifiers</h5><p>In the previous part, we briefly used <a class=\"theory-lookup not-relevant\" href=\"/learn/step/43830\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, access modifiers are special keywords that specify who is allowed to use your code or a part of it. | They can be placed in front of any field, method, or class. There are four different access modifiers in Java: private, package-private (also known as default), protected, and public. The private access modifier is only accessible within the class itself. The package-private access modifier is accessible to classes from the same package. The protected access modifier is accessible to classes from the same package and any extending class. The public access modifier can be accessed from anywhere.\"><strong>access modifiers</strong></a> with interface methods. Let's discuss all possible modifiers a method can have in the interface.</p><p>In the latest Java versions, we can define:</p><ul><li><p><strong>public</strong>—a method that we can use from any class or package;</p></li><li><p><strong>private</strong>—a method that we can access only from the <u>same</u> interface. We can also use it with static.</p></li></ul><p>Note that all methods are public by default.</p><p>Now, let's summarize all the options for interface contents in this example:</p><p>An interface cannot contain constructors, non-public abstract methods, or any fields other than <code class=\"language-java\">public static final</code> (<strong>constants</strong>). Here's how we declare an interface containing all possible members:</p><pre><code class=\"language-java\">interface Interface {\n        \n    int INT_CONSTANT = 0; // it's a constant, the same as public static final int INT_CONSTANT = 0\n        \n    void instanceMethod();  // An abstract method \n        \n    static void staticMethod() {\n        System.out.println(\"Interface: static method\");\n    }\n\n    private static void staticPrivateMethod() {\n        System.out.println(\"Interface: private static method\");\n    }\n        \n    default void defaultMethod() {\n        System.out.println(\"Interface: default method. It can be overridden\");\n    }\n\n    private void privateMethod() {\n        System.out.println(\"Interface: private methods in interfaces are acceptable but should have a body\");\n    }\n}</code></pre><h5 id=\"conclusion\">Conclusion</h5><p>In this topic, we learned about ways for class to implement multiple interfaces and for interface to extend multiple interfaces. Got to know about all the types of methods in an interface and about their access modifications so we can predefined overriding strategies and restrict access for some methods.</p>",
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "multiple-inheritance",
+          "title": "Multiple inheritance"
+        },
+        {
+          "id": "abstract-methods",
+          "title": "Abstract methods"
+        },
+        {
+          "id": "default-methods",
+          "title": "Default methods"
+        },
+        {
+          "id": "static-methods",
+          "title": "Static methods"
+        },
+        {
+          "id": "marker-interfaces",
+          "title": "Marker interfaces"
+        },
+        {
+          "id": "functional-interfaces",
+          "title": "Functional interfaces"
+        },
+        {
+          "id": "access-modifiers",
+          "title": "Access modifiers"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,121 @@
+<p>我们已经覆盖了什么是 <code class="language-java">Map</code> interface，并查看了它的 methods。也有许多 <code class="language-java">Map</code> interface 的 implementations。现在是时候研究它们了！</p>
+<h5 id="linkedhashmap">LinkedHashMap</h5>
+<p><code class="language-java">LinkedHashMap</code> 存储 elements 被 inserted 的顺序。</p>
+<p>让我们再次看看之前 example 的一部分：</p>
+<pre><code class="language-java">Map&lt;Integer, String&gt; products = new LinkedHashMap&lt;&gt;(); // ordered map of products
+
+products.put(1000, "Notebook");
+products.put(2000, "Phone");
+products.put(3000, "Keyboard");
+
+System.out.println(products); // it's always ordered {1000=Notebook, 2000=Phone, 3000=Keyboard}</code></pre>
+<p>在这段 code 中，pairs 的顺序始终相同，并且与它们被 inserted 到 map 中的顺序一致。</p>
+<h5 id="treemap">TreeMap</h5>
+<p><code class="language-java">TreeMap</code> class 表示一个 map，它为我们提供关于 elements 顺序的保证。它对应于 keys 的 sorting order，该顺序由它们的 natural order 决定（如果它们 implement <code class="language-java">Comparable</code> interface），或由特定的 <code class="language-java">Comparator</code> implementation 决定。</p>
+<p>这个 class implements <code class="language-java">SortedMap</code> interface，它 extends 基础的 <code class="language-java">Map</code> interface。它提供了一些与 keys 的 comparisons 相关的新 methods：</p>
+<ul>
+<li>
+<p><code class="language-java">Comparator&lt;? super K&gt; comparator()</code> returns 用于对 map 中 elements 进行 order 的 comparator，或者如果 map 使用其 keys 的 <a class="theory-lookup not-relevant" href="/learn/step/36545" target="_blank" title="In Java, natural ordering is the order defined by the compareTo() method of the Comparable interface. | It is used to sort objects of a class that has a natural or inherent order, such as numbers or dates. When a class has an obvious natural ordering, implementing the Comparable interface is a suitable choice. However, if a class has multiple properties and it's not possible to define a natural order for such objects, or if a class doesn't implement the Comparable interface and cannot be modified, then using other methods for comparison may be necessary.">natural ordering</a>，则 returns <code class="language-java">null</code>；</p>
+</li>
+<li>
+<p><code class="language-java">E firstKey()</code> returns map 中的第一个（最低的）key；</p>
+</li>
+<li>
+<p><code class="language-java">E lastKey()</code> returns map 中的最后一个（最高的）key；</p>
+</li>
+<li>
+<p><code class="language-java">SortedMap&lt;K, V&gt; headMap(K toKey)</code> returns 一个 submap，其中包含 keys strictly less than <code class="language-java">toKey</code> 的 elements；</p>
+</li>
+<li>
+<p><code class="language-java">SortedMap&lt;K, V&gt; tailMap(K fromKey)</code> returns 一个 submap，其中包含 keys greater than or equal to <code class="language-java">fromKey</code> 的 elements；</p>
+</li>
+<li>
+<p><code class="language-java">SortedMap&lt;K, V&gt; subMap(K fromKey, K toKey)</code> returns 一个 submap，其中包含 keys 在范围 <code class="language-java">fromKey</code>（inclusive）<code class="language-java">toKey</code>（exclusive）内的 elements；</p>
+</li>
+</ul>
+<p>下面的 example 演示了如何创建和使用 <code class="language-java">TreeMap</code> 的 object。这个 map 填充了 events，每个 event 都有一个 date（key）和 title（value）。</p>
+<p></p>
+<div class="alert alert-primary">
+<p><code class="language-java">LocalDate</code> 是一个表示 date 的 class。调用 <code class="language-java">LocalDate.of(year, month, day)</code> method 会使用给定的 year、month 和 day 创建指定的 date object。</p>
+<p></p></div>
+<pre><code class="language-java">SortedMap&lt;LocalDate, String&gt; events = new TreeMap&lt;&gt;();
+
+events.put(LocalDate.of(2017, 6, 6), "The Java Conference");
+events.put(LocalDate.of(2017, 6, 7), "Another Java Conference");
+events.put(LocalDate.of(2017, 6, 8), "Discussion: career or education?");
+events.put(LocalDate.of(2017, 6, 9), "The modern art");
+events.put(LocalDate.of(2017, 6, 10), "Coffee master class");
+
+LocalDate fromInclusive = LocalDate.of(2017, 6, 8);
+LocalDate toExclusive = LocalDate.of(2017, 6, 10);
+
+System.out.println(events.subMap(fromInclusive, toExclusive));</code></pre>
+<p>这段 code 输出得到的 submap：</p>
+<pre><code class="language-java">{2017-06-08=Discussion: career or education?, 2017-06-09=The modern art}</code></pre>
+<p></p>
+<div class="alert alert-primary">
+<p>只有当你确实需要 elements 的 sorting order 时才使用 <code class="language-java">TreeMap</code>，因为这个 implementation 比 <code class="language-java">HashMap</code> 效率更低。</p>
+<p></p></div>
+<h5 id="iterating-over-maps">对 maps 进行 Iterating</h5>
+<p>无法直接对 map 进行 iterate，因为它没有 implement <code class="language-java">Iterable</code> interface。幸运的是，maps 的一些 methods 会返回其他可 iterable 的 collections。iterating 时 elements 的顺序取决于 <code class="language-java">Map</code> interface 的具体 implementation。</p>
+<p>下面的 code 展示了如何在 for-each loop 中 get keys 和 values：</p>
+<pre><code class="language-java">Map&lt;String, String&gt; friendPhones = Map.of(
+        "Bob", "+1-202-555-0118",
+        "James", "+1-202-555-0220",
+        "Katy", "+1-202-555-0175"
+);
+
+// printing names
+for (String name : friendPhones.keySet()) {
+    System.out.println(name);
+}
+
+// printing phones
+for (String phone : friendPhones.values()) {
+    System.out.println(phone);
+}</code></pre>
+<p>如果你想在同一个 iteration 中 print 一个 key 及其关联的 value，你可以 get <code class="language-java">entrySet()</code> 并 iterate over 它。</p>
+<pre><code class="language-java">for (var entry : friendPhones.entrySet()) {
+    System.out.println(entry.getKey() + ": " + entry.getValue());
+}</code></pre>
+<p>这段 code 如我们所预期的那样 print 所有 pairs：</p>
+<pre><code class="language-java">Bob: +1-202-555-0118
+James: +1-202-555-0220
+Katy: +1-202-555-0175</code></pre>
+<p></p>
+<div class="alert alert-primary">
+<p>我们使用 Java 10 中发布的 <code class="language-java">var</code> 来 declare 这个 loop 的 variable <code class="language-java">entry</code>，但这不是必需的。如果你有较旧版本的 Java，或者只是不想使用 <code class="language-java">var</code>，你可以像 <code class="language-java">Map.Entry&lt;String, String&gt;</code> 那样显式地写出 data type。</p>
+<p></p></div>
+<p>如果你更喜欢这种方式，可以通过使用带两个 arguments 的 lambda expression 来实现相同的 behavior：</p>
+<pre><code class="language-java">friendPhones.forEach((name, phone) -&gt; System.out.println(name + ": " + phone));
+</code></pre>
+<h5 id="other-collections-as-values">其他 collections 作为 values</h5>
+<p>由于 collections 也是 objects，因此可以将其他 collections 作为 values 存储在 maps 中。</p>
+<p>下面是一个带有 synonyms 的 map 的示例：</p>
+<pre><code class="language-java">Map&lt;String, Set&lt;String&gt;&gt; synonyms = new HashMap&lt;&gt;();
+
+synonyms.put("Do", Set.of("Execute"));
+synonyms.put("Make", Set.of("Set", "Attach", "Assign"));
+synonyms.put("Keep", Set.of("Hold", "Retain"));
+
+// {Keep=[Hold, Retain], Make=[Attach, Assign, Set], Do=[Execute]}
+System.out.println(synonyms);</code></pre>
+<p>另一方面，将 collections 作为 map 的 keys 存储并不常见，而且它有一些 restrictions。这样的 keys 应该由 <strong>immutable</strong> collections 表示。我们在这里不考虑这种情况。</p>
+<h5 id="map-equality">Map equality</h5>
+<p>如果两个 maps 包含相同的 keys 和 values，则认为它们 equal。maps 的 types 并不重要。</p>
+<p>因此，下面的 maps 完全 equal：</p>
+<pre><code class="language-java">Map&lt;String, Integer&gt; namesToAges1 = Map.of("John", 30, "Alice", 28);
+Map&lt;String, Integer&gt; namesToAges2 = new HashMap&lt;&gt;();
+
+namesToAges2.put("Alice", 28);
+namesToAges2.put("John", 30);
+
+System.out.println(Objects.equals(namesToAges1, namesToAges2)); // true</code></pre>
+<p>但下面两个 maps 是不同的，因为第二个 map 不包含 "Alice"：</p>
+<pre><code class="language-java">Map&lt;String, Integer&gt; namesToAges1 = Map.of("John", 30, "Alice", 28);
+Map&lt;String, Integer&gt; namesToAges2 = Map.of("John", 30);
+
+System.out.println(Objects.equals(namesToAges1, namesToAges2)); // false</code></pre>
+<p>至此，我们结束了对 maps 的讨论。这里有很多 theory。如果有你不理解的地方，无论如何先试着 practice，等有疑问时再回到 theory。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>Java 中有许多 <code class="language-java">Map</code> inteface 的 implementations，它们由不同的 principles 支撑。<code class="language-java">LinkedHashMap</code> 通过提供 ordering 扩展了 <code class="language-java">HashMap</code> 的 functionality。<code class="language-java">TreeMap</code> 使用 tree 作为 backed data structure。<code class="language-java">Map</code> 非常 agile，可以将每个 class 存储为 key 或 value。</p>

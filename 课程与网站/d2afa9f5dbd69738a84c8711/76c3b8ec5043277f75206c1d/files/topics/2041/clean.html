@@ -1,0 +1,111 @@
+<p>在这个 topic 中，我们将讨论 programming languages 的一个重要 feature，它对每个 programmer 来说都是必须的：你将了解 JVM 如何 passes arguments 给一个 method。这个 topic 将基于 practical examples，我们强烈建议你自己编写并执行所有 code。</p>
+<h5 id="brief-overview">简要概述</h5>
+<p>在使用 Java 时，你应当了解两种 passing an argument 给一个 method 的 mechanisms。它们是：</p>
+<ul>
+<li><strong>Pass-by-value。</strong> 这种<strong> </strong>approach 用于 passing primitive data types。在这种情况下，我们 pass 一个 variable value 的 copy，无论这个 copy 发生什么，都不会影响原来的 <a class="theory-lookup not-relevant" href="/learn/step/18747" target="_blank" title="In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.">variable</a> value。</li>
+<li><strong>Pass-by-reference</strong>。这个稍微复杂一些。事实上，Java 并不以纯粹的形式实现这种 approach。我们不是 passing 一个 reference 给一个 object，而是 pass 一个 reference 的 copy。也就是说，我们<strong>pass a reference by value</strong>。它用于 reference types。在这种 approach 中，一个 method 获得对 object 的访问权，并且可以改变它的 state。</li>
+</ul>
+<p>如果这些 approaches 背后的想法对你来说仍然有些模糊，不要担心。我们将在接下来的部分中探讨它们两者。</p>
+<h5 id="passing-primitive-types">Passing primitive types</h5>
+<p>正如我们在上一节中提到的，Java 中的 <a class="theory-lookup not-relevant" href="/learn/step/18747" target="_blank" title="In Java, a primitive type is one of eight built-in data types provided by the language. | They are represented by keywords and are not objects, unlike reference types. Primitive types are divided into groups based on their meaning, and each group operates similarly but has different sizes and ranges of value. The most commonly used primitive type is `int`, which represents an integer number. Java also provides several types for integer and fractional numbers, which are often used in arithmetic expressions. Primitive types store their value directly, unlike reference types that store a reference to an object located elsewhere.">primitive types</a> 是 passed by value。现在是时候看看它在实践中如何工作了：</p>
+<pre><code class="language-java">public class PassArgumentsDemo {
+    public static void main(String[] args) {
+        int javaReleaseYear = 1995;
+
+        // num = copy of javaReleaseYear value
+        increment(javaReleaseYear);
+
+        System.out.println(javaReleaseYear); // 1995
+    }
+
+    public static void increment(int num) {
+        num++;
+    }
+}</code></pre>
+<p>在这个简单的 example 中，你可以理解 pass-by-value mechanism 如何工作。<code class="language-java">javaReleaseYear</code> variable value 的一个 copy 被创建并 assigned 给 <code class="language-java">num</code> variable。因此，无论 <code class="language-java">num</code> value 在 <code class="language-java">increment(int num)</code> method 内部如何变化，它都不会影响 <code class="language-java">javaReleaseYear</code> value。</p>
+<h5 id="passing-reference-types">Passing reference types</h5>
+<p>要理解这种 approach，我们必须更深入地挖掘。首先，让我们理解什么是 reference。当我们创建一个 object 时，它被存储在 heap 中，并在 memory 中有它的 physical address。在某些 languages 中，例如在 C++ 中，可以将这个 address 存储在一个 variable 中。让我们想象这样一个 object：<code class="language-java">Object obj = new Object()</code>。在这种情况下，<code class="language-java">obj</code> variable 将存储所创建 object 的 physical address。在 C++ 中，这样的 variables 被称为 <strong>pointers</strong>。</p>
+<p>在 Java 中，我们不会将 object 的 physical address 存储在 variable 中——reference 为我们做这件事。Variables 被 assigned 存储 object addresses 的 references。因此，reference type variables 存储的是 reference 而不是 value，value 被复制并 passed 给 method。这就是为什么当 passing 一个 reference type 时，我们可以访问 object 并可以改变它的 state：我们拥有一个存储 object 的 physical address 的 reference 的 copy。<br/>
+让我们进入实践。首先，我们将创建一个带有单个 field 和必要 class members 的 class。<br/>
+</p>
+<div class="alert alert-primary">Further in the theory section and in practical tasks, we will use the <code class="language-java">ProgrammingLanguage</code> class from the code below.</div>
+<p></p>
+<pre><code class="language-java">class ProgrammingLanguage {
+    private int releaseYear;
+
+    public ProgrammingLanguage(int releaseYear) {
+        this.releaseYear= releaseYear;
+    }
+
+    public int getReleaseYear() {
+        return releaseYear;
+    }
+
+    public void setReleaseYear(int releaseYear) {
+        this.releaseYear = releaseYear;
+    }
+}</code></pre>
+<p>我们将为 <code class="language-java">releaseYear</code> field 设置初始值，并在之后改变它：</p>
+<pre><code class="language-java">public class PassArgumentsDemo {
+    public static void main(String[] args) {
+        ProgrammingLanguage java = new ProgrammingLanguage(1995);
+        System.out.println(java.getReleaseYear()); // 1995
+
+        // language = copy of java reference to the object
+        updateReleaseYear(java, 2011);
+
+        System.out.println(java.getReleaseYear()); // 2011
+    }
+
+    public static void updateReleaseYear(ProgrammingLanguage language, int year) {
+        language.setReleaseYear(year);
+    }
+}</code></pre>
+<p>在这个 example 中，我们可以看到上面描述的行为：我们将一个 <code class="language-java">ProgrammingLanguage</code> type variable passed 给 method，<code class="language-java">language</code> variable 收到了 <code class="language-java">java</code> variable object reference 的一个 copy，并能够改变 instance variable <code class="language-java">releaseYear</code> value。<br/>
+<br/>
+</p>
+<div class="alert alert-primary"><code class="language-java">String</code> and all wrapper classes are reference types but passing them as an argument will not change the original value since they are all immutable classes.</div>
+<p></p>
+<p>在这样的 examples 中，重要的是要考虑一个细节。当我们 passed 一个 <code class="language-java">ProgrammingLanguage</code> type object 时，我们能够改变它的 field 的 value。但是，如果我们把这个 field 单独 passed 给 method 呢？</p>
+<pre><code class="language-java">public class PassArgumentsDemo {
+    public static void main(String[] args) {
+        ProgrammingLanguage java = new ProgrammingLanguage(1995);
+        System.out.println(java.getReleaseYear()); // 1995
+
+        updateReleaseYear(java.getReleaseYear(), 2011);
+
+        System.out.println(java.getReleaseYear()); // 1995
+    }
+
+    public static void updateReleaseYear(int actualReleaseYear, int year) {
+        System.out.println(actualReleaseYear); // 1995
+
+        actualReleaseYear = year;
+
+        System.out.println(actualReleaseYear); // 2011
+    }
+}</code></pre>
+<p>当然，<code class="language-java">releaseYear</code> 是一个 instance variable，但我们不是通过它所在的 object 来 pass 它。相反，我们直接将它作为一个 primitive type variable 来 pass，所以它是使用 <strong>pass-by-value</strong> mechanism 像 primitive type 一样被 passed 的。<br/>
+请记住，你不能改变或移除 reference 所存储的 physical address。看看这个 code sample：</p>
+<pre><code class="language-java">public class PassArgumentsDemo {
+    public static void main(String[] args) {
+        ProgrammingLanguage java = new ProgrammingLanguage(1995);
+        System.out.println(java.getReleaseYear()); // 1995
+
+        referenceDemo(java, 2011);
+
+        System.out.println(java.getReleaseYear()); // 1995
+    }
+
+    public static void referenceDemo(ProgrammingLanguage language, int year) {
+        System.out.println(language.getReleaseYear()); // 1995
+
+        language = new ProgrammingLanguage(year);
+
+        System.out.println(language.getReleaseYear()); // 2011
+    }
+}</code></pre>
+<p>在 method main 内部，我们创建了一个 object，它的 physical address 存储在一个 reference 中（我们称它为 <code class="language-java">ref#1</code>），并将它 assigned 给 <code class="language-java">java</code> variable。在 method <code class="language-java">referenceDemo</code> 内部，我们创建了一个新的 object，它的 physical address 由另一个相应命名为 <code class="language-java">ref#2</code> 的 reference 存储。我们没有改变 <code class="language-java">ref#1</code> 所存储的 address：这是不可能的。因此，在创建新的 object 之后，在该 method 内部，<code class="language-java">language</code> variable 与 <code class="language-java">java</code> variable 没有任何共同之处。</p>
+<h5 id="conclusion">结论</h5>
+<p>在这个 topic 中，我们讨论了一个每个 developer 都应该知道的非常重要的 mechanism。请注意，在 Java 中我们只使用 <strong>pass-by-value</strong>，尽管我们有一个为 reference types 提供 <strong>pass-by-reference</strong> 效果的 mechanism。使用我们提供的 samples 进行练习，做一些改变并运行你的 code——它将帮助你掌握这个 topic。<br/>
+如果你对 pointers 感到好奇，我们鼓励你做一些研究。我们建议你搜索关于 C++ 中 <strong>pointers</strong> 和 <strong>references</strong> 之间区别以及 <strong>pass-by-pointer</strong> approach 的信息。</p>

@@ -1,0 +1,1664 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-3457",
+  "title": "CountDownLatch",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.79",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Multithreading"
+        }
+      ]
+    },
+    {
+      "id": "category.1280",
+      "parentId": "category.79",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Synchronization"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457",
+      "parentId": "category.1280",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "CountDownLatch"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.1",
+      "parentId": "topic.3457",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 multi-threaded programming 中，一个常见的挑战是管理 threads 之间的 dependencies，明确确保某个特定的 thread 在特定的其他 threads 完成它们的 tasks 之前不会 proceed。固有的复杂性来自 thread execution 的独立性质，其中每个 thread 通常以自己的节奏并按不可预测的顺序完成它的 tasks。Java 提供了一套 synchronization mechanisms 来有效管理这些 inter-thread dependencies，包括 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[synchronized blocks](https://hyperskill.org/learn/step/36167)"
+        },
+        {
+          "kind": "text",
+          "value": "、locks 和 semaphores。这些工具提供了多种方式来协调 threads 的 execution，从而实现更可控、更可预测的 multi-threaded behavior。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.2",
+      "parentId": "topic.3457",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Mechanism"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.3",
+      "parentId": "topic.3457.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 multi-threaded programming 中，我们经常遇到特定 threads 的 execution 依赖于其他 threads 完成 tasks 的场景。以下是一些典型情况："
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.4",
+      "parentId": "topic.3457.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Single thread dependency.**"
+        },
+        {
+          "kind": "text",
+          "value": " 想象一个负责从文件加载数据的 \"DataLoader\" thread。多个 \"DataProcessor\" threads 正在等待 data load completion 以启动它们的 processing。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.5",
+      "parentId": "topic.3457.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Multiple thread dependency.**"
+        },
+        {
+          "kind": "text",
+          "value": " 考虑这样一个场景：我们在一个大型数字数组中搜索最大值。该 task 被划分给一组 worker threads，每个都搜索数组的一个 segment。另一个 thread 等待所有 worker threads 完成，以聚合和处理结果。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.6",
+      "parentId": "topic.3457.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Operation Count Dependency.**"
+        },
+        {
+          "kind": "text",
+          "value": " 想象一个能够同时处理固定数量请求的 server。这个 server thread 需要等待的不是一组 threads，而是一个 operation 被完成特定次数。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.7",
+      "parentId": "topic.3457.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "处理这些情况需要一个健壮的 synchronization mechanism，而这正是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 发挥作用的地方。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 的核心概念是提供一个 synchronization aid，允许一个或多个 threads 等待，直到在其他 threads 中执行的一组 operations 完成。这个 mechanism 确保特定 tasks 在其他 tasks proceed 之前完成，从而有效协调多个 threads 的 execution。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.8",
+      "parentId": "topic.3457.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 的运行原理依赖于基于计数的 mechanism。这个 latch 用一个特定的 count 初始化，表示要完成的 tasks 数量或要完成的 threads 数量。当每个 task 结束时，相应的 thread 在这个 latch 上调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`countDown()`"
+        },
+        {
+          "kind": "text",
+          "value": " method，使 count 递减。依赖于这些 tasks 完成的 threads 调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`await()`"
+        },
+        {
+          "kind": "text",
+          "value": " method。这个调用会阻塞 dependent threads 的 execution，直到 count 达到零。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.9",
+      "parentId": "topic.3457.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 的一个关键方面是它的不可逆性：一旦 count 达到零，它就不能被 reset。这一特性使它特别适用于 \"one-off\" synchronization 场景，在这些场景中 count 在程序的 execution 期间不会发生变化。通过使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": "，开发者可以有效地编排 threads 的 execution，确保关键代码段按特定顺序执行，或者在 proceed 之前满足某些前置条件。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.10",
+      "parentId": "topic.3457",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "API"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.11",
+      "parentId": "topic.3457.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 中的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " class 是一个 synchronization utility，它使用 countdown mechanism 使 threads 能够等待特定 operations 完成。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 的关键组成部分是它的 constructor 和若干 methods："
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.12",
+      "parentId": "topic.3457.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**constructor**"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.13",
+      "parentId": "topic.3457.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch(int count)`"
+        },
+        {
+          "kind": "text",
+          "value": "：这个 constructor 用一个指定的 count 初始化一个新的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " instance。 "
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.14",
+      "parentId": "topic.3457.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.concurrent.CountDownLatch;\n...\nCountDownLatch latch = new CountDownLatch(1);"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.15",
+      "parentId": "topic.3457.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**methods**"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.16",
+      "parentId": "topic.3457.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`void await() throws InterruptedException`"
+        },
+        {
+          "kind": "text",
+          "value": "：使调用它的 thread 等待，直到这个 latch 的 count 达到零。需要注意的是，这是一个 blocking call，会使这个 thread 无限期等待，直到 count 达到零。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.17",
+      "parentId": "topic.3457.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`boolean await(long timeout, TimeUnit unit) throws InterruptedException`"
+        },
+        {
+          "kind": "text",
+          "value": "：同样使调用它的 thread 等待，直到这个 latch 的 count 达到零，但只等待到指定的 waiting time 为止。 "
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.18",
+      "parentId": "topic.3457.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.concurrent.TimeUnit;\n...\nlatch.await();  // blocking call\nlatch.await(600, TimeUnit.SECONDS);"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.19",
+      "parentId": "topic.3457.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`void countDown()`"
+        },
+        {
+          "kind": "text",
+          "value": "：使这个 latch 的 count 递减，如果 count 达到零，则释放所有 waiting threads。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.20",
+      "parentId": "topic.3457.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`long getCount()`"
+        },
+        {
+          "kind": "text",
+          "value": "：返回当前的 count。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.21",
+      "parentId": "topic.3457.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`String toString()`"
+        },
+        {
+          "kind": "text",
+          "value": "：返回一个标识这个 latch 及其状态的 string。这个 state 包含字符串 \"Count =\" 后跟当前的 count。 "
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.22",
+      "parentId": "topic.3457.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "latch.countDown(); // count down from 1 to 0\nlatch.getCount(); // 0\nlatch.toString(); // java.util.concurrent.CountDownLatch@65ab7765[Count = 0]"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.23",
+      "parentId": "topic.3457.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "务必记住，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个一次性的 synchronization aid：一旦 count 达到零，它就不能被 reset。如果你需要一个可复用的 synchronization aid，可以考虑使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CyclicBarrier`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Semaphore`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.24",
+      "parentId": "topic.3457",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Use cases"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.25",
+      "parentId": "topic.3457.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们来完善一下 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 use cases 的 recap。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.26",
+      "parentId": "topic.3457.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Coordinating thread startup**"
+        },
+        {
+          "kind": "text",
+          "value": "：在一个系统中，多个 threads 需要在 main processing 之前执行 initialization tasks，此时可以使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 来确保所有 threads 在系统继续之前完成它们的 initialization。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.27",
+      "parentId": "topic.3457.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Managing parallel tasks**"
+        },
+        {
+          "kind": "text",
+          "value": "：当一组 tasks 要由多个 threads 并发执行，并且有必要等待所有 tasks 完成后再继续时，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 作为 synchronization tool 来管理这些 threads。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.28",
+      "parentId": "topic.3457.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Testing multi-threaded code**"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 在涉及 multi-threaded code 的 testing 场景中是一个有价值的工具。它能够模拟 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[critical sections](https://hyperskill.org/learn/step/36167)"
+        },
+        {
+          "kind": "text",
+          "value": "，并确保被测代码在这些条件下按预期运行。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.29",
+      "parentId": "topic.3457.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Synchronization in producer-consumer scenarios**"
+        },
+        {
+          "kind": "text",
+          "value": "：在涉及多个 producer threads 生成数据、多个 consumer threads 处理数据的场景中，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 可以确保所有 producers 在 consumers 开始处理之前完成它们的 tasks。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.30",
+      "parentId": "topic.3457.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Parallel computation and aggregation**"
+        },
+        {
+          "kind": "text",
+          "value": "：对于可以划分为可并行执行的 subtasks 的 tasks，可以使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 来确保在 results 被 aggregated 之前所有 subtasks 都已完成。在最终 result 取决于所有 subtasks 完成的场景中，这种 synchronization 至关重要。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.31",
+      "parentId": "topic.3457.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在接下来的章节中，我们将通过代表 multi-threaded programming 中常见场景的 code examples 来说明 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 的实际使用。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.32",
+      "parentId": "topic.3457",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Single thread dependency example"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.33",
+      "parentId": "topic.3457.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "考虑这样一种情况：一个 \"DataLoader\" thread 负责从文件加载数据。与此同时，若干 \"DataProcessor\" threads 准备处理这些数据。然而，它们必须等到 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`DataLoader`"
+        },
+        {
+          "kind": "text",
+          "value": " 完全加载数据之后才能开始它们的操作。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.34",
+      "parentId": "topic.3457.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你有一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Data`"
+        },
+        {
+          "kind": "text",
+          "value": " class："
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.35",
+      "parentId": "topic.3457.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class SharedData {\n    private String data;\n\n    void load(String data) {\n        this.data = data;\n    }\n\n    String get() {\n        return data;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.36",
+      "parentId": "topic.3457.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这个场景中，我们有两种类型的 threads。第一种类型由 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`dataLoaderThread`"
+        },
+        {
+          "kind": "text",
+          "value": " 表示，执行加载数据的 task："
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.37",
+      "parentId": "topic.3457.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class WorkerDataLoader implements Runnable {\n    private final SharedData data;\n    private final CountDownLatch latch;\n    \n    WorkerDataLoader(SharedData data, CountDownLatch latch) {\n        this.data = data;\n        this.latch = latch;\n    }\n\n    @Override\n    public void run() {\n        System.out.println(\"DataLoader is loading data...\");\n        try {\n            Thread.sleep(3000); // Simulating time taken to load data\n            data.load(\"Loaded Data\");\n        } catch (InterruptedException e) {\n            e.printStackTrace();\n        }\n        System.out.println(\"DataLoader has completed loading data.\");\n        latch.countDown();\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.38",
+      "parentId": "topic.3457.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个场景中的第二种 thread 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`dataProcessorThread`"
+        },
+        {
+          "kind": "text",
+          "value": "。这些 threads 负责处理 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`DataLoader`"
+        },
+        {
+          "kind": "text",
+          "value": " thread 加载的数据："
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.39",
+      "parentId": "topic.3457.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class WorkerDataProcessor implements Runnable {\n    private final SharedData data;\n    private final CountDownLatch latch;\n\n    public WorkerDataProcessor(SharedData data, CountDownLatch latch) {\n        this.data = data;\n        this.latch = latch;\n    }\n\n    @Override\n    public void run() {\n        try {\n            System.out.println(\"DataProcessor is waiting for data to be loaded...\");\n            latch.await();\n            System.out.println(\"DataProcessor has received data: \" + data.get());\n        } catch (InterruptedException e) {\n            e.printStackTrace();\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.40",
+      "parentId": "topic.3457.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "main class "
+        },
+        {
+          "kind": "markdown",
+          "value": "`DataLoaderProcessorExample`"
+        },
+        {
+          "kind": "text",
+          "value": " 编排 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`DataLoader`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`DataProcessor`"
+        },
+        {
+          "kind": "text",
+          "value": " threads 的执行："
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.41",
+      "parentId": "topic.3457.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class DataLoaderProcessorExample {\n    public static void main(String[] args) throws InterruptedException {\n        CountDownLatch latch = new CountDownLatch(1);\n        SharedData data = new SharedData();\n        Thread[] dataProcessorThreads = new Thread[3];\n        for (int i = 0; i < dataProcessorThreads.length; i++) {\n            dataProcessorThreads[i] = new Thread(new WorkerDataProcessor(data, latch));\n            dataProcessorThreads[i].start();\n        }\n        Thread dataLoaderThread = new Thread(new WorkerDataLoader(data, latch));\n        dataLoaderThread.start();\n        dataLoaderThread.join();\n        for (Thread thread : dataProcessorThreads) {\n            thread.join();\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.42",
+      "parentId": "topic.3457.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这段代码中，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`DataLoader`"
+        },
+        {
+          "kind": "text",
+          "value": " thread 通过 sleeping 3 秒来模拟数据加载的 task。数据加载完成后，它在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 上调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`countDown()`"
+        },
+        {
+          "kind": "text",
+          "value": "，将 counter 递减。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.43",
+      "parentId": "topic.3457.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "同时，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`DataProcessor`"
+        },
+        {
+          "kind": "text",
+          "value": " threads 在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 上调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`await()`"
+        },
+        {
+          "kind": "text",
+          "value": "，使它们暂停执行，直到 counter 达到零。一旦 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`DataLoader`"
+        },
+        {
+          "kind": "text",
+          "value": " thread 完成数据加载（由 counter 达到零来发出信号），"
+        },
+        {
+          "kind": "markdown",
+          "value": "`DataProcessor`"
+        },
+        {
+          "kind": "text",
+          "value": " threads 就被解除阻塞并继续数据处理。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.44",
+      "parentId": "topic.3457",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Multiple thread dependency example"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.45",
+      "parentId": "topic.3457.body.44",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "假设我们要在一个大型数字 array 中搜索 maximum value，并且我们希望通过让每个 worker thread 搜索 array 的一部分来并行完成这件事。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.46",
+      "parentId": "topic.3457.body.44",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这是我们的 worker thread："
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.47",
+      "parentId": "topic.3457.body.44",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Worker implements Runnable {\n    private final CountDownLatch latch;\n    private final int[] numbers;\n    private final int start;\n    private final int end;\n    private final AtomicInteger globalMax;\n\n    public Worker(CountDownLatch latch, int[] numbers, int start, int end, AtomicInteger globalMax) {\n        this.latch = latch;\n        this.numbers = numbers;\n        this.start = start;\n        this.end = end;\n        this.globalMax = globalMax;\n    }\n\n    @Override\n    public void run() {\n        int localMax = Integer.MIN_VALUE;\n        for (int j = start; j < end; j++) {\n            localMax = Math.max(localMax, numbers[j]);\n        }\n\n        // update global max\n        int currentGlobalMax;\n        do {\n            currentGlobalMax = globalMax.get();\n            if (localMax <= currentGlobalMax) {\n                break;\n            }\n        } while (!globalMax.compareAndSet(currentGlobalMax, localMax));\n\n        latch.countDown();\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.48",
+      "parentId": "topic.3457.body.44",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "main class "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ParallelSearchExample`"
+        },
+        {
+          "kind": "text",
+          "value": " 编排 worker threads 的执行："
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.49",
+      "parentId": "topic.3457.body.44",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class ParallelSearchExample {\n\n    private static final int[] numbers = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20};\n    private static final int NUM_THREADS = 4;\n\n    public static void main(String[] args) throws InterruptedException {\n        CountDownLatch latch = new CountDownLatch(NUM_THREADS);\n        AtomicInteger globalMax = new AtomicInteger(Integer.MIN_VALUE);\n\n        int segmentSize = numbers.length / NUM_THREADS;\n\n        for (int i = 0; i < NUM_THREADS; i++) {\n            int start = i * segmentSize;\n            int end = (i + 1) * segmentSize;\n            if (i == NUM_THREADS - 1) { // last segment should go to the end of the array\n                end = numbers.length;\n            }\n            Thread worker = new Thread(new Worker(latch, numbers, start, end, globalMax));\n            worker.start();\n        }\n\n        latch.await(); // wait for all workers to finish\n\n        System.out.println(\"Maximum number is \" + globalMax.get());\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.50",
+      "parentId": "topic.3457.body.44",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这个例子中，我们将这个 array 划分成若干 segments，并把每个 segment 分配给一个 worker thread。每个 worker 找到其 segment 中的 maximum，然后如果它的 local maximum 更大，就更新一个 global maximum。我们使用一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`AtomicInteger`"
+        },
+        {
+          "kind": "text",
+          "value": " 来表示这个 global maximum，以确保这个 update 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[thread-safe](https://hyperskill.org/learn/step/36167)"
+        },
+        {
+          "kind": "text",
+          "value": "。master thread（在这个例子中是 main thread）通过在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 上调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`await()`"
+        },
+        {
+          "kind": "text",
+          "value": " 来等待所有 workers 完成。一旦所有 workers 完成并且 latch count 达到 zero，master thread 就打印出这个 global maximum。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.51",
+      "parentId": "topic.3457",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Operation count dependency 示例"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.52",
+      "parentId": "topic.3457.body.51",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这个例子中，一个 server thread 等待所有 requests 完成后再继续。一个单独的 thread 处理每个 request，一旦某个 request 完成，它就在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 上调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`countDown()`"
+        },
+        {
+          "kind": "text",
+          "value": "，使 count 递减。server thread 在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 上调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`await()`"
+        },
+        {
+          "kind": "text",
+          "value": "，导致它 block 直到 count 达到 zero："
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.53",
+      "parentId": "topic.3457.body.51",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class WorkerServerThread implements Runnable {\n    private final CountDownLatch latch;\n\n    public WorkerServerThread(CountDownLatch latch) {\n        this.latch = latch;\n    }\n\n    @Override\n    public void run() {\n        try {\n            System.out.println(\"Server is waiting for all requests to be completed...\");\n            latch.await();\n            System.out.println(\"All requests are completed. Server can now proceed to the next batch.\");\n        } catch (InterruptedException e) {\n            e.printStackTrace();\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.54",
+      "parentId": "topic.3457.body.51",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一旦所有 requests 完成并且 count 达到 zero，server thread 就从其 blocking state 中被释放，并可以继续处理下一批 requests。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.55",
+      "parentId": "topic.3457.body.51",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class WorkerRequestThread implements Runnable {\n    private final CountDownLatch latch;\n\n    public WorkerRequestThread(CountDownLatch latch) {\n        this.latch = latch;\n    }\n\n    @Override\n    public void run() {\n        try {\n            System.out.println(\"Request \" + Thread.currentThread().getName() + \" is being processed.\");\n            Thread.sleep(2000); // Simulating time taken to process the request\n            System.out.println(\"Request \" + Thread.currentThread().getName() + \" is completed.\");\n            latch.countDown();\n        } catch (InterruptedException e) {\n            e.printStackTrace();\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.56",
+      "parentId": "topic.3457.body.51",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "main class，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`ServerExample`"
+        },
+        {
+          "kind": "text",
+          "value": "，编排 server 和 request threads 的执行："
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.57",
+      "parentId": "topic.3457.body.51",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class ServerExample {\n    private static final int MAX_REQUESTS = 5;\n\n    public static void main(String[] args) throws InterruptedException {\n        CountDownLatch latch = new CountDownLatch(MAX_REQUESTS);\n        Thread[] requestThreads = new Thread[MAX_REQUESTS];\n        for (int i = 0; i < requestThreads.length; i++) {\n            requestThreads[i] = new Thread(new WorkerRequestThread(latch));\n            requestThreads[i].start();\n        }\n        Thread serverThread = new Thread(new WorkerServerThread(latch));\n        serverThread.start();\n        serverThread.join();\n        for (Thread thread : requestThreads) {\n            thread.join();\n        }\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.58",
+      "parentId": "topic.3457",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code testing 示例"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.59",
+      "parentId": "topic.3457.body.58",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 也经常用于 testing multi-threaded code。它允许你模拟 critical sections，并确保被测试的 code 成功克服它们。例如，你可能有一个 test，它 spawn 多个 threads，而你希望确保所有这些 threads 在 test 继续之前完成某个特定 task。 "
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.60",
+      "parentId": "topic.3457.body.58",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Counter {\n    private int value = 0;\n\n    synchronized void increment() {\n        value++;\n    }\n\n    synchronized int getValue() {\n        return value;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.61",
+      "parentId": "topic.3457.body.58",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这是我们的 task："
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.62",
+      "parentId": "topic.3457.body.58",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class CountingTask implements Runnable {\n    private final Counter counter;\n    private final CountDownLatch doneSignal;\n\n    CountingTask(Counter counter, CountDownLatch doneSignal) {\n        this.counter = counter;\n        this.doneSignal = doneSignal;\n    }\n\n    public void run() {\n        counter.increment();\n        doneSignal.countDown();\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.63",
+      "parentId": "topic.3457.body.58",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "通过使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": "，你可以让这个 test 等待直到所有 threads 都完成这个 task，从而确保你的 test 只有在你的 code 的 multi-threaded 部分完成其工作后才继续。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.64",
+      "parentId": "topic.3457.body.58",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class TestingExample {\n    @Test\n    public void testMultiThreadedCode() throws InterruptedException {\n        int numberOfThreads = 3;\n        CountDownLatch doneSignal = new CountDownLatch(numberOfThreads);\n        Counter counter = new Counter();\n\n        for (int i = 0; i < numberOfThreads; ++i) {\n            new Thread(new CountingTask(counter, doneSignal)).start();\n        }\n\n        doneSignal.await();\n        assertEquals(numberOfThreads, counter.getValue());\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.65",
+      "parentId": "topic.3457",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "CountDownLatch vs. Semaphore"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.66",
+      "parentId": "topic.3457.body.65",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Semaphore`"
+        },
+        {
+          "kind": "text",
+          "value": " 都是 Java 中的 synchronization aids，可用于控制和管理的 thread execution，但它们用于不同的目的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.67",
+      "parentId": "topic.3457.body.66",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**CountDownLatch**"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.68",
+      "parentId": "topic.3457.body.65",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当一个 thread（或一组 threads）需要等待一个或多个其他 threads 完成它们的 tasks 后才能继续时，使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": "。这个 latch 用一个 count 初始化，而 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`await()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 会 block 直到 count 达到 zero。其他 threads 可以通过调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`countDown()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 来减少 count。一旦 count 达到 zero，所有对 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`await()`"
+        },
+        {
+          "kind": "text",
+          "value": " 的调用都立即返回。注意 count 不能被 reset。一旦它达到 zero，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 就不能再被使用了。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.69",
+      "parentId": "topic.3457.body.68",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Semaphore**"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.70",
+      "parentId": "topic.3457.body.65",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "另一方面，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Semaphore`"
+        },
+        {
+          "kind": "text",
+          "value": " 用于控制对 shared resource 的访问。它维护一组 permits，threads 可以 acquire permits（如果有可用的）来访问这个 shared resource。当一个 thread 用完这个 resource 后，它 release 这个 permit。如果没有可用的 permits，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`acquire()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 会 block 直到有一个 permit 变为可用。与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 不同，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Semaphore`"
+        },
+        {
+          "kind": "text",
+          "value": " 可以被重复使用。当一个 permit 被 release 后，它会回到 pool 中，并可以被另一个 thread acquire。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.71",
+      "parentId": "topic.3457.body.70",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**CyclicBarrier**"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.72",
+      "parentId": "topic.3457.body.65",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`CyclicBarrier`"
+        },
+        {
+          "kind": "text",
+          "value": " 与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 类似，但它用于当一组 threads 必须到达一个共同的 barrier point 后才能继续的情况。当一个 thread 到达这个 barrier point（通过调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`await()`"
+        },
+        {
+          "kind": "text",
+          "value": "）时，它会 block 直到所有其他 threads 都到达这个 barrier point。一旦所有 threads 都到达了这个 barrier point，它们就都可以继续。与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 不同，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`CyclicBarrier`"
+        },
+        {
+          "kind": "text",
+          "value": " 在所有 threads 都通过这个 barrier 后可以被重用。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.73",
+      "parentId": "topic.3457.body.65",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "那么，何时使用哪一个？"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.74",
+      "parentId": "topic.3457.body.73",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当你必须确保一个或多个 threads 等待其他 threads 完成它们的 tasks 时，使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": "。它是一种 synchronization aid，允许一个或多个 threads 等待直到在其他 threads 中执行的一组 operations 完成。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.75",
+      "parentId": "topic.3457.body.73",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当你需要控制对 shared resource 的访问时，使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Semaphore`"
+        },
+        {
+          "kind": "text",
+          "value": "，尤其是当这个 resource 对可以同时访问它的 threads 数量有限制时。它主要通过限制可以并发访问它的 threads 数量来保护一个 expensive 或 critical resource。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.76",
+      "parentId": "topic.3457.body.73",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当你有一组 threads 必须全部 wait for each other 到达一个 common barrier point 时，使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CyclicBarrier`"
+        },
+        {
+          "kind": "text",
+          "value": "。这常用于涉及 divide-and-conquer strategies 的 parallel algorithms，其中 algorithm 被分解为并行求解的 sub-parts。只有当所有 parts 都已被 solved 时，这些 solutions 才会被 combined。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.77",
+      "parentId": "topic.3457.body.65",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "记住，在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Semaphore`"
+        },
+        {
+          "kind": "text",
+          "value": " 之间的选择取决于你问题的具体细节。始终彻底分析你的情况，并在决定使用哪一个之前理解这些 classes 的 semantics。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.78",
+      "parentId": "topic.3457",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.79",
+      "parentId": "topic.3457.body.78",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下是对你在本主题中学到的内容的快速回顾："
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.80",
+      "parentId": "topic.3457.body.79",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 中的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " class 是一个强大的 concurrency utility，它 enables 多个 threads 之间的 synchronization。它允许一个或多个 threads wait，直到其他 threads 中的一组 operations completes，从而为管理 inter-thread dependencies 提供了一种简单而有效的 mechanism。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.81",
+      "parentId": "topic.3457.body.79",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": " constructor 使用指定的 count 初始化一个新 instance。它使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`countDown()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`await()`"
+        },
+        {
+          "kind": "text",
+          "value": " methods 来控制 threads。"
+        }
+      ]
+    },
+    {
+      "id": "topic.3457.body.82",
+      "parentId": "topic.3457.body.79",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CountDownLatch`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`CyclicBarrier`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Semaphore`"
+        },
+        {
+          "kind": "text",
+          "value": " 之间的选择取决于你试图解决的具体问题。始终确保你充分理解你的 scenario，并为该任务选择合适的 tool。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/36167",
+    "upstreamTopicId": 3457,
+    "originalContentSha256": "a80c9baaacd5edce3080cb36839d9309121f16b659e5fef4db0f735cf5b5cea1"
+  }
+}

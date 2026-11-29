@@ -1,0 +1,104 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/10087",
+  "knowledge_graph": {
+    "current_topic_id": 82,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      76,
+      1273,
+      82
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Generic programming / Generics internals / Reification",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 76,
+        "parent_id": 1258,
+        "title": "Generic programming",
+        "url": "https://hyperskill.org/knowledge-map/76"
+      },
+      {
+        "id": 1273,
+        "parent_id": 76,
+        "title": "Generics internals",
+        "url": "https://hyperskill.org/knowledge-map/1273"
+      }
+    ]
+  },
+  "topic": {
+    "id": 82,
+    "title": "Reification",
+    "theory": 10087,
+    "parent_id": 1273,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      84
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 10087,
+    "title": "Reification",
+    "topic": 82,
+    "topic_theory": 10087,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T21:42:34.972000Z",
+    "content_updated_at": "2025-02-13T11:12:18.512000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>Generics are known for their type safety, which is obviously a good thing. However, it has a flip side. As we've already discussed, <a class=\"theory-lookup not-relevant\" href=\"/learn/step/10087\" target=\"_blank\" title=\"In Java, type erasure is the process of replacing generic type parameters with their bounds or Object if the type parameters are unbounded. | This means that information about the generic type is erased during the compilation process, resulting in bytecode that contains only ordinary non-generic classes and interfaces. For example, a generic class like `Box&lt;T&gt;` would be replaced by `Box` during type erasure. This is because `T` is an unbounded type. If `Box` were parameterized by a bounded type like `&lt;T extends Number&gt;`, then `T` would be replaced by `Number` during type erasure. This process can affect the accuracy of operations that depend on the generic type. Type parameters that are replaced during type erasure are called non-reifiable, while types that are available at runtime and compile-time are called reifiable.\">type erasure</a> — the compiler process that preserves type safety — can complicate program logic. Now it's time to discuss another generics-related notion: reification.</p>\n<h5 id=\"what-is-reification\">What is reification</h5>\n<p>Type erasure only affects certain data types — other types are not affected and preserve their type data in byte code. Types that save information about themselves during type erasure are called <em>reifiable</em>, while types whose information is erased are called <em>non-reifiable</em>. The term reification refers to the process of making certain type parameters available at runtime as well as at compile-time.</p>\n<h5 id=\"the-two-groups\">The two groups</h5>\n<p>Let's recall what types are replaced during type erasure and can be called non-reifiable. Non-reifiable types include:</p>\n<ul>\n<li>\n<p><a class=\"theory-lookup not-relevant\" href=\"/learn/step/10087\" target=\"_blank\" title=\"In Java, a parameterized type is a type that is defined with a parameter enclosed in angle brackets, which is used to specify the type of data that the class or interface can handle. | This allows for the reuse of the same code while processing different concrete types. When a developer creates an object of the class or invokes the method, a concrete type is determined. This enables the writing of more abstract code and the development of reusable software libraries. A generic type is a generic class or interface that is parameterized over type.\">parameterized types</a> like <code class=\"language-java\">&lt;T&gt;</code>, which are replaced by <code class=\"language-java\">Object</code>. </p>\n</li>\n<li>\n<p>bounded generics or wildcards. For example, <code class=\"language-java\">&lt;T extends Number&gt;</code> and <code class=\"language-java\">&lt;? extends Number&gt;</code> are replaced by <code class=\"language-java\">Number</code>.</p>\n</li>\n</ul>\n<p>Reifiable types are more extensive. They include:</p>\n<ul>\n<li>\n<p><a class=\"theory-lookup not-relevant\" href=\"/learn/step/10087\" target=\"_blank\" title=\"In Java, a primitive type is one of eight built-in data types provided by the language. | They are represented by keywords and are not objects, unlike reference types. Primitive types are divided into groups based on their meaning, and each group operates similarly but has different sizes and ranges of value. The most commonly used primitive type is `int`, which represents an integer number. Java also provides several types for integer and fractional numbers, which are often used in arithmetic expressions. Primitive types store their value directly, unlike reference types that store a reference to an object located elsewhere.\">primitive types</a> like <code class=\"language-java\">int</code> and <code class=\"language-java\">double</code>. </p>\n</li>\n<li>\n<p>non-parameterized types such as <code class=\"language-java\">String</code>, <code class=\"language-java\">Number</code> and other non-<a class=\"theory-lookup not-relevant\" href=\"/learn/step/10087\" target=\"_blank\" title=\"In Java, a generic class is a class that is parameterized over a type, allowing it to handle different data types in a uniform manner. | The type parameter is specified within angle brackets following the class name, and it can be used within the class body for fields, method arguments, return values, and local variables. The concrete type is determined when an object of the class is created or a method is invoked. Only reference types, such as arrays, standard classes, or custom classes, can be used as concrete types for generic classes. This approach enables the writing of more abstract and reusable code, as the same class or method can process multiple types in the same way.\">generic classes</a>. </p>\n</li>\n<li>\n<p>more complicated reifiable types, which are technically equivalent to <code class=\"language-java\">Object</code>. The first is a <em>raw </em>type. It is a type that can be parameterized but is not. For instance, if class <code class=\"language-java\">Box&lt;T&gt;</code> is declared as <code class=\"language-java\">Box box = new Box()</code> then it's a raw type. The second is an unbounded <a class=\"theory-lookup not-relevant\" href=\"/learn/step/10087\" target=\"_blank\" title=\"In Java, a wildcard type is a feature that allows for compatibility between different generic objects. | It is represented by the ? symbol and is used to indicate that a class, method, or field can accept different type parameters. Wildcards are commonly used with type bounding, which allows for the implementation of inheritance for generic objects. There are three types of wildcards: unbounded wildcards, upper bounded wildcards, and lower bounded wildcards. Upper bounded wildcards are used when you want to set an upper bound for the wildcard, and it is set with the keyword `extends`. However, it is important to note that there is no method for extracting the bound of a wildcard parameter.\">wildcard type</a>, for example, <code class=\"language-java\">Box&lt;?&gt;</code>. It includes arrays whose component type is reifiable as well.</p>\n</li>\n</ul>\n<h5 id=\"non-reifiable-limitations\">Non-reifiable limitations</h5>\n<p>The fact that non-reifiable types are not present at runtime leads to some limitations: </p>\n<p>1) It is prohibited to create an instance of a non-reifiable type.</p>\n<p>Suppose you need to create an instance of a class of <code class=\"language-java\">T</code> type inside a parameterized class. It looks fine to call a generic constructor, however, it leads to a compilation error</p>\n<pre><code class=\"language-java\">class Box&lt;T&gt; {\n    private T instance;\n\n    public void init() {\n        instance = new T(); // compile-time error: Type parameter T cannot be instantiated directly\n    }\n}</code></pre>\n<p>This limitation is reasonable since we have no way to guarantee that <code class=\"language-java\">T</code> will implement any particular constructor.</p>\n<p>2) Another limitation for a non-reifiable type includes using <code class=\"language-java\">instanceof</code> operator.</p>\n<pre><code class=\"language-java\">class Box&lt;T&gt; {\n    ...\n    public boolean isIntegerSuperType() {\n        return Integer.valueOf(0) instanceof T; // compile-time error: Illegal generic type for instanceof\n    }\n}</code></pre>\n<p>This operation is prohibited since the run-time bytecode contains no information on non-reifiable types, making it impossible to verify whether an object is an instance of such a type. </p>\n<p>3) Only reifiable types can extend <code class=\"language-java\">java.lang.Throwable</code>.</p>\n<p>Suppose that there is a generic class that extends <code class=\"language-java\">Throwable</code>.</p>\n<pre><code class=\"language-java\">class MyException&lt;T&gt; extends Exception {}</code></pre>\n<p>Given this code, the compiler raises the message <code class=\"language-java\">Generic class may not extend java.lang.Throwable</code>. To illustrate the problem, suppose that the compiler ignored this error and ran the following code:</p>\n<pre><code class=\"language-java\">try {\n    ...\n} catch (MyException&lt;String&gt; e) {\n    System.out.println(\"String\");\n} catch (MyException&lt;Long&gt; e) {\n    System.out.println(\"Long\");\n}</code></pre>\n<p>After type erasure, both caught types would be translated into a single parameterless <code class=\"language-java\">MyException</code> type. As a result, we have a dilemma on how to handle <code class=\"language-java\">MyException</code> – the program would not know which exception message to print. For this reason, any generic extensions of <code class=\"language-java\">Throwable</code> are prohibited.</p>\n<p>4) Creating an instance of an array requires a reifiable type. This limitation also relates to <code class=\"language-java\">Varargs</code>, which translates parameters into an array.</p>\n<p>Let's look at the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/10087\" target=\"_blank\" title=\"In Java, a method signature is a unique identifier for a method that comprises the method's name and its argument type. | It specifies the number, type, and order of parameters that a method expects as input. For example, the signature of the sum method that takes two integer parameters named a and b indicates that the sum function accepts two integer inputs. Method signatures are used to distinguish between methods with the same name that take various kinds or quantities of parameters and may be overloaded as a result.\">signature</a> of the <code class=\"language-java\">&lt;T&gt; T[] toArray(T[] a)</code> method in the <code class=\"language-java\">Collection</code> class. The main task of an array passed as an argument is to provide type information at runtime.</p>\n<p>Remember that due to type erasure, the code</p>\n<pre><code class=\"language-java\">Collection&lt;Integer&gt; col = new ArrayList&lt;Integer&gt;();\nInteger[] array = col.toArray(new Integer[0]);</code></pre>\n<p> is equivalent to:</p>\n<pre><code class=\"language-java\">Collection col = new ArrayList();\n\n// col has no type parameter information at runtime. \n// Which array type should we create inside toArray() method without a parameter?\nInteger[] array = (Integer[]) col.toArray();</code></pre>\n<p>Since type erasure handles the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/10087\" target=\"_blank\" title=\"In Java, type casting is the process of converting a value from one data type to another. | This can be done explicitly, which means the programmer manually specifies the conversion using parentheses, or implicitly, where the conversion is automatically done by the compiler. Explicit casting is used when converting to a narrower type, which can result in loss of information or precision. Implicit casting, on the other hand, occurs when the target type is wider than the source type, such as converting a smaller integer type to a larger integer type.\">type casting</a>, it's perfectly fine to call this method in the following way:</p>\n<pre><code class=\"language-java\">Collection&lt;Integer&gt; col = ... initializing of this Collection\n\n// toArray will create array of appropriate size \nInteger[] array = col.toArray(new Integer[0]);\n</code></pre>\n<p>In this manner, using a reifiable type such as Integer preserves type information at runtime.  </p>\n<p>5) Casting to non-reifiable types usually results in a warning notifying the programmer that this practice may lead to exceptions.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>Recognizing the distinction between non-reifiable and reifiable types can help you avoid errors when implementing generics and wildcards. Non-reifiable types have limitations that prohibit certain operations involving creating instances and arrays, using the <code class=\"language-java\">instanceof</code> operator, and creating parameterized successors. In addition, casting to non-reifiable types may result in a loss of type safety.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "what-is-reification",
+          "title": "What is reification"
+        },
+        {
+          "id": "the-two-groups",
+          "title": "The two groups"
+        },
+        {
+          "id": "non-reifiable-limitations",
+          "title": "Non-reifiable limitations"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

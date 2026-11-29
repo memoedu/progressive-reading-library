@@ -1,0 +1,94 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3494",
+  "knowledge_graph": {
+    "current_topic_id": 151,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      252,
+      306,
+      151
+    ],
+    "path_text": "Computer science / Programming languages / Java / Basics / Operations on primitive types / Infinity and Not a Number",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 252,
+        "parent_id": 73,
+        "title": "Basics",
+        "url": "https://hyperskill.org/knowledge-map/252"
+      },
+      {
+        "id": 306,
+        "parent_id": 252,
+        "title": "Operations on primitive types",
+        "url": "https://hyperskill.org/knowledge-map/306"
+      }
+    ]
+  },
+  "topic": {
+    "id": 151,
+    "title": "Infinity and Not a Number",
+    "theory": 3494,
+    "parent_id": 306,
+    "depth": 5,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      27,
+      36
+    ],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 3494,
+    "title": "Infinity and Not a Number",
+    "topic": 151,
+    "topic_theory": 3494,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:35:21.994000Z",
+    "content_updated_at": "2025-02-06T11:18:41.787000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>Java provides three special values for both <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3494\" target=\"_blank\" title=\"In Java, floating-point types are data types that represent fractional numbers, which consist of an integer part, a fractional part, and a separator. | Java has two basic types for this purpose: float and double. However, they cannot represent all decimal numbers exactly due to the limited number of significant decimal digits they support (6-7 for float and 14-16 for double). In practice, programmers often use the double type, and it is recommended for code challenges. It is essential to pay attention to errors during computation and the use of the decimal separator when reading floating-point numbers.\">floating-point types</a> (<code class=\"language-java\">float</code> and <code class=\"language-java\">double</code>): <code class=\"language-java\">+Infinity</code>, <code class=\"language-java\">-Infinity</code> and <code class=\"language-java\">NaN</code>. These values appear in different cases and can be directly assigned to <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3494\" target=\"_blank\" title=\"In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.\">variables</a> of these types. They are employed in mathematical operations to indicate that a result exceeds the upper or lower bounds of representable numbers, such as when dividing a positive number by zero or subtracting a very large number from another.</p>\n<h5 id=\"infinity\">Infinity</h5>\n<ul>\n<li><code class=\"language-java\">Double.POSITIVE_INFINITY</code> is a constant that is greater than any number.</li>\n</ul>\n<pre><code class=\"language-java\">double posInf = Double.POSITIVE_INFINITY;  // +Infinity\n\ndouble anotherPosInf = +1 / 0.0;          // it's +Infinity, not an exception\n\ndouble posInfAgain = anotherPosInf + 100; // +Infinity again</code></pre>\n<p>In Java, when we write an expression with the division by the real zero <code class=\"language-java\">0.0</code>, no errors occur. We also can divide a real value by <code class=\"language-java\">0</code>.</p>\n<ul>\n<li><code class=\"language-java\">Double.NEGATIVE_INFINITY</code> is a constant that is less than any number.</li>\n</ul>\n<pre><code class=\"language-java\">double negInf = Double.NEGATIVE_INFINITY; // -Infinity\n\ndouble negInfAgain = negInf * 100;       // The result is -Infinity\n\ndouble anotherNegInf = -1.002 / 0.0;     // It is also -Infinity</code></pre>\n<p>There are no errors in this case, either.</p>\n<p>In general, the operations sum and product performed on an infinity value and a regular value return infinity with the same sign. For the operations subtract, remainder, and division, the result also depends on the order of operands.</p>\n<h5 id=\"nan\">NaN</h5>\n<ul>\n<li><code class=\"language-java\">Double.NaN</code> is a special constant that represents an undetermined value (such as <code class=\"language-java\">0 / 0</code>). It does not equal any floating-point or integer number. <code class=\"language-java\">NaN</code><strong> </strong>is an acronym for <strong>Not a Number</strong>.</li>\n</ul>\n<pre><code class=\"language-java\">double nan = Double.NaN;         // the NaN constant\n\ndouble anotherNan = 0.0 / 0.0;   // it's the NaN, not an exception\n</code></pre>\n<p>Also, this value occurs after some operations on infinity values.</p>\n<pre><code class=\"language-java\">double nan = Double.NEGATIVE_INFINITY + Double.POSITIVE_INFINITY;     // NaN\n\ndouble nanToo = Double.POSITIVE_INFINITY - Double.POSITIVE_INFINITY;  // Also NaN\n\ndouble notANan = Double.POSITIVE_INFINITY + Double.POSITIVE_INFINITY; // it's +Infinity!</code></pre>\n<p>Any <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3494\" target=\"_blank\" title=\"In Java, arithmetic operations are mathematical calculations that can be performed using arithmetic operators. | These operators include addition (+), subtraction (-), multiplication (\\*), division (/), and modulus or remainder (%) operators. Arithmetic operations take two values or operands, with the exception of unary operators such as unary plus (+) and unary minus (-), which take a single value. The order of operation follows the standard arithmetic rules, with multiplication and division having a higher priority level than addition and subtraction. Parentheses can be used to specify the order of execution and for clarity. The unary plus operator indicates a positive value, while the unary minus operator negates a value or an expression.\">arithmetic operation</a> with <code class=\"language-java\">NaN</code> produces <code class=\"language-java\">NaN</code> as the result. Actually, the results of arithmetic operations do not contradict the common sense.</p>\n<p>The <code class=\"language-java\">float</code> type has the same special values: <code class=\"language-java\">Float.POSITIVE_INFINITY</code>, <code class=\"language-java\">Float.NEGATIVE_INFINITY</code>, <code class=\"language-java\">Float.NaN</code>. The results of arithmetic operations are the same as the ones we discussed above.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>Understanding the concepts of <code class=\"language-java\">+Infinity</code>, <code class=\"language-java\">-Infinity</code>, and <code class=\"language-java\">NaN</code> in Java for float and double is crucial for handling exceptional cases in mathematical operations. These special values help prevent program crashes and provide a way to gracefully handle situations where results cannot be represented or are undefined. Properly managing these exceptional situations can lead to more robust and reliable Java programs.<br/>\n</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "infinity",
+          "title": "Infinity"
+        },
+        {
+          "id": "nan",
+          "title": "NaN"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

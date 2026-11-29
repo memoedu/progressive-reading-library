@@ -1,0 +1,822 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-929",
+  "title": "Infinite streams",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.950",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functional programming"
+        }
+      ]
+    },
+    {
+      "id": "category.57",
+      "parentId": "category.950",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functional streams"
+        }
+      ]
+    },
+    {
+      "id": "topic.929",
+      "parentId": "category.57",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Infinite streams"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.1",
+      "parentId": "topic.929",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 中的 Collections 总是有有限数量的 elements，因为计算机的内存是有限的。然而，Stream API 允许我们对 elements 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[infinite streams](https://hyperskill.org/learn/step/10180)"
+        },
+        {
+          "kind": "text",
+          "value": " 进行操作。这之所以可能，是因为 streams 的 lazy nature：创建一个 infinite stream 是一个 intermediate operation，所以它实际上不会创建 elements，直到一个 terminal operation 被执行。此时假定这个 stream 已经变成 finite。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.2",
+      "parentId": "topic.929",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在本主题中，我们将学习如何通过使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`generate`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`iterate`"
+        },
+        {
+          "kind": "text",
+          "value": " 方法来创建 infinite streams，以及它们可以如何被使用。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.3",
+      "parentId": "topic.929",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "生成一个 objects 的 stream"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.4",
+      "parentId": "topic.929.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们考虑的第一个方法是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`generate`"
+        },
+        {
+          "kind": "text",
+          "value": "。它接受一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**supplier function**"
+        },
+        {
+          "kind": "text",
+          "value": "，该函数产生一个将成为这个 stream 一部分的 object。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.5",
+      "parentId": "topic.929.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Stream<T> generate(Supplier<T> supplier)"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.6",
+      "parentId": "topic.929.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在下面的例子中，我们通过使用对 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Math`"
+        },
+        {
+          "kind": "text",
+          "value": " 类的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`random`"
+        },
+        {
+          "kind": "text",
+          "value": " 方法的引用来创建一个 random numbers 的 infinite stream。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.7",
+      "parentId": "topic.929.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Stream<Double> randomNumbers = Stream.generate(Math::random);"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.8",
+      "parentId": "topic.929.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 supplier function 也可以是一个类的 constructor："
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.9",
+      "parentId": "topic.929.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Stream<User> userStream = Stream.generate(User::new);"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.10",
+      "parentId": "topic.929.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它使用其 no-argument constructor 生成一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`User`"
+        },
+        {
+          "kind": "text",
+          "value": " objects 的 stream。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.11",
+      "parentId": "topic.929.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "取决于这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**supplier function**"
+        },
+        {
+          "kind": "text",
+          "value": " 如何工作，这样一个 stream 的所有 elements 可能不同，也可能相同。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.12",
+      "parentId": "topic.929.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "但为什么我们不尝试通过使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`forEach`"
+        },
+        {
+          "kind": "text",
+          "value": " 方法来打印一个 infinite stream 的 elements 呢？嗯，这不是个好主意。你的计算机根本没有足够的内存来做这件事。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.13",
+      "parentId": "topic.929.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "No matter how you've created an infinite stream you have to make it finite by using "
+        },
+        {
+          "kind": "markdown",
+          "value": "`limit`"
+        },
+        {
+          "kind": "text",
+          "value": " before invoking a "
+        },
+        {
+          "kind": "markdown",
+          "value": "[terminal operation](https://hyperskill.org/learn/step/10180)"
+        },
+        {
+          "kind": "text",
+          "value": " or to invoke only special kinds of terminal operations like "
+        },
+        {
+          "kind": "markdown",
+          "value": "`findFirst`"
+        },
+        {
+          "kind": "text",
+          "value": " / "
+        },
+        {
+          "kind": "markdown",
+          "value": "`findAny`"
+        },
+        {
+          "kind": "text",
+          "value": " that does not try to generate all the elements in the infinite stream."
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.14",
+      "parentId": "topic.929.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在下面的例子中，我们创建一个 infinite stream，并只从中取前五个 elements："
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.15",
+      "parentId": "topic.929.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Stream.generate(Math::random)\n        .limit(5) // don't miss it\n        .forEach(System.out::println);\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.16",
+      "parentId": "topic.929.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它生成并打印五个 random numbers。你的输出可能如下所示："
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.17",
+      "parentId": "topic.929.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "0.9700910364529439\n0.04347176223398197\n0.2887419669771004\n0.32376617731162183\n0.22532773260604255"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.18",
+      "parentId": "topic.929.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当然，我们也可以使用一个变量来产生任意数量的 elements，而不是一个特定的常量。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.19",
+      "parentId": "topic.929.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们看另一个应用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`findAny`"
+        },
+        {
+          "kind": "text",
+          "value": " 方法的例子。这个方法只是从一个 stream 中返回一个单一的 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.20",
+      "parentId": "topic.929.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "double randomNumber = Stream.generate(Math::random).findAny().get();"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.21",
+      "parentId": "topic.929.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这段代码完美运行，因为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`findAny`"
+        },
+        {
+          "kind": "text",
+          "value": " 方法只导致一个 element 被生成。它不会尝试创建整个 infinite stream。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.22",
+      "parentId": "topic.929",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "迭代"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.23",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们考虑的第二个方法是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`iterate`"
+        },
+        {
+          "kind": "text",
+          "value": "。它是标准 loops 的一个完整替代方案。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.24",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它接受一个起始值（一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**seed**"
+        },
+        {
+          "kind": "text",
+          "value": "）和一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**operator function**"
+        },
+        {
+          "kind": "text",
+          "value": "，以基于前一个值生成下一个值。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.25",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Stream<T> iterate(T seed, UnaryOperator<T> next)"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.26",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "作为一个例子，这里是一个 odd numbers 的 infinite stream："
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.27",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Stream<Integer> oddNumbersStream = Stream.iterate(1, x -> x + 2); // 1, 3, 5, ..."
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.28",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里起始值是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`1`"
+        },
+        {
+          "kind": "text",
+          "value": "，而用于产生后续值的函数是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`x -> x + 2`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.29",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`generate`"
+        },
+        {
+          "kind": "text",
+          "value": " 方法类似，这个 stream 是 infinite 的。如果我们想要获得这些值，我们应该让这个 stream 变成 finite。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.30",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在下面的例子中，我们使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`iterate`"
+        },
+        {
+          "kind": "text",
+          "value": " method 打印前五个 odd numbers。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.31",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Stream.iterate(1, x -> x + 2)\n        .limit(5)\n        .forEach(System.out::println); // 1 3 5 7 9"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.32",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果我们使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`findFirst`"
+        },
+        {
+          "kind": "text",
+          "value": " method 作为 terminal operation 而不是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`forEach`"
+        },
+        {
+          "kind": "text",
+          "value": "，我们可以 skip "
+        },
+        {
+          "kind": "markdown",
+          "value": "`limit`"
+        },
+        {
+          "kind": "text",
+          "value": " operation，因为很明显第一个 element 是 1（the seed）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.33",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有趣的是，下面的代码会导致一个 error。试着猜猜为什么！"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.34",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "int min = Stream.iterate(1, x -> x + 1).min(Comparator.naturalOrder()).get();"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.35",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "对我们来说，很明显这里最小的 element 是 1。但计算机不知道用于产生 next values 的 function 的 properties，也无法理解这个 function 不会创建另一个 minimum value。如果我们尝试执行任何形式上需要处理 infinite stream 的所有 elements 的 operation，也会发生同样的 mistake。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.36",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "此外，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`iterate`"
+        },
+        {
+          "kind": "text",
+          "value": " method 有一个重载版本，可以生成 finite stream。它接受一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**predicate**"
+        },
+        {
+          "kind": "text",
+          "value": " 来确定这个 stream 是否还有另一个 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.37",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Stream<T> iterate(T seed, Predicate<T> hasNext, UnaryOperator<T> next)"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.38",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在下面的例子中，我们使用这个 method 打印小于 10 的 odd numbers："
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.39",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Stream.iterate(1, x -> x < 10, x -> x + 2)\n        .forEach(System.out::println); // 1 3 5 7 9"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.40",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "看！它是经典 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`for`"
+        },
+        {
+          "kind": "text",
+          "value": " loop 的一个完整替代方案。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.41",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "for (int i = 1; i < 10; i += 2) {\n    System.out.println(i);\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.42",
+      "parentId": "topic.929.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "通过这个例子，我们完成了对 infinite streams 以及产生它们的方法的讨论。"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.43",
+      "parentId": "topic.929",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结论"
+        }
+      ]
+    },
+    {
+      "id": "topic.929.body.44",
+      "parentId": "topic.929.body.43",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们考虑了两种产生 infinite streams 的方法："
+        },
+        {
+          "kind": "markdown",
+          "value": "`generate`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`iterate`"
+        },
+        {
+          "kind": "text",
+          "value": "。第一个生成一个 objects 的 stream，而第二个通过使用一个 counter 创建 iterations，并且可以用作 loops 的替代方案。在处理 infinite streams 时，不要忘记对它们进行 limit，或者只使用不处理 stream 的所有 elements 的合适的 terminal operations。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/10180",
+    "upstreamTopicId": 929,
+    "originalContentSha256": "a092085c7f8246e2fcfdc61fbdc18114703a408fa9cb3b05ca0925175e9adeb6"
+  }
+}

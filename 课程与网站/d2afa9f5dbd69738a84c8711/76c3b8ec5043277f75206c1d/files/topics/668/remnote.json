@@ -1,0 +1,1204 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-668",
+  "title": "Parallel streams",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.950",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functional programming"
+        }
+      ]
+    },
+    {
+      "id": "category.57",
+      "parentId": "category.950",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functional streams"
+        }
+      ]
+    },
+    {
+      "id": "topic.668",
+      "parentId": "category.57",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Parallel streams"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.1",
+      "parentId": "topic.668",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**the Stream API**"
+        },
+        {
+          "kind": "text",
+          "value": " 和 functional programming 最大的 features 之一，就是能够轻松地为 parallel "
+        },
+        {
+          "kind": "markdown",
+          "value": "[data processing](https://hyperskill.org/learn/step/8419)"
+        },
+        {
+          "kind": "text",
+          "value": " 编写清晰的代码。无需手动创建 threads、检查代码是否 well-synchronized，也无需 invoke "
+        },
+        {
+          "kind": "markdown",
+          "value": "`wait`"
+        },
+        {
+          "kind": "text",
+          "value": "/"
+        },
+        {
+          "kind": "markdown",
+          "value": "`notify`"
+        },
+        {
+          "kind": "text",
+          "value": " methods。所有这些事情都在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[parallel streams](https://hyperskill.org/learn/step/8419)"
+        },
+        {
+          "kind": "text",
+          "value": " 内部自动执行。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.2",
+      "parentId": "topic.668",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在底层，parallel streams 使用一个在 Java 7 中引入的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ForkJoinPool`"
+        },
+        {
+          "kind": "text",
+          "value": " 来 manage parallel executions。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.3",
+      "parentId": "topic.668",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在本主题中，你将学习如何 create 和 use parallel streams，并了解它们的 performance 以及一些相关的 caveats。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.4",
+      "parentId": "topic.668",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Creating parallel streams"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.5",
+      "parentId": "topic.668.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有几种简单的方法可以 create parallel streams："
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.6",
+      "parentId": "topic.668.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "invoke 一个 collection 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`parallelStream()`"
+        },
+        {
+          "kind": "text",
+          "value": " method，而不是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`stream()`"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.7",
+      "parentId": "topic.668.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<String> languages = List.of(\"java\", \"scala\", \"kotlin\", \"C#\");\n\nList<String> jvmLanguages = languages.parallelStream()\n        .filter(lang -> !Objects.equals(lang, \"C#\"))\n        .collect(Collectors.toList());\n\nSystem.out.print(jvmLanguages); // [java, scala, kotlin]"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.8",
+      "parentId": "topic.668.body.7",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`parallel()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 将一个已有的 stream transform 为 parallel stream："
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.9",
+      "parentId": "topic.668.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "long sum = LongStream\n        .rangeClosed(1, 1_000_000)\n        .parallel()\n        .sum();\n\nSystem.out.println(sum); // 500000500000"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.10",
+      "parentId": "topic.668.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个例子展示的并不是计算这个 sequence 之和的最佳方式，但这只是 parallel streams 的一个示例。最好使用 arithmetic progression 中 n terms 之和的 formula。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.11",
+      "parentId": "topic.668.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，尽管我们使用了 parallel streams，但所有用于处理它们的代码都与之前相同。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.12",
+      "parentId": "topic.668.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "还有两个用于处理 parallel streams 的额外 methods："
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.13",
+      "parentId": "topic.668.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果这个 stream 是 parallel，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`isParallel()`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "，否则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "；"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.14",
+      "parentId": "topic.668.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`sequential()`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回一个等价的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[sequential](https://hyperskill.org/learn/step/8419)"
+        },
+        {
+          "kind": "text",
+          "value": " stream。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.15",
+      "parentId": "topic.668.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "重要的是，任何 stream 要么是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**parallel**"
+        },
+        {
+          "kind": "text",
+          "value": "，要么是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**sequential**"
+        },
+        {
+          "kind": "text",
+          "value": "。mixed mode 是不可能的。如果一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[stream pipeline](https://hyperskill.org/learn/step/8419)"
+        },
+        {
+          "kind": "text",
+          "value": " 同时 calls "
+        },
+        {
+          "kind": "markdown",
+          "value": "`parallel()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`sequential()`"
+        },
+        {
+          "kind": "text",
+          "value": " methods，则最后一次 call 生效。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.16",
+      "parentId": "topic.668",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Performance of parallel streams"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.17",
+      "parentId": "topic.668.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让一个 stream 变为 parallel 真的很容易。但我们是否应该总是这样做呢？并非如此。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.18",
+      "parentId": "topic.668.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**parallel stream**"
+        },
+        {
+          "kind": "text",
+          "value": " 并不总是比等价的 sequential stream 更快。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.19",
+      "parentId": "topic.668.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有许多因素会显著影响 parallel stream 的 performance。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.20",
+      "parentId": "topic.668.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Size of data.**"
+        },
+        {
+          "kind": "text",
+          "value": " data 的 size 越大 → speedup 越大。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.21",
+      "parentId": "topic.668.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Boxing/Unboxing.**"
+        },
+        {
+          "kind": "text",
+          "value": " Primitive values 比 boxed values 处理得更快。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.22",
+      "parentId": "topic.668.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**The number of cores available at runtime.**"
+        },
+        {
+          "kind": "text",
+          "value": " 可用的 cores 越多 → speedup 越大。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.23",
+      "parentId": "topic.668.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Cost per element processing。**"
+        },
+        {
+          "kind": "text",
+          "value": " 每个 element 被处理的时间越长 → parallelization 就越 efficient。但不建议用 parallel stream 来执行过长的 operations（例如 network connections）。所以这是一种 trade-off。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.24",
+      "parentId": "topic.668.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**数据源的类型。**"
+        },
+        {
+          "kind": "text",
+          "value": " 通常，初始数据源是一个 collection。把 collection 拆分成 parts 越容易 → speedup 就越大。例如，regular arrays、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`ArrayList`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`IntStream.range`"
+        },
+        {
+          "kind": "text",
+          "value": " 是适合 data splitting 的好来源，因为它们支持 random access。其他的，比如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Stream.iterate`"
+        },
+        {
+          "kind": "text",
+          "value": "，则是 data splitting 的糟糕来源。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.25",
+      "parentId": "topic.668.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**操作的类型：stateless 还是 stateful**"
+        },
+        {
+          "kind": "text",
+          "value": "。Stateless operations（例如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`filter`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`map`"
+        },
+        {
+          "kind": "text",
+          "value": "）比 stateful operations（例如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`distinct`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`sorted`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`limit`"
+        },
+        {
+          "kind": "text",
+          "value": "）更适合 parallel processing。基于元素顺序的 operations 尤其难以 parallelizing。但并不总是能够避免它们。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.26",
+      "parentId": "topic.668.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当然，所列出的因素只给我们一个近似的估计，也就是一些参考点。在开发真实应用时，你需要进行一些 measurements，来决定是否使用 parallel streams。另一个重要的问题是“"
+        },
+        {
+          "kind": "markdown",
+          "value": "***你准备好为这些 streams 花费额外的 server threads 了吗？”***"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.27",
+      "parentId": "topic.668",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "parallel streams 的一些注意事项"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.28",
+      "parentId": "topic.668.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "除了 parallel streams 并不总能提升 performance（有时还会降低它）之外，parallel 和 sequential streams 的行为还有一些差异，你在使用它们之前需要理解这些差异。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.29",
+      "parentId": "topic.668.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你知道 parallel streams 的其他注意事项，请把它们写进 comments。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.30",
+      "parentId": "topic.668",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "reduce method 及其初始值"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.31",
+      "parentId": "topic.668.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "假设你想计算数字之和，并把 100 加到结果上。使用 sequential stream 时，你只需把 100 设为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`reduce()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 的初始值（seed）："
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.32",
+      "parentId": "topic.668.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "int result = numbers.stream().reduce(100, Integer::sum);"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.33",
+      "parentId": "topic.668.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这段代码产生的结果与下面相同："
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.34",
+      "parentId": "topic.668.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "int result = numbers.stream().reduce(0, Integer::sum) + 100;"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.35",
+      "parentId": "topic.668.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "但使用 parallel stream 时，第一段代码会产生一个"
+        },
+        {
+          "kind": "markdown",
+          "value": "*奇怪的结果*"
+        },
+        {
+          "kind": "text",
+          "value": "。原因是你的 dataset 会被拆分成若干部分，而值 100 会被加到每一部分上。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.36",
+      "parentId": "topic.668.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 parallel stream 时，在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`reduce`"
+        },
+        {
+          "kind": "text",
+          "value": " method 中只使用 neutral element（求和用 0，乘法用 1，等等）作为初始值。对 sequential streams 也最好这样做。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.37",
+      "parentId": "topic.668",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "forEach method 与元素顺序"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.38",
+      "parentId": "topic.668.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "给定一个有序的数字列表 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`1, 2, ..., 10`"
+        },
+        {
+          "kind": "text",
+          "value": "。我们想用 streams 处理并打印列表中的每个数字。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.39",
+      "parentId": "topic.668.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这是一个 sequential stream："
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.40",
+      "parentId": "topic.668.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "sortedNumbers.stream()\n        .map(Function.identity()) // some processing\n        .forEach(n -> System.out.print(n + \" \"));"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.41",
+      "parentId": "topic.668.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "输出是："
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.42",
+      "parentId": "topic.668.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "1 2 3 4 5 6 7 8 9 10 "
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.43",
+      "parentId": "topic.668.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这是一个 parallel stream："
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.44",
+      "parentId": "topic.668.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "sortedNumbers.parallelStream()\n        .map(Function.identity()) // some processing\n        .forEach(n -> System.out.print(n + \" \"));"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.45",
+      "parentId": "topic.668.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "输出："
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.46",
+      "parentId": "topic.668.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "6 7 9 10 8 3 4 1 5 2 "
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.47",
+      "parentId": "topic.668.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "哎呀..！"
+        },
+        {
+          "kind": "markdown",
+          "value": "`forEach`"
+        },
+        {
+          "kind": "text",
+          "value": " method 与 parallel streams 一起使用时破坏了顺序。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.48",
+      "parentId": "topic.668.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果我们用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`forEachOrdered`"
+        },
+        {
+          "kind": "text",
+          "value": " method 重写这段代码，代码就会按我们预期的方式工作："
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.49",
+      "parentId": "topic.668.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "sortedNumbers.parallelStream()\n        .map(Function.identity()) // some processing\n        .forEachOrdered(n -> System.out.print(n + \" \"));"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.50",
+      "parentId": "topic.668.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 output："
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.51",
+      "parentId": "topic.668.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "1 2 3 4 5 6 7 8 9 10 "
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.52",
+      "parentId": "topic.668.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这没问题。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.53",
+      "parentId": "topic.668.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当使用一个 parallel stream 时，如果 elements 的 order 对你很重要，就使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`forEachOrdered`"
+        },
+        {
+          "kind": "text",
+          "value": " 而不是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`forEach`"
+        },
+        {
+          "kind": "text",
+          "value": "。但同时，这会减少来自 parallelization 的 speedup。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.54",
+      "parentId": "topic.668",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Empty lists 与 elements 的 order"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.55",
+      "parentId": "topic.668.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你可能以为关于 elements 的 order 已经没有更多问题了。但事实并非如此：order 和 parallelization 不是朋友。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.56",
+      "parentId": "topic.668.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们假设，我们想从一个由两个 concatenated streams 组成的 parallel stream 中 extract 前三个 even numbers。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.57",
+      "parentId": "topic.668.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "// create a filled list of integers\nList<Integer> numbers = List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);\n\n// create an empty list\nList<Integer> emptyList = List.of();"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.58",
+      "parentId": "topic.668.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里是对两个 lists 的 concatenation 和 processing。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.59",
+      "parentId": "topic.668.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Stream.concat(numbers.stream(), emptyList.stream())\n        .parallel()\n        .filter(x -> x % 2 == 0)\n        .limit(3)\n        .forEachOrdered((n) -> System.out.print(n + \" \"));"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.60",
+      "parentId": "topic.668.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 output："
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.61",
+      "parentId": "topic.668.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "2 4 6\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.62",
+      "parentId": "topic.668.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这没问题。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.63",
+      "parentId": "topic.668.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "但如果我们使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collections.emptyList()`"
+        },
+        {
+          "kind": "text",
+          "value": " 创建一个 empty list，那么我们总会得到不同的 output。\n\n这个 output："
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.64",
+      "parentId": "topic.668.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "2 4 10"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.65",
+      "parentId": "topic.668.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "哎呀..！"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.66",
+      "parentId": "topic.668.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "原因是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collections.emptyList()`"
+        },
+        {
+          "kind": "text",
+          "value": " 不会报告它的 ordering，并且这个 stream 无法正确地使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`forEachOrdered`"
+        },
+        {
+          "kind": "text",
+          "value": " method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.67",
+      "parentId": "topic.668.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "只是一条一般但重要的建议：要小心 parallel streams 中 elements 的 order。你可能会在最不可预测的地方遇到麻烦。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.68",
+      "parentId": "topic.668",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我应该使用 parallel streams 吗？"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.69",
+      "parentId": "topic.668.body.68",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**The Stream API**"
+        },
+        {
+          "kind": "text",
+          "value": " 让开始使用 parallel streams 变得非常容易。但它们并不总是比等价的 sequential streams 更快，因为它们的 performance 取决于许多因素，包括 data 的 volume、hardware 以及所使用的 operations。同时，不在现实中执行 measurements 就很难预测 speedup。此外，使用 parallel stream 时还有一些可能的 caveats，尤其是与其 elements 的 order 相关的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.668.body.70",
+      "parentId": "topic.668.body.68",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "因此，你必须绝对确定在你的情况下为什么需要 parallel streams。如果有足够的 resources，或者所执行的 operations 很简单，那么使用 sequential streams 可能更好。但如果你已经获得了可测量的稳定 speedup，你可以尝试使用 parallel streams。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/8419",
+    "upstreamTopicId": 668,
+    "originalContentSha256": "d4a033db0f03500edcc1e011d4f415952abdb87efaefc0bd3c2f0a2e56a5c1c6"
+  }
+}

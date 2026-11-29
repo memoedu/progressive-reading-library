@@ -1,0 +1,672 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-170",
+  "title": "Generic methods",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.76",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generic programming"
+        }
+      ]
+    },
+    {
+      "id": "category.1272",
+      "parentId": "category.76",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generics essentials"
+        }
+      ]
+    },
+    {
+      "id": "topic.170",
+      "parentId": "category.1272",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generic methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.1",
+      "parentId": "topic.170",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在之前的话题中，我们讨论了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[generic classes](https://hyperskill.org/learn/step/3606)"
+        },
+        {
+          "kind": "text",
+          "value": " 以及如何使用它们。但 Java 也有非常有用的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[generic methods](https://hyperskill.org/learn/step/3606)"
+        },
+        {
+          "kind": "text",
+          "value": "。Generic methods 允许将 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[type parameters](https://hyperskill.org/learn/step/3606)"
+        },
+        {
+          "kind": "text",
+          "value": " 传递给一个 method 并在其逻辑中使用。它们也允许一个 type parameter 作为 return type。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.2",
+      "parentId": "topic.170",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "所有 methods 都可以声明它们自己的 type parameters，无论它们属于哪个 class。这意味着一个 non-generic class 可以包含 generic methods。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.3",
+      "parentId": "topic.170",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "[Static methods](https://hyperskill.org/learn/step/3606)"
+        },
+        {
+          "kind": "text",
+          "value": " 不能使用它们所属 class 的 type parameters！这些 methods 所属 class 的 type parameters 只能用在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[instance methods](https://hyperskill.org/learn/step/3606)"
+        },
+        {
+          "kind": "text",
+          "value": " 中。如果你想在一个 static method 中使用 type parameters，就声明这个 method 自己的 type parameters。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.4",
+      "parentId": "topic.170",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们看一些 generic static 和 instance methods 的例子，并了解它们是如何被使用的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.5",
+      "parentId": "topic.170",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generic static methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.6",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面的 static method 被声明为 generic。用尖括号包围的 generic type "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 declaration 允许我们在该 method 中使用这个 type。我们提醒你，它可以属于一个 generic 或 non-generic class，因为这对 generic methods 来说无关紧要。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.7",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static <T> T doSomething(T t) {\n    return t;\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.8",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "type parameter "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": " 可以用来声明 return type 以及该 method 的 arguments 的 type。一个 generic method 也可以接受或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[return values](https://hyperskill.org/learn/step/3606)"
+        },
+        {
+          "kind": "text",
+          "value": " 非 generic types。例如，下面的 method 接受一个 generic array 并返回其 size 作为一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`int`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.9",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static <E> int length(E[] array) {\n    return array.length;\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.10",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 generic method 的 body 的声明方式与任何其他 method 一样。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.11",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们可以将一个 integers 的 array 传递给之前定义的 method，并求出它的 length："
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.12",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Integer[] array = { 1, 2, 3, 4 };\nint len = length(array); // pass an array of Integers"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.13",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们可以用这同一个 method 来求一个 Strings 的 array（或任何其他 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[reference type](https://hyperskill.org/learn/step/3606)"
+        },
+        {
+          "kind": "text",
+          "value": "）的 length。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.14",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "String[] stringArray = { \"a\", \"b\", \"c\", \"d\" };\nlen = length(stringArray); "
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.15",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "回想一下，type parameters 只能表示 reference types，而不能表示 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[primitive types](https://hyperskill.org/learn/step/3606)"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.16",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "作为 generic method 的另一个例子，看看一个打印 generic array 的 elements 的 method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.17",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static <E> void print(E[] array) {\n    for (int i = 0; i < array.length; i++) {\n        System.out.print(array[i] + \" \");\n    }\n    System.out.println();\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.18",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们创建一个 array 并用这个 method 打印它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.19",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Character[] characters = { 'a', 'b', 'c' };\nprint(characters);"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.20",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "输出将会是："
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.21",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "a b c "
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.22",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这个例子中，我们在该 method 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[declaration](https://hyperskill.org/learn/step/3606)"
+        },
+        {
+          "kind": "text",
+          "value": " 中使用了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`void`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword，因为该 method 不返回任何东西。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.23",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "就像在 generic classes 中一样，type parameter section 可以包含多个用逗号分隔的 type parameters。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.24",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "例如，下面的 method 声明了两个 type parameters。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.25",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static <T, U> void method(T t, U u) {\n    // do something\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.26",
+      "parentId": "topic.170.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Static generic methods 常被用来编写不依赖于它们所操作的 type 的 generic algorithms。当该 method 必须独立于它所属的 class 使用时，这会很方便。我们经常使用 generic static methods 对 arrays 和 collections 进行不同的 operations：sorting 一个 array、在 collection 中 searching 一个 value、reversing 一个 array，等等。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.27",
+      "parentId": "topic.170",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generic instance methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.28",
+      "parentId": "topic.170.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "就像 static methods 一样，instance methods 也可以拥有它们自己的 type parameters。与 static methods 相比，它们的 declaration 没有区别，只是缺少 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`static`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.29",
+      "parentId": "topic.170.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class SimpleClass {\n \n    public <T> T getParameterizedObject(T t) {\n        return t;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.30",
+      "parentId": "topic.170.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "上面的 class 不提供 type parameter，所以我们必须在这个 method declaration 中指定 type parameter，以 make 这个 method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`getParameterizedObject`"
+        },
+        {
+          "kind": "text",
+          "value": " generic。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.31",
+      "parentId": "topic.170.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "注意，在这个 example 中，我们不能把 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": " 用作这个 class 中某个 field 的 type，因为它属于这个 method 而不是这个 class 本身。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.32",
+      "parentId": "topic.170.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在我们可以 create 这个 class 的一个 instance 并 invoke 这个 method。它将 return 一个与传入的 value 具有相同 type 的 value。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.33",
+      "parentId": "topic.170.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SimpleClass instance = new SimpleClass();\nInteger value = instance.getParameterizedObject(601); // this will return 601"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.34",
+      "parentId": "topic.170.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "尽管 generic methods 可以属于 non-generic classes，但更常见的是 generic method 属于一个也是 generic 的 class。下面是一个包含 generic instance method 的 generic class 的 example。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.35",
+      "parentId": "topic.170.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class SimpleClass<T> {\n \n    public <U> T getParameterizedObject(T t, U u) {\n        return t;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.36",
+      "parentId": "topic.170.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 method 接收这个 class 的 type（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": "）和这个 method 自己的 type（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`U`"
+        },
+        {
+          "kind": "text",
+          "value": "）的 arguments。因为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": " 已经在 class header 中 declared，这个 method 只需 declare generic type "
+        },
+        {
+          "kind": "markdown",
+          "value": "`U`"
+        },
+        {
+          "kind": "text",
+          "value": "。这个 method returns 类型为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 variable。"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.37",
+      "parentId": "topic.170",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.170.body.38",
+      "parentId": "topic.170.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generic methods 对 programmers 来说是 must-have，因为它们允许我们把 type parameters 的 scope 限制到单个 function。generic methods 中的 type parameters 可以用作 return types，也可以用作传递给这个 function 的 arguments 的 types。static 和 instance methods 都可以是 generic。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3606",
+    "upstreamTopicId": 170,
+    "originalContentSha256": "85b0220162c84bfcf6a5841152e06e2d938bff3c9f78c9fa81e111d6c7898ece"
+  }
+}

@@ -1,0 +1,272 @@
+<p>几乎所有的 software applications 都使用来自不同 sources 的 foreign data。这些 sources 可以是 databases、files 以及许多其他东西。来自这些 sources 的 data 可以以特定于每个 source 的不同方式被 accessed、modified 和 saved。</p>
+<p><strong>Data Access Object</strong>（<strong>DAO</strong>）是一个 <strong>structural pattern</strong>，它声明一个用于 access 和 modify data 的 interface。这个 interface 可以包含各种用于处理 data 的 methods。一些最流行的 methods 是 <code class="language-java">read</code>、<code class="language-java">delete</code>、<code class="language-java">create</code> 和 <code class="language-java">update</code>（<strong>CRUD</strong> methods）。一旦声明了 interface，你需要为每个特定的 data source 创建一个 implementation。一个 implementation 在底层隐藏了 data access methods 中的差异。Client code 使用 DAO interface 而不是特定的 implementation。因此，client code 对底层 data source 一无所知。这允许你只需选择正确的 implementation，就能在 application code 中与任何 data source 一起工作。</p>
+<h5 id="dao-with-an-in-memory-data-source">带有 in-memory data source 的 DAO</h5>
+<p>假设我们有一个 class <code class="language-java">Developer</code>。这个 application 将与 <code class="language-java">Developer</code> 的 objects 一起工作：</p>
+<pre><code class="language-java">public class Developer {
+    private int id;
+    private String name;
+
+    // constructor
+    // getters and setters
+
+    @Override
+    public String toString() {
+        return "Developer: [Id " + id
+                + ", Name : " + name + " ]";
+    }
+}
+</code></pre>
+<p>对于 <code class="language-java">Developer</code> 的 object，让我们创建一个 DAO interface：</p>
+<pre><code class="language-java">public interface DeveloperDao {
+    List&lt;Developer&gt; findAll();
+    Developer findById(int id);
+    void add(Developer developer);
+    void update(Developer developer);
+    void deleteById(int id);
+}</code></pre>
+<p>这个 DAO interface 定义了在创建的 class objects 上执行 <code class="language-java">create</code>、<code class="language-java">read</code>、<code class="language-java">update</code> 和 <code class="language-java">delete</code> operations 的 abstract methods。这个 interface 具有高度的 abstraction。没有任何与特定 data source 相关的细节。</p>
+<p>让我们创建一个实现 <code class="language-java">DeveloperDao</code> interface 的 class <code class="language-java">InMemoryDeveloperDao</code>：</p>
+<pre><code class="language-java">public class InMemoryDeveloperDao implements DeveloperDao {
+
+    // list is working as a data source
+    private final List&lt;Developer&gt; developers;
+
+    public InMemoryDeveloperDao() {
+        this.developers = new ArrayList&lt;&gt;();
+        System.out.println("Developers data structure created");
+    }
+
+    @Override
+    public List&lt;Developer&gt; findAll() {
+        return new ArrayList&lt;&gt;(developers);
+    }
+
+    @Override
+    public Developer findById(int id) {
+        Developer found = findByIdInternal(id);
+        if (found == null) {
+            System.out.println("Developer: Id " + id + ", not found");
+            return null;
+        }
+        System.out.println("Developer: Id " + id + ", found");
+        return new Developer(found.getId(), found.getName());
+    }
+
+    @Override
+    public void add(Developer developer) {
+        developers.add(developer);
+        System.out.println("Developer: Id " + developer.getId() +
+                ", name: " + developer.getName() + " added");
+    }
+
+    @Override
+    public void update(Developer developer) {
+        Developer found = findByIdInternal(developer.getId());
+        if (found != null) {
+            found.setName(developer.getName());
+            System.out.println("Developer: Id " + developer.getId() + ", updated");
+        } else {
+            System.out.println("Developer: Id " + developer.getId() + ", not found");
+        }
+    }
+
+    @Override
+    public void deleteById(int id) {
+        Developer found = findByIdInternal(id);
+        if (found != null) {
+            developers.remove(found);
+            System.out.println("Developer: Id " + id + ", deleted");
+        } else {
+            System.out.println("Developer: Id " + id + ", not found");
+        }
+    }
+
+    private Developer findByIdInternal(int id) {
+        for (Developer developer : developers) {
+            if (id == developer.getId()) {
+                return developer;
+            }
+        }
+
+        return null;
+    }
+}</code></pre>
+<p><code class="language-java">InMemoryDeveloperDao</code><em> </em>class 实现了创建、更新、读取和删除 <code class="language-java">Developer</code> objects 所需的所有 methods。一个 objects 的 <code class="language-java">List</code> 被用作简单的 data source。</p>
+<p></p>
+<div class="alert alert-primary"><p>我们为 <code class="language-java">findAll</code> method 返回 list 的一个 copy，为 <code class="language-java">findById</code> method 返回 <code class="language-java">Developer</code> object 的一个 copy。这帮助我们 encapsulate data 并保护原始 data 免受 modification。要 modify object，应使用 interface 的 <code class="language-java">update</code> method。</p></div>
+<p></p>
+<p>让我们看一个 client code 的示例，其中使用 <code class="language-java">InMemoryDeveloperDao</code> 来演示 Data Access Object pattern 的用法。</p>
+<pre><code class="language-java">public class DaoPatternDemo {
+    public static void main(String[] args) {
+        // Initialize InMemoryDeveloperDao
+        DeveloperDao developerDao = new InMemoryDeveloperDao();
+
+        // add the data
+        developerDao.add(new Developer(
+                 0, "Ada")); // Developer: Id 0, name: Ada added
+        developerDao.add(new Developer(
+                 1, "Rob")); // Developer: Id 1, name: Rob added
+
+        // print all developers
+        for (Developer developer : developerDao.findAll()) {
+            System.out.println(  // Developer: [Id 0, Name : Ada ]
+                    developer);  // Developer: [Id 1, Name : Rob ]
+        }
+
+        // find developer by id
+        developerDao.findById(0);  // Developer: Id 0, found
+        developerDao.findById(10); // Developer: Id 10, not found
+
+        // update developer data
+        Developer developer = developerDao.findById(0); // Developer: Id 0, found
+        developer.setName("Adelaida");
+        developerDao.update(developer); // Developer: Id 0, updated
+
+        //delete the developer
+        developerDao.deleteById(0); // Developer: Id 0, deleted
+        developerDao.deleteById(10); // Developer: Id 10 not found
+        developerDao.findById(0); // Developer: Id 0, not found
+    }
+
+}</code></pre>
+<p>这个示例向我们展示了 DAO pattern 的行为。在这种情况下，<a class="theory-lookup not-relevant" href="/learn/step/20188" target="_blank" title="In Java, the main method is a special method that serves as the entry point for any application and the starting point for program execution. | It is declared with the keyword public static void main(String[] args), where:
+
+- public indicates that the method can be accessed from outside the class. - static means that the method can be called without creating an instance of the class. - void indicates that the method does not return any value. - main is the name of the method, which should always be the same. - String[] args represents a sequence of arguments passed to the program from the outside world. The main method must be contained within a class, and its name is predefined and case-sensitive.">main method</a> 只是使用 instance <code class="language-java">DeveloperDao</code> 来对多个 <code class="language-java">Developer</code> objects 执行 CRUD operations。interface 的 <a class="theory-lookup not-relevant" href="/learn/step/20188" target="_blank" title="In Java, a method signature is a unique identifier for a method that comprises the method's name and its argument type. | It specifies the number, type, and order of parameters that a method expects as input. Method signatures are used to distinguish between methods with the same name that take various kinds or quantities of parameters and may be overloaded. When a method is called, the compiler compares its signature to the method signatures of the method specifications to identify which method was called.">method signatures</a> 独立于 <code class="language-java">Developer</code><em> </em>class 的内容。如果你向 <code class="language-java">Developer</code><em> </em>class 添加一个额外的 field，则无需对 <code class="language-java">DeveloperDao</code><em> </em>或使用它的 classes 进行更改。这个过程最重要的方面是 <code class="language-java">DeveloperDao</code><em> </em>如何隐藏关于 objects 如何被 stored、updated 和 removed 的所有 low-level information。</p>
+<p>在生产应用中，没有人会把 data 保存在 <code class="language-java">List</code> 或其他 <code class="language-java">Collections</code> 中。让我们看看 DAO pattern 如何与 databases 一起工作。</p>
+<h5 id="dao-with-jdbc-implementation">带有 JDBC implementation 的 DAO</h5>
+<p>在这一部分，我们将基于基本的 <strong>JDBC API</strong> 创建一个 data layer。要使用 JDBC access 一个 database，我们使用要连接的 database 的 JDBC URL。让我们引入执行 SQL queries 的 helper <code class="language-java">DbClient</code> class：</p>
+<pre><code class="language-java">public class DbClient {
+    private final DataSource dataSource;
+
+    public DbClient(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
+
+    public void run(String str) {
+        try (Connection con = dataSource.getConnection(); // Statement creation
+             Statement statement = con.createStatement()
+        ) {
+            statement.executeUpdate(str); // Statement execution
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public Developer select(String query) {
+        List&lt;Developer&gt; developers = selectForList(query);
+        if (developers.size() == 1) {
+            return developers.get(0);
+        } else if (developers.size() == 0) {
+            return null;
+        } else {
+            throw new IllegalStateException("Query returned more than one object");
+        }
+    }
+
+    public List&lt;Developer&gt; selectForList(String query) {
+        List&lt;Developer&gt; developers = new ArrayList&lt;&gt;();
+
+        try (Connection con = dataSource.getConnection();
+             Statement statement = con.createStatement();
+             ResultSet resultSetItem = statement.executeQuery(query)
+        ) {
+            while (resultSetItem.next()) {
+                // Retrieve column values
+                int id = resultSetItem.getInt("id");
+                String name = resultSetItem.getString("name");
+                Developer developer = new Developer(id, name);
+                developers.add(developer);
+            }
+
+            return developers;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return developers;
+    }
+}</code></pre>
+<p>我们使用 <code class="language-java">run</code> method 在 database 中创建和更新 data。<code class="language-java">select</code> method 用于 selecting data。</p>
+<p>可以复用一个 model class，它表示 developer database 的 <code class="language-java">Developer</code><em> </em>table 的单个 row。让我们使用我们之前编写的 <code class="language-java">Developer</code><em> </em>DAO 和 <code class="language-java">DeveloperDao</code><em> </em>interface。</p>
+<pre><code class="language-java">public class Developer { ... }
+
+public interface DeveloperDao { ... }</code></pre>
+<p>现在我们更新功能，借助 <code class="language-java">DbClient</code><em> </em>class methods 在 <code class="language-java">DbDeveloperDao</code><em> </em>class 中创建所有 <code class="language-java">DeveloperDao</code><em> </em>interface methods。</p>
+<pre><code class="language-java">public class DbDeveloperDao implements DeveloperDao {
+    private static final String CONNECTION_URL = "jdbc:sqlite:developer.db";
+
+    private static final String CREATE_DB = "CREATE TABLE IF NOT EXISTS DEVELOPER(" +
+            "id INTEGER PRIMARY KEY," +
+            "name TEXT NOT NULL);";
+    private static final String SELECT_ALL = "SELECT * FROM DEVELOPER";
+    private static final String SELECT = "SELECT * FROM DEVELOPER WHERE id = %d";
+    private static final String INSERT_DATA = "INSERT INTO DEVELOPER VALUES (%d , '%s')";
+    private static final String UPDATE_DATA = "UPDATE DEVELOPER SET name " +
+            "= '%s' WHERE id = %d";
+    private static final String DELETE_DATA = "DELETE FROM DEVELOPER WHERE id = %d";
+
+    private final DbClient dbClient;
+
+    public DbDeveloperDao() {
+        SQLiteDataSource dataSource = new SQLiteDataSource();
+        dataSource.setUrl(CONNECTION_URL);
+
+        dbClient = new DbClient(dataSource);
+        dbClient.run(CREATE_DB);
+        System.out.println("Developers data structure create");
+    }
+
+    @Override
+    public void add(Developer developer) {
+        dbClient.run(String.format(
+                INSERT_DATA, developer.getId(), developer.getName()));
+        System.out.println("Developer: Id " + developer.getId() +
+                ", name: " + developer.getName() + " added");
+    }
+
+    @Override
+    public List&lt;Developer&gt; findAll() {
+        return dbClient.selectForList(SELECT_ALL);
+    }
+
+    @Override
+    public Developer findById(int id) {
+        Developer developer = dbClient.select(String.format(SELECT, id));
+
+        if (developer != null) {
+            System.out.println("Developer: Id " + id + ", found");
+            return developer;
+        } else {
+            System.out.println("Developer: Id " + id + ", not found");
+            return null;
+        }
+    }
+
+    @Override
+    public void update(Developer developer) {
+        dbClient.run(String.format(
+                UPDATE_DATA, developer.getName(), developer.getId()));
+        System.out.println("Developer: Id " + developer.getId() + ", updated");
+    }
+
+    @Override
+    public void deleteById(int id) {
+        dbClient.run(String.format(DELETE_DATA, id));
+        System.out.println("Developer: Id " + id + ", deleted");
+    }
+}</code></pre>
+<p>这个 class 中的 SQL code 被写为 <code class="language-java">Strings</code>，并作为 parameters 在 <code class="language-java">DbClient</code><em> </em><a class="theory-lookup not-relevant" href="/learn/step/20188" target="_blank" title="In Java, a class method, also known as a static method, is a method that is associated with a class rather than an instance of a class. | It can be invoked directly using the class name and does not require an object to be created. Class methods are typically used for utility functions that don't depend on the state of an object. They can only access static variables and call other static methods of the same class. A utility method in Java is an example of a static method that provides a common functionality which can be used across the project.">class methods</a> 中使用。</p>
+<p>最后，是 DAO package 中所有 classes 和 methods 的 test harness。这只是一个带有 main method 的简单 class，可以在 command console 或 IDE 中作为 Java application 运行。<code class="language-java">DaoPatternDbDemo</code><em> </em>中的所有 code 与 <code class="language-java">DaoPatternDemo</code> class 中的相同。</p>
+<pre><code class="language-java">public class DaoPatternDbDemo {
+    public static void main(String[] args) {
+        DeveloperDao developerDao = new DbDeveloperDao(); // Developers data structure create
+
+        // use the code from the DaoPatternDemo class
+    }
+}</code></pre>
+<p>结果，<code class="language-java">Developer</code> object 被成功创建（<code class="language-java">id</code> 由 DAO 设置）。Methods 可以通过它们的 <code class="language-java">id</code> 找到一个 <code class="language-java">Developer</code>，更新它们的 <code class="language-java">name</code>，列出所有 <code class="language-java">Developers</code>，并通过 <code class="language-java">id</code> 删除一个 <code class="language-java">Developer</code>。</p>
+<p>用于处理这种 type of data store 的 <code class="language-java">DbDeveloperDao</code> class。我们 application 的其余部分不需要 changes，并按预期 works。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>DAO 为处理 data source 所需的 access mechanism 声明一个 interface。这个 data source 可以是任何东西，例如，一个简单的 file、in-memory data，以及可以借助 JDBC API 使用的各种 databases。</p>
+<p>DAO 向其 clients 完全 hides data source 的 implementation details。由于 DAO 提供给其 clients 的 interface 在 data source 的 underlying implementation changes 时不会改变，这个 pattern 允许 DAO 适应不同的 storage schemes，而不影响 clients 或 business components。这个 DAO pattern 没有指定我们应该在 interface 中描述哪些 methods 并相应地 implement。</p>
+<p>本质上，DAO 充当 application code 与 data source 之间的 adapter。这允许你 customize 与 database 配合工作的 implementation，而无需在其他 modules 中做 changes，或者完全用一个 implementation 替换另一个。</p>

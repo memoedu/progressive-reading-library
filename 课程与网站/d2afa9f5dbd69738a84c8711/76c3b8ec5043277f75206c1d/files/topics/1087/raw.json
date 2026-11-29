@@ -1,0 +1,117 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/11514",
+  "knowledge_graph": {
+    "current_topic_id": 1087,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      251,
+      1268,
+      1269,
+      1087
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Object-oriented programming / Other concepts / Enumerations / Combining constants with enum",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 251,
+        "parent_id": 1258,
+        "title": "Object-oriented programming",
+        "url": "https://hyperskill.org/knowledge-map/251"
+      },
+      {
+        "id": 1268,
+        "parent_id": 251,
+        "title": "Other concepts",
+        "url": "https://hyperskill.org/knowledge-map/1268"
+      },
+      {
+        "id": 1269,
+        "parent_id": 1268,
+        "title": "Enumerations",
+        "url": "https://hyperskill.org/knowledge-map/1269"
+      }
+    ]
+  },
+  "topic": {
+    "id": 1087,
+    "title": "Combining constants with enum",
+    "theory": 11514,
+    "parent_id": 1269,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      97,
+      17,
+      38
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 11514,
+    "title": "Combining constants with enum",
+    "topic": 1087,
+    "topic_theory": 11514,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T21:58:29.380000Z",
+    "content_updated_at": "2025-02-13T11:11:27.514000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>When a variable can only take one out of a small set of possible values, it's a good idea to use <strong>enums</strong> in a program. Enum is a special keyword short for <em>enumeration</em> that allows us to create a list of constants grouped by their content: seasons, colors, states, etc. When we store a bunch of constants in one place and handle them together<strong>,</strong> it helps us to avoid errors, and it makes the code look more readable and clear.</p>\n<p>Now, let's look closer at how enums work.</p>\n<h5 id=\"defining-an-enum\">Defining an enum</h5>\n<p>We can create our own enumeration in a way that is similar to declaring classes. According to the Java Code Convention, constants in an enum are written in uppercase letters. All constants should be separated with commas. Take a look at the example enum <code class=\"language-java\">Season</code>:</p>\n<pre><code class=\"language-java\">public enum Season {\n    SPRING, SUMMER, AUTUMN, WINTER // four instances\n}\n</code></pre>\n<p> </p>\n<p></p>\n<div class=\"alert alert-primary\">It is possible to declare an enum inside a class. In this case, we don't need to use <code class=\"language-java\">public</code> modifier in the enum declaration.</div>\n<p> </p>\n<p>In general, an enum can be considered as a class with predefined instances. Here, we have four instances of seasons <code class=\"language-java\">SPRING</code>, <code class=\"language-java\">SUMMER</code>, <code class=\"language-java\">AUTUMN</code> and <code class=\"language-java\">WINTER</code> inside the storage <code class=\"language-java\">Season</code>.  If we want to extend the list of constants, we can simply add another instance in our enum: mid-winter, Australian winter, etc. Don't forget that in real life they have to make sense. </p>\n<p>Now that we've got an idea of how to define basic enums, let's learn how to use them in a program.</p>\n<h5 id=\"methods-for-processing-enums\">Methods for processing enums</h5>\n<p>Suppose that we have to write a program with an enum that displays three possible user statuses. Let's create an enum <code class=\"language-java\">UserStatus</code> with these statuses:</p>\n<pre><code class=\"language-java\">public enum UserStatus {\n    PENDING, ACTIVE, BLOCKED\n}\n</code></pre>\n<p>And now we initialize a variable of the type <code class=\"language-java\">UserStatus</code> from the previous example:</p>\n<pre><code class=\"language-java\">UserStatus active = UserStatus.ACTIVE;\n</code></pre>\n<p>Each enum value has a name that can be accessed by using the method <code class=\"language-java\">name()</code>:</p>\n<pre><code class=\"language-java\">System.out.println(active.name()); // ACTIVE\n</code></pre>\n<p>Sometimes, we may need to access an enumeration instance by its name. This can be done with the <code class=\"language-java\">valueOf()</code> method which provides us with another way to initialize a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/11514\" target=\"_blank\" title=\"In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.\">variable</a>:</p>\n<pre><code class=\"language-java\">UserStatus blocked = UserStatus.valueOf(\"BLOCKED\"); // BLOCKED\n</code></pre>\n<p>An important thing to remember about this method is that it is case-sensitive<strong>. </strong>That means that if the given string doesn't exactly match any constant, we will get an <strong>IllegalArgumentException</strong>.</p>\n<pre><code class=\"language-java\">UserStatus blocked = UserStatus.valueOf(\"blocked\"); // IllegalArgumentException, valueOf is case-sensitive\n</code></pre>\n<p>If we want to look at all constants of an enumeration, we can get them in an array by using the <code class=\"language-java\">values()</code> method:</p>\n<pre><code class=\"language-java\">UserStatus[] statuses = UserStatus.values(); // [PENDING, ACTIVE, BLOCKED]\n</code></pre>\n<p>Another method called <code class=\"language-java\">ordinal()</code> returns the ordinal position of an instance of an enum:</p>\n<pre><code class=\"language-java\">System.out.println(active.ordinal()); // 1 (starting with 0)\nSystem.out.println(UserStatus.BLOCKED.ordinal()); // 2\n</code></pre>\n<p>Although an enum is a reference type, two variables can be correctly compared by using both the <code class=\"language-java\">equals</code> method and the operator <code class=\"language-java\">==</code>.</p>\n<pre><code class=\"language-java\">System.out.println(active.equals(UserStatus.ACTIVE)); // true\nSystem.out.println(active == UserStatus.ACTIVE); // true</code></pre>\n<h5 id=\"enumerations-in-the-switch-statement\">Enumerations in the switch statement</h5>\n<p>An <strong>enum</strong> can be successfully used in the <code class=\"language-java\">switch</code> <a class=\"theory-lookup not-relevant\" href=\"/learn/step/11514\" target=\"_blank\" title=\"In Java, a statement is a unit of code that performs a specific action. | It can be a standalone instruction or a part of a larger block of code. A statement can take various forms, such as assignment statements, object creation statements, method invocation statements, or control flow statements. Control flow statements, such as if-else statements or switch statements, allow for decision-making and conditional execution of code based on certain conditions. A statement's execution order is determined by the program's control flow, which can be affected by blocks, loops, and other control structures.\">statement</a>. Depending on the status, our program can perform different actions indicated by the <code class=\"language-java\">switch</code> statement. In this case, it prints out different responses:</p>\n<pre><code class=\"language-java\">UserStatus status = ... // some status\n \nswitch (status) {\n    case PENDING:\n        System.out.println(\"You need to wait a little.\");\n        break;\n    case ACTIVE:\n        System.out.println(\"No problems, you may pass here.\");\n        break;\n    case BLOCKED:\n        System.out.println(\"Stop! You can't pass here.\");\n        break;\n    default:\n        System.out.println(\"Unsupported enum constant.\");\n}\n</code></pre>\n<p>The message that our program outputs depends on the value of the variable <code class=\"language-java\">status</code>.</p>\n<h5 id=\"iterating-over-an-enum\">Iterating over an enum</h5>\n<p>One of the best ways to iterate over an enum is to use a <code class=\"language-java\">for</code> or a <code class=\"language-java\">for-each</code> loop. Let's apply it to our sample enum:</p>\n<pre><code class=\"language-java\">    for (UserStatus status : UserStatus.values()) {\n        System.out.println(status);\n    }\n/* the output is\nPENDING \nACTIVE\nBLOCKED\n*/\n        </code></pre>\n<p>Here, we used the <code class=\"language-java\">values()</code> method to return an array of enum values. This loop comes in handy when iterating over enums with a large number of constants.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>An enum is a special object that helps us to define named constants grouped together according to their content. By defining enums you can make code more readable and avoid invalid values being passed in.<br/>\nThe number of constants in an enum may be extended whenever we want. Also, you can use the <code class=\"language-java\">name()</code>, <code class=\"language-java\">valueOf()</code>, <code class=\"language-java\">ordinal()</code> and <code class=\"language-java\">equals()</code> methods to process the enum. <code class=\"language-java\">switch</code> statements and <code class=\"language-java\">for-each</code> loops are widely used while working with enums in simple programs. </p>\n<p>Now you know how to use it, so get ready for some practice!</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "defining-an-enum",
+          "title": "Defining an enum"
+        },
+        {
+          "id": "methods-for-processing-enums",
+          "title": "Methods for processing enums"
+        },
+        {
+          "id": "enumerations-in-the-switch-statement",
+          "title": "Enumerations in the switch statement"
+        },
+        {
+          "id": "iterating-over-an-enum",
+          "title": "Iterating over an enum"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

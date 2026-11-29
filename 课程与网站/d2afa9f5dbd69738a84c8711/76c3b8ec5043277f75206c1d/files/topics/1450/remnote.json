@@ -1,0 +1,1013 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-1450",
+  "title": "File modes and permissions",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1163",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Software development foundations"
+        }
+      ]
+    },
+    {
+      "id": "category.357",
+      "parentId": "category.1163",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science fundamentals"
+        }
+      ]
+    },
+    {
+      "id": "category.850",
+      "parentId": "category.357",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Operating systems"
+        }
+      ]
+    },
+    {
+      "id": "category.1432",
+      "parentId": "category.850",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Unix"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450",
+      "parentId": "category.1432",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "File modes and permissions"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.1",
+      "parentId": "topic.1450",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你已经知道 files 是什么、如何创建它们，以及 Unix 有哪些 files。现在让我们弄清楚如何访问它们。下面我们将讨论 Unix 中有哪些 authorization levels、谁可以访问这些 files，以及什么限制了用户针对这些 files 的操作。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.2",
+      "parentId": "topic.1450",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Authorization levels"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.3",
+      "parentId": "topic.1450.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "像 Linux 这样的 Unix systems 可以被许多用户同时访问。它们也可以在任何修改的情况下用于 mainframes 和 servers。但这引发了 security concerns，因为任意甚至恶意的用户可能 corrupt、change 或 remove 关键数据。为了实现有效的 security，Unix 将 authorization 划分为 2 levels："
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.4",
+      "parentId": "topic.1450.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Ownership"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.5",
+      "parentId": "topic.1450.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Permission"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.6",
+      "parentId": "topic.1450.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们从 Ownership 开始研究这两个 levels 中的每一个。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.7",
+      "parentId": "topic.1450",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "File ownership"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.8",
+      "parentId": "topic.1450.body.7",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**File ownership**"
+        },
+        {
+          "kind": "text",
+          "value": "，换句话说，表示可以操作某个 file 的用户。Unix 中的每个 file 和 directory 都被分配了下面描述的 3 types of ownership："
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.9",
+      "parentId": "topic.1450.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**user**"
+        },
+        {
+          "kind": "text",
+          "value": " 是该 file 的 owner。默认情况下，创建 file 的人成为它的 owner。因此，这个 user 有时可以被称为 owner。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.10",
+      "parentId": "topic.1450.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**group**"
+        },
+        {
+          "kind": "text",
+          "value": " 包含若干 users。他们所有人都对该 file 拥有相同的 access permissions。当你有一个项目、其中若干人需要访问某个 file 时，group 很有用。与其手动为每个 user 分配 permissions，你可以将所有 users 添加到一个 group，并为某个 file 分配 group permission，使得只有这个 group 的成员、而非其他任何人可以 read 或 modify 该 file。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.11",
+      "parentId": "topic.1450.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "任何可以访问某个 file 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**other**"
+        },
+        {
+          "kind": "text",
+          "value": " user 是指没有创建这个 file、也不属于某个 group 的人。实际上，它意味着其他所有人。因此，当你为 others 设置 permissions 时，这也被称为为 world 设置 permissions。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.12",
+      "parentId": "topic.1450.body.7",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在，the big question 是 Unix 如何区分 这三种 user types，使得 user "
+        },
+        {
+          "kind": "markdown",
+          "value": "*A*"
+        },
+        {
+          "kind": "text",
+          "value": " 无法 affect 一个包含 user "
+        },
+        {
+          "kind": "markdown",
+          "value": "*B's*"
+        },
+        {
+          "kind": "text",
+          "value": " vital data 的 file。这就是 permissions 发挥作用的地方，defining user behavior。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.13",
+      "parentId": "topic.1450",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "File permissions"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.14",
+      "parentId": "topic.1450.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**File permissions**"
+        },
+        {
+          "kind": "text",
+          "value": "reflect 用户能对一个 file 做什么。Unix 中的每个 file 和 directory 都有以下3permissions，它们是为所有上述3types of users 定义的："
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.15",
+      "parentId": "topic.1450.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Read**"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "**permission**"
+        },
+        {
+          "kind": "text",
+          "value": " 赋予 users 打开并 read 某个 file 的权限。对 directory 的 Read permission 为 users 提供其内容列表。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.16",
+      "parentId": "topic.1450.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Write permission**"
+        },
+        {
+          "kind": "text",
+          "value": " 赋予 users modify 某个 file 内容的权限。对 directory 的 write permission 赋予 users 添加、删除和重命名存储在该 directory 中的 files 的权限。设想你对某个 file 拥有 write permission，但对存储该 file 的 directory 没有 write permission。你将只能 modify 上述 file 的内容。然而，你将无法重命名、移动或从该 directory 中删除该 file。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.17",
+      "parentId": "topic.1450.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Execute permission**"
+        },
+        {
+          "kind": "text",
+          "value": " 让 users 运行程序。如果没有设置 execute permission，他们可能仍然能够查看/修改程序代码（前提是设置了 read 和 write permissions），但无法运行它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.18",
+      "parentId": "topic.1450.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**No permission**"
+        },
+        {
+          "kind": "text",
+          "value": " 意味着 users 无法对某个 file 做任何事情。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.19",
+      "parentId": "topic.1450.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "可以组合所有这些 permission types，并且这样的组合有八种可能的变体。它们如下表所示："
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.20",
+      "parentId": "topic.1450.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Number"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "Permission Type"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "Symbol"
+        },
+        {
+          "kind": "text",
+          "value": "\n"
+        },
+        {
+          "kind": "text",
+          "value": "0"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "No Permission"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "---"
+        },
+        {
+          "kind": "text",
+          "value": "\n"
+        },
+        {
+          "kind": "text",
+          "value": "1"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "Execute"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "--x"
+        },
+        {
+          "kind": "text",
+          "value": "\n"
+        },
+        {
+          "kind": "text",
+          "value": "2"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "Write"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "-w-"
+        },
+        {
+          "kind": "text",
+          "value": "\n"
+        },
+        {
+          "kind": "text",
+          "value": "3"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "Execute + Write"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "-wx"
+        },
+        {
+          "kind": "text",
+          "value": "\n"
+        },
+        {
+          "kind": "text",
+          "value": "4"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "Read"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "r--"
+        },
+        {
+          "kind": "text",
+          "value": "\n"
+        },
+        {
+          "kind": "text",
+          "value": "5"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "Read + Execute"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "r-x"
+        },
+        {
+          "kind": "text",
+          "value": "\n"
+        },
+        {
+          "kind": "text",
+          "value": "6"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "Read + Write"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "rw-"
+        },
+        {
+          "kind": "text",
+          "value": "\n"
+        },
+        {
+          "kind": "text",
+          "value": "7"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "Read + Write + Execute"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "rwx"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.21",
+      "parentId": "topic.1450.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*Symbol*"
+        },
+        {
+          "kind": "text",
+          "value": " 列中，permission combinations 是 abbreviated 的。所以，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`-`"
+        },
+        {
+          "kind": "text",
+          "value": " 表示 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*no permission*"
+        },
+        {
+          "kind": "text",
+          "value": "，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`w`"
+        },
+        {
+          "kind": "text",
+          "value": " 表示 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*write*"
+        },
+        {
+          "kind": "text",
+          "value": "，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`r`"
+        },
+        {
+          "kind": "text",
+          "value": " 表示 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*read*"
+        },
+        {
+          "kind": "text",
+          "value": "，而 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`x`"
+        },
+        {
+          "kind": "text",
+          "value": " 代表 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*execute*"
+        },
+        {
+          "kind": "text",
+          "value": "。你也可以用对应的 three-digit octal number 来定义一个 permission set。因此，7 与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`rwx`"
+        },
+        {
+          "kind": "text",
+          "value": " 相同，2 与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`-w-`"
+        },
+        {
+          "kind": "text",
+          "value": " 相同，依此类推。下面我们来看一些 examples 和 common cases。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.22",
+      "parentId": "topic.1450",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Common cases"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.23",
+      "parentId": "topic.1450.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以 symbols 表示的整个 permission set 可能看起来像这样："
+        },
+        {
+          "kind": "markdown",
+          "value": "`-rwxrw-r--`"
+        },
+        {
+          "kind": "text",
+          "value": "，其中第一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`-`"
+        },
+        {
+          "kind": "text",
+          "value": " 意味着我们选择了一个特定的 file。如果它是 directory，则会用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`d`"
+        },
+        {
+          "kind": "text",
+          "value": " 代替第一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`-`"
+        },
+        {
+          "kind": "text",
+          "value": "。在它之后，有 3 组 triplets of symbols。它们中的每一个分别定义 owner、group 和 other users 的 permissions。所以，在这个 example 中，owner 可以 read、write 和 execute 这个 file。group 可以 read 和 write，而 other 只能 read 这个 file。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.24",
+      "parentId": "topic.1450.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "最常见的以 octal numbers 表示 sets 如下："
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.25",
+      "parentId": "topic.1450.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**755**"
+        },
+        {
+          "kind": "text",
+          "value": " 通常被 web servers 使用。owner 拥有 read、write 和 execute 它的所有 permissions。其他所有人可以 read 和 execute，但不能 make changes 到这个 file。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.26",
+      "parentId": "topic.1450.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**644**"
+        },
+        {
+          "kind": "text",
+          "value": " 意味着只有 owner 可以 read 和 write。其他所有人只能 read。没有人可以 execute 这个 file。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.27",
+      "parentId": "topic.1450.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**655**"
+        },
+        {
+          "kind": "text",
+          "value": " 意味着只有 owner 可以 read 和 write，且不能 execute 这个 file。其他所有人可以 read 和 execute，且不能 modify 这个 file。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.28",
+      "parentId": "topic.1450.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**777**"
+        },
+        {
+          "kind": "text",
+          "value": " 意味着每个 user 都可以 read、write 和 execute。因为它 grants full permission，所以应谨慎使用。然而，在某些情况下，你需要 set 777 permissions 才能 upload 任何 file 到 server。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.29",
+      "parentId": "topic.1450.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "directory permissions 类似，但在某些方面与 file 的 permissions 不同。让我们弄清楚这个 difference。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.30",
+      "parentId": "topic.1450",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "File permissions vs directory permissions"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.31",
+      "parentId": "topic.1450.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "重要的是要记住，在 directory 中 read、write 和 execute 的权利并不 imply 对来自该 directory 的所有 files 拥有相同的 rights："
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.32",
+      "parentId": "topic.1450.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "markdown",
+          "value": "**File**"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "markdown",
+          "value": "**Directory**"
+        },
+        {
+          "kind": "text",
+          "value": "\n"
+        },
+        {
+          "kind": "markdown",
+          "value": "**Read**"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "可以 open 一个 file 并查看它的 content"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "如果 execute permission 也被 set，可以用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ls -l`"
+        },
+        {
+          "kind": "text",
+          "value": " command 查看关于 files 的 information；如果 execute permission 未被 set，则只能查看 files 的 name"
+        },
+        {
+          "kind": "text",
+          "value": "\n"
+        },
+        {
+          "kind": "markdown",
+          "value": "**Write**"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "可以 change 这个 file 的 contents"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "如果 execute permission 也被 set，可以 rename、delete 和 create files"
+        },
+        {
+          "kind": "text",
+          "value": "\n"
+        },
+        {
+          "kind": "markdown",
+          "value": "**Execute**"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "可以 run 一个 file"
+        },
+        {
+          "kind": "text",
+          "value": "\t"
+        },
+        {
+          "kind": "text",
+          "value": "可以用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`cd`"
+        },
+        {
+          "kind": "text",
+          "value": " command enter directory 并 access files"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.33",
+      "parentId": "topic.1450",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.34",
+      "parentId": "topic.1450.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "总结一下，"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.35",
+      "parentId": "topic.1450.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Unix 中有两个 authorization levels：ownership 和 permission；"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.36",
+      "parentId": "topic.1450.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Unix 中有三种 ownership types：user、group 和 other；"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.37",
+      "parentId": "topic.1450.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "permission set 可能包含 read、write 和 execute 等 actions；"
+        }
+      ]
+    },
+    {
+      "id": "topic.1450.body.38",
+      "parentId": "topic.1450.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有两种方式表示 permission set：用 symbols 或用 octal numbers。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/13953",
+    "upstreamTopicId": 1450,
+    "originalContentSha256": "57c802be026b142608d077bd42b35aa0cdb0755427735a272d79b5143a4fa87a"
+  }
+}

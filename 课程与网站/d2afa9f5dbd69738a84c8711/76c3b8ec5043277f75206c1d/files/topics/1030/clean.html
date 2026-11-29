@@ -1,0 +1,39 @@
+<p>在我们弄清楚了 Git 是什么、它有什么用以及如何安装它之后，我们可以创建我们的第一个 Git repository，也就是包含文件的 file system directory。如你所见，这个 repository 是我们使用 Git 工作的空间，所以首先我们应该创建它。</p>
+<p>还记得两种 repositories：local 和 remote 吗？由于一开始一切都是本地完成的，然后才被转移到 remote access，所以我们应该先创建一个 local repository。在本主题中，你将了解如何做到这一点，以及如何添加文件、检查 repository status 并编写你的第一个 commit。</p>
+<h5 id="git-init">Git init</h5>
+<p>你可能还记得，Git 将它的文件和 history 直接存储在项目文件夹中。要创建一个新的 repository，我们需要打开一个终端，进入我们的项目文件夹，并运行 <code class="language-dos">git init</code> command：</p>
+<pre><code class="language-no-highlight">$ git init</code></pre>
+<p>这会将应用程序包含在那个特定的文件夹中，并创建一个隐藏的 <code class="language-dos">.git</code> directory，repository history 和 settings 将存储在其中。结果，你将看到：</p>
+<pre><code class="language-no-highlight">Initialized empty Git repository in /path to the folder with the repository / repository_name/.git/</code></pre>
+<p>这意味着你的 repository 已成功创建，但它仍然是空的。那么，为什么不添加一些文件呢？</p>
+<h5 id="git-add">Git add</h5>
+<p>现在你可以创建一个文件，或者使用你已经编写好的程序，并将其保存在 git directory 中。你可以拥有任意数量的具有不同 extensions 的文件。这里我们有两个选项：你可以使用 <code class="language-dos">git add</code> command 逐个添加文件，或者通过 <code class="language-dos">git add -A</code> 添加所有文件：</p>
+<pre><code class="language-dos"># adding one concrete file
+
+$ git add my_file.txt
+
+# adding all files from your directory
+
+$ git add -A</code></pre>
+<p>很好，现在我们有文件了，但这还不是全部。</p>
+<h5 id="check-repository-status">检查 repository status</h5>
+<p>为了确保我们做的一切都是正确的，并且也检查 changes，你可以使用 <code class="language-dos">git status</code> command 跟踪 repository 的 status。例如，现在我们将检查我们新创建的 repository 发生了什么。运行 <code class="language-dos">git status</code> 应该会给出：</p>
+<pre><code class="language-no-highlight">$ git status
+On branch master
+Initial commit
+Changes to be committed:
+(use "git rm --cached ..." to unstage)
+new file: my_file.txt</code></pre>
+<p>该 command output 显示我们有一个包含文件的新的 repository。请注意，你可以在使用 repository 的任何阶段使用这个 command，因此你始终可以检查一切是否正确。在 output 中，仍然有一些可能难以理解的概念，比如 <em>On branch master</em>。我们将在接下来的主题中解释它们。现在，让我们进入本主题的最后一步，即对 repository 的 changes 进行 <strong>commit</strong>，也就是在那里添加文件。为此，我们将使用 <code class="language-dos">git commit</code> command。</p>
+<h5 id="git-commit">Git commit</h5>
+<p>一个 <strong>commit</strong> 表示 repository 在特定时间点的 state。这样，每个 commit 都会固定 changes，并使以后更容易跟踪它们。要 commit changes，我们至少需要一个 staging change，例如像我们之前那样添加新文件。之后，我们输入：</p>
+<pre><code class="language-no-highlight">$ git commit -m "First commit."</code></pre>
+<p>这个 command 将创建一个包含所有 staging changes 的新 commit。<code class="language-dos">-m</code> 代表 "message"，而 <code class="language-dos">"First commit."</code> 就是这个 message，或者换句话说，就是你添加到 commit 的 comment。频繁 commit 并始终编写有意义的 comments 被认为是良好的做法，因为这使你和其他人更容易理解和记住你做了什么。</p>
+<h5 id="conclusion">结论</h5>
+<p>让我们总结一下你在本主题中学到的内容：</p>
+<ul>
+<li>要创建一个新的 repository，使用 <code class="language-dos">git init </code>command</li>
+<li>要将文件添加到你的 repository，使用 <code class="language-dos">git add &lt;filename.extension&gt; </code>或 <code class="language-dos">git add -A</code> 来添加你目录中的所有文件</li>
+<li>要 commit 你的 changes，使用 <code class="language-dos">git commit </code>并且不要忘记编写 comments！</li>
+<li>要随时 check 这个 repository status，请使用 <code class="language-dos">git status</code> command</li>
+</ul>

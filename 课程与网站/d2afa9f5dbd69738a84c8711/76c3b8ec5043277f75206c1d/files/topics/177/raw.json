@@ -1,0 +1,99 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3652",
+  "knowledge_graph": {
+    "current_topic_id": 177,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      174,
+      177
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / File processing / Writing files",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 174,
+        "parent_id": 1215,
+        "title": "File processing",
+        "url": "https://hyperskill.org/knowledge-map/174"
+      }
+    ]
+  },
+  "topic": {
+    "id": 177,
+    "title": "Writing files",
+    "theory": 3652,
+    "parent_id": 174,
+    "depth": 5,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      65,
+      172,
+      518
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 3652,
+    "title": "Writing files",
+    "topic": 177,
+    "topic_theory": 3652,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:38:15.621000Z",
+    "content_updated_at": "2025-02-13T11:09:51.956000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>Now that we've learned how to create and manage files, let's discuss how to write text to a file. Java provides different ways to do it, and in this lesson, we will consider two of the simplest ways: using the <code class=\"language-java\">java.io.FileWriter</code> and the <code class=\"language-java\">java.io.PrintWriter</code> classes.</p>\n<h5 id=\"the-filewriter-class\">The FileWriter class</h5>\n<p>The class <code class=\"language-java\">FileWriter</code> has a set of constructors to write characters and strings to a specified file:</p>\n<ul><li><p><code class=\"language-java\">FileWriter(String fileName)</code>;</p></li><li><p><code class=\"language-java\">FileWriter(String fileName, boolean append)</code>;</p></li><li><p><code class=\"language-java\">FileWriter(File file)</code>;</p></li><li><p><code class=\"language-java\">FileWriter(File file, boolean append)</code>;</p></li></ul>\n<p>Two constructors take an additional parameter <code class=\"language-java\">append</code> that indicates whether to append (<code class=\"language-java\">true</code>) or overwrite (<code class=\"language-java\">false</code>) an existing file.</p>\n<p>All these constructors can throw an <code class=\"language-java\">IOException</code> for several reasons:</p>\n<ul><li><p>if the named file exists but it is a directory;</p></li><li><p>if a file does not exist and cannot be created;</p></li><li><p>if a file exists but cannot be opened.</p></li></ul>\n<p>In this lesson, sometimes we will skip the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3652\" target=\"_blank\" title=\"In Java, exception handling is a method to manage and respond to unexpected conditions, or exceptions, that occur during program execution, allowing the program to continue running instead of abruptly stopping. | Java has a hierarchy of exception classes that can be caught and handled using the try-catch block, with the finally block ensuring certain code runs regardless of exception occurrence. When a line of code throws an exception, the Java runtime system attempts to find a suitable handler for it. Handlers can be located in the same method where the exception occurred or in the calling method. The order of exception handling is important, with more specific handlers written before more general ones.\">exception handling</a> mechanism to simplify our examples.</p>\n<p>Let's consider the following code:</p>\n<pre><code class=\"language-java\">File file = new File(\"/home/username/path/to/your/file.txt\");\nFileWriter writer = new FileWriter(file); // overwrites the file\n\nwriter.write(\"Hello\");\nwriter.write(\"Java\");\n\nwriter.close();</code></pre>\n<p>If the specified file does not exist, it will be created after executing this code. If the file already exists, this code overwrites the data.</p>\n<p>The file will contain the text <strong>HelloJava</strong>.</p>\n<p>If you want to append some new data, you should specify the second argument as true.</p>\n<pre><code class=\"language-java\">File file = new File(\"/home/username/path/to/your/file.txt\");\nFileWriter writer = new FileWriter(file, true); // appends text to the file\n\nwriter.write(\"Hello, World\\n\");\nwriter.close();</code></pre>\n<p>This code appends a new line to the file. Run it multiple times to see what happens. Note that here we are using Unix-like OS line breaks. There is a difference between line break characters on different platforms:</p>\n<ul><li><p><code class=\"language-java\">\\n</code> Unix-like OS</p></li><li><p><code class=\"language-java\">\\r\\n</code> Windows OS</p></li></ul>\n<h5 id=\"closing-a-filewriter\">Closing a FileWriter</h5>\n<p>It is important to close a <code class=\"language-java\">FileWriter</code> after using it to avoid a resource leak. This is done by invoking the close method:</p>\n<pre><code class=\"language-java\">writer.close();</code></pre>\n<p>Since Java 7, a convenient way to close an object of <code class=\"language-java\">FileWriter</code> is to use the <strong>try-with-resources</strong> statement.</p>\n<pre><code class=\"language-java\">File file = new File(\"/home/username/path/to/your/file.txt\");\n\ntry (FileWriter writer = new FileWriter(file)) {\n    writer.write(\"Hello, World\");\n} catch (IOException e) {\n    System.out.printf(\"An exception occurred %s\", e.getMessage());\n}</code></pre>\n<p>It will close the writer automatically.</p>\n<h5 id=\"the-printwriter-class\">The PrintWriter class</h5>\n<p>The <code class=\"language-java\">PrintWriter</code> class allows you to write formatted data to a file. It can output strings, primitive types and even an array of characters. The class provides several overloaded methods: <code class=\"language-java\">print</code>, <code class=\"language-java\">println</code> and <code class=\"language-java\">printf</code>.</p>\n<pre><code class=\"language-java\">File file = new File(\"/home/art/Documents/file.txt\");\ntry (PrintWriter printWriter = new PrintWriter(file)) {\n    printWriter.print(\"Hello\"); // prints a string\n    printWriter.println(\"Java\"); // prints a string and then terminates the line\n    printWriter.println(123); // prints a number\n    printWriter.printf(\"You have %d %s\", 400, \"gold coins\"); // prints a formatted string\n} catch (IOException e) {\n    System.out.printf(\"An exception occurred %s\", e.getMessage());\n}</code></pre>\n<p>This example first creates an instance of <code class=\"language-java\">File</code> and, second, a <code class=\"language-java\">PrintWriter</code> in the <strong>try-with-resources</strong> statement to close it correctly. It writes <code class=\"language-java\">\"Hello\"</code>and <code class=\"language-java\">\"Java\"</code> on the same line, and then <code class=\"language-java\">123</code> on a new line. This example also calls the advanced <code class=\"language-java\">printf</code> method which can format a text using <code class=\"language-java\">%d</code>, <code class=\"language-java\">%s</code> and so on. Finally, the <code class=\"language-java\">PrintWriter</code> is closed.</p>\n<p>The result contains:</p>\n<pre><code class=\"language-java\">HelloJava\n123\nYou have 400 gold coins</code></pre>\n<p>The class has several constructors. Some of them are similar to FileWriter's constructors:</p>\n<ul><li><p><code class=\"language-java\">PrintWriter(String fileName)</code>;</p></li><li><p><code class=\"language-java\">PrintWriter(File file)</code>.</p></li></ul>\n<p>Others allow to pass <code class=\"language-java\">FileWriter</code> as a class that extends the <code class=\"language-java\">Writer</code> <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3652\" target=\"_blank\" title=\"In Java, an abstract class is a class declared with the keyword abstract that represents an abstract concept and is used as a base class for subclasses. | It can have fields, constructors, and abstract methods, which are declared by adding the keyword abstract and have a declaration (modifier, a return type, and a signature) but don't have an implementation. Each concrete (non-abstract) subclass must implement these abstract methods. An abstract class cannot be instantiated, and its abstract method's implementation is provided by concrete subclasses.\">abstract class</a>:</p>\n<ul><li><p><code class=\"language-java\">PrintWriter(Writer writer)</code>.</p></li></ul>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p><code class=\"language-java\">FileWriter</code> and <code class=\"language-java\">PrintWriter</code> both extend the <code class=\"language-java\">Writer</code> abstract class and have many similarities. However, <code class=\"language-java\">PrintWriter</code> is more of a high-level one and provides several useful methods. Among them are formatting methods and overloaded print methods for writing <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3652\" target=\"_blank\" title=\"In Java, a primitive type is one of eight built-in data types provided by the language. | They are represented by keywords and are not objects, unlike reference types. Primitive types are divided into groups based on their meaning, and each group operates similarly but has different sizes and ranges of value. The most commonly used primitive type is `int`, which represents an integer number. Java also provides several types for integer and fractional numbers, which are often used in arithmetic expressions. Primitive types store their value directly, unlike reference types that store a reference to an object located elsewhere.\">primitive types</a>.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "the-filewriter-class",
+          "title": "The FileWriter class"
+        },
+        {
+          "id": "closing-a-filewriter",
+          "title": "Closing a FileWriter"
+        },
+        {
+          "id": "the-printwriter-class",
+          "title": "The PrintWriter class"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

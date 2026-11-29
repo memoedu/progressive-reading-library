@@ -1,0 +1,131 @@
+<p>Java 的 <strong><a class="theory-lookup not-relevant" href="/learn/step/3572" target="_blank" title="In Java, method overriding is a mechanism that allows a subclass to provide a specific implementation of a method that is already provided by its superclass. | The name and parameter of the overriding method in the subclass must be exactly the same as the method in the superclass. However, the return type can be the same as the superclass method or a subtype of it, which is known as the covariant return type. Method overriding enables subclasses to modify the behavior inherited from their superclass, giving it their own unique flair, similar to adding a special twist to a classic recipe.">method overriding</a></strong> 是一个 pivotal feature，它允许 subclasses 去 redefine 从它们的 superclasses 继承来的 behaviors。可以把它想成 Java 让 classes 给 inherited methods 添加自己独特风格的方式。就像给一道经典食谱加上你自己的特别风味。在本教程中，我们将探讨 Java 中 <a class="theory-lookup not-relevant" href="/learn/step/3572" target="_blank" title="In Java, an instance method is a method that belongs to each object created of a particular class. | It can access fields of the specific object of the class. For example, if we have a class with two instance methods: method1() and method2(), and two objects: object1 and object2, the output of these methods will be different for each object because they have different values for the fields. To use an instance method, you must first create an object.">instance method</a> overriding 的 essentials、它的 rules，以及 <code class="language-java">@Override</code> annotation 的作用。</p>
+<h5 id="overriding-instance-methods">Overriding instance methods</h5>
+<p>Java 提供了在 subclass 中 <a class="theory-lookup not-relevant" href="/learn/step/3572" target="_blank" title="In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifier, return type (for method), and initial value (for variable). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. In the context of variables, a declaration specifies the type, name, and initial value of a variable. The type of a variable determines what possible operations can be performed on the variable and which value can be stored in it. Every variable has a name (also known as an identifier) to distinguish it from others. Before using a variable, it must be declared. The general form of a variable declaration is: `type identifier = value;`
+
+It's important to note that a declaration is not the same as an assignment.">declare</a> 一个与 superclass 中某个 method 同名的 method 的机会。这被称为 <strong>method overriding</strong>。overriding 的好处是，subclass 可以给 superclass method 提供它自己特定的 implementation。</p>
+<p>在 subclasses 中 <strong><a class="theory-lookup not-relevant" href="/learn/step/3572" target="_blank" title="In Java, method overriding is a mechanism that allows a subclass to provide a specific implementation of a superclass method. | The name and parameter of the overriding method in the subclass must be exactly the same as the superclass method. However, the return type can be the same as the superclass method or a subtype of it. This is known as the covariant return type. The benefit of overriding is that a subclass can inherit the behavior of a superclass and then modify it as needed. Method overriding allows a subclass to inherit from a superclass whose behavior is close enough and then change this behavior in the subclass.">Overriding methods</a></strong> 允许一个 class 从一个 behavior <strong>"close enough" </strong>的 superclass 继承，然后按 subclass 的需要改变这个 behavior。</p>
+<p>Instance methods 如果被 subclass 继承，就可以被 overridden。overriding method 必须具有与 overridden method 相同的 name、parameters（parameters 的数量和 type）以及 return type（或该 type 的 subclass）。</p>
+<p><strong>Example. </strong>这里<strong> </strong>是一个 overriding 的例子。</p>
+<pre><code class="language-java">class Mammal {
+
+    public String sayHello() {
+        return "ohlllalalalalalaoaoaoa";
+    }
+}
+
+class Cat extends Mammal {
+
+    @Override
+    public String sayHello() {
+        return "meow";
+    }
+}
+
+class Human extends Mammal {
+
+    @Override
+    public String sayHello() {
+        return "hello";
+    }
+}</code></pre>
+<p>这个 hierarchy 包含三个 classes：<code class="language-java">Mammal</code>、<code class="language-java">Cat</code> 和 <code class="language-java">Human</code>。class <code class="language-java">Mammal</code> 有 method <code class="language-java">sayHello</code>。每个 subclass 都 overrides 这个 method。<code class="language-java">@Override</code> annotation 表示这个 method 被 overridden。这个 annotation 是可选的，但很有帮助。</p>
+<p>让我们创建 instances 并 invoke 这个 method。</p>
+<pre><code class="language-java">Mammal mammal = new Mammal();
+System.out.println(mammal.sayHello()); // it prints "ohlllalalalalalaoaoaoa"
+
+Cat cat = new Cat();
+System.out.println(cat.sayHello()); // it prints "meow"
+
+Human human = new Human();
+System.out.println(human.sayHello()); // it prints "hello"</code></pre>
+<p>如你所见，每个 subclass 都有自己对 method <code class="language-java">sayHello</code> 的 implementation。</p>
+<p></p>
+<div class="alert alert-primary">You can invoke the base class method in the overridden method using the keyword <code class="language-java">super</code>.</div>
+<h5 id="rules-for-overriding-methods">Overriding methods 的 rules</h5>
+<p>对于 subclasses 中应当 override superclass methods 的 methods，有几条 rules：</p>
+<ul>
+<li>这个 method 必须具有与 superclass 中相同的 name；</li>
+<li>arguments 应当与 superclass method 中完全相同；</li>
+<li>return type 应当是 superclass 的 method 中声明的 return type 的相同 type 或 subtype；</li>
+<li>access level 必须与 overridden method 的 access level 相同或更开放；</li>
+<li>private method 不能被 overridden，因为它不会被 subclasses 继承；</li>
+<li>如果 superclass 和它的 subclass 在同一个 package 中，那么 package-private methods 可以被 overridden；</li>
+<li><a class="theory-lookup not-relevant" href="/learn/step/3572" target="_blank" title="In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.">static methods</a> 不能被 overridden。</li>
+</ul>
+<p>为了验证这些 rules，有一个特殊的 annotation <code class="language-java">@Override</code>。它让你知道一个 method 是否会被真正 <strong>overridden</strong>。如果由于某种原因，compiler 判定这个 method 不能被 overridden，它就会产生一个 error。但是请记住，这个 annotation 不是必需的，它只是为了方便。</p>
+<h5 id="forbidding-overriding">Forbidding overriding</h5>
+<p>如果你想禁止对一个 method 进行 overriding，就用 keyword <code class="language-java">final</code> 来 declare 它。</p>
+<pre><code class="language-java">public final void method() {
+    // do something
+}</code></pre>
+<p>现在，如果你尝试在 subclass 中 override 这个 method，就会发生一个 compile-time error。</p>
+<h5 id="overriding-and-overloading-methods-together">Overriding 与 overloading methods 一起使用</h5>
+<p>回想一下，<strong><a class="theory-lookup not-relevant" href="/learn/step/3572" target="_blank" title="In Java, method overloading is a feature that allows you to create multiple methods with the same name but different parameter types or number of parameters. | When a method is called, the Java compiler determines which version of the method to run based on the type, number, and order of the arguments provided. This makes the code more concise, easier to understand, and handles various inputs. Method overloading enables you to change a method's signature, including the number of parameters or their types. For example, having methods with the same name but different parameter types or number of parameters is a valid case of overloading.">overloading</a></strong> 是一种 feature，它允许一个 class 拥有多个同名 method，只要它们的 arguments 不同。</p>
+<p>我们也可以同时在 subclass 中 override 和 overload 一个 instance method。Overloaded methods 不会 override superclass instance methods。它们是新的 methods，为 subclass 所独有。</p>
+<p>下面的 example 演示了这一点。</p>
+<pre><code class="language-java">class SuperClass {
+
+    public void invokeInstanceMethod() {
+        System.out.println("SuperClass: invokeInstanceMethod");
+    }
+}
+
+class SubClass extends SuperClass {
+
+    @Override
+    public void invokeInstanceMethod() {
+        System.out.println("SubClass: invokeInstanceMethod is overridden");
+    }
+    
+    // @Override -- method doesn't override anything
+    public void invokeInstanceMethod(String s) {
+        System.out.println("SubClass: overloaded invokeInstanceMethod(String)");
+    }
+}</code></pre>
+<p>下面的 code 创建一个 instance 并调用这两个 methods：</p>
+<pre><code class="language-java">SubClass clazz = new SubClass();
+
+clazz.invokeInstanceMethod();    // SubClass: invokeInstanceMethod() is overridden
+clazz.invokeInstanceMethod("s"); // SubClass: overloaded invokeInstanceMethod(String)</code></pre>
+<p>记住，overriding 和 overloading 是不同的 mechanisms，但你可以把它们混合在一个 class hierarchy 中。</p>
+<h5 id="hiding-static-methods">Hiding static methods</h5>
+<p>Static methods 不能被 overridden。如果一个 subclass 有一个 static method，其 <a class="theory-lookup not-relevant" href="/learn/step/3572" target="_blank" title="In Java, a method signature is a unique identifier for a method that comprises the method's name and its argument type. | It specifies the number, type, and order of parameters that a method expects as input. For example, the signature of the sum method that takes two integer parameters named a and b indicates that the sum function accepts two integer inputs. Method signatures are used to distinguish between methods with the same name that take various kinds or quantities of parameters and may be overloaded as a result.">signature</a>（name 和 parameters）与 superclass 中的一个 static method 相同，那么这个 subclass 中的 method 就 hides superclass 中的那个。这与 method overriding 完全不同。</p>
+<p>看看这个 <strong>example：</strong></p>
+<pre><code class="language-java">class Main {
+    public static void main(String[] args) {
+        SuperClass.staticMethod();          // it prints "super"
+        new SuperClass().staticMethod();    // it prints "super"
+        SubClass.staticMethod();            // it prints "sub"
+        new SubClass().staticMethod();      // it prints "sub"
+
+        SuperClass ss = new SubClass();
+        ss.staticMethod();                  // it prints "super", because static method belongs to a class, not to an instance
+    }
+}
+
+class SuperClass {
+    public static void staticMethod() {
+        System.out.println("super");
+    }
+}
+
+class SubClass extends SuperClass {
+    public static void staticMethod() {
+        System.out.println("sub");
+    }
+}</code></pre>
+<p>如果一个 subclass 有一个 static method，其 signature 与 superclass 中的一个 instance method 相同，或者反过来，你就会得到一个 <a class="theory-lookup not-relevant" href="/learn/step/3572" target="_blank" title="In Java, a compile-time error is a type of error that prevents a Java program from being compiled due to issues such as syntax errors, incorrect keyword usage, missing symbols, improper source code file names, invocation of non-existing methods, and other issues. | These errors are different from run-time errors, which occur during the execution of a program. Compile-time errors are typically easier to identify and fix because they prevent the program from compiling, while run-time errors may not be discovered until the program is running.">compile-time error</a>。但如果这些 methods 同名而 parameters 不同，就不应该有问题。</p>
+<pre><code class="language-java">class SuperClass {
+    public void instanceMethod() {
+        System.out.println("super");
+    }
+}
+
+class SubClass extends SuperClass {
+    // Static method instanceMethod() in SubClass cannot override instance method instanceMethod() in SuperClass
+    public static void instanceMethod() {
+        System.out.println("sub");
+    }
+}</code></pre>
+<h5 id="conclusion">Conclusion</h5>
+<p><strong>Method overriding</strong> 允许一个 subclass 使用与 superclass 中同名的 method，但带有它自己的 implementation。被 overridden 的 method 必须与 superclass 中的 method 具有相同的 name、parameters 和 return type。为了表示 overriding，你应该使用 <code class="language-java">@Override</code> annotation。请记住，被标记为 <strong>final</strong> 或 <strong>static</strong> 的 methods 不能被 subclasses overridden。</p>

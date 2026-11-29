@@ -1,0 +1,1024 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-300",
+  "title": "Callable and Future",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.79",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Multithreading"
+        }
+      ]
+    },
+    {
+      "id": "category.1279",
+      "parentId": "category.79",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Task processing"
+        }
+      ]
+    },
+    {
+      "id": "topic.300",
+      "parentId": "category.1279",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Callable and Future"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.1",
+      "parentId": "topic.300",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 Callable interface"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.2",
+      "parentId": "topic.300.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有时你不仅需要在 executor 中 execute 一个 task，还需要将这个 task 的 result 返回给 calling code。用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Runnable`"
+        },
+        {
+          "kind": "text",
+          "value": " 是可以做到的，但很不方便。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.3",
+      "parentId": "topic.300.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了简化这一点，executor 支持另一类 task，名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Callable`"
+        },
+        {
+          "kind": "text",
+          "value": "，它 returns 这个 result 并且可能 throw 一个 exception。这个 interface 属于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "` java.util.concurrent`"
+        },
+        {
+          "kind": "text",
+          "value": " package。让我们来看看它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.4",
+      "parentId": "topic.300.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "@FunctionalInterface\npublic interface Callable<V> {\n    V call() throws Exception;\n} "
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.5",
+      "parentId": "topic.300.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，它是一个 generic interface，其中 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[type parameter](https://hyperskill.org/learn/step/4905)"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "`V`"
+        },
+        {
+          "kind": "text",
+          "value": " 决定了 result 的 type。由于它是一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[**functional interface**](https://hyperskill.org/learn/step/4905)"
+        },
+        {
+          "kind": "text",
+          "value": "，我们可以将它和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[lambda expressions](https://hyperskill.org/learn/step/4905)"
+        },
+        {
+          "kind": "text",
+          "value": " 以及 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[method references](https://hyperskill.org/learn/step/4905)"
+        },
+        {
+          "kind": "text",
+          "value": " 一起使用，也可以实现 classes。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.6",
+      "parentId": "topic.300.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里有一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Callable`"
+        },
+        {
+          "kind": "text",
+          "value": "，它 emulates 一个 long-running task 并 returns 一个被“calculated”的 number。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.7",
+      "parentId": "topic.300.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Callable<Integer> generator = () -> {\n    TimeUnit.SECONDS.sleep(5);\n    return 700000;\n};"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.8",
+      "parentId": "topic.300.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "同样的 code 可以用 inheritance 重写，但那比 lambda 有更多 boilerplate。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.9",
+      "parentId": "topic.300",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Submitting 一个 Callable 并 obtaining 一个 Future"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.10",
+      "parentId": "topic.300.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当我们 submit 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Callable`"
+        },
+        {
+          "kind": "text",
+          "value": " 给一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[executor service](https://hyperskill.org/learn/step/4905)"
+        },
+        {
+          "kind": "text",
+          "value": " 时，它无法直接 return 一个 result，因为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`submit`"
+        },
+        {
+          "kind": "text",
+          "value": " method 不会等到 task 完成。相反，executor 会 returns 一个特殊的 object，称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Future`"
+        },
+        {
+          "kind": "text",
+          "value": "，它 wraps 实际的 result，而这个 result 甚至可能还不存在。这个 object 表示一个 asynchronous computation（task）的 result。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.11",
+      "parentId": "topic.300.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "ExecutorService executor = Executors.newSingleThreadExecutor();\n\nFuture<Integer> future = executor.submit(() -> {\n    TimeUnit.SECONDS.sleep(5);\n    return 700000;\n});"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.12",
+      "parentId": "topic.300.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 task 完成之前，实际的 result 并不存在于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`future`"
+        },
+        {
+          "kind": "text",
+          "value": " object 中。要检查它，有一个 method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`isDone()`"
+        },
+        {
+          "kind": "text",
+          "value": "。如果你在获得一个新的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`future`"
+        },
+        {
+          "kind": "text",
+          "value": " 之后立即调用它，它很可能 returns "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.13",
+      "parentId": "topic.300.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "System.out.println(future.isDone()); // most likely it is false"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.14",
+      "parentId": "topic.300",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Getting 一个 task 的实际 result"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.15",
+      "parentId": "topic.300.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "只能通过使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`get`"
+        },
+        {
+          "kind": "text",
+          "value": " method 从 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*future*"
+        },
+        {
+          "kind": "text",
+          "value": " 中 retrieve 这个 result。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.16",
+      "parentId": "topic.300.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "int result = future.get();"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.17",
+      "parentId": "topic.300.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当 computation 已经完成时，它 returns 这个 result，否则会 blocks 当前 thread 并 waits 这个 result。这个 method 可能 throw 两个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[checked exceptions](https://hyperskill.org/learn/step/4905)"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        },
+        {
+          "kind": "markdown",
+          "value": "`ExecutionException`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`InterruptedException`"
+        },
+        {
+          "kind": "text",
+          "value": "，为简洁起见我们在此省略。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.18",
+      "parentId": "topic.300.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果一个 submitted task 执行 infinite loop 或等待 external resource 太久，那么调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`get`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 thread 将在这段时间内一直被 blocked。为了防止这种情况，还有一个带 waiting timeout 的 overloaded version of "
+        },
+        {
+          "kind": "markdown",
+          "value": "`get`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.19",
+      "parentId": "topic.300.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "int result = future.get(10, TimeUnit.SECONDS); // it blocks the current thread "
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.20",
+      "parentId": "topic.300.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "\n在这种情况下，calling thread 最多 waits 10 seconds 等待 computation 完成。如果 timeout 结束，这个 method 会 throws 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TimeoutException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.21",
+      "parentId": "topic.300",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Cancelling 一个 task"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.22",
+      "parentId": "topic.300.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Future`"
+        },
+        {
+          "kind": "text",
+          "value": " class 提供了一个名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`cancel`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[instance method](https://hyperskill.org/learn/step/4905)"
+        },
+        {
+          "kind": "text",
+          "value": "，它 attempts 去 cancel 一个 task 的 execution。这个 method 比乍看之下要复杂得多。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.23",
+      "parentId": "topic.300.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果这个 task 已经 completed、已经 canceled，或者由于其他原因无法被 canceled，那么这次 attempt 将 fail。如果成功，并且在这个 method 被 invoked 时这个 task 尚未 started，那么它将永远不会 run。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.24",
+      "parentId": "topic.300.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 method 接受一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`boolean`"
+        },
+        {
+          "kind": "text",
+          "value": " parameter，它决定执行这个 task 的 thread 是否应该被 interrupted 以尝试停止这个 task（换句话说，是否停止已经 running 的 task）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.25",
+      "parentId": "topic.300.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "future1.cancel(true);  // try to cancel even if the task is executing now\nfuture2.cancel(false); // try to cancel only if the task is not executing"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.26",
+      "parentId": "topic.300.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "由于传入 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": " 涉及 interruptions，因此只有当一个 executing task 正确处理 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`InterruptedException`"
+        },
+        {
+          "kind": "text",
+          "value": " 并检查 flag "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Thread.currentThread().isInterrupted()`"
+        },
+        {
+          "kind": "text",
+          "value": " 时，它的 cancelation 才能得到保证。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.27",
+      "parentId": "topic.300.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果某人对一个已成功 canceled 的 task 调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`future.get()`"
+        },
+        {
+          "kind": "text",
+          "value": "，这个 method 会 throws 一个 unchecked "
+        },
+        {
+          "kind": "markdown",
+          "value": "`CancellationException`"
+        },
+        {
+          "kind": "text",
+          "value": "。如果你不想处理它，可以通过调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`isCancelled()`"
+        },
+        {
+          "kind": "text",
+          "value": " 来检查一个 task 是否被 canceled。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.28",
+      "parentId": "topic.300",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 Callable 和 Future 的优势"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.29",
+      "parentId": "topic.300.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们在这里学习的 approach 允许我们在 obtaining 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Future`"
+        },
+        {
+          "kind": "text",
+          "value": " 与 getting 实际 result 之间做有用的事。在这个时间间隔内，我们可以向一个 executor submit 若干 tasks，并且只有在那之后才 wait 所有 results 被 aggregated。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.30",
+      "parentId": "topic.300.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "ExecutorService executor = Executors.newFixedThreadPool(4);\n\nFuture<Integer> future1 = executor.submit(() -> {\n    TimeUnit.SECONDS.sleep(5);\n    return 700000;\n});\n\nFuture<Integer> future2 = executor.submit(() -> {\n    TimeUnit.SECONDS.sleep(5);\n    return 900000;\n});\n\nint result = future1.get() + future2.get(); // waiting for both results\n\nSystem.out.println(result); // 1600000"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.31",
+      "parentId": "topic.300.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你有一台现代计算机，这些 tasks 可能被 parallel executed。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.32",
+      "parentId": "topic.300",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "方法 invokeAll 和 invokeAny"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.33",
+      "parentId": "topic.300.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "除了上面描述的所有 features 之外，还有两个有用的 methods 用于向一个 executor submit 成批的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Callable`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.34",
+      "parentId": "topic.300.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`invokeAll`"
+        },
+        {
+          "kind": "text",
+          "value": " 接受一个准备好的 callables collection 并返回一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*futures*"
+        },
+        {
+          "kind": "text",
+          "value": " collection；"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.35",
+      "parentId": "topic.300.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`invokeAny`"
+        },
+        {
+          "kind": "text",
+          "value": " 也接受一个 callables collection 并返回其中一个已成功 completed 的 result（不是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*future*"
+        },
+        {
+          "kind": "text",
+          "value": "！）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.36",
+      "parentId": "topic.300.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这两个 methods 也都有 overloaded versions，它们接受一个 execution timeout，这在现实生活中经常需要。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.37",
+      "parentId": "topic.300.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "假设我们需要在分开的 tasks 中 calculate 若干 numbers，然后在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`main`"
+        },
+        {
+          "kind": "text",
+          "value": " thread 中 sum up 这些 numbers。使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`invokeAll`"
+        },
+        {
+          "kind": "text",
+          "value": " method 很容易做到。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.38",
+      "parentId": "topic.300.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "ExecutorService executor = Executors.newFixedThreadPool(4);\nList<Callable<Integer>> callables =\n        List.of(() -> 1000, () -> 2000, () -> 1500); // three \"difficult\" tasks\n\nList<Future<Integer>> futures = executor.invokeAll(callables);\nint sum = 0;\nfor (Future<Integer> future : futures) {\n   sum += future.get(); // blocks on each future to get a result\n}\nSystem.out.println(sum);\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.39",
+      "parentId": "topic.300",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "总结"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.40",
+      "parentId": "topic.300.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们总结关于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Callable`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Future`"
+        },
+        {
+          "kind": "text",
+          "value": " 的信息。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.41",
+      "parentId": "topic.300.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "要 get 一个在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ExecutorService`"
+        },
+        {
+          "kind": "text",
+          "value": " 中 executed 的 asynchronous task 的 result，你必须 execute 三个 steps："
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.42",
+      "parentId": "topic.300.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "create 一个表示 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Callable`"
+        },
+        {
+          "kind": "text",
+          "value": " task 的 object；"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.43",
+      "parentId": "topic.300.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "向一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ExecutorService`"
+        },
+        {
+          "kind": "text",
+          "value": " submit 这个 task 并 obtain 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Future`"
+        },
+        {
+          "kind": "text",
+          "value": "；"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.44",
+      "parentId": "topic.300.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当你需要时 invoke "
+        },
+        {
+          "kind": "markdown",
+          "value": "`get`"
+        },
+        {
+          "kind": "text",
+          "value": " 以 receive 实际的 result。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.45",
+      "parentId": "topic.300.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Future`"
+        },
+        {
+          "kind": "text",
+          "value": " 允许我们不必 block 当前 thread，直到我们确实想 receive 一个 task 的 result。也可以 start 多个 tasks，然后 get 所有 results 以便在当前 thread 中 aggregate 它们。除了让你的程序更具响应性之外，如果你的计算机支持 threads 的 parallel execution，它还会加速你的 calculations。"
+        }
+      ]
+    },
+    {
+      "id": "topic.300.body.46",
+      "parentId": "topic.300.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你也可以使用一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`future`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 methods "
+        },
+        {
+          "kind": "markdown",
+          "value": "`isDone`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`cancel`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`isCancelled`"
+        },
+        {
+          "kind": "text",
+          "value": "。但在使用它们时要小心 exception handling。不幸的是，我们无法在本课内给出所有可能的 recipes 和 best practices，但它们会随着更多经验而来。最重要的事情，尤其是在 multi-threaded programming 中，是阅读 documentation。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/4905",
+    "upstreamTopicId": 300,
+    "originalContentSha256": "bc393b27b073bc7b278b8ac210d04a65d8b987bf1670d4cd12cfa47b9c1a428c"
+  }
+}

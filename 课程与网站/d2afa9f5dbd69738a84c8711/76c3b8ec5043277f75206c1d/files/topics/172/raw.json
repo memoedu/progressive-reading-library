@@ -1,0 +1,94 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3635",
+  "knowledge_graph": {
+    "current_topic_id": 172,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      174,
+      172
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / File processing / File class",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 174,
+        "parent_id": 1215,
+        "title": "File processing",
+        "url": "https://hyperskill.org/knowledge-map/174"
+      }
+    ]
+  },
+  "topic": {
+    "id": 172,
+    "title": "File class",
+    "theory": 3635,
+    "parent_id": 174,
+    "depth": 5,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      96,
+      192
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 3635,
+    "title": "File class",
+    "topic": 172,
+    "topic_theory": 3635,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:38:13.653000Z",
+    "content_updated_at": "2025-02-06T11:15:34.511000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>It is often the case that a program needs to process and store data located outside the codebase: configuration settings, some datasets for processing, logs of execution, and so on. The simplest way to store data is to use files, which are supported by all modern operating systems. You can consider a file as a collection of data that is stored on a disk or another device, and that can be manipulated as a single unit when addressed by its name. Files can be organized into directories that act as folders for other files and directories.</p>\n<p>In this topic, we will learn how to work with files directly from a Java program.</p>\n<h5 id=\"the-file-class\">The File class</h5>\n<p>There is a class called <code class=\"language-java\">File</code> in the <code class=\"language-java\">java.io</code> package. An object of this class represents an existing or non-existing file or a directory. The class can be used to manipulate files and directories: creating, removing, accessing properties and more.</p>\n<p>The simplest way to create a file object is to pass a string path to its constructor. The valid format of the string depends on the operating system:</p>\n<ul>\n<li>\n<p>Windows uses backslashes for paths (<code class=\"language-java\">'\\'</code>),</p>\n</li>\n<li>\n<p>Linux, OS X, Android and other UNIX-like systems use the forward slash (<code class=\"language-java\">'/'</code>).</p>\n</li>\n</ul>\n<p>You should keep this difference in mind while working with files.</p>\n<p>If your operating system is Windows, do not forget to use the escape character <code class=\"language-java\">'\\'</code>.</p>\n<p>Let's create two objects of the <code class=\"language-java\">File</code> class for different platforms.</p>\n<pre><code class=\"language-java\">File fileOnUnix = new File(\"/home/username/Documents\");    // a directory on a UNIX-like system\nFile fileOnWin = new File(\"D:\\\\Materials\\\\java-materials.pdf\"); // a file on Windows</code></pre>\n<p>The code will work even if a file or a directory does not actually exist in your file system. It does not create a new file or directory. It just represents \"a virtual\" file or directory that exists already or may be created in the future.</p>\n<p>To display the character for separating the path to a file in your case, you can print the following:</p>\n<pre><code class=\"language-java\">System.out.println(File.separator); // '/' - for Linux</code></pre>\n<p>Objects of the <code class=\"language-java\">File</code> class are immutable; that is, once created, the abstract pathname represented by an object will never change.</p>\n<h5 id=\"absolute-and-relative-path\">Absolute and relative path</h5>\n<p>You've already seen examples of files described by an <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/3635\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, an absolute path is a complete file path that includes the root element of the file system and has the complete information about the file location, including the type of the operating system. | It is a file or directory path that already exists or may be created in the future. Once created, the abstract pathname represented by an object will never change. It is considered bad practice to locate a file using its absolute path inside a program, since it will lose the ability to reuse the code. Instead, it is a common convention to use relative paths whenever possible.\">absolute path</a></strong>. Simply, a path is <strong>absolute</strong> if it starts with the root element of the file system. It has the complete information about the file location including the type of the operating system.</p>\n<p> </p>\n<p></p>\n<div class=\"alert alert-primary\">\n<p>It is considered bad practice to locate a file using its absolute path inside your programs, since you will lose the ability to reuse your program on different platforms. Another problem is that you cannot transfer the file along with the specified directory, you will have to change the code that accesses it.</p>\n<p></p></div>\n<p> </p>\n<p>A <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/3635\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, a relative path is a type of file path that doesn't include the root element of the file system and starts from the working directory. | It is not a complete path and needs to be combined with the current directory path to reach the requested file. Relative paths are represented with a dot (.) and are used to access files or directories relative to the current working directory. Relative paths are platform-independent, meaning they can be used across different operating systems without modification. This is because they do not contain the absolute path location, including the type of operating system. Using relative paths is a common convention in Java programming, as it allows for the transfer of working directories without code modification and provides the ability to access the parent directory using double dots (..).\">relative path</a></strong> is a path that doesn't include the root element of the file system. This always starts from your <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/3635\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, a working directory refers to the current directory in which a Java program is running. | It is represented by a dot (.) and is used to construct relative paths to access files or directories. Relative paths are platform-independent and can be used to transfer the working directory without any code modification. To access the parent directory, you can use the double dot (..) notation. For instance, if there is a file named file inside a folder named folder in the parent directory of the working directory, its relative path would be ../folder/file.\">working directory</a></strong>. This directory is represented by a <code class=\"language-java\">.</code> (dot). A relative path is not complete and needs to be combined with the current directory path in order to reach the requested file.</p>\n<p>Here is an example with a file inside the images directory which is in your working directory:</p>\n<pre><code class=\"language-java\">File fileOnUnix = new File(\"./images/picture.jpg\");\nFile fileOnWin = new File(\".\\\\images\\\\picture.jpg\");</code></pre>\n<p>As you can see, both paths look exactly the same, which provides platform independence. Interestingly, the dot character can be skipped, so the path <code class=\"language-java\">images/picture.jpg</code> is also correct.</p>\n<p> </p>\n<p></p>\n<div class=\"alert alert-primary\">\n<p>In order to construct platform-independent programs, it is a common convention to use relative paths whenever possible. You can also transfer the working directory that contains <code class=\"language-java\">images/picture.jpg</code> without any code modifications.</p>\n<p></p></div>\n<p> </p>\n<p>To access the parent directory, just write <code class=\"language-java\">..</code> (double dot). So, <code class=\"language-java\">../picture.jpg</code> is a file placed in the parent directory of the working directory. The relative path <code class=\"language-java\">images/../images/picture.jpg</code> means the parent directory of <code class=\"language-java\">images</code>, then the <code class=\"language-java\">images</code> folder again. And <code class=\"language-java\">picture.jpg</code> is the file inside <code class=\"language-java\">images</code> folder. In general <code class=\"language-java\">images/../images/picture.jpg</code> and <code class=\"language-java\">images/picture.jpg</code> are the same paths.    </p>\n<h5 id=\"basic-methods\">Basic methods</h5>\n<p>An instance of <code class=\"language-java\">File</code>  has a list of methods. Take a look at some of them:</p>\n<ul>\n<li>\n<p><code class=\"language-java\">String getPath()</code> returns the string path to this file or directory;</p>\n</li>\n<li>\n<p><code class=\"language-java\">String getName()</code> returns the name of this file or directory (just the last name of the path)</p>\n</li>\n<li>\n<p><code class=\"language-java\">boolean isDirectory()</code> returns <code class=\"language-java\">true</code> if it is a directory and exists, otherwise, <code class=\"language-java\">false</code>;</p>\n</li>\n<li>\n<p><code class=\"language-java\">boolean isFile()</code> returns <code class=\"language-java\">true</code> if it is a file that exists (not a directory), otherwise, <code class=\"language-java\">false</code>;</p>\n</li>\n<li>\n<p><code class=\"language-java\">boolean exists()</code> returns <code class=\"language-java\">true</code> if this file or directory actually exists in your file system, otherwise, <code class=\"language-java\">false</code>;</p>\n</li>\n<li>\n<p><code class=\"language-java\">String getParent()</code> returns the string path to the parent directory that contains this file or directory.</p>\n</li>\n</ul>\n<p>The list is not complete, but for now, we will focus on these ones. For other methods, <a href=\"https://docs.oracle.com/javase/7/docs/api/java/io/File.html\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">see here</a>.</p>\n<p>Let's create an instance of an existing file and print out some info about it.</p>\n<pre><code class=\"language-java\">File file = new File(\"/home/username/Documents/javamaterials.pdf\");\n\nSystem.out.println(\"File name: \" + file.getName());\nSystem.out.println(\"File path: \" + file.getPath());\nSystem.out.println(\"Is file: \" + file.isFile());\nSystem.out.println(\"Is directory: \" + file.isDirectory());\nSystem.out.println(\"Exists: \" + file.exists());\nSystem.out.println(\"Parent path: \" + file.getParent());</code></pre>\n<p>As we expect, the code prints the following:</p>\n<pre><code class=\"language-java\">File name: javamaterials.pdf\nFile path: /home/username/Documents/javamaterials.pdf\nIs file: true\nIs directory: false\nExists: true\nParent path: /home/username/Documents</code></pre>\n<p>Suppose now we have an instance that represents a non-existing file and prints the details about it:</p>\n<pre><code class=\"language-java\">File name: javamaterials1.pdf\nFile path: /home/art/Documents/javamaterials1.pdf\nIs file: false\nIs directory: false\nExists: false\nParent path: /home/art/Documents</code></pre>\n<p>The file does not exist, so the application does not know its type.</p>\n<p>There is also a group of methods <code class=\"language-java\">canRead()</code>, <code class=\"language-java\">canWrite()</code>, <code class=\"language-java\">canExecute()</code> to test whether the application can <strong>read/modify/execute </strong>the file denoted by the path. It is recommended to use these methods, otherwise, you can encounter file access errors when your user does not have enough permissions to perform an operation with a file.</p>\n<p>We believe the <code class=\"language-java\">File</code> class provides a very clear API to process files and directories on different platforms.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "the-file-class",
+          "title": "The File class"
+        },
+        {
+          "id": "absolute-and-relative-path",
+          "title": "Absolute and relative path"
+        },
+        {
+          "id": "basic-methods",
+          "title": "Basic methods"
+        }
+      ]
+    }
+  }
+}

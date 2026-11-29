@@ -1,0 +1,122 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/52889",
+  "knowledge_graph": {
+    "current_topic_id": 4747,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      47,
+      1257,
+      5392,
+      4747
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Collections / Collection implementations / Sequenced collections / The SequencedMap interface",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 47,
+        "parent_id": 1215,
+        "title": "Collections",
+        "url": "https://hyperskill.org/knowledge-map/47"
+      },
+      {
+        "id": 1257,
+        "parent_id": 47,
+        "title": "Collection implementations",
+        "url": "https://hyperskill.org/knowledge-map/1257"
+      },
+      {
+        "id": 5392,
+        "parent_id": 1257,
+        "title": "Sequenced collections",
+        "url": "https://hyperskill.org/knowledge-map/5392"
+      }
+    ]
+  },
+  "topic": {
+    "id": 4747,
+    "title": "The SequencedMap interface",
+    "theory": 52889,
+    "parent_id": 5392,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      46
+    ],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 52889,
+    "title": "The SequencedMap interface",
+    "topic": 4747,
+    "topic_theory": 52889,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": null,
+    "content_updated_at": null,
+    "block": {
+      "name": "text",
+      "text": "<p>A <code class=\"language-java\">SequencedMap&lt;K, V&gt;</code> is a map that remembers the exact order of its entries. Unlike the <code class=\"language-java\">Map</code> interface, which does not guarantee any specific order, a sequenced map combines standard key-value storage with features of a double-ended queue. We can use it to insert, access, or remove entries from either the beginning or the end of the sequence.</p><div class=\"alert alert-primary\"><p><strong>Note:</strong> <code class=\"language-java\">SequencedMap</code> was introduced in Java 21 as part of <a class=\"ng-star-inserted\" href=\"https://openjdk.org/jeps/431\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">JEP 431</a>.</p></div><h5 id=\"motivation-use-cases\">Motivation &amp; use cases</h5><p>Before Java 21, map ordering was limited to <code class=\"language-java\">LinkedHashMap</code> for insertion order and <code class=\"language-java\">TreeMap</code> for sorted order. Neither provided built-in methods for front-or-back operations. Developers often had to write complex workarounds to create things like Least Recently Used (LRU) caches, event logs, or history buffers.</p><p><code class=\"language-java\">SequencedMap</code> solves this problem. It introduces sequence-sensitive operations, so you get predictable iteration and double-ended access without breaking the standard rules of Java maps.</p><h5 id=\"the-sequencedmapkv-interface\">The SequencedMap&lt;K,V&gt; interface</h5><p>In the Java collection hierarchy, <code class=\"language-java\">SequencedMap&lt;K, V&gt;</code> is a direct subinterface of the standard <code class=\"language-java\">Map&lt;K, V&gt;</code> interface.</p><p>It serves as a parent interface for more specific map types, including <code class=\"language-java\">SortedMap</code>, <code class=\"language-java\">NavigableMap</code>, and <code class=\"language-java\">ConcurrentNavigableMap</code>. Some common implementations you will encounter are <code class=\"language-java\">LinkedHashMap</code>, <code class=\"language-java\">TreeMap</code>, and <code class=\"language-java\">ConcurrentSkipListMap</code>.</p><p>Because it extends <code class=\"language-java\">Map</code>, a <code class=\"language-java\">SequencedMap</code> follows the standard <code class=\"language-java\">Map</code> contract. For example, it ensures that every key is unique and that methods like <code class=\"language-java\">equals()</code> and <code class=\"language-java\">hashCode()</code> behave consistently. <code class=\"language-java\">SequencedMap</code> adds one major feature to these rules: a predictable iteration sequence. Inherited methods like <code class=\"language-java\">forEach()</code> or <code class=\"language-java\">replaceAll()</code> process entries in a strict, well-defined order.</p><h5 id=\"key-api-methods\">Key API methods</h5><p>The <code class=\"language-java\">SequencedMap</code> interface adds double-ended capabilities on top of the standard <code class=\"language-java\">Map</code> API. These include:</p><pre><code class=\"language-java\">interface SequencedMap&lt;K, V&gt; extends Map&lt;K, V&gt; {\n    // new methods\n    // Positional insertion\n    V putFirst(K k, V v);\n    V putLast(K k, V v);\n    // Sequenced views\n    SequencedMap&lt;K, V&gt; reversed();\n    SequencedSet&lt;K&gt; sequencedKeySet();\n    SequencedCollection&lt;V&gt; sequencedValues();\n    SequencedSet&lt;Map.Entry&lt;K, V&gt;&gt; sequencedEntrySet();\n\n    // methods promoted from NavigableMap\n    // Positional access and removal\n    Map.Entry&lt;K, V&gt; firstEntry();\n    Map.Entry&lt;K, V&gt; lastEntry();\n    Map.Entry&lt;K, V&gt; pollFirstEntry();\n    Map.Entry&lt;K, V&gt; pollLastEntry();\n}</code></pre><p>Below is a detailed breakdown of how to use each of these new methods:</p><ul><li><p><code class=\"language-java\">putFirst(K key, V value)</code>։ This method inserts a new key-value mapping at the front of the map. If the key already exists, the map updates the value and moves the entire entry to the front of the sequence:</p></li></ul><pre><code class=\"language-java\">SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();\nmap.put(\"a\", 1);\nmap.put(\"b\", 2);\n\n// Output: {a=1, b=2}\nSystem.out.println(map);\n\nmap.putFirst(\"b\", 3);\n\n// Output: {b=3, a=1}\nSystem.out.println(map);</code></pre><p><strong>Implementation requirements:</strong> By default, this method throws an <code class=\"language-java\">UnsupportedOperationException</code>. This happens because not all map implementations support positional insertion. For example, <code class=\"language-java\">TreeMap</code> automatically sorts entries based on keys, making it impossible to force an entry to be \"first\". However, <code class=\"language-java\">LinkedHashMap</code> explicitly overrides this method to support it.</p><p><strong>Returns:</strong> The previous value associated with the key, or <code class=\"language-java\">null</code> if there was none.</p><ul><li><p><code class=\"language-java\">putLast(K key, V value)</code>: This method inserts a new key-value mapping at the end of the map. If the key is already present, the map updates the value and moves the entry to the end of the sequence:</p></li></ul><pre><code class=\"language-java\">SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();\nmap.putFirst(\"first\", 1);\nmap.putLast(\"last\", 2);\n\n// Output: {first=1, last=2}\nSystem.out.println(map);\n\nmap.putLast(\"first\", 10);\n\n// Output: {last=2, first=10}\nSystem.out.println(map);</code></pre><p><strong>Implementation requirements:</strong> Like <code class=\"language-java\">putFirst()</code>, the default implementation throws an <code class=\"language-java\">UnsupportedOperationException</code> unless a class explicitly supports positional insertion.</p><p><strong>Returns:</strong> The previous value associated with the key, or <code class=\"language-java\">null</code>.</p><ul><li><p><code class=\"language-java\">firstEntry()</code>: This method returns the first key-value pair in the map according to its encounter order:</p></li></ul><pre><code class=\"language-java\">SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();\nmap.putLast(\"first\", 1);\nmap.putLast(\"second\", 2);\n\nMap.Entry&lt;String, Integer&gt; first = map.firstEntry();\n\n// Output: first: 1\nSystem.out.println(first.getKey() + \": \" + first.getValue());</code></pre><p><strong>Implementation requirements:</strong> The default implementation retrieves an iterator from the map’s <code class=\"language-java\">entrySet()</code>. It returns an unmodifiable snapshot of the entry. This ensures you cannot accidentally alter the map's state directly through the returned object.</p><p><strong>Returns:</strong> The first mapping, or <code class=\"language-java\">null</code> if the map is empty.</p><ul><li><p><code class=\"language-java\">lastEntry()</code>: This method returns the last key-value pair in the map:</p></li></ul><pre><code class=\"language-java\">SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();\nmap.putLast(\"first\", 1);\nmap.putLast(\"second\", 2);\n\nMap.Entry&lt;String, Integer&gt; last = map.lastEntry();\n\n// Output: second: 2\nSystem.out.println(last.getKey() + \": \" + last.getValue());</code></pre><p><strong>Implementation requirements:</strong> It obtains an iterator from the reversed view of the map’s <code class=\"language-java\">entrySet()</code> and returns an unmodifiable snapshot of the first element it finds.</p><p><strong>Returns:</strong> The last mapping, or <code class=\"language-java\">null</code> if empty.</p><ul><li><p><code class=\"language-java\">pollFirstEntry()</code>: This method removes and returns the first key-value pair in the map. Unlike <code class=\"language-java\">firstEntry()</code>, which only inspects the element, this method actually modifies the map:</p></li></ul><pre><code class=\"language-java\">SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();\nmap.putLast(\"first\", 1);\nmap.putLast(\"second\", 2);\n\nMap.Entry&lt;String, Integer&gt; removedFirst = map.pollFirstEntry();\n\n// Output: Removed: first=1\nSystem.out.println(\"Removed: \" + removedFirst);\n\n// Output: Remaining: {second=2}\nSystem.out.println(\"Remaining: \" + map);</code></pre><p><strong>Implementation requirements:</strong> It retrieves an iterator from the map’s <code class=\"language-java\">entrySet()</code>, removes the first element from the underlying map, and returns an unmodifiable snapshot of it.</p><p><strong>Returns:</strong> The removed first entry, or <code class=\"language-java\">null</code> if empty.</p><ul><li><p><code class=\"language-java\">pollLastEntry()</code>: This method removes and returns the last key-value pair in the map:</p></li></ul><pre><code class=\"language-java\">SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();\nmap.putLast(\"first\", 1);\nmap.putLast(\"last\", 2);\n\nMap.Entry&lt;String, Integer&gt; removedLast = map.pollLastEntry();\n\n// Output: Removed: last=2\nSystem.out.println(\"Removed: \" + removedLast);\n\n// Output: Remaining: {first=1}\nSystem.out.println(\"Remaining: \" + map);</code></pre><p><strong>Implementation requirements:</strong> It retrieves an iterator from the reversed view of the map’s <code class=\"language-java\">entrySet()</code>, removes the element, and returns an unmodifiable snapshot.</p><p><strong>Returns:</strong> The removed last entry, or <code class=\"language-java\">null</code> if empty.</p><ul><li><p><code class=\"language-java\">sequencedKeySet(), sequencedValues(), sequencedEntrySet()</code>: These three methods return sequenced views of the map's keys (<code class=\"language-java\">SequencedSet&lt;K&gt;</code>), values (<code class=\"language-java\">SequencedCollection&lt;V&gt;</code>), and entries (<code class=\"language-java\">SequencedSet&lt;Map.Entry&lt;K,V&gt;&gt;</code>):</p></li></ul><pre><code class=\"language-java\">SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();\nmap.putLast(\"first\", 1);\nmap.putLast(\"second\", 2);\n\n// Output: Keys: first, second\nSystem.out.print(\"Keys: \");\nfor (String key : map.sequencedKeySet()) {\n    System.out.print(key + \", \");\n}\n\n// Output: Values: 1, 2\nSystem.out.print(\"\\nValues: \");\nfor (Integer val : map.sequencedValues()) {\n    System.out.print(val + \", \");\n}\n\n// Output: Entries: first=1, second=2\nSystem.out.print(\"\\nEntries: \");\nfor (var entry : map.sequencedEntrySet()) {\n    System.out.print(entry.getKey() + \"=\" + entry.getValue() + \", \");\n}</code></pre><p><strong>Implementation requirements:</strong> These views are partially immutable. If you call <code class=\"language-java\">add()</code> or <code class=\"language-java\">addAll()</code> on them, they will throw an <code class=\"language-java\">UnsupportedOperationException</code>. This prevents you from adding elements directly through the view. However, you can remove elements, and those changes will reflect directly on the underlying map.</p><p><strong>Returns:</strong> A sequenced view consistent with the map's encounter order.</p><ul><li><p><code class=\"language-java\">reversed()</code>: This method returns a reverse-ordered view of the map. The encounter order is the exact inverse of the original map:</p></li></ul><pre><code class=\"language-java\">SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();\nmap.putLast(\"first\", 1);\nmap.putLast(\"second\", 2);\n\nSequencedMap&lt;String, Integer&gt; reverseMap = map.reversed();\n\n// Output: second=2, first=1\nfor (var entry : reverseMap.sequencedEntrySet()) {\n    System.out.print(entry.getKey() + \"=\" + entry.getValue() + \", \");\n}</code></pre><p><strong>Implementation requirements:</strong> The method returns a live view, not a copy. If the implementation allows modifications through the reversed view, those changes apply directly to the underlying map. Likewise, updates to the original map are immediately visible in the reversed view.</p><p><strong>Returns:</strong> A reverse-ordered view of the map.</p><ul><li><p><code class=\"language-java\">Collections.unmodifiableSequencedMap(SequencedMap&lt;K,V&gt; map)</code>: This utility method returns an unmodifiable view of a specific <code class=\"language-java\">SequencedMap</code>:</p></li></ul><pre><code class=\"language-java\">SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();\nmap.putLast(\"A\", 1);\nmap.putLast(\"B\", 2);\n\nSequencedMap&lt;String, Integer&gt; readOnlyMap = Collections.unmodifiableSequencedMap(map);\n\n// Reading works perfectly\n// Output: A=1\nSystem.out.println(readOnlyMap.firstEntry());\n\n// This will throw an UnsupportedOperationException\nreadOnlyMap.putLast(\"C\", 3);</code></pre><p><strong>Implementation requirements:</strong> It wraps the provided map in a view that blocks any structural modifications. If you call mutating methods like <code class=\"language-java\">put()</code>, <code class=\"language-java\">remove()</code>, or <code class=\"language-java\">pollFirstEntry()</code>, the program will throw an <code class=\"language-java\">UnsupportedOperationException</code>.</p><p><strong>Returns:</strong> A read-only sequenced map view.</p><h5 id=\"iteration-and-traversal\">Iteration and traversal</h5><p>Traversing elements in both forward and reverse order is straightforward. You do not need to use backwards loops or convert the map to an array.</p><p>By leveraging <code class=\"language-java\">sequencedEntrySet()</code>, <code class=\"language-java\">sequencedKeySet()</code>, and the <code class=\"language-java\">reversed()</code> view, you can use standard <code class=\"language-java\">for-each</code> loops to iterate over your data:</p><pre><code class=\"language-java\">import java.util.SequencedMap;\nimport java.util.LinkedHashMap;\n\npublic class IterationDemo {\n    public static void main(String[] args) {\n        SequencedMap&lt;String, Integer&gt; map = new LinkedHashMap&lt;&gt;();\n        map.putLast(\"A\", 1);\n        map.putLast(\"B\", 2);\n        map.putLast(\"C\", 3);\n\n        // Output: Forward order: A=1 B=2 C=3 \n        System.out.print(\"Forward order: \");\n        for (var entry : map.sequencedEntrySet()) {\n            System.out.print(entry.getKey() + \"=\" + entry.getValue() + \" \");\n        }\n\n        // Output: Reverse order: C=3 B=2 A=1 \n        System.out.print(\"\\nReverse order: \");\n        for (var entry : map.reversed().sequencedEntrySet()) {\n            System.out.print(entry.getKey() + \"=\" + entry.getValue() + \" \");\n        }\n\n        // Output: Keys in reverse: C B A \n        System.out.print(\"\\nKeys in reverse: \");\n        for (var key : map.reversed().sequencedKeySet()) {\n            System.out.print(key + \" \");\n        }\n    }\n}</code></pre><h5 id=\"practical-code-example\">Practical code example</h5><p>Let's see how we can use a <code class=\"language-java\">SequencedMap</code> to manage a dynamic task list. We want to process items based on urgency. The workflow operates as follows:</p><ol><li><p>Add new standard tasks to the back of the map using <code class=\"language-java\">putLast()</code>.</p></li><li><p>Add highly urgent tasks directly to the front of the map using <code class=\"language-java\">putFirst()</code>.</p></li><li><p>Inspect the current highest-priority task using <code class=\"language-java\">firstEntry()</code>.</p></li><li><p>Complete and remove the task from the front using <code class=\"language-java\">pollFirstEntry()</code>.</p></li></ol><pre><code class=\"language-java\">import java.util.SequencedMap;\nimport java.util.LinkedHashMap;\n\npublic class TaskPriorityExample {\n    public static void main(String[] args) {\n        SequencedMap&lt;String, String&gt; tasks = new LinkedHashMap&lt;&gt;();\n\n        // 1. Add standard tasks to the back\n        tasks.putLast(\"TASK-1\", \"Write documentation\");\n        tasks.putLast(\"TASK-2\", \"Implement new feature\");\n        \n        // 2. Add an urgent task to the front\n        tasks.putFirst(\"BUG-99\", \"Fix critical production issue\");\n\n        System.out.println(\"Current tasks:\");\n        for (var entry : tasks.sequencedEntrySet()) {\n            System.out.println(\"- \" + entry.getKey() + \": \" + entry.getValue());\n        }\n\n        // 3. Inspect the highest priority task\n        var currentTask = tasks.firstEntry();\n        System.out.println(\"\\nNext to process: \" + currentTask.getKey());\n\n        // 4. Complete and remove the task\n        tasks.pollFirstEntry();\n        System.out.println(\"Completed: \" + currentTask.getKey());\n\n        System.out.println(\"\\nRemaining tasks:\");\n        for (var key : tasks.sequencedKeySet()) {\n            System.out.println(\"- \" + key);\n        }\n    }\n}</code></pre><h5 id=\"performance-characteristics\">Performance characteristics</h5><p>Since <code class=\"language-java\">SequencedMap</code> is an interface, its performance depends entirely on the backing implementation. It inherits the time and space complexity of its underlying class.</p><p><strong>Time complexity</strong></p><p>Methods like <code class=\"language-java\">putFirst()</code>, <code class=\"language-java\">putLast()</code>, <code class=\"language-java\">firstEntry()</code>, and <code class=\"language-java\">pollFirstEntry()</code> typically run in constant time <span class=\"math-tex\">\\(O(1)\\)</span> when using a linked-entry implementation like <code class=\"language-java\">LinkedHashMap</code>. The entries are internally linked in order, allowing immediate access to the head or tail.</p><p>However, in tree-based implementations like <code class=\"language-java\">TreeMap</code>, positional operations require navigating the tree structure. This results in logarithmic time complexity <span class=\"math-tex\">\\(O(\\log n)\\)</span> due to search and re-balancing operations. Creating a <code class=\"language-java\">reversed()</code> view is an <span class=\"math-tex\">\\(O(1)\\)</span> operation across implementations, though traversing that view still takes <span class=\"math-tex\">\\(O(n)\\)</span> time.</p><p><strong>Space overhead</strong></p><p>The space overhead in classes like <code class=\"language-java\">LinkedHashMap</code> comes from the additional pointers maintained internally to keep track of the forward and backward encounter order. This generally adds an <span class=\"math-tex\">\\(O(1)\\)</span> memory overhead per entry. This design is identical to how <code class=\"language-java\">LinkedHashMap</code> functioned prior to Java 21, so using the <code class=\"language-java\">SequencedMap</code> interface introduces no unexpected memory overhead.</p><h5 id=\"conclusion\">Conclusion</h5><p><code class=\"language-java\">SequencedMap</code> brings practical, order-sensitive features to Java maps. By providing standard methods for double-ended insertion, retrieval, and reverse traversal, it simplifies ordered collections. Whether you use a <code class=\"language-java\">LinkedHashMap</code> for fast positional updates or a <code class=\"language-java\">TreeMap</code> for sorted navigation, <code class=\"language-java\">SequencedMap</code> helps you write cleaner, more readable code without relying on complex workarounds.</p>",
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "motivation-use-cases",
+          "title": "Motivation &amp; use cases"
+        },
+        {
+          "id": "the-sequencedmapkv-interface",
+          "title": "The SequencedMap&lt;K,V&gt; interface"
+        },
+        {
+          "id": "key-api-methods",
+          "title": "Key API methods"
+        },
+        {
+          "id": "iteration-and-traversal",
+          "title": "Iteration and traversal"
+        },
+        {
+          "id": "practical-code-example",
+          "title": "Practical code example"
+        },
+        {
+          "id": "performance-characteristics",
+          "title": "Performance characteristics"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1372 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-5368",
+  "title": "The SequencedCollection interface",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.47",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collections"
+        }
+      ]
+    },
+    {
+      "id": "category.1257",
+      "parentId": "category.47",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collection implementations"
+        }
+      ]
+    },
+    {
+      "id": "category.5392",
+      "parentId": "category.1257",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Sequenced collections"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368",
+      "parentId": "category.5392",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "The SequencedCollection interface"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.1",
+      "parentId": "topic.5368",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`SequencedCollection<E>`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 用将 elements 视为具有两个 accessible ends 的 ordered sequence 的能力来 extends "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collection<E>`"
+        },
+        {
+          "kind": "text",
+          "value": "。它并非只关注 containment（正如 standard collections 所做的那样），而是引入了一种一致的方式来处理 collection 的 front 和 back。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.2",
+      "parentId": "topic.5368",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它将 collection 的 general-purpose nature 与通常与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Deque`"
+        },
+        {
+          "kind": "text",
+          "value": " 相关联的 bidirectional capabilities 结合起来。通过一组小而一致的 methods，它允许你从任一端 access、insert 和 remove elements，以及在不复制的情况下获得同一数据的 reversed view。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.3",
+      "parentId": "topic.5368",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这种 abstraction 使得能够编写在不同 collection types 之间统一运作、同时保留其自然 encounter order semantics 的 algorithms。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.4",
+      "parentId": "topic.5368",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "SequencedCollection interface"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.5",
+      "parentId": "topic.5368.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`SequencedCollection<E>`"
+        },
+        {
+          "kind": "text",
+          "value": " extends 标准的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collection<E>`"
+        },
+        {
+          "kind": "text",
+          "value": " interface。它是 sequenced collections 的 root interface，并由 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Deque`"
+        },
+        {
+          "kind": "text",
+          "value": " 直接 extends。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.6",
+      "parentId": "topic.5368.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下是这个 interface 的样子："
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.7",
+      "parentId": "topic.5368.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "interface SequencedCollection<E> extends Collection<E> {\n    // Returns a reverse-ordered view of this collection\n    SequencedCollection<E> reversed();\n\n    // Methods promoted from Deque\n    void addFirst(E e);\n    void addLast(E e);\n    E getFirst();\n    E getLast();\n    E removeFirst();\n    E removeLast();\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.8",
+      "parentId": "topic.5368.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "注意，除了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`reversed()`"
+        },
+        {
+          "kind": "text",
+          "value": " 之外，这些 methods 几乎全部都是从 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Deque`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 中 promoted 而来的。它们还获得了 default implementations。这意味着像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ArrayList`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的现有 classes 自动 inherited 了这些 capabilities，而无需完全重写。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.9",
+      "parentId": "topic.5368",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "关键 API methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.10",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 interface 引入了若干用于 double-ended access 的 methods。下面详细分解它们的工作方式。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.11",
+      "parentId": "topic.5368.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`addFirst(E e)`"
+        },
+        {
+          "kind": "text",
+          "value": "：这个 method 在 collection 的 front 处 inserts 一个新 element："
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.12",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SequencedCollection<String> items = new LinkedHashSet<>();\nitems.add(\"B\");\nitems.add(\"C\");\n\nitems.addFirst(\"A\");\n\n// Output: [A, B, C]\nSystem.out.println(items);"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.13",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Implementation requirements\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 默认情况下，这个 method 会 throws 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`UnsupportedOperationException`"
+        },
+        {
+          "kind": "text",
+          "value": "。自动确定 elements 位置的 implementations（例如基于 natural order 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeSet`"
+        },
+        {
+          "kind": "text",
+          "value": "）无法支持这一点。然而，允许 positional insertion 的 collections，例如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ArrayList`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashSet`"
+        },
+        {
+          "kind": "text",
+          "value": "，会 override 这个 method 以支持它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.14",
+      "parentId": "topic.5368.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`addLast(E e)`"
+        },
+        {
+          "kind": "text",
+          "value": "：这个 method 在 collection 的 end 处 inserts 一个新 element："
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.15",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SequencedCollection<String> items = new LinkedHashSet<>();\nitems.addFirst(\"A\");\nitems.addLast(\"Z\");\n\n// Output: [A, Z]\nSystem.out.println(items);"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.16",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Implementation requirements\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 正如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`addFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": " 一样，除非特定 class 显式支持 positional insertion，否则 default implementation 会 throws 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`UnsupportedOperationException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.17",
+      "parentId": "topic.5368.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`getFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": "：这个 method 按照 encounter order returns collection 中的第一个 element："
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.18",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SequencedCollection<String> tasks = new ArrayList<>();\ntasks.add(\"Design\");\ntasks.add(\"Code\");\n\n// Output: First task: Design\nSystem.out.println(\"First task: \" + tasks.getFirst());"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.19",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Implementation requirements\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " default implementation 从 collection 中获取一个 iterator，并 returns 它产生的第一个 element。如果 collection 为空，它会 throws 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NoSuchElementException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.20",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Returns\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " collection 中的第一个 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.21",
+      "parentId": "topic.5368.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`getLast()`"
+        },
+        {
+          "kind": "text",
+          "value": "：这个 method returns collection 中的最后一个 element："
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.22",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SequencedCollection<String> tasks = new ArrayList<>();\ntasks.add(\"Design\");\ntasks.add(\"Code\");\n\n// Output: Last task: Code\nSystem.out.println(\"Last task: \" + tasks.getLast());"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.23",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Implementation requirements\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " default implementation 从 collection 的 reversed view 中获取一个 iterator，并 returns 它找到的第一个 element。如果 collection 为空，它会 throws 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NoSuchElementException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.24",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Returns\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " collection 中的最后一个 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.25",
+      "parentId": "topic.5368.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`removeFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": "：这个 method removes 并 returns collection 中的第一个 element。与只检查 element 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`getFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": " 不同，这个 method 会修改 collection："
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.26",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SequencedCollection<String> queue = new LinkedList<>();\nqueue.add(\"Task 1\");\nqueue.add(\"Task 2\");\n\nString removed = queue.removeFirst();\n\n// Output: Removed: Task 1\nSystem.out.println(\"Removed: \" + removed);\n\n// Output: Remaining: [Task 2]\nSystem.out.println(\"Remaining: \" + queue);"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.27",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Implementation requirements\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 这个 default implementation 会 retrieves 一个 iterator，调用它的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`next()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 来 get 第一个 element，使用这个 iterator 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`remove()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 将其 removes，并 returns 这个 element。如果这个 collection 是 empty，它会 throws 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NoSuchElementException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.28",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Returns\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 被 removed 的第一个 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.29",
+      "parentId": "topic.5368.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`removeLast()`"
+        },
+        {
+          "kind": "text",
+          "value": ": 这个 method removes 并 returns 这个 collection 中的最后一个 element："
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.30",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SequencedCollection<String> queue = new LinkedList<>();\nqueue.add(\"Task 1\");\nqueue.add(\"Task 2\");\n\nString removed = queue.removeLast();\n\n// Output: Removed: Task 2\nSystem.out.println(\"Removed: \" + removed);\n\n// Output: Remaining: [Task 1]\nSystem.out.println(\"Remaining: \" + queue);"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.31",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Implementation requirements\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 这个 default implementation 从 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`reversed()`"
+        },
+        {
+          "kind": "text",
+          "value": " view 中 retrieves 一个 iterator，removes 它 yields 的第一个 element，并 returns 它。如果这个 collection 是 empty，它会 throws 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NoSuchElementException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.32",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Returns\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 被 removed 的最后一个 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.33",
+      "parentId": "topic.5368.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Collections.unmodifiableSequencedCollection(SequencedCollection<E> c)`"
+        },
+        {
+          "kind": "text",
+          "value": ": 这个 utility method returns 一个特定 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedCollection`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 unmodifiable view："
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.34",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SequencedCollection<String> items = new ArrayList<>();\nitems.addLast(\"A\");\nitems.addLast(\"B\");\n\nSequencedCollection<String> readOnlyItems = Collections.unmodifiableSequencedCollection(items);\n\n// Reading works perfectly\n// Output: A\nSystem.out.println(readOnlyItems.getFirst());\n\n// This will throw an UnsupportedOperationException\nreadOnlyItems.addFirst(\"C\");"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.35",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Implementation requirements\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 它把提供的 collection 包装在一个 view 中，该 view blocks 任何 structural modifications。如果你调用像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`addFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`removeLast()`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`clear()`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 mutating methods，程序会 throws 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`UnsupportedOperationException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.36",
+      "parentId": "topic.5368.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Returns\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 一个 read-only sequenced collection view。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.37",
+      "parentId": "topic.5368",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 reversed() view"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.38",
+      "parentId": "topic.5368.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 interface 最有用的 features 之一是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`reversed()`"
+        },
+        {
+          "kind": "text",
+          "value": " method。在这个 method 出现之前，向后 iterating 一个 collection 很不方便。它通常需要传统的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`for`"
+        },
+        {
+          "kind": "text",
+          "value": " loops，配合递减的 indexes 或特殊的 iterators。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.39",
+      "parentId": "topic.5368.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`reversed()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 通过 returns 原始 collection 的一个 reverse-ordered view 来解决这个问题。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.40",
+      "parentId": "topic.5368.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "注意它并不会 creates 一个新的 collection，也不会 copies 数据。它只是 provides 一个 window，从后向前 looks at 现有的 elements。由于它是一个 view，对原始 collection 所做的任何 modifications 都会立即 reflects 在 reversed view 中，反之亦然。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.41",
+      "parentId": "topic.5368.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.ArrayList;\nimport java.util.SequencedCollection;\n\npublic class ReversedViewDemo {\n    public static void main(String[] args) {\n        SequencedCollection<Integer> numbers = new ArrayList<>();\n        numbers.add(1);\n        numbers.add(2);\n        numbers.add(3);\n\n        SequencedCollection<Integer> reversedNumbers = numbers.reversed();\n\n        System.out.println(\"Original: \" + numbers);         // Output: [1, 2, 3]\n        System.out.println(\"Reversed: \" + reversedNumbers); // Output: [3, 2, 1]\n\n        // Modifying the original collection\n        numbers.add(4);\n        \n        System.out.println(\"Original after adding 4: \" + numbers);         // Output: [1, 2, 3, 4]\n        System.out.println(\"Reversed after adding 4: \" + reversedNumbers); // Output: [4, 3, 2, 1]\n\n        // Modifying the reversed view\n        reversedNumbers.removeFirst(); // Removes \"4\" (the first element in the reversed view)\n        \n        System.out.println(\"Original after removing from view: \" + numbers); // Output: [1, 2, 3]\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.42",
+      "parentId": "topic.5368.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`reversedNumbers.removeFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": " 实际上对底层的原始 collection performs 一个类似于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`removeLast()`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 operation。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.43",
+      "parentId": "topic.5368",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Performance characteristics"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.44",
+      "parentId": "topic.5368.body.43",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "虽然 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedCollection`"
+        },
+        {
+          "kind": "text",
+          "value": " 让你的代码更简洁、更统一，但这个 interface 并不会 changes 底层 data structure 的 performance characteristics。你仍然需要仔细选择你的 implementations。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.45",
+      "parentId": "topic.5368.body.43",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在实践中，大多数标准 JDK implementations 对第一个和最后一个 element 都 provides "
+        },
+        {
+          "kind": "latex",
+          "value": "O(1)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": " constant-time access，但这并不是这个 interface 本身所 guarantees 的。Performance 最终取决于具体的 implementation："
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.46",
+      "parentId": "topic.5368.body.45",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`ArrayList`"
+        },
+        {
+          "kind": "text",
+          "value": ": 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ArrayList`"
+        },
+        {
+          "kind": "text",
+          "value": " 由内存中一块 contiguous array 作为 backed。用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`addLast()`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`removeLast()`"
+        },
+        {
+          "kind": "text",
+          "value": " 在末尾 adding 或 removing elements 通常非常快。这些是 "
+        },
+        {
+          "kind": "latex",
+          "value": "O(1)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": " operations。然而，调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`addFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`removeFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": " 会迫使 JVM 将 array 中后续的每一个 element 都 shifts 一个位置。这使得 front-end operations 很慢，导致 "
+        },
+        {
+          "kind": "latex",
+          "value": "O(n)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": " time complexity。对 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ArrayList`"
+        },
+        {
+          "kind": "text",
+          "value": " 使用 front operations 要谨慎。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.47",
+      "parentId": "topic.5368.body.45",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashSet`"
+        },
+        {
+          "kind": "text",
+          "value": ": 这个 structure 使用一个 hash table，并配合一条贯穿其 entries 的 doubly-linked list。由于这条 linked list，在 front 或 back 处 accessing、adding 或 removing elements 都是快速的 "
+        },
+        {
+          "kind": "latex",
+          "value": "O(1)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": " operation。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.48",
+      "parentId": "topic.5368.body.45",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ArrayDeque`"
+        },
+        {
+          "kind": "text",
+          "value": ": 这些 structures 是专门为在两端进行高效 modifications 而设计的。对 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Deque`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": " 调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`addFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`removeFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": " 仍然是快速的 "
+        },
+        {
+          "kind": "latex",
+          "value": "O(1)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": " operation。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.49",
+      "parentId": "topic.5368.body.43",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在实践中，由于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": " 的内存使用特性，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`ArrayDeque`"
+        },
+        {
+          "kind": "text",
+          "value": " 在大多数场景下 delivers 更好的 performance。它应当是默认选择，只有在除了 deque operations 之外还特别需要与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 打交道时，才考虑 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedList`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.50",
+      "parentId": "topic.5368",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结论"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.51",
+      "parentId": "topic.5368.body.50",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedCollection<E>`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 在 JDK 21 中引入，为 Java 中的 ordered collections 带来了 clarity 和 consistency。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.52",
+      "parentId": "topic.5368.body.50",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面是它的 key characteristics 的概述："
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.53",
+      "parentId": "topic.5368.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Uniform end-access\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 它提供了标准方法来 add、retrieve 和 remove collection 两端的 elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.54",
+      "parentId": "topic.5368.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Backward iteration\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "`reversed()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 提供了 collection 的一个 live、reverse-ordered view。这使得 backward iteration 就像标准的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`for-each`"
+        },
+        {
+          "kind": "text",
+          "value": " loop 一样简单。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.55",
+      "parentId": "topic.5368.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Seamless integration\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 它自然地融入现有的 Java hierarchy，这意味着 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Deque`"
+        },
+        {
+          "kind": "text",
+          "value": " 自动 implement 它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.56",
+      "parentId": "topic.5368.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Performance depends on implementation\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 这个 interface 提供了这些 methods，但 underlying class 决定了这些 operations 是快还是慢。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.57",
+      "parentId": "topic.5368.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Exception handling\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 当从空的 collection 中 retrieve 时，它 throws "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NoSuchElementException`"
+        },
+        {
+          "kind": "text",
+          "value": "；当 modify 一个 unmodifiable collection 时，它 throws "
+        },
+        {
+          "kind": "markdown",
+          "value": "`UnsupportedOperationException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.5368.body.58",
+      "parentId": "topic.5368.body.50",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "通过面向 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedCollection`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 编程，你可以写出富有表现力、order-aware 的代码，轻松适应不同的 collection implementations。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/53548",
+    "upstreamTopicId": 5368,
+    "originalContentSha256": "f4624b69b37fa3486e98311f728c9678f66fa44ef1ecf60297cc4d02f31d7c15"
+  }
+}

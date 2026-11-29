@@ -1,0 +1,105 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/11523",
+  "knowledge_graph": {
+    "current_topic_id": 1088,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      251,
+      1268,
+      1269,
+      1088
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Object-oriented programming / Other concepts / Enumerations / Fields and methods in enum",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 251,
+        "parent_id": 1258,
+        "title": "Object-oriented programming",
+        "url": "https://hyperskill.org/knowledge-map/251"
+      },
+      {
+        "id": 1268,
+        "parent_id": 251,
+        "title": "Other concepts",
+        "url": "https://hyperskill.org/knowledge-map/1268"
+      },
+      {
+        "id": 1269,
+        "parent_id": 1268,
+        "title": "Enumerations",
+        "url": "https://hyperskill.org/knowledge-map/1269"
+      }
+    ]
+  },
+  "topic": {
+    "id": 1088,
+    "title": "Fields and methods in enum",
+    "theory": 11523,
+    "parent_id": 1269,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      17,
+      38,
+      1087
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 11523,
+    "title": "Fields and methods in enum",
+    "topic": 1088,
+    "topic_theory": 11523,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T21:58:28.716000Z",
+    "content_updated_at": "2025-02-13T11:11:32.457000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>We use enums to define sets of unchangeable variables. After we defined them, we may need to extend the functionality of the enum and add values to the constants. Just like a class, an enum can have fields, constructors and methods. That's why an enum comes in handy when working with values you're not going to change.</p>\n<p>To prove that, let's consider the following example. </p>\n<h5 id=\"sample-enum\">Sample enum</h5>\n<p>Suppose we have to write a program that displays the battery level of a smartphone, power bank, or any device with a discrete scale.</p>\n<p>First of all, let's create an enum with several threshold levels that represent the battery's level of charge:</p>\n<pre><code class=\"language-java\">public enum ChargeLevel {\n    FULL, HIGH, MEDIUM, LOW\n}</code></pre>\n<p>Suppose that we need to display the level of battery charge visually. We want it to be divided into several segments and have a color indication as well, in this way:</p>\n<p><picture><img alt=\"Illustration of different battery levels\" height=\"90\" src=\"https://ucarecdn.com/f27993b3-827c-4e3c-a7d3-2e8cc6b74626/\" width=\"421\"/></picture></p>\n<p>To do this, we will add corresponding fields and values to our enum. When we define them, we must supply values to the constructor of the enum. Here, we created a constructor in the <code class=\"language-java\">ChargeLevel</code> enum and added two fields <code class=\"language-java\">sections</code> and <code class=\"language-java\">color</code>. Also, there are two methods <code class=\"language-java\">getSections()</code> and <code class=\"language-java\">getColor()</code> that return the values of fields respectively.</p>\n<pre><code class=\"language-java\">public enum ChargeLevel {\n\n    FULL(4, \"green\"),\n    HIGH(3, \"green\"),\n    MEDIUM(2, \"yellow\"),\n    LOW(1, \"red\");\n\n    private final int sections;\n    private final String color;\n\n    ChargeLevel(int sections, String color) {\n        this.sections = sections;\n        this.color = color;\n    }\n\n    public int getSections() {\n        return sections;\n    }\n\n    public String getColor() {\n        return color;\n    }\n}</code></pre>\n<p>Note that all enum instances are created by the JVM in the same way as a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/11523\" target=\"_blank\" title=\"In Java, a static field is a field declared with the `static` keyword that is shared by all objects of a class, rather than belonging to an individual instance. | It can hold any primitive or reference type, and all instances of the class share the same value for a static field. Static fields are useful for storing global variables that all instances of a class should share, as they help save memory by not creating separate copies for each instance. However, it's typically not recommended to declare non-final public static fields, as they can be accessed and modified by any code that has access to the class. Additionally, it's important to note that static fields cannot access instance fields or methods, as there is no instance context.\">static field</a> of a class. This is the reason why an enum <em>cannot</em> contain a public constructor. This means we <em>cannot </em>create enum objects by invoking an enum constructor with the <code class=\"language-java\">new</code> keyword but have to choose one of the predefined instances instead. Adding <code class=\"language-java\">private</code> access modifier to constructor doesn't make an effect.<br/>Keep in mind that if your enum contains fields and methods, you should always define them <em>after</em> the list of constants in the enum. </p>\n<p>Now we have a class with additional info gathered in one place: the number of sections to highlight and the color. </p>\n<pre><code class=\"language-java\">System.out.println(ChargeLevel.LOW.getSections()); // 1\nSystem.out.println(ChargeLevel.LOW.getColor()); // red</code></pre>\n<p>It is possible to extend an enum by adding custom static methods. For example, let's add a method that finds a <code class=\"language-java\">ChargeLevel</code> instance by the given number of sections:</p>\n<pre><code class=\"language-java\">public enum ChargeLevel {\n\n    FULL(4, \"green\"),\n    HIGH(3, \"green\"),\n    MEDIUM(2, \"yellow\"),\n    LOW(1, \"red\");\n\n    private final int sections;\n    private final String color;\n\n    ChargeLevel(int sections, String color) {\n        this.sections = sections;\n        this.color = color;\n    }\n\n    public int getSections() {\n        return sections;\n    }\n\n    public String getColor() {\n        return color;\n    }\n\n    public static ChargeLevel findByNumberOfSections(int sections) {\n        for (ChargeLevel value: values()) {\n            if (value.sections == sections) {\n                return value;\n            }\n        }\n        return null;\n    }\n}</code></pre>\n<p>Inside the <code class=\"language-java\">findByNumberOfSections()</code> method, we iterated over the possible values using a <code class=\"language-java\">for-each</code> loop. Here's an example of our method's output:</p>\n<pre><code class=\"language-java\">System.out.println(ChargeLevel.findByNumberOfSections(2)); // MEDIUM</code></pre>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>Since an enum is a special class type in Java, we can add constructors, fields, and methods to it. Thus, it is possible to enhance our enum to include the values we need. The values of the constants are defined when we declare the enum. If you want to add enum fields, methods and constructors, you should do it after the enum constants' declaration.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "sample-enum",
+          "title": "Sample enum"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

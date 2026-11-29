@@ -1,0 +1,964 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-80",
+  "title": "Generics and Reflection",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.76",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generic programming"
+        }
+      ]
+    },
+    {
+      "id": "category.1273",
+      "parentId": "category.76",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generics internals"
+        }
+      ]
+    },
+    {
+      "id": "topic.80",
+      "parentId": "category.1273",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generics and Reflection"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.1",
+      "parentId": "topic.80",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "[Type erasure](https://hyperskill.org/learn/step/10088)"
+        },
+        {
+          "kind": "text",
+          "value": " 在 compile time 移除关于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[generic classes](https://hyperskill.org/learn/step/10088)"
+        },
+        {
+          "kind": "text",
+          "value": " 的 parameter types 的信息。如果在 runtime 给你一个 generic class 的 object，通常不可能检查实际使用的是哪个 parameter。然而，如果你能访问一个 object 的 reference，reflection 特性可能提供关于该 object 的 parameters 的信息。"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.2",
+      "parentId": "topic.80",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Reflection 涉及一组描述一个 class 内部运作的 classes "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Class`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Method`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Field`"
+        },
+        {
+          "kind": "text",
+          "value": "。给定一个 object 的 reference，你可以访问这些 classes 来检索关于 generic "
+        },
+        {
+          "kind": "markdown",
+          "value": "[type parameters](https://hyperskill.org/learn/step/10088)"
+        },
+        {
+          "kind": "text",
+          "value": " 的信息。 "
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.3",
+      "parentId": "topic.80",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "void testArgument(SomeClass object) throws Exception {\n    Class clazz = object.getClass();\n    Field field = clazz.getDeclaredField(\"fieldName\");\n    Method method = clazz.getDeclaredMethod(\"methodName\");\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.4",
+      "parentId": "topic.80",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Print parameters"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.5",
+      "parentId": "topic.80.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "获得关于 parameters 的完整信息的最简单方式是通过 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toGenericString`"
+        },
+        {
+          "kind": "text",
+          "value": " method，它常见于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Field`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Method`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Class`"
+        },
+        {
+          "kind": "text",
+          "value": "。考虑以下 class："
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.6",
+      "parentId": "topic.80.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class SomeClass<T> {\n    public Map<String, Integer> map;\n    public List<? extends Number> getList(T obj){\n        return List.of();\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.7",
+      "parentId": "topic.80.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下 code snippet 展示了如何在 runtime 打印一个 class 的 details："
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.8",
+      "parentId": "topic.80.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "System.out.println(SomeClass.class.toGenericString()); // class SomeClass<T>\n\nField mapField = SomeClass.class.getDeclaredField(\"map\");\nSystem.out.println(mapField.toGenericString()); // public java.util.Map<java.lang.String, java.lang.Integer> SomeClass.map\n\nMethod method = SomeClass.class.getDeclaredMethod(\"getList\", Object.class);\nSystem.out.println(method.toGenericString()); // public java.util.List<? extends java.lang.Number> SomeClass.getList(T)"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.9",
+      "parentId": "topic.80",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Parameterized type"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.10",
+      "parentId": "topic.80.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`toGenericString`"
+        },
+        {
+          "kind": "text",
+          "value": " method 相当有用，但有时你需要逐个获取 parameters，而不是得到一个 summary string。对于这种情况，reflection classes 有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ParameterizedType`"
+        },
+        {
+          "kind": "text",
+          "value": " interface。它描述 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[parameterized types](https://hyperskill.org/learn/step/10088)"
+        },
+        {
+          "kind": "text",
+          "value": "，并通过 method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`getActualTypeArguments`"
+        },
+        {
+          "kind": "text",
+          "value": " 提供一个 parameter types 的 array。"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.11",
+      "parentId": "topic.80.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了说明如何使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ParameterizedType`"
+        },
+        {
+          "kind": "text",
+          "value": " interface，让我们考虑以下 class："
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.12",
+      "parentId": "topic.80.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class DataHolder {\n    public Map<String, Integer> data;\n\n    public void setData(Map<String, Integer> data) {\n        this.data = data;\n    }\n\n    public Map<String, Integer> getData() {\n        return data;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.13",
+      "parentId": "topic.80.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "假设你想发现 data field 使用的是哪个 parameter。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Field`"
+        },
+        {
+          "kind": "text",
+          "value": " class 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`getGenericType`"
+        },
+        {
+          "kind": "text",
+          "value": " method 产生一个包含此类信息的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ParameterizedType`"
+        },
+        {
+          "kind": "text",
+          "value": " object。"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.14",
+      "parentId": "topic.80.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Field field = DataHolder.class.getDeclaredField(\"data\");\nParameterizedType parameterizedType = (ParameterizedType) field.getGenericType();\n\nType rawType = parameterizedType.getRawType(); // interface java.util.Map\nType[] argumentTypes = parameterizedType.getActualTypeArguments(); // class java.lang.String, class java.lang.Integer\n\n// or you can get type name as a String\nString arg1TypeName = argumentTypes[0].getTypeName(); // java.lang.String\nString arg2TypeName = argumentTypes[1].getTypeName(); // java.lang.Integer"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.15",
+      "parentId": "topic.80.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 method 可能有一个 parameterized argument 和 return type。对于这两种情况，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Method`"
+        },
+        {
+          "kind": "text",
+          "value": " class 也提供 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ParameterizedType`"
+        },
+        {
+          "kind": "text",
+          "value": "。例如，可以检查 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`getData`"
+        },
+        {
+          "kind": "text",
+          "value": " method 的 return type"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.16",
+      "parentId": "topic.80.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Method method = DataHolder.class.getMethod(\"getData\");\nParameterizedType parameterizedType = (ParameterizedType) method.getGenericReturnType();"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.17",
+      "parentId": "topic.80.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`setData`"
+        },
+        {
+          "kind": "text",
+          "value": " method 的 arguments。"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.18",
+      "parentId": "topic.80.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Method method = DataHolder.class.getMethod(\"setData\", Map.class);\nType[] parameterTypes = method.getGenericParameterTypes();\nParameterizedType parameterizedType = (ParameterizedType) parameterTypes[0]; // method has a single parameter"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.19",
+      "parentId": "topic.80",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Wildcard type"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.20",
+      "parentId": "topic.80.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`ParameterizedType`"
+        },
+        {
+          "kind": "text",
+          "value": " 允许我们提取像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`List<String>`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map<K, V>`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 types 的 parameters，但它没有用于提取 wildcard parameters 的 bounds 的 methods。 "
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.21",
+      "parentId": "topic.80.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下是一个包含 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[wildcard type](https://hyperskill.org/learn/step/10088)"
+        },
+        {
+          "kind": "text",
+          "value": " 的 field 的示例："
+        },
+        {
+          "kind": "markdown",
+          "value": "`List<? extends Number> wildcardField`"
+        },
+        {
+          "kind": "text",
+          "value": "。使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ParameterizedType`"
+        },
+        {
+          "kind": "text",
+          "value": "，我们可以获得 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`? extends Number`"
+        },
+        {
+          "kind": "text",
+          "value": " parameter，但无法获得它的 upper 或 lower bounds："
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.22",
+      "parentId": "topic.80.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Field field = ...\nParameterizedType parameterizedType = (ParameterizedType) field.getGenericType();\nType type = parameterizedType.getActualTypeArguments()[0]; // ? extends Number"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.23",
+      "parentId": "topic.80.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了检查 wildcard types 的 bounds，reflection 提供 WildcardType interface："
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.24",
+      "parentId": "topic.80.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "WildcardType wildcardType = (WildcardType) parameterizedType.getActualTypeArguments()[0]; // There is a single parameter\nSystem.out.println(wildcardType.getLowerBounds()); // empty\nSystem.out.println(wildcardType.getUpperBounds()); // Number"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.25",
+      "parentId": "topic.80",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Type variable"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.26",
+      "parentId": "topic.80.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们已经介绍了如何分析 parameterized class "
+        },
+        {
+          "kind": "markdown",
+          "value": "`DataHolder`"
+        },
+        {
+          "kind": "text",
+          "value": "。让我们看看它的 generic 版本："
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.27",
+      "parentId": "topic.80.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class GenericDataHolder<K extends String, V extends Number> {\n    public Map<K, V> data;\n\n    public void setData(Map<K, V> data) {\n        this.data = data;\n    }\n\n    public Map<K, V> getData() {\n        return data;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.28",
+      "parentId": "topic.80.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "对于包含 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[type variables](https://hyperskill.org/learn/step/10088)"
+        },
+        {
+          "kind": "text",
+          "value": "（例如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`<K extends String, V extends Number>`"
+        },
+        {
+          "kind": "text",
+          "value": "）的 classes，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`TypeVariable`"
+        },
+        {
+          "kind": "text",
+          "value": " class 允许我们检索关于 types 的详细信息。与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`WildcardType`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 类似，这个 class 提供一个用于检索 type bounds 信息的方法。我们可以通过从 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Class`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Method`"
+        },
+        {
+          "kind": "text",
+          "value": " object 调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`getTypeParameters`"
+        },
+        {
+          "kind": "text",
+          "value": " method 来初始化一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TypeVariable`"
+        },
+        {
+          "kind": "text",
+          "value": " objects 的 list。 "
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.29",
+      "parentId": "topic.80.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "TypeVariable<Class<GenericDataHolder>>[] typeVariables = GenericDataHolder.class.getTypeParameters();\nSystem.out.println(\"Type variables count \" + typeVariables.length);\n\nSystem.out.println(typeVariables[0]); // K\nSystem.out.println(\"First type var upper bound \" + typeVariables[0].getBounds()[0]); // java.lang.String\n\nSystem.out.println(typeVariables[1]); // V\nSystem.out.println(\"Second type var upper  bound \" + typeVariables[1].getBounds()[0]); // java.lang.Number"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.30",
+      "parentId": "topic.80",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generic Array type"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.31",
+      "parentId": "topic.80.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`GenericArrayType`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 提供了一种分析 generic arrays 的方式。让我们应用它来检索一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T[] genericArrayField`"
+        },
+        {
+          "kind": "text",
+          "value": " field 的 type："
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.32",
+      "parentId": "topic.80.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Field field = DataHolder.class.getDeclaredField(\"genericArrayField\");\nGenericArrayType arrayType = (GenericArrayType) field.getGenericType();\nSystem.out.println(arrayType); // T[]\nSystem.out.println(arrayType.getGenericComponentType()); // T"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.33",
+      "parentId": "topic.80",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generic ancestor 和 interfaces"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.34",
+      "parentId": "topic.80.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Reflection 也允许我们 obtain generic interfaces 的 types。让我们考虑这个 example："
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.35",
+      "parentId": "topic.80.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "// Generic interface\ninterface GenericInterface<T> {}\n\n// Class that implements generic interface with some type argument\nclass SomeClass implements GenericInterface<Boolean> {}\n\nSomeClass.class.getGenericInterfaces(); // GenericInterface<java.lang.Boolean>"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.36",
+      "parentId": "topic.80.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "同样的 approach 适用于 fetching 一个 parent generic class 的 parameters。唯一的区别是我们会使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`getGenericSuperclass`"
+        },
+        {
+          "kind": "text",
+          "value": " method，而不是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`getGenericInterfaces()`"
+        },
+        {
+          "kind": "text",
+          "value": " method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.37",
+      "parentId": "topic.80",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Bridge method"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.38",
+      "parentId": "topic.80.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们回顾这个 generic class："
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.39",
+      "parentId": "topic.80.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Data<T> {\n    private T data;\n\n    public T get() {\n        return data;\n    }\n\n    public void set(T data) {\n        this.data = data;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.40",
+      "parentId": "topic.80.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以及它的 successor："
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.41",
+      "parentId": "topic.80.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class NumberData extends Data<Number> {\n    public void set(Number number) {\n        System.out.println(\"NumberData set\");\n        super.set(number);\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.42",
+      "parentId": "topic.80.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "正如在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[Type Erasure](https://hyperskill.org/learn/step/10086)"
+        },
+        {
+          "kind": "text",
+          "value": " 中所解释的，compiler 为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`get`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`set`"
+        },
+        {
+          "kind": "text",
+          "value": " generates "
+        },
+        {
+          "kind": "markdown",
+          "value": "[bridge methods](https://hyperskill.org/learn/step/10088)"
+        },
+        {
+          "kind": "text",
+          "value": " 以 preserve type safety。我们可以通过 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Method`"
+        },
+        {
+          "kind": "text",
+          "value": " class 中的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`isBridge`"
+        },
+        {
+          "kind": "text",
+          "value": " method 检查一个 runtime method 是否为 bridge method："
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.43",
+      "parentId": "topic.80.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "for (Method method : NumberData.class.getMethods()) {\n    if (method.isBridge()) {\n        System.out.println(method.getName());\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.44",
+      "parentId": "topic.80.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 code snippet 只 prints bridge methods 的 names。"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.45",
+      "parentId": "topic.80",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.80.body.46",
+      "parentId": "topic.80.body.45",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 compilation 期间，type erasure removes 关于 parameters 的 information。一个 generic object 不包含关于它使用哪些 parameters 的 information。然而，对这样一个 object 的 reference 仍将持有这个 information。我们可以通过一个称为 reflection 的 feature retrieve type information。Reflection 由一组 classes 和 interfaces 组成，它们提供关于 parameters 的 details。Reflection 还可以 reveal compiler generated 的 methods，例如 bridge methods。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/10088",
+    "upstreamTopicId": 80,
+    "originalContentSha256": "18a896dda1c1e1aaaa3c0c0000ebfea2d72c4ea56d9c3eb47f6a02a584cd6026"
+  }
+}

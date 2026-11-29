@@ -1,0 +1,65 @@
+<p>Java 12 将一项特性引入 Java 语言，称为 <a class="theory-lookup not-relevant" href="/learn/step/16036" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a switch expression is a feature introduced in Java 12 that provides a more concise and less error-prone alternative to the traditional switch statement. | Unlike switch statements, which are used to update the value of a predefined variable, switch expressions can be used as an expression. This means that they can be used in contexts where an expression is required, such as in a variable declaration or a method invocation. Switch expressions evaluate a given input against a number of possible cases and return a value based on the first matching case. They use arrow syntax to specify the value to return for each case, and do not require a `break` keyword at the end of each case.">switch expressions</a>，它可以用来简化许多 <a class="theory-lookup not-relevant" href="/learn/step/16036" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a switch statement is a control flow statement used to evaluate an expression against multiple cases. | It serves as an alternative to long chains of if-else statements, enhancing code readability. A switch statement consists of the keywords switch, case, and default. The general form of a switch statement involves evaluating a given expression against several case constants. If a match is found, the corresponding code block is executed. However, switch statements can be verbose and prone to errors due to strict requirements for placing statements. Java 12 introduced switch expressions as a more concise and less error-prone alternative.">switch statements</a>。switch statements 常被用来避免冗长的 <code class="language-java">if</code> 和 <code class="language-java">else if</code> statements 链，通常让你的代码更可读。话虽如此，switch statements 本身也可能很冗长，而且对放置 <code class="language-java">break</code> statements 的严格要求常常使它们容易出错。switch expressions 的设计目的就是为 switch statements 提供一种更简洁、更不易出错的替代方案。</p><h5 id="switch-statements-vs-switch-expressions">Switch statements vs switch expressions</h5><p>switch expression 与 switch statement 之间的主要区别在于：switch statement 可以用来更新一个预定义的 <a class="theory-lookup not-relevant" href="/learn/step/16036" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.">variable</a> 的值，而 switch expression 则是被赋值给一个 variable。这是可行的，因为 switch expression 会求值为一个特定的值。此外，switch expressions 引入了一种新的 <strong>arrow syntax</strong>，它压缩了代码、使其更可读，并消除了对 <code class="language-java">break</code> statements 的需求。让我们看一个演示这些差异的例子。</p><p>我们从一个枚举开始，其中包含各种将要进行 taste-tested 的东西。我们的 switch statement 和 switch expressions 将把一个 taste rating 赋值为从 1 到 10 的 integer，其中 1 表示 utterly disgusting，10 表示 absolutely delicious。首先，我们来看看这通常如何写成一个 switch statement：</p><pre><code class="language-java">private enum ThingsToTaste {PIZZA, BROCCOLI, STEAK, SUGAR, DIRT, MEATBALLS, CHOCOLATE}
+
+int tasteValue = 0;
+ThingsToTaste taste = ThingsToTaste.DIRT;
+
+switch (taste) {
+    case SUGAR:
+    case PIZZA:
+    case CHOCOLATE:
+        tasteValue = 10;
+        break;
+    case MEATBALLS:
+    case STEAK:
+        tasteValue = 7;
+        break;
+    case BROCCOLI:
+        tasteValue = 4;
+        break;
+    case DIRT:
+        tasteValue = 1;
+        break;
+    default:
+        throw new IllegalStateException("Invalid tastable object: " + taste);
+}
+System.out.println(taste + ": " + tasteValue);</code></pre><p>现在让我们把它与一个 switch expression 进行对比。</p><pre><code class="language-java">int tasteValue = switch (taste) {
+    case SUGAR, PIZZA, CHOCOLATE -&gt; 10;
+    case MEATBALLS, STEAK -&gt; 7;
+    case BROCCOLI -&gt; 4;
+    case DIRT -&gt; 1;
+    default -&gt; throw new IllegalStateException("Invalid tastable object: " + taste);
+};</code></pre><p>如你所见，这要短得多。让我们逐一看看发生了什么变化！首先，<code class="language-java">tasteValue</code> variable 不必在 switch 之前被初始化。相反，整个 switch expression 被赋值给 <code class="language-java">tasteValue</code> 的值。这之所以可行，是因为 switch expression 最终会 yield 一个 integer 值。下一个主要区别是，当多个 <code class="language-java">case</code> statements yield 相同的值时，它们可以全部合并到一行中。SUGAR、PIZZA 和 CHOCOLATE 都 yield 10，所以我们可以简单地写成 <code class="language-java">case SUGAR, PIZZA, CHOCOLATE -&gt; 10;</code>。</p><p>接下来，注意 <code class="language-java">break</code> statements 不见了！新的 arrow syntax 取代了对 <code class="language-java">case</code> 之后的 <code class="language-java">:</code> 以及 <a class="theory-lookup not-relevant" href="/learn/step/16036" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a case statement is a part of the switch statement, which is a control flow statement that allows for multiple branches of code to be executed depending on the evaluation of an expression. | The switch statement consists of the keywords switch, case, and default, and evaluates a given expression against several case constants. If a match is found, the corresponding code block is executed. Case statements are an alternative to long chains of if-else statements, enhancing code readability. However, switch statements can be verbose and prone to error due to strict requirements for placing statements.">case statement</a> 末尾的 <code class="language-java">break</code> 的需求。arrow 表示一旦到达该值，它就会被赋值给 <code class="language-java">tasteValue</code> variable，然后停止。我们不再需要显式地写出完整的 assignment expression；只写出值就足够了。JVM 知道要把这个 integer 值设为 <code class="language-java">tasteValue</code>。</p><p>我们仍然可以在末尾保留一个 <code class="language-java">default</code> case 作为 fallback option。还要注意，在这个例子中，<code class="language-java">default</code> case 并不 return 一个 integer，而是 throw 一个 exception。事实上，arrow 之后可以出现三种可能：</p><ul><li><p>一个类型为 switch expression 声明时所使用的类型的值</p></li><li><p>throw 一个新的 exception</p></li><li><p>一个求值为正确类型的值的 code block</p></li></ul><p>你必须牢记的一件非常重要的事情是：由于 switch expressions 会求值为一个特定类型的特定值，你需要考虑到所有可能的情况。</p><p></p><div class="alert alert-warning"><p>如果数据类型是 primitive 或 object，那么你必须提供一个 <code class="language-java">default</code> case。唯一的例外是使用一个 <code class="language-java">enum</code>，因为这样更容易考虑到每一种可能性。</p></div><p></p><h5 id="variations-of-switch-expressions">Switch expressions 的变体</h5><p>你也可以在 switch expression 中使用冒号形式的 <code class="language-java">case</code> statements。代码中唯一真正的区别是，一个普通的旧式 <code class="language-java">switch</code> statement 被赋值给一个 variable，而且没有 breaks。虽然这是一个有效的选项，但它并不理想，因为它没有利用更新、更紧凑的 arrow syntax。它还让人更容易搞不清自己看的是一个 <code class="language-java">switch</code> statement 还是一个 <code class="language-java">switch</code> expression，因为除了顶部的 variable assignment 和没有 breaks 之外，代码中没有任何视觉上的指示。</p><p>Java 13 引入了 <code class="language-java">yield</code> keyword，它可以在冒号形式的 <code class="language-java">case</code> statements 内部使用，以标识 <code class="language-java">case</code> statement yield 的值。它还取代了 <code class="language-java">break</code> statement，并消除了显式提及该值被赋值给哪个 variable 的需要。如果你打算在 <code class="language-java">case</code> statements 中使用冒号，那么使用新的 <code class="language-java">yield</code> keyword 是最佳选择。</p><pre><code class="language-java">int tasteValue = switch (taste) {                                               
+    case SUGAR:                                                                 
+    case PIZZA:                                                                 
+    case CHOCOLATE:                                                             
+        yield 10;                                                               
+    case MEATBALLS:                                                             
+    case STEAK:                                                                 
+        yield 7;                                                                
+    case BROCCOLI:                                                              
+        yield 4;                                                                                                                                    
+    case DIRT:                                                                  
+        yield 1;                                                                
+    default:                                                                    
+        throw new IllegalStateException("Invalid tastable object: " + taste);   
+};</code></pre><p><code class="language-java">yield</code> keyword 不能在 <code class="language-java">switch</code> statement 内部使用。同样，<code class="language-java">break</code> 也不能用在 <code class="language-java">switch</code> expression 中。因此，使用 <code class="language-java">yield</code> 有助于确保你代码的读者不会忘记他们正在读的是哪种 <code class="language-java">switch</code>。</p><p>还有一种折中的选项，它使用新的 arrow syntax，但在 arrow 右侧放置一个包含 <code class="language-java">yield</code> 的 code block。与上面展示的 arrow case syntax 的第一个例子相比，这似乎显得不必要地冗长，但在某些情况下，这种长写法有一些优势。<code class="language-java">yield</code> statement 必须是 <a class="theory-lookup not-relevant" href="/learn/step/16036" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a code block is a group of statements that should be executed together. | Code blocks can be used to define methods, constructors, initializer blocks, and control structures such as loops and if-else statements. The statements within a block are executed sequentially, and any variable declared within the block is only accessible within that block. Code blocks are useful for organizing and controlling the flow of code in a Java program. They are also used to define the scope of variables and methods. In Java 15, text blocks were introduced as a new feature for handling long, multi-line strings in a more readable and visually appealing way.">code block</a> 中的最后一行，但你可以在它之前的行中调用其他函数。一个简单的例子是，在 yield 某个值之前，先把即将 yield 的值打印到 console，如下面的例子所示。</p><pre><code class="language-java">tasteValue = switch (taste) {
+    case SUGAR, PIZZA, CHOCOLATE -&gt; {
+        System.out.println(10);
+        yield 10;
+    }
+    case MEATBALLS, STEAK -&gt; {
+        System.out.println(7);
+        yield 7;
+    }
+    case BROCCOLI -&gt; {
+        System.out.println(4);
+        yield 4;
+    }
+    case DIRT -&gt; {
+        System.out.println(1);
+        yield 1;
+    }
+    default -&gt; {
+        throw new IllegalStateException("Invalid tastable object: " + taste);
+    }
+};</code></pre><h5 id="conclusion">结论</h5><p>可以用 switch expression 代替 switch statement，使代码更简洁、更不易出错。整个 switch expression 被赋值给一个 variable，因为它 yield 一个值。除非你在 switch expression 中使用一个 <code class="language-java">enum</code>，否则你必须包含一个 <code class="language-java">default</code> case。你可以 yield 单个值、throw 一个 exception，或者使用一个最终 <a class="theory-lookup not-relevant" href="/learn/step/16036" rel="noopener noreferrer nofollow" target="_blank" title="In Java, evaluate refers to the process of determining the value of an expression or a variable. | This is particularly useful in the context of debugging, where you can use the debugger's evaluate expression tool to adjust variable values and re-run sections of code. Additionally, Java uses a concept called short-circuit evaluation in which the JVM will not evaluate certain expressions if the outcome can be determined by evaluating only a subset of it. This can help save time and resources, especially in cases where evaluating one of the expressions has a side effect or is computationally expensive.">evaluates</a> 为单个值的 code block。</p><p>在这个 topic 中，我们学习了 switch expression syntax 的几种 variations。新的 arrow syntax 允许我们把所有 yield 相同 result 的 cases 放在一行；arrow 取代了 colon 和 <code class="language-java">break</code>。Java 13 引入了 <code class="language-java">yield</code> keyword，它可以用在 switch expressions 中，但不能用在 switch statements 中。它既可以与 colon 一起使用，也可以与 arrow syntax 一起使用，但它通常用在 code block 的末尾来 return 一个 value，往往是在该 block 中较早调用其他 functions 之后。如果 <code class="language-java">yield</code> 与 colon syntax 一起使用，它会取代 <code class="language-java">break</code>，就像 arrow 在 arrow syntax 中所做的那样。区分 switch expressions 和 switch statements 的一个简单方法是，switch expressions 中不能有 <code class="language-java">break</code>，而 switch statements 中不能有 <code class="language-java">yield</code>。</p>

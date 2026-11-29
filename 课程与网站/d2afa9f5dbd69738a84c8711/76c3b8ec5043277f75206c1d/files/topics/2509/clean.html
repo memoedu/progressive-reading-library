@@ -1,0 +1,110 @@
+<p>你学得越多，就越明白每一个 new step 都会打开更多 discovery 的空间。而 multithreading 也不例外。创建多个 threads 的可能性伴随着需要为每个 thread 提供 individual data 的问题。<code class="language-java">ThreadLocal</code> class 就是我们将在这个 topic 中考虑的、针对这个问题的 solution。</p>
+<h5 id="getting-started-with-threadlocal">开始使用 ThreadLocal</h5>
+<p>你需要记住的第一件事是，<code class="language-java">ThreadLocal</code> 允许创建只会被某个 specific thread 访问的 variables。因此，每个 thread 都会拥有它自己的、独立初始化的 <a class="theory-lookup not-relevant" href="/learn/step/23984" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.">variable</a> 的 copy。</p>
+<pre><code class="language-java">ThreadLocal&lt;Integer&gt; threadLocalValue = new ThreadLocal&lt;&gt;();</code></pre>
+<p>是的，如你所见，它是 generic 的。</p>
+<p>有两个主要 methods 定义了 <code class="language-java">ThreadLocal</code> 的 logic：<code class="language-java">get</code> 和 <code class="language-java">set</code>。</p>
+<pre><code class="language-java">threadLocalValue.set(123); // every thread sets its value, isolated from other threads
+int result = threadLocalValue.get(); // every thread gets its value, isolated from other threads</code></pre>
+<p>在你 set 这个 value 之前，它等于 <code class="language-java">null</code>。</p>
+<p>如果你想知道这个 thread-association 是如何工作的，先想一想你会如何实现它。这个问题的答案并不太复杂：在 <code class="language-java">ThreadLocal</code> class 内部，有一个以 <code class="language-java">threadLocalHashCode</code> 为 key、以你 set 的 value 为 value 的 <code class="language-java">ThreadLocalMap</code>。</p>
+<h5 id="threadlocal-in-action">ThreadLocal 实战</h5>
+<p>现在是时候看看 <code class="language-java">ThreadLocal</code> 能做什么了！</p>
+<pre><code class="language-java">class MyRunnable implements Runnable {
+    private static final ThreadLocal&lt;Integer&gt; threadLocalCounter = new ThreadLocal&lt;&gt;();
+
+    public void run() {
+
+        if (threadLocalCounter.get() != null) {
+            threadLocalCounter.set(threadLocalCounter.get() + 1);
+        } else {
+            threadLocalCounter.set(0);
+        }
+
+        System.out.println("threadLocalCounter of " + Thread.currentThread().getName() + ": " + threadLocalCounter.get());
+    }
+}</code></pre>
+<p></p>
+<div class="alert alert-primary"><code class="language-java">ThreadLocal</code> instances are typically private static fields because it allows classes to associate their states with a thread.</div>
+<p>让我们启动我们的 threads：</p>
+<pre><code class="language-java">MyRunnable commonRunnable = new MyRunnable();
+
+Thread t1 = new Thread(commonRunnable, "first thread");
+Thread t2 = new Thread(commonRunnable, "second thread");
+Thread t3 = new Thread(commonRunnable, "third thread");
+
+// start all threads
+t1.start();
+t2.start();
+t3.start();
+
+// wait for threads to end
+t1.join();
+t2.join();
+t3.join();</code></pre>
+<p>输出将会是这样的：</p>
+<pre><code class="language-java">threadLocalCounter of second thread: 0
+threadLocalCounter of third thread: 0
+threadLocalCounter of first thread: 0</code></pre>
+<p>在每个 thread 中，<code class="language-java">threadLocalCounter</code> 都等于 zero，因为 <code class="language-java">ThreadLocal</code> 的 value 只能被某个 specific thread 访问，所以 incrementing by one 永远不会发生。</p>
+<p></p>
+<div class="alert alert-primary"> As you already know we can't predict the order of the output. </div>
+<h5 id="more-details">更多细节</h5>
+<p>你可以把 <code class="language-java">ThreadLocal</code> class 想象成一位 grandpa——它是在 Java 2 中创建的。但是，由于时间会留下痕迹，Java 8 中 functional programming 的出现给我们的 class 带来了些许变化：新增了 new method <code class="language-java">withInitial</code>。</p>
+<p>它创建一个新的 <code class="language-java">ThreadLocal</code> instance，并通过把 <code class="language-java">Supplier</code> 作为 parameter 来 set 它的 initial value：</p>
+<pre><code class="language-java">ThreadLocal&lt;Integer&gt; threadLocalA = ThreadLocal.withInitial(() -&gt; 1);
+ThreadLocal&lt;List&lt;String&gt;&gt; threadLocalB = ThreadLocal.withInitial(ArrayList::new);
+</code></pre>
+<p>另一个常用的 method 是一个简单的 <code class="language-java">remove</code>：</p>
+<pre><code class="language-java">threadLocalValue.remove(); // removes value of ThreadLocal for the current thread
+</code></pre>
+<h5 id="to-use-or-not-to-use">用……还是不用？</h5>
+<p>还有最后一件事我们需要讨论：你什么时候使用这个 class？有两个主要情况：</p>
+<ul>
+<li>存储 thread-specific data（类似 <code class="language-java">UserInfo</code>、<code class="language-java">TransactionInfo</code>）</li>
+</ul>
+<p>想象你有一个 web server，它接收 requests 并且有许多 threads。每个 thread 都会向 database 发起 transactions（听起来像是一个常见的情况，你不觉得吗？）。把 transaction data 存储在 <code class="language-java">ThreadLocal</code> 中会很方便。每个 thread 都会拥有它自己的 <code class="language-java">ThreadLocal</code> copy，其中包含从 request 接收到的 transaction data。在处理 request 的过程中，thread 会获取 transaction data，或者在必要时修改它。Transaction data 会被存储，直到你的 thread 接收到一个新的 request 并更新它。</p>
+<ul>
+<li>使用 non-thread-safe classes（为每个 thread 创建该类的一个 instance）</li>
+</ul>
+<p>让我们考虑第二个 clause 的一个 example。<code class="language-java">SimpleDateFormat</code> 是一个用于 formatting 和 parsing dates 的 class：</p>
+<pre><code class="language-java">public class MyRunnable implements Runnable {
+
+    // SimpleDateFormat is not thread-safe, so we have separate format instance for each thread
+    ThreadLocal&lt;SimpleDateFormat&gt; threadLocal = ThreadLocal.withInitial(() -&gt; new SimpleDateFormat("yyyy/MM/dd HH:mm"));
+
+    @Override
+    public void run() {
+        System.out.println(Thread.currentThread().getName() + " default format = " + threadLocal.get().toPattern());
+
+        // change for specific thread
+        threadLocal.set(new SimpleDateFormat());
+
+        System.out.println(Thread.currentThread().getName() + " format = " + threadLocal.get().toPattern());
+    }
+}</code></pre>
+<p>现在，让我们运行它：</p>
+<pre><code class="language-java">MyRunnable commonRunnable = new MyRunnable();
+
+Thread t1 = new Thread(commonRunnable, "first thread");
+Thread t2 = new Thread(commonRunnable, "second thread");
+Thread t3 = new Thread(commonRunnable, "third thread");
+
+// start all threads
+
+// wait for threads to end</code></pre>
+<p>我们的 output 将会是：</p>
+<pre><code class="language-java">second thread default format = yyyy/MM/dd HH:mm
+third thread default format = yyyy/MM/dd HH:mm
+first thread default format = yyyy/MM/dd HH:mm
+first thread format = M/d/yy, h:mm a
+third thread format = M/d/yy, h:mm a
+second thread format = M/d/yy, h:mm a</code></pre>
+<p>如你所见，每个 thread 的 format 都将其 value 从 default 改成了 standard 的那个。</p>
+<h5 id="conclusion">结论</h5>
+<p>有传言说，<code class="language-java">ThreadLocal</code> 是 interviews 中关于 multithreading 的热门讨论话题。那么，让我们为此做好准备：</p>
+<ul>
+<li><code class="language-java">ThreadLocal</code> value 只能由特定的 thread 访问。</li>
+<li>通常，<code class="language-java">ThreadLocal</code> instances 是 private static fields（该 class 将其 state 与一个 thread 关联）。</li>
+<li>用它来存储 thread-specific data，并处理 non-thread-safe classes。</li>
+</ul>

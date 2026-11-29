@@ -1,0 +1,74 @@
+<p>有时我们需要在创建对象时 initialize 它的所有 fields，但在某些情况下，只 initialize 一个或几个 fields 可能更合适。幸运的是，为此，一个 class 可以有多个 constructors，它们以不同方式为 fields assign values。在本主题中，你将学习如何使用 multiple constructors，并定义它们彼此交互的方式。</p>
+<h5 id="constructor-overloading">Constructor overloading</h5>
+<p>你可以定义任意多个 constructors。每个 constructor 都应有一个与 class name 匹配的 name，但 parameters 应不同。当一个 class 包含多个 constructors 时，这种情况称为 <strong><a class="theory-lookup not-relevant" href="/learn/step/3538" target="_blank" title="In Java, constructor overloading is the practice of creating multiple constructors for a class, each with a unique parameter list. | This allows for flexibility when creating objects of the class, as the appropriate constructor can be chosen based on the context and the data available at the time of object creation. For example, a class may have a no-argument constructor that initializes fields with default values, as well as a constructor that takes parameters and assigns them to the corresponding fields. It is important to note that you cannot define two constructors with the same number, type, and order of parameters. Additionally, a constructor can call another constructor, allowing for complex initialization logic to be split across multiple constructors.">constructor overloading</a></strong>。</p>
+<p>下面是一个例子：</p>
+<pre><code class="language-java">public class Robot {
+    String name;
+    String model;
+
+    public Robot() {
+        this.name = "Anonymous";
+        this.model = "Unknown";
+    }
+
+    public Robot(String name, String model) {
+        this.name = name;
+        this.model = model;
+    }
+}</code></pre>
+<p>class <code class="language-java">Robot</code> 有两个 constructors：</p>
+<ul><li><p><code class="language-java">Robot()</code> 是一个 no-argument constructor，它用 <a class="theory-lookup not-relevant" href="/learn/step/3538" target="_blank" title="In Java, a default value is a value that is automatically assigned to a variable, field, or array element if no explicit initial value is provided. | For example, an array of a primitive type is initialized with default values. Variables of type boolean are initialized to false, while numeric types are initialized to zero. For object reference types, the default value is null. When creating an object of a class, if no constructor is defined, the compiler automatically provides a default no-argument constructor that initializes all fields with their default values. However, if a specific constructor is defined, the default constructor will not be created.">default values</a> 来 initialize fields；</p></li><li><p><code class="language-java">Robot(String name, String model)</code> 接受两个 parameters，并将它们 assign 到对应的 fields。</p></li></ul>
+<p>要创建 class <code class="language-java">Robot</code> 的一个 instance，我们可以使用这两个 constructors 中的任意一个：</p>
+<pre><code class="language-java">Robot anonymous = new Robot(); // name is "Anonymous", model is "Unknown"
+Robot andrew = new Robot("Andrew", "NDR-114"); // name is "Andrew", model is "NDR-114"</code></pre>
+<p></p>
+<div class="alert alert-warning"><p>请记住，你不能定义两个具有相同 number、types 和 order of parameters 的 constructors！</p></div>
+<p></p>
+<h5 id="invoking-constructors-from-other-constructors">从其他 constructors 中 Invoking constructors</h5>
+<p>我们也可以从一个 constructor 中 invoke 另一个 constructor。它允许你用一个 constructor initialize 对象的一部分，用另一个 constructor initialize 另一部分。</p>
+<p>在另一个 constructor 内部调用一个 constructor 是通过 <code class="language-java">this</code> 完成的。例如：</p>
+<pre><code class="language-java">this(); // calls a no-argument constructor
+</code></pre>
+<p>如果你调用一个带有 parameters 的 constructor，你可以传入一些 arguments：</p>
+<pre><code class="language-java">this("arg1", "arg2"); // calls a constructor with two string arguments</code></pre>
+<p></p>
+<div class="alert alert-warning"><p>记住，用于 invoking 一个 constructor 的 statement 应当是 caller constructor 的 body 中的第一条 statement。</p></div>
+<p></p>
+<p>下面是 class <code class="language-java">Robot</code> 的一个扩展示例：</p>
+<pre><code class="language-java">public class Robot {
+    String name;
+    String model;
+    int lifetime;
+
+    public Robot() {
+        this.name = "Anonymous";
+        this.model = "Unknown";
+    }
+
+    public Robot(String name, String model) {
+        this(name, model, 20);
+    }
+
+    public Robot(String name, String model, int lifetime) {
+        this.name = name;
+        this.model = model;
+        this.lifetime = lifetime;
+    }
+}</code></pre>
+<p>现在，这个 class 有三个 constructors：</p>
+<ul><li><p><code class="language-java">Robot()</code> 是一个 no-argument constructor；</p></li><li><p><code class="language-java">Robot(String name, String model)</code> 是一个 two-argument constructor，它 invokes 另一个 constructor；</p></li><li><p><code class="language-java">Robot(String name, String model, int lifetime)</code> 是一个 three-argument constructor，它 fills 所有 fields。</p></li></ul>
+<p>第二个 constructor invokes 第三个，并向它传入 <code class="language-java">name</code>、<code class="language-java">model</code> 和 <code class="language-java">lifetime = 20</code>。第三个 constructor 则 initialize 所创建对象的所有 fields。</p>
+<p>让我们给第三个 constructor 添加一个 output，然后看看结果：</p>
+<pre><code class="language-java">public Robot(String name, String model, int lifetime) {
+    this.name = name;
+    this.model = model;
+    this.lifetime = lifetime;
+    System.out.println("The third constructor is invoked");
+}</code></pre>
+<p>现在让我们使用 two-argument constructor 创建一个 instance。</p>
+<pre><code class="language-java">Robot andrew = new Robot("Andrew", "NDR-114");</code></pre>
+<p>这个 program outputs：</p>
+<pre><code class="language-java">The third constructor is invoked</code></pre>
+<h5 id="conclusion">Conclusion</h5>
+<p>在这个 topic 中，我们已经涵盖了 constructor overloading —— 为这个 class 创建多个 constructors。Constructor overloading 允许我们根据具体情况以不同的方式创建这个 class 的一个 object。</p>
+<p>我们也可以在其他 constructors 内部 invoke constructors。总而言之，Java 为编写 constructors 以及定义它们之间的 interactions 提供了许多有用的 features。</p>

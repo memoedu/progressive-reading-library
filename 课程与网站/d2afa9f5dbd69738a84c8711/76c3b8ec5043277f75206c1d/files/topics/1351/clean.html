@@ -1,0 +1,177 @@
+<p>每次我们需要 sort 一个 data 的 collection 时，都需要将其 elements 相互 compare，以确定其中哪些应该排在前面、哪些应该排在后面。如果只是 compare numbers 或 dates，这不算什么大问题，但对于许多其他 real-world 例子，比如 school students、social media posts 或 bank accounts，就会变得稍微复杂一些。这正是 <code class="language-java">Comparator</code> 发挥作用的地方，我们将在本主题中详细讨论如何使用它。</p>
+<h5 id="custom-data-types">Custom data types</h5>
+<p>让我们创建一个 class，对一个 general message 进行建模。为简单起见，我们假设这样一条 message 的 content 可以用一个 <code class="language-java">String</code> 表示：</p>
+<pre><code class="language-java">class Message {
+
+    private final String content;
+
+    public Message(String content) {
+        this.content = content;
+    }
+
+    public String getContent() {
+        return content;
+    }
+
+    @Override
+    public String toString() {
+        return content;
+   }
+}</code></pre>
+<p>现在我们需要把几条这样的 messages 放入一个 collection 中以便操作：</p>
+<pre><code class="language-java">List&lt;Message&gt; messages = new ArrayList&lt;&gt;();
+
+messages.add(new Message("Hello"));
+messages.add(new Message("humans!"));
+messages.add(new Message("We"));
+messages.add(new Message("came"));
+messages.add(new Message("in"));
+messages.add(new Message("peace!"));</code></pre>
+<p>如果我们尝试 sort 这些 <code class="language-java">Message</code> objects 组成的 list，就会得到一个 compilation error，因为我们的 <code class="language-java">Message</code> class 不支持任何允许 compare 其 instances 的 methods。为了解决这个问题，让我们创建一个 <code class="language-java">Comparator</code>，它将为 <code class="language-java">Message</code> class 的 objects 定义一个 sorting order。</p>
+<h5 id="comparator">Comparator</h5>
+<p><code class="language-java">Comparator&lt;T&gt;</code> 是一个 generic interface，它有一个 <a class="theory-lookup not-relevant" href="/learn/step/12966" target="_blank" title="In Java, an abstract method is a method that is declared in an abstract class but does not contain an implementation. | It only includes a method signature, return type, and modifiers. The abstract keyword is used to declare an abstract method. Concrete subclasses of the abstract class must provide an implementation for these abstract methods. Since an abstract class cannot be instantiated, the purpose of an abstract method is to provide a common interface for its subclasses. If a class contains an abstract method, the class must be declared abstract as well.">abstract method</a> <code class="language-java">compare</code> 以及相当多的 non-abstract methods，我们稍后会看看它们。要创建一个 <code class="language-java">Comparator</code>，我们需要定义一个 class，它 implements <code class="language-java">Comparator</code> interface 并 overrides 其唯一的 abstract method：</p>
+<pre><code class="language-java">class MessageContentComparator implements Comparator&lt;Message&gt; {
+
+    @Override
+    public int compare(Message message1, Message message2) {
+        // here we should define how these two arguments will be compared
+        return 0;
+    }
+}</code></pre>
+<p>我们需要按照以下规则 implement 这个方法：</p>
+<ul><li><p>如果两个 arguments 相等，它应该 return 0；</p></li><li><p>如果第一个 argument 大于第二个，它应该 return 一个正数；</p></li><li><p>如果第一个 argument 小于第二个，它应该 return 一个负数。</p></li></ul>
+<p>这样我们甚至可以 override 任何 implements <code class="language-java">Comparable</code> interface 的类型的 <a class="theory-lookup not-relevant" href="/learn/step/12966" target="_blank" title="In Java, natural ordering is the order defined by the compareTo() method of the Comparable interface. | It is used to sort objects of a class that has a natural or inherent order, such as numbers or dates. When a class has an obvious natural ordering, implementing the Comparable interface is a suitable choice. However, if a class has multiple properties and it's not possible to define a natural order for such objects, or if a class doesn't implement the Comparable interface and cannot be modified, then using other methods for comparison may be necessary.">natural ordering</a>。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p>在 Java 的语境中，natural order 是由 <code class="language-java">Comparable</code> interface 的 <code class="language-java">compareTo</code> method 定义的 order。</p></div>
+<p></p>
+<p> </p>
+<p>在这个例子中，我们想根据 messages 的 content 的 length 来 sort 它们：</p>
+<pre><code class="language-java">class MessageContentComparator implements Comparator&lt;Message&gt; {
+
+    @Override
+    public int compare(Message message1, Message message2) {
+        int firstLength = message1.getContent().length();
+        int secondLength = message2.getContent().length();
+        return Integer.compare(firstLength, secondLength);
+    }
+}</code></pre>
+<p>这里我们使用了 <code class="language-java">Integer</code> class 的 <code class="language-java">compare</code> static method 来安全地 compare 两个 <code class="language-java">int</code> numbers。让我们使用 <code class="language-java">MessageContentComparator</code> 来 sort 这个 message list：</p>
+<pre><code class="language-java">messages.sort(new MessageContentComparator());
+messages.forEach(System.out::println);</code></pre>
+<p>以下是输出：</p>
+<pre><code class="language-no-highlight">We
+in
+came
+Hello
+peace!
+humans!</code></pre>
+<p>这些 messages 是按照其 content 的 length 的顺序打印的，而不是按照它们被添加到 list 的顺序。此外，我们可以为我们的 class 拥有多个 <code class="language-java">Comparator</code> classes，并根据需要按照不同的 orderings 来 sort 其 instances。</p>
+<h5 id="multiple-fields">Multiple fields</h5>
+<p>首先，让我们 extend <code class="language-java">Message</code> class，然后看看如何 implement sorting：</p>
+<pre><code class="language-java">class Message {
+
+    private final String from;
+    private final String content;
+    private final LocalDate created;
+    private int likes;
+
+    public Message(String from, String content, int likes, String created) {
+        this.from = from;
+        this.content = content;
+        this.likes = likes;
+        this.created = LocalDate.parse(created);
+    }
+
+    // getters
+
+    @Override
+    public String toString() {
+        return created.toString() + " " + from + " wrote: " + 
+                content + " (" + likes + ")";
+    }
+}</code></pre>
+<p>之后，我们需要创建一个新的 messages list，以尝试不同的 sorting criteria。</p>
+<pre><code class="language-java">List&lt;Message&gt; messages = new ArrayList&lt;&gt;();
+
+messages.add(new Message("Alien", "Hello humans!", 
+        32, "2034-03-25"));
+messages.add(new Message("Pirate", "All hands on deck!", 
+        -2, "2034-01-05"));
+messages.add(new Message("User765214", "Bump!", 
+        1, "2033-02-17"));
+messages.add(new Message("Unregistered", "This message was marked as spam", 
+        -18, "2033-01-14"));</code></pre>
+<p>除了我们已经有的 comparator 之外，我们还会再创建一些：</p>
+<pre><code class="language-java">class MessageDateComparator implements Comparator&lt;Message&gt; {
+
+    @Override
+    public int compare(Message message1, Message message2) {
+        return message1.getCreated().compareTo(message2.getCreated());
+    }
+}
+
+class MessageAuthorComparator implements Comparator&lt;Message&gt; {
+
+    @Override
+    public int compare(Message message1, Message message2) {
+        return message1.getFrom().compareTo(message2.getFrom());
+    }
+}</code></pre>
+<p>现在我们可以用这些 classes 按不同的 criteria 来 sort <code class="language-java">Message</code> instances 的 list，例如：</p>
+<p>按 date：</p>
+<pre><code class="language-java">messages.sort(new MessageDateComparator());</code></pre>
+<p>Output：</p>
+<pre><code class="language-no-highlight">2033-01-14 Unregistered wrote: This message was marked as spam (-18)
+2033-02-17 User765214 wrote: Bump! (1)
+2034-01-05 Pirate wrote: All hands on deck! (-2)
+2034-03-25 Alien wrote: Hello humans! (32)</code></pre>
+<p>按 author's name：</p>
+<pre><code class="language-java">messages.sort(new MessageAuthorComparator());</code></pre>
+<p>Output：</p>
+<pre><code class="language-no-highlight">2034-03-25 Alien wrote: Hello humans! (32)
+2034-01-05 Pirate wrote: All hands on deck! (-2)
+2033-01-14 Unregistered wrote: This message was marked as spam (-18)
+2033-02-17 User765214 wrote: Bump! (1)</code></pre>
+<p>如你所见，借助一个合适的 <code class="language-java">Comparator</code>，我们可以对任何 class 应用任何 sorting logic。</p>
+<h5 id="java-8-features">Java 8 features</h5>
+<p>由于 <code class="language-java">Comparator</code> 只有一个 abstract method（SAM），因此是一个 <a class="theory-lookup not-relevant" href="/learn/step/12966" target="_blank" title="In Java, a functional interface is a special kind of interface that contains a single abstract method, although it can also contain default, static, and non-abstract methods. | A functional interface can be implemented and instantiated using a lambda expression or a method reference. The Java compiler automatically creates a special hidden class for lambda expressions and method references. The annotation can be used to force checking whether an interface satisfies the requirement of the functional interface. The concept of functional interfaces is an essential part of functional programming in Java, which is built on top of object-oriented programming (OOP), especially interfaces and polymorphism.">functional interface</a>，我们可以用 lambda functions 来创建 <code class="language-java">Comparator</code> instances。例如，不用完整的 class <a class="theory-lookup not-relevant" href="/learn/step/12966" target="_blank" title="In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifiers, return type (for methods), and initial values (for variables). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. Java 10 introduced type inference, which allows developers to use the var keyword instead of a specific type, and the type is automatically inferred based on the assigned value.">declaration</a>，我们可以把 <code class="language-java">MessageDateComparator</code> 重写如下：</p>
+<pre><code class="language-java">Comparator&lt;Message&gt; dateComparator = (m1, m2) -&gt; 
+        m1.getCreated().compareTo(m2.getCreated());
+messages.sort(dateComparator);</code></pre>
+<p>我们甚至可以避免使用具名的 declaration，而把 lambda 直接作为 argument 传给 sort method：</p>
+<pre><code class="language-java">messages.sort((m1, m2) -&gt; m1.getCreated().compareTo(m2.getCreated()));</code></pre>
+<p>如果你不打算复用某个 <code class="language-java">Comparator</code> object，把它声明为独立的 class 就没有必要，所以你只需把它定义为一个 lambda function 并立即使用。</p>
+<h5 id="utility-methods">Utility methods</h5>
+<p><code class="language-java">Comparator</code> 还有几个 non-abstract methods，可用于组合 comparators 以创建用于比较 objects 的复杂 conditions。我们来看其中一些。</p>
+<p><code class="language-java">Comparator.naturalOrder</code> 返回一个适用类型的 <code class="language-java">Comparator</code>，它按 natural order 比较 <code class="language-java">Comparable</code> objects。这意味着，如果你想用这个 method 比较的 class 没有实现 <code class="language-java">Comparable</code> interface，你就会得到一个 compilation error。</p>
+<p><code class="language-java">Comparator.reverseOrder</code> 与上面类似，但使用 natural ordering 的 reverse 来比较 <code class="language-java">Comparable</code> objects。</p>
+<p><code class="language-java">reversed</code> 在一个 <code class="language-java">Comparator</code> 上被调用，并返回一个新的 <code class="language-java">Comparator</code>，它施加受影响的 <code class="language-java">Comparator</code> 的 reverse ordering。</p>
+<p><code class="language-java">Comparator.comparing</code> 接受一个提取 <code class="language-java">Comparable</code> sort key 的 function，并返回一个按该 key 比较 objects 的 <code class="language-java">Comparator</code>。</p>
+<p><code class="language-java">thenComparing</code> 返回一个带有提取 <code class="language-java">Comparable</code> sort key 的 function 的 lexicographic-order comparator。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-warning"><p>使用 <code class="language-java">reversed()</code> method 时要小心：它会 reverse 前面整个 comparators 链。如有需要，用 parentheses 来限制它的 scope。</p></div>
+<p></p>
+<p> </p>
+<p>以下是一些示例，说明我们如何用这些 methods 按自己的需要来 sort 一个 collection：</p>
+<p>按 date，new first，使用一个 method reference 来 pass 这个 sort key extractor function：</p>
+<pre><code class="language-java">messages.sort(Comparator.comparing(Message::getCreated).reversed());</code></pre>
+<p>Output：</p>
+<pre><code class="language-no-highlight">2034-03-25 Alien wrote: Hello humans! (32)
+2034-01-05 Pirate wrote: All hands on deck! (-2)
+2033-02-17 User765214 wrote: Bump! (1)
+2033-01-14 Unregistered wrote: This message was marked as spam (-18)</code></pre>
+<p>按 number of likes，以 descending order，然后，对于 likes 数量相等的 messages，按 author's name，以 ascending order：</p>
+<pre><code class="language-java">messages.sort(Comparator.comparing(Message::getLikes)
+        .reversed()
+        .thenComparing(Message::getFrom));</code></pre>
+<p>以此类推。在一个更大的 collection 上试试，看看它如何工作。这样你就可以在 message board 上实现任何 messages 的 sorting。</p>
+<h5 id="comparator-vs-comparable">Comparator vs Comparable</h5>
+<p>这两个 interfaces 提供相似的功能：它们允许 comparing 同一个 class 的 objects。你应该选择哪一个？这取决于许多因素。</p>
+<p><code class="language-java">Comparable</code> 为 implementing 它的 class 的 objects 定义 natural ordering。因此，它非常适合我们 compare 那些本身具有某种 natural order 的 objects 的情况，例如 numbers 或 dates。如果你的 class 有一个明显的 natural ordering，那么使用 <code class="language-java">Comparable</code> 就是正确做法。</p>
+<p>在其他情况下，当你的 class 有多个 properties 时，例如 <code class="language-java">name</code> 和 <code class="language-java">age</code> 或 <code class="language-java">price</code> 和 <code class="language-java">userRating</code>，你可能无法为这样的 objects 定义 natural order。此外，可能存在这样的情况：其 instances 要被 compared 的 class 没有 implement <code class="language-java">Comparable</code> interface，而你无法修改那个 class 的 source code。在所有这些情况下，<code class="language-java">Comparator</code> interface 就是你的选择。</p>
+<p>此外，<code class="language-java">Comparator</code> 充当一种 extension，并允许 customizing 这个 sorting process。借助它，你可以轻松地 redefine natural ordering 或为 sorting objects 添加新规则。进一步说，它使得可以 combine sorting orderings，以基于 objects 的不同 properties 创建复杂的 sorting logic。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p><code class="language-java">Comparator</code> 是一个 generic interface，类似于 <code class="language-java">Comparable</code>，它可以定义 comparing Java objects 的规则。它有一个单一的 abstract method，因此是一个 functional interface，允许你利用 lambda functions 来 override 它的 <code class="language-java">compare</code> method。</p>
+<p>与 <code class="language-java">Comparable</code> interface 相对，<code class="language-java">Comparator</code> 可用于 compare 一个没有 implement 任何 default ordering 的 class 的 objects。此外，<code class="language-java">Comparator</code> 提供了几个 non-abstract methods，你可以用它们来 combine 不同的 <code class="language-java">Comparator</code> objects 或 extract <code class="language-java">Comparable</code> sort keys。</p>

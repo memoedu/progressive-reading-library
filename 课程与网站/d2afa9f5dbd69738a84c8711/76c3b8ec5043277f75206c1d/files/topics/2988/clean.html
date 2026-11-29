@@ -1,0 +1,67 @@
+<p>每个人都会犯错。你在自己的 project 上工作时也可能犯错，比如删错 file 或做出一个 breaks the code 的 change。与其他 developers 一起工作时，有人可能不小心 push 一个 breaks the code 的 change。你有时可以针对一个问题尝试不同的 approaches 或 solutions。在所有这些情况下，你都应该能够将你的 project revert 到一个之前的 working state。让我们看看如何做到这一点。</p>
+<h5 id="reset">Reset</h5>
+<p>你需要知道的用于 undoing changes 的主要 command 是 <strong>git reset</strong>。我们将向你展示这个 command 最常用的 options。</p>
+<p>第一个是 <code class="java">--soft</code>。使用 <code class="java">@~1</code> 时，它只 undoes 最后一个 commit，但保持 staging area 和 working tree 的状态不变。</p>
+<pre><code class="language-no-highlight">$ git reset --soft @~1</code></pre>
+<p> </p>
+<p></p><div class="alert alert-primary">
+<p><code class="java">@</code> 是 <code class="java">HEAD</code> 的 alias，并且不用 <code class="java">@~1</code>，你可以输入任意 commit 的 hash 来 reset changes 到该 commit，或者相对于当前 commit 在 history 中移动得更远，比如 <code class="java">@~2</code> —— 移动到最后一个 commit 之前的那个 commit。</p>
+<p></p></div>
+<p> </p>
+<p>第二个是 <code class="java">--mixed</code>（或者不带任何 option，它是 <code class="java">git reset</code> 的默认版本），它会 reset 到指定的 commit 并匹配 staging area，但保持 working tree 的状态。</p>
+<pre><code class="language-no-highlight">$ git reset --mixed @~1</code></pre>
+<p>最后一个是 <code class="java">--hard</code>，也许你已经能猜到，它会 reset 到指定的 commit，并让 staging area 以及 working tree 的状态都与 repository 中的那个 commit 匹配。</p>
+<pre><code class="language-no-highlight">$ git reset --hard @~1</code></pre>
+<p> </p>
+<p></p><div class="alert alert-warning">
+<p>由于这个 command 会移除 working tree 中 files 里的 changes，你应该小心使用它。如果 working tree 中做出的 changes 从未被 committed，我们之后就无法恢复它们。然而，如果 local files 中的 changes 曾经被 committed 过一次，就有办法 "reset changes of <code class="java">git reset --hard</code>"。我们稍后会展示。</p>
+<p></p></div>
+<p><picture><img alt="git reset commands" height="817" name="1(3).svg" src="https://ucarecdn.com/734b27c3-9fbb-4b31-8ac7-0e9b1d022554/" width="1474"/></picture></p>
+<h5 id="in-the-staging-area-and-working-tree">在 staging area 和 working tree 中</h5>
+<p>现在，如果你想从 staging area 中 unstage 一些 files 呢？或者移除 working tree 中 modified files 里的 changes 呢？让我们看看如何做到这一点。</p>
+<p>比如说，你为 commit staged 了 files <em>file-1</em> 和 <em>file-2 </em>，但你改变了主意，不再想要 <em>file-2</em> 在这个 commit 中。有两种方法可以把它从 staging area 中移除。一种是用我们已经知道的 command —— <code class="java">git reset</code>。我们将它与 <code class="java">@</code>（或 <code class="java">HEAD</code>）以及 filename 一起使用，像这样：</p>
+<pre><code class="language-no-highlight">$ git reset @ file-2</code></pre>
+<p>另一种是用新的 command <strong>git restore </strong>和 option <code class="java">--staged</code>：</p>
+<pre><code class="language-no-highlight">$ git restore --staged file-2</code></pre>
+<p>如果你出于任何原因想要移除 working tree 中 local files 里做出的 changes，你可以通过将 files 恢复到它们在最后一个 commit 中的状态来实现。这里你也有两种方法可以做到：</p>
+<ul>
+<li>
+<p>你可以使用 <code class="java">git restore</code> command</p>
+</li>
+</ul>
+<pre><code class="language-no-highlight">$ git restore file-1</code></pre>
+<ul>
+<li>
+<p>或者你可以使用 <code class="java">git checkout</code> 加上 option <code class="java">--</code></p>
+</li>
+</ul>
+<pre><code class="language-no-highlight">$ git checkout -- file-1</code></pre>
+<p> </p>
+<p></p><div class="alert alert-warning">
+<p>使用这些 commands 时要小心，因为它们会重写你的 files。再次强调 —— 所有你没有 commit 的 changes 都无法恢复。</p>
+<p></p></div>
+<p> </p>
+<h5 id="revert">Revert</h5>
+<p>我们知道 command <code class="java">git reset</code> 可以帮助 undo local repo 中的 changes。现在，如果你把错误的东西 committed 到了 remote repo 并想要 undo 它呢？在这种情况下，你不应该使用 <code class="java">git reset</code>，因为有人可能已经 pull 了那个 repository 中的 changes，你的 history 会变得不一致。在这种情况下 undo changes 的正确方法是做一个新的 commit，它会将所有 changes revert 到之前的状态。</p>
+<p><strong>git revert</strong> command 可以帮助做到这一点。它对最后一个 commit 做出 "mirrored" changes 并 undoes 所有这些 changes，所以你的新 commit 将与最后一个 commit 之前的那个 commit 相同。以下是这些 commands：</p>
+<pre><code class="language-no-highlight">git revert @   # make new revert commit from the current commit
+git push origin main # Push the new revert commit to your remote repository</code></pre>
+<p></p><div class="alert alert-primary"> As with <code class="java">git reset</code> you can use the hash of any commit you want to revert changes of that commit.</div>
+<p><code class="java">git revert</code> command 允许你 undo 之前某个 commit 中做出的 changes，而不删除那个 commit。</p>
+<h5 id="how-to-undo-git-reset-hard">如何 undo git reset --hard？</h5>
+<p>还记得我们告诉过你的关于 <code class="java">git reset --hard</code> 的内容吗？你应该小心使用它，因为你可能 lose 所有你的 changes。实际上，changes 并没有 lost，只要你 commit 它们一次，它们仍然在 Git 里面。要找到它们，你只需要使用 <code class="java">git reflog</code> command。</p>
+<p><code class="java">git reflog</code> command 会显示 repository 中所有 commits 及其 hashes 的列表，即使它们已经被 deleted 或 lost。你可以使用这些信息来 recover lost commits 或 branches。</p>
+<pre><code class="language-no-highlight">$ git reflog</code></pre>
+<h5 id="conclusion">结论</h5>
+<p>现在你明白了如何在 git 中 undo changes，希望你对所有这些 commands 更有信心了。让我们总结一下最 essential 的几个。</p>
+<ul>
+<li>
+<p>要 reset 这个 commit，使用 <code class="java">git reset --soft</code> 并保留 staging area 和 working tree 的状态，使用 <code class="java">git reset --mixed</code> 只保留 working tree 的状态，使用 <code class="java">git reset --hard</code> 则同时 undo working tree 中的 changes。</p>
+</li>
+<li>
+<p>要创建新的 commit 来 revert 所指向的那个 commit 中的所有 changes，使用 <code class="java">git revert.</code></p>
+</li>
+<li>
+<p>要找到之前被 resetting 的 commits，使用 <code class="java">git reflog</code> command。</p>
+</li>
+</ul>

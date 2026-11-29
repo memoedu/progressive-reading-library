@@ -1,0 +1,115 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3585",
+  "knowledge_graph": {
+    "current_topic_id": 128,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      251,
+      195,
+      1264,
+      128
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Object-oriented programming / Class hierarchies / Building class hierarchies / Referencing subclass objects",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 251,
+        "parent_id": 1258,
+        "title": "Object-oriented programming",
+        "url": "https://hyperskill.org/knowledge-map/251"
+      },
+      {
+        "id": 195,
+        "parent_id": 251,
+        "title": "Class hierarchies",
+        "url": "https://hyperskill.org/knowledge-map/195"
+      },
+      {
+        "id": 1264,
+        "parent_id": 195,
+        "title": "Building class hierarchies",
+        "url": "https://hyperskill.org/knowledge-map/1264"
+      }
+    ]
+  },
+  "topic": {
+    "id": 128,
+    "title": "Referencing subclass objects",
+    "theory": 3585,
+    "parent_id": 1264,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      491
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 3585,
+    "title": "Referencing subclass objects",
+    "topic": 128,
+    "topic_theory": 3585,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:32:51.446000Z",
+    "content_updated_at": "2025-02-13T11:08:50.462000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>As you know, in Java, classes are organized into a hierarchy, which allows us to refer to objects in different ways. A class that is derived from another class is called a subclass. A class from which the subclass is derived is called a superclass. In this topic, you will learn the two ways to refer to a subclass object. You will find out when it is a good idea to use a superclass reference and what restrictions you should keep in mind. </p>\n<h5 id=\"how-to-refer-to-a-subclass-object\">How to refer to a subclass object</h5>\n<p>There are two ways to refer to a subclass object:</p>\n<p><strong>1. Using the subclass reference</strong>: you can use the subclass reference to refer to its object;</p>\n<p><strong>2. Using the superclass reference</strong>: you can use a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3585\" target=\"_blank\" title=\"In Java, a reference variable is a variable that refers to an object or instance of a class. | When an object is created using the new operator, it returns a reference in memory where the object is located. With this reference, you can access and modify the object's fields. Multiple variables can refer to the same object through a reference. It is also possible to create two independent objects with the same field's content, but it's important to note that references to such objects are different. Assigning one value of a reference variable to another creates a copy of the reference rather than the value itself. Comparing reference types using '==' checks if the references point to the same object, whereas comparing primitive types checks for value equality. When comparing two variables of a reference type, it compares the references (memory addresses) rather than the actual values. A variable of a reference type can refer to a special value that represents the fact that it is not initialized yet or does not have a value. This is different from primitive types, where a variable stores the actual value, whereas a variable of a reference type stores a memory address (reference) where the data is located.\">reference variable</a> of the superclass to refer to any subclass object derived from that superclass because a subclass is a special case of the superclass.</p>\n<p>Let's consider an example of a class hierarchy.</p>\n<pre><code class=\"language-java\">class Person {\n\n    protected String name;\n    protected int yearOfBirth;\n    protected String address;\n\n    // public getters and setters for all fields\n}\n\nclass Client extends Person {\n\n    protected String contractNumber;\n    protected boolean gold;\n\n    // public getters and setters for all fields\n}\n\nclass Employee extends Person {\n\n    protected Date startDate;\n    protected Long salary;\n\n    // public getters and setters for all fields\n}\n</code></pre>\n<p>As you know, each of the presented classes has a default no-args constructor.</p>\n<p>Now let's see both approaches to the reference in action.</p>\n<p>1. <strong>Subclass reference</strong>. We can create instances of the subclasses using the constructor:</p>\n<pre><code class=\"language-java\">Person person = new Person(); // the reference is Person, the object is Person\nClient client = new Client(); // the reference is Client, the object is Client\nEmployee employee = new Employee(); // the reference is Employee, the object is Employee</code></pre>\n<p>In this case, we used<strong> subclass references</strong> because the types of the references and the created object are the same.</p>\n<p>2. <strong>Superclass reference</strong>. When creating objects using the constructor, we can refer to a subclass object using the reference to the superclass:</p>\n<pre><code class=\"language-java\">Person client = new Client(); // the reference is Person, the object is Client\nPerson employee = new Employee(); // the reference is Person, the object is Employee\n</code></pre>\n<p>In this case, we used the <strong>superclass reference</strong> because the references have the type of the superclass and the actual types of created objects are subclasses.</p>\n<p>Remember, that: </p>\n<ul><li><p>you cannot assign an object of one subclass to a reference of another subclass because they don't inherit each other:</p></li></ul>\n<pre><code class=\"language-java\">Client whoIsIt = new Employee(); // it's impossible</code></pre>\n<ul><li><p>you cannot assign an object of the parent class to the reference of its subclass:</p></li></ul>\n<pre><code class=\"language-java\">Client client = new Person(); // it's impossible too</code></pre>\n<p></p>\n<div class=\"alert alert-primary\"><p>The basic rule goes like this: <br/>If class A is a superclass of class B and class B is a superclass of class C then a variable of class A can reference any object derived from that class (for instance, objects of the class B and the class C). This is possible because each subclass object is an object of its superclass but not vice versa.</p></div>\n<p></p>\n<h5 id=\"accessing-fields-and-methods-through-a-superclass-reference\">Accessing fields and methods through a superclass reference</h5>\n<p>We can use a superclass reference for any subclass object derived from it. However, we cannot access specific members of the subclass through the base class reference. We have access only to those members of the object that are defined by the type of reference.</p>\n<p>Here is an example; in the considered hierarchy, each class has getters and setters to access protected fields from the outside.</p>\n<pre><code class=\"language-java\">Person employee = new Employee();\n\nemployee.setName(\"Ginger R. Lee\"); // Ok\nemployee.setYearOfBirth(1980); // Ok\nemployee.setSalary(30000); // Compile-time error, the base class \"doesn't know\" about the method\n</code></pre>\n<p>The superclass <code class=\"language-java\">Person</code> doesn't have the method <code class=\"language-java\">setSalary</code> of the class <code class=\"language-java\">Employee</code>. You cannot invoke the method through the superclass reference. The same rule holds for fields.</p>\n<h5 id=\"casting-between-superclass-and-subclass\">Casting between superclass and subclass</h5>\n<p>You can always cast an object of a subclass to its superclass. It may also be possible to cast an object of a superclass type to a subclass, but only if the object is an instance of this subclass, otherwise a <code class=\"language-java\">ClassCastException</code> will be thrown. Be careful when casting a class to its subclass.</p>\n<pre><code class=\"language-java\">Person person = new Client();\n\nClient clientAgain = (Client) person; // it's ok\nEmployee employee = (Employee) person; // the ClassCastException occurs here\n</code></pre>\n<p>After successfully casting a superclass to a subclass, we can access subclass-specific members.</p>\n<h5 id=\"when-to-use-the-superclass-reference\">When to use the superclass reference</h5>\n<p>When to use a superclass reference in practice may not be so obvious. Moreover, using a superclass reference imposes some restrictions on accessing class members. There are two common cases:</p>\n<ul><li><p>processing an array (or another collection) of objects which have different types from the same hierarchy;</p></li><li><p>a method that accepts an object of the base class, but can also work with objects of its subclasses.</p></li></ul>\n<p>What we did is we combined both of these cases into a single example. Our method called <code class=\"language-java\">printNames</code> takes an array of <code class=\"language-java\">Person</code> and displays the names.</p>\n<pre><code class=\"language-java\">public static void printNames(Person[] persons) {\n    for (Person person : persons) {\n        System.out.println(person.getName());\n    }\n}</code></pre>\n<p>This method will work for an array with <code class=\"language-java\">Person</code>, <code class=\"language-java\">Client</code> and <code class=\"language-java\">Employee</code> objects.</p>\n<pre><code class=\"language-java\">Person person = new Employee();\nperson.setName(\"Ginger R. Lee\");\n\nClient client = new Client();\nclient.setName(\"Pauline E. Morgan\");\n\nEmployee employee = new Employee();\nemployee.setName(\"Lawrence V. Jones\");\n\nPerson[] persons = {person, client, employee};\n\nprintNames(persons);</code></pre>\n<p>The output is exactly as we expected:</p>\n<pre><code class=\"language-java\">Ginger R. Lee\nPauline E. Morgan\nLawrence V. Jones</code></pre>\n<p>As you can see, base class references have applications in some practical cases. Other cases of using superclass references will be considered in topics related to <strong>polymorphism</strong>.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>You can refer to a subclass object in two ways, using the subclass or the superclass reference. A superclass reference can be used for any of its subclass objects but you cannot assign an object of the parent class to the reference of its subclass. Remember, that when referring to objects with a superclass reference you cannot invoke methods and fields of a subclass.</p>\n<p>You can always cast an object of a subclass to a superclass —  and vice versa, but only if the object is indeed an instance of the subclass. </p>\n<p>In practice, a superclass reference can be successfully applied when processing an array of objects which have the same parent class or when there is a method that accepts an object of the base class. You will learn about other cases of superclass references in topics related to polymorphism.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "how-to-refer-to-a-subclass-object",
+          "title": "How to refer to a subclass object"
+        },
+        {
+          "id": "accessing-fields-and-methods-through-a-superclass-reference",
+          "title": "Accessing fields and methods through a superclass reference"
+        },
+        {
+          "id": "casting-between-superclass-and-subclass",
+          "title": "Casting between superclass and subclass"
+        },
+        {
+          "id": "when-to-use-the-superclass-reference",
+          "title": "When to use the superclass reference"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

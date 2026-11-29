@@ -1,0 +1,98 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/18747",
+  "knowledge_graph": {
+    "current_topic_id": 2041,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      95,
+      2041
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Methods / Passing arguments to method",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 95,
+        "parent_id": 1258,
+        "title": "Methods",
+        "url": "https://hyperskill.org/knowledge-map/95"
+      }
+    ]
+  },
+  "topic": {
+    "id": 2041,
+    "title": "Passing arguments to method",
+    "theory": 18747,
+    "parent_id": 95,
+    "depth": 5,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      1033,
+      309
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 18747,
+    "title": "Passing arguments to method",
+    "topic": 2041,
+    "topic_theory": 18747,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T23:15:44.568000Z",
+    "content_updated_at": "2025-02-13T11:12:00.287000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>In this topic, we will talk about an important feature of programming languages that is a must for every programmer: you will learn how JVM passes arguments to a method. The topic will be based on practical examples, and we strongly recommend that you write and execute all the code yourself.</p>\n<h5 id=\"brief-overview\">Brief overview</h5>\n<p>When working with Java, you should be aware of two mechanisms for passing an argument to a method. They are:</p>\n<ul>\n<li><strong>Pass-by-value.</strong> This<strong> </strong>approach is used when passing primitive data types. In this case, we pass a copy of the variable value and whatever happens to the copy does not affect the original <a class=\"theory-lookup not-relevant\" href=\"/learn/step/18747\" target=\"_blank\" title=\"In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.\">variable</a> value. </li>\n<li><strong>Pass-by-reference</strong>. This one is a bit more complicated. In fact, Java does not implement this approach in its pure form. Instead of passing a reference to an object, we pass a copy of the reference. That is, we <strong>pass a reference by value</strong>. It is used for reference types. In this approach, a method gets access to the object and can change its state.</li>\n</ul>\n<p>Don't worry if the idea behind these approaches still seems a bit vague to you. We will explore both of them in the following sections. </p>\n<h5 id=\"passing-primitive-types\">Passing primitive types</h5>\n<p>As we mentioned in the previous section, <a class=\"theory-lookup not-relevant\" href=\"/learn/step/18747\" target=\"_blank\" title=\"In Java, a primitive type is one of eight built-in data types provided by the language. | They are represented by keywords and are not objects, unlike reference types. Primitive types are divided into groups based on their meaning, and each group operates similarly but has different sizes and ranges of value. The most commonly used primitive type is `int`, which represents an integer number. Java also provides several types for integer and fractional numbers, which are often used in arithmetic expressions. Primitive types store their value directly, unlike reference types that store a reference to an object located elsewhere.\">primitive types</a> in Java are passed by value. Now it is time to see how it works in practice:</p>\n<pre><code class=\"language-java\">public class PassArgumentsDemo {\n    public static void main(String[] args) {\n        int javaReleaseYear = 1995;\n\n        // num = copy of javaReleaseYear value\n        increment(javaReleaseYear);\n\n        System.out.println(javaReleaseYear); // 1995\n    }\n\n    public static void increment(int num) {\n        num++;\n    }\n}</code></pre>\n<p>In this simple example, you can understand how the pass-by-value mechanism works. A copy of the <code class=\"language-java\">javaReleaseYear</code> variable value was made and assigned to the <code class=\"language-java\">num</code> variable. Therefore, no matter how the <code class=\"language-java\">num</code> value changes inside the <code class=\"language-java\">increment(int num)</code> method, it will not affect the <code class=\"language-java\">javaReleaseYear</code> value. </p>\n<h5 id=\"passing-reference-types\">Passing reference types</h5>\n<p>To understand this approach, we have to dig deeper. First, let's understand what a reference is. When we create an object, it is stored in the heap and has its physical address in memory. In some languages, for example in C++, it is possible to store this address in a variable. Let's imagine such an object: <code class=\"language-java\">Object obj = new Object()</code>. In this case, the <code class=\"language-java\">obj</code> variable would store the physical address of the created object. In C++ such variables are called <strong>pointers</strong>.</p>\n<p>In Java, we do not store the physical address of an object in a variable — the reference does it for us. Variables are assigned with references that store object addresses. So, reference type variables store the reference instead of the value, which is copied and passed to the method. That's why when passing a reference type we have access to the object and can change its state: we have a copy of the reference storing the object's physical address.<br/>\nLet's move on to practice. First, we will create a class with a single field and the necessary class members.<br/>\n</p>\n<div class=\"alert alert-primary\">Further in the theory section and in practical tasks, we will use the <code class=\"language-java\">ProgrammingLanguage</code> class from the code below.</div>\n<p></p>\n<pre><code class=\"language-java\">class ProgrammingLanguage {\n    private int releaseYear;\n\n    public ProgrammingLanguage(int releaseYear) {\n        this.releaseYear= releaseYear;\n    }\n\n    public int getReleaseYear() {\n        return releaseYear;\n    }\n\n    public void setReleaseYear(int releaseYear) {\n        this.releaseYear = releaseYear;\n    }\n}</code></pre>\n<p>We will set the initial value for the <code class=\"language-java\">releaseYear</code> field and change it later:</p>\n<pre><code class=\"language-java\">public class PassArgumentsDemo {\n    public static void main(String[] args) {\n        ProgrammingLanguage java = new ProgrammingLanguage(1995);\n        System.out.println(java.getReleaseYear()); // 1995\n\n        // language = copy of java reference to the object\n        updateReleaseYear(java, 2011);\n\n        System.out.println(java.getReleaseYear()); // 2011\n    }\n\n    public static void updateReleaseYear(ProgrammingLanguage language, int year) {\n        language.setReleaseYear(year);\n    }\n}</code></pre>\n<p>In this example, we can see the behavior described above: we passed a <code class=\"language-java\">ProgrammingLanguage</code> type variable to the method, the <code class=\"language-java\">language</code> variable received a copy of the <code class=\"language-java\">java</code> variable object reference and was able to change the instance variable <code class=\"language-java\">releaseYear</code> value.<br/>\n<br/>\n</p>\n<div class=\"alert alert-primary\"><code class=\"language-java\">String</code> and all wrapper classes are reference types but passing them as an argument will not change the original value since they are all immutable classes.</div>\n<p></p>\n<p>In such examples, it is important to take one detail into account. When we passed a <code class=\"language-java\">ProgrammingLanguage</code> type object, we were able to change the value of its field. But what if we passed this field to the method separately?</p>\n<pre><code class=\"language-java\">public class PassArgumentsDemo {\n    public static void main(String[] args) {\n        ProgrammingLanguage java = new ProgrammingLanguage(1995);\n        System.out.println(java.getReleaseYear()); // 1995\n\n        updateReleaseYear(java.getReleaseYear(), 2011);\n\n        System.out.println(java.getReleaseYear()); // 1995\n    }\n\n    public static void updateReleaseYear(int actualReleaseYear, int year) {\n        System.out.println(actualReleaseYear); // 1995\n\n        actualReleaseYear = year;\n\n        System.out.println(actualReleaseYear); // 2011\n    }\n}</code></pre>\n<p>Of course, <code class=\"language-java\">releaseYear</code> is an instance variable, but we do not pass it through the object inside which it is located. Instead, we pass it directly as a primitive type variable, so it is passed using the <strong>pass-by-value</strong> mechanism like a primitive type.<br/>\nKeep in mind that you can not change or remove the physical address stored by the reference. Look at this code sample:</p>\n<pre><code class=\"language-java\">public class PassArgumentsDemo {\n    public static void main(String[] args) {\n        ProgrammingLanguage java = new ProgrammingLanguage(1995);\n        System.out.println(java.getReleaseYear()); // 1995\n\n        referenceDemo(java, 2011);\n\n        System.out.println(java.getReleaseYear()); // 1995\n    }\n\n    public static void referenceDemo(ProgrammingLanguage language, int year) {\n        System.out.println(language.getReleaseYear()); // 1995\n\n        language = new ProgrammingLanguage(year);\n\n        System.out.println(language.getReleaseYear()); // 2011\n    }\n}</code></pre>\n<p>Inside the method main, we created an object whose physical address is stored in a reference (let's call it <code class=\"language-java\">ref#1</code>), and assigned it to the <code class=\"language-java\">java</code> variable. Inside the method <code class=\"language-java\">referenceDemo</code>, we created a new object whose physical address is stored by another reference accordingly named <code class=\"language-java\">ref#2</code>. We did not change the address <code class=\"language-java\">ref#1</code> stores: it is impossible. So, after creating the new object, inside that method, the <code class=\"language-java\">language</code> variable has nothing in common with the <code class=\"language-java\">java</code> variable.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>In this topic, we discussed a very important mechanism each developer should know. Note that in Java we only use <strong>pass-by-value</strong>, though we have a mechanism providing us with the <strong>pass-by-reference</strong> effect for reference types. Practice using the samples we provided, make some changes and run your code —  it will help you master the topic.<br/>\nIf you are curious about pointers, we encourage you to do some research. We recommend you search for info on the difference between <strong>pointers</strong> and <strong>references</strong> in C++ and about the <strong>pass-by-pointer</strong> approach.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "brief-overview",
+          "title": "Brief overview"
+        },
+        {
+          "id": "passing-primitive-types",
+          "title": "Passing primitive types"
+        },
+        {
+          "id": "passing-reference-types",
+          "title": "Passing reference types"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

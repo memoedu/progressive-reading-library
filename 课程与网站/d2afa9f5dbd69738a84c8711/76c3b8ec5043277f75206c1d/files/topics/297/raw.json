@@ -1,0 +1,87 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/4882",
+  "knowledge_graph": {
+    "current_topic_id": 297,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      79,
+      1278,
+      297
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Multithreading / Basics of threads / Exceptions in threads",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 79,
+        "parent_id": 1215,
+        "title": "Multithreading",
+        "url": "https://hyperskill.org/knowledge-map/79"
+      },
+      {
+        "id": 1278,
+        "parent_id": 79,
+        "title": "Basics of threads",
+        "url": "https://hyperskill.org/knowledge-map/1278"
+      }
+    ]
+  },
+  "topic": {
+    "id": 297,
+    "title": "Exceptions in threads",
+    "theory": 4882,
+    "parent_id": 1278,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      72
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 4882,
+    "title": "Exceptions in threads",
+    "topic": 297,
+    "topic_theory": 4882,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:46:11.433000Z",
+    "content_updated_at": "2024-10-03T11:13:01.879000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>If one of the threads of your program throws an exception that is not caught by any method within the invocation stack, the thread will be terminated. If such an exception occurs in a single-threaded program, the entire program will stop, because the JVM terminates the running program as soon as there are no more <strong>non-daemon</strong> threads left.</p>\n<p>Here is a tiny example:</p>\n<pre><code class=\"language-java\">public class SingleThreadProgram {\n    public static void main(String[] args) {\n        System.out.println(2 / 0);\n    }\n}</code></pre>\n<p>This program outputs:</p>\n<pre><code class=\"language-java\">Exception in thread \"main\" java.lang.ArithmeticException: / by zero\n  at org.example.multithreading.exceptions.SingleThreadProgram.main(SingleThreadProgram.java:6)\n\nProcess finished with exit code 1</code></pre>\n<p>The code <code class=\"language-java\">1</code> means the process was finished with an error.</p>\n<p>If an error occurs inside a new thread we've created, the whole process will not be stopped:</p>\n<pre><code class=\"language-java\">public class ExceptionInThreadExample {\n    public static void main(String[] args) throws InterruptedException {\n        Thread thread = new CustomThread();\n        thread.start();\n        thread.join(); // wait for thread with exception to terminate\n        System.out.println(\"I am printed!\"); // this line will be printed\n    }\n}\n\nclass CustomThread extends Thread {\n\n    @Override\n    public void run() {\n        System.out.println(2 / 0);\n    }\n}</code></pre>\n<p>Despite the uncaught exception, the program will be successfully completed.</p>\n<pre><code class=\"language-java\">Exception in thread \"Thread-0\" java.lang.ArithmeticException: / by zero  at org.example.multithreading.exceptions.CustomThread.run(ExceptionInThreadExample.java:15)\nI am printed!\n\nProcess finished with exit code 0</code></pre>\n<p>The code <code class=\"language-java\">0</code> means the process successfully finished.</p>\n<p>Exceptions in different threads are handled independently. While the process has an alive non-<a class=\"theory-lookup not-relevant\" href=\"/learn/step/4882\" target=\"_blank\" title=\"In Java, a daemon thread is a low-priority thread that runs in the background to perform tasks such as garbage collection. | Unlike non-daemon threads, the Java Virtual Machine (JVM) does not wait for daemon threads to finish before exiting. Instead, the JVM exits when all non-daemon threads have completed execution. Daemon threads are often used for performing tasks that do not require user interaction or a specific order of execution. When creating a custom thread, you can designate it as a daemon by calling the `setDaemon()` method before starting the thread.\">daemon thread</a>, it won't be stopped in case an uncaught exception occurs. Still the good practice is to handle exceptions in threads.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": []
+    }
+  }
+}

@@ -1,0 +1,861 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-119",
+  "title": "toString()",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.251",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Object-oriented programming"
+        }
+      ]
+    },
+    {
+      "id": "category.195",
+      "parentId": "category.251",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Class hierarchies"
+        }
+      ]
+    },
+    {
+      "id": "category.1266",
+      "parentId": "category.195",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "The base class"
+        }
+      ]
+    },
+    {
+      "id": "topic.119",
+      "parentId": "category.1266",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "toString()"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.1",
+      "parentId": "topic.119",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用默认的 toString"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.2",
+      "parentId": "topic.119.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "根 Java 类 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Object`"
+        },
+        {
+          "kind": "text",
+          "value": " 有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 来获取一个对象的 string representation。如果你希望有一个 string representation，就在你的类中 override 这个 method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.3",
+      "parentId": "topic.119.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "首先，让我们考虑一个基于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Object`"
+        },
+        {
+          "kind": "text",
+          "value": " class 提供的默认 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString()`"
+        },
+        {
+          "kind": "text",
+          "value": " implementation 的示例。"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.4",
+      "parentId": "topic.119.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Account`"
+        },
+        {
+          "kind": "text",
+          "value": " class。它有三个 fields 和一个 constructor。"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.5",
+      "parentId": "topic.119.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Account {\n\n    private long id;\n    private String code;\n    private Long balance;\n\n    public Account(long id, String code, Long balance) {\n        this.id = id;\n        this.code = code;\n        this.balance = balance;\n    }\n    \n    // getters and setters\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.6",
+      "parentId": "topic.119.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们创建这个 class 的一个 instance，并获取那个 instance 的 string representation："
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.7",
+      "parentId": "topic.119.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Account account = new Account(1121, \"111-123\", 400_000L);\n\nString accString = account.toString(); // org.demo.example.Account@27082746"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.8",
+      "parentId": "topic.119.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`org.demo.example.Account@27082746`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 string 并不完全是我们想看到的。我们这里得到的是完整的 class name 和这个对象的 hashcode。这是 method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString()`"
+        },
+        {
+          "kind": "text",
+          "value": " 的默认 behavior。"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.9",
+      "parentId": "topic.119",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在声明一个 class 时 Overriding toString"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.10",
+      "parentId": "topic.119.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果我们想在对象的 string representation 中包含 fields，就应该 override "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 的标准 behavior。"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.11",
+      "parentId": "topic.119.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Account`"
+        },
+        {
+          "kind": "text",
+          "value": " class 的另一个版本，其中我们 override 了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString()`"
+        },
+        {
+          "kind": "text",
+          "value": " method："
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.12",
+      "parentId": "topic.119.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Account {\n\n    private long id;\n    private String code;\n    private Long balance;\n\n    public Account(long id, String code, Long balance) {\n        this.id = id;\n        this.code = code;\n        this.balance = balance;\n    }\n    \n    // getters and setters\n\n    @Override\n    public String toString() {\n        return \"Account{id=\" + id + \",code=\" + code + \",balance=\" + balance + \"}\";\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.13",
+      "parentId": "topic.119.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们创建这个 class 的一个 instance，并获取那个 instance 的 string representation： "
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.14",
+      "parentId": "topic.119.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Account account = new Account(1121, \"111-123\", 400_000L);\n\nString accString = account.toString(); // Account{id=1121,code=111-123,balance=400000}"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.15",
+      "parentId": "topic.119.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "与默认的 string representation 相比，这个给了我们更多关于这个对象及其 attributes 的信息。"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.16",
+      "parentId": "topic.119.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "String representations 对于 debugging 和 logging 非常有用。你可以使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 在标准输出中显示一个对象的 string representation："
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.17",
+      "parentId": "topic.119.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "// option 1\nSystem.out.println(account.toString());\n\n// option 2\nSystem.out.println(account);"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.18",
+      "parentId": "topic.119.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一些现代的 IDEs，例如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*IntelliJ IDEA*"
+        },
+        {
+          "kind": "text",
+          "value": "，允许自动生成被 override 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString()`"
+        },
+        {
+          "kind": "text",
+          "value": " method。如果你的 class 有很多 fields，这非常方便。"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.19",
+      "parentId": "topic.119",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 subclassing 时 Overriding toString"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.20",
+      "parentId": "topic.119.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你有一个 class hierarchy，你也可以 override "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString()`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.21",
+      "parentId": "topic.119.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里是一个包含两个 classes 的 hierarchy："
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.22",
+      "parentId": "topic.119.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Person`"
+        },
+        {
+          "kind": "text",
+          "value": "，带有一个 string field "
+        },
+        {
+          "kind": "markdown",
+          "value": "`name`"
+        },
+        {
+          "kind": "text",
+          "value": "；"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.23",
+      "parentId": "topic.119.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Employee`"
+        },
+        {
+          "kind": "text",
+          "value": "，它 extends "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Person`"
+        },
+        {
+          "kind": "text",
+          "value": " 并添加了 field "
+        },
+        {
+          "kind": "markdown",
+          "value": "`salary`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.24",
+      "parentId": "topic.119.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Person {\n\n    protected String name;\n\n    public Person(String name) {\n        this.name = name;\n    }\n\n    @Override\n    public String toString() {\n        return \"Person{name=\" + name + \"}\";\n    }\n}\n\nclass Employee extends Person {\n\n    protected long salary;\n\n    public Employee(String name, long salary) {\n        super(name);\n        this.salary = salary;\n    }\n\n    @Override\n    public String toString() {\n        return \"Employee{name=\" + name + \",salary=\" + salary + \"}\";\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.25",
+      "parentId": "topic.119.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在处理 hierarchies 时，将 class name 包含在 string representation 中被认为是一种 good practice。"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.26",
+      "parentId": "topic.119.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们创建这两个 classes 的对象，并将它们作为 strings 打印出来："
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.27",
+      "parentId": "topic.119.body.19",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Person person = new Person(\"Helena\");\nEmployee employee = new Employee(\"Michael\", 10_000);\n\nSystem.out.println(person);   // Person{name=Helena}\nSystem.out.println(employee); // Employee{name=Michael,salary=10000}"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.28",
+      "parentId": "topic.119",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "override toString 时可能的问题"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.29",
+      "parentId": "topic.119.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "override "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 到目前为止看起来非常简单，但如果你的 class 有一个另一个 class 作为 field 的 type 呢？有时它可能引起 error。"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.30",
+      "parentId": "topic.119.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "看下面这个带有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Person`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Passport`"
+        },
+        {
+          "kind": "text",
+          "value": " classes 的 example。为了让代码更紧凑，我们不在代码中包含 getters 和 setters。"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.31",
+      "parentId": "topic.119.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Person {\n\n    private String name;\n    private Passport passport;\n    \n    // getters and setters\n    \n    @Override\n    public String toString() {\n        return \"Person{name='\" + name + \",passport=\" + passport + \"}\";\n    }\n}\n\nclass Passport {\n    \n    private String country;\n    private String number;\n    \n    // getters and setters\n\n    @Override\n    public String toString() {\n        return \"Passport{country=\" + country + \",number=\" + number + \"}\";\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.32",
+      "parentId": "topic.119.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "\n 如果一个人没有 passport（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "），string representation 将包含 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.33",
+      "parentId": "topic.119.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里是一个两个 objects 的 example。"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.34",
+      "parentId": "topic.119.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Passport passport = new Passport();\npassport.setNumber(\"4343999\");\npassport.setCountry(\"Austria\");\n\nPerson person = new Person();\nperson.setName(\"Michael\");\nSystem.out.println(person);  // first print\n\nperson.setPassport(passport);\nSystem.out.println(person);  // second print"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.35",
+      "parentId": "topic.119.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这段代码打印："
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.36",
+      "parentId": "topic.119.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Person{name=Michael,passport=null} // first print\nPerson{name=Michael, passport=Passport{country=Austria, number=4343999}} // second print"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.37",
+      "parentId": "topic.119.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它运行得非常好，这里没有问题！但如果 passport 有指向 person 的 backward reference，并试图获取 person 的 string representation 呢？"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.38",
+      "parentId": "topic.119.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们向 class "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Passport`"
+        },
+        {
+          "kind": "text",
+          "value": " 添加以下 field 和相应的 setter："
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.39",
+      "parentId": "topic.119.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "private Person owner;"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.40",
+      "parentId": "topic.119.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们也按如下方式修改 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString()`"
+        },
+        {
+          "kind": "text",
+          "value": " method："
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.41",
+      "parentId": "topic.119.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "@Override\npublic String toString() {\n    return \"Passport{country=\" + country + \",number=\" + number + \",owner=\" + owner + \"}\";\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.42",
+      "parentId": "topic.119.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当我们创建两个 objects 时，让我们把 owner 设置为 passport："
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.43",
+      "parentId": "topic.119.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "passport.setOwner(person);\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.44",
+      "parentId": "topic.119.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在我们遇到了大问题——程序试图获取 person 的 string representation，而它包含 passport 的 string representation，后者又包含 person 的 string representation。它导致 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.lang.StackOverflowError`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.45",
+      "parentId": "topic.119.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有几种方法可以修复这种情况："
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.46",
+      "parentId": "topic.119.body.45",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "不要在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 中包含由你的 classes 表示的 fields；"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.47",
+      "parentId": "topic.119.body.45",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "从其中一个 class 中排除 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 中的 field。"
+        }
+      ]
+    },
+    {
+      "id": "topic.119.body.48",
+      "parentId": "topic.119.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "所以，在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString`"
+        },
+        {
+          "kind": "text",
+          "value": " method 中包含 fields 时要小心。考虑 classes 之间的 references。如果你不需要任何信息，最好排除它。从长远来看，这会让你免于 fatal mistakes。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3584",
+    "upstreamTopicId": 119,
+    "originalContentSha256": "0bd59e7eb9ba3dde09615e28f5dd347ec73b5f44a79c2c6915e2bbb74b244261"
+  }
+}

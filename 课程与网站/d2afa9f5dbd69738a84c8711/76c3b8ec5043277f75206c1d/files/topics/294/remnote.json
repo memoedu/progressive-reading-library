@@ -1,0 +1,941 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-294",
+  "title": "Custom threads",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.79",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Multithreading"
+        }
+      ]
+    },
+    {
+      "id": "category.1278",
+      "parentId": "category.79",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Basics of threads"
+        }
+      ]
+    },
+    {
+      "id": "topic.294",
+      "parentId": "category.1278",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Custom threads"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.1",
+      "parentId": "topic.294",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**main**"
+        },
+        {
+          "kind": "text",
+          "value": " thread 是一个起点，你可以从它 spawn 新的 threads 来 perform 你的 tasks。要做到这一点，你必须编写要在 separated thread 中执行的代码，然后 start 它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.2",
+      "parentId": "topic.294",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "创建 custom threads"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.3",
+      "parentId": "topic.294.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 有两种主要方式来 create 一个执行你所需 task 的新 thread。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.4",
+      "parentId": "topic.294.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "通过 extending "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Thread`"
+        },
+        {
+          "kind": "text",
+          "value": " class 并 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[overriding](https://hyperskill.org/learn/step/4876)"
+        },
+        {
+          "kind": "text",
+          "value": " 它的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`run`"
+        },
+        {
+          "kind": "text",
+          "value": " method；"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.5",
+      "parentId": "topic.294.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class HelloThread extends Thread {\n\n    @Override\n    public void run() {\n        String helloMsg = String.format(\"Hello, I'm %s\", getName());\n        System.out.println(helloMsg);\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.6",
+      "parentId": "topic.294.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "通过 implementing "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Runnable`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 并将该 implementation 传递给 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Thread`"
+        },
+        {
+          "kind": "text",
+          "value": " class 的 constructor。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.7",
+      "parentId": "topic.294.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class HelloRunnable implements Runnable {\n\n    @Override\n    public void run() {\n        String threadName = Thread.currentThread().getName();\n        String helloMsg = String.format(\"Hello, I'm %s\", threadName);\n        System.out.println(helloMsg);\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.8",
+      "parentId": "topic.294.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这两种情况下，你都应该 override "
+        },
+        {
+          "kind": "markdown",
+          "value": "`run`"
+        },
+        {
+          "kind": "text",
+          "value": " method，它是一个常规的 Java method，包含用于 perform 一个 task 的代码。选择哪种方式取决于该 task 以及你的偏好。如果你 extend "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Thread`"
+        },
+        {
+          "kind": "text",
+          "value": " class，你可以接受 base class 的 fields 和 methods，但你不能 extend 其他 classes，因为 Java 没有 classes 的 multiple-inheritance。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.9",
+      "parentId": "topic.294.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下分别是按上述方式得到的两个 objects："
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.10",
+      "parentId": "topic.294.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Thread t1 = new HelloThread(); // a subclass of Thread\n\nThread t2 = new Thread(new HelloRunnable()); // passing runnable"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.11",
+      "parentId": "topic.294.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "还有另一种指定你的 thread 的 name 的方式，即把它传递给 constructor："
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.12",
+      "parentId": "topic.294.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Thread myThread = new Thread(new HelloRunnable(), \"my-thread\");"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.13",
+      "parentId": "topic.294.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你已经熟悉 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[lambda expressions](https://hyperskill.org/learn/step/4876)"
+        },
+        {
+          "kind": "text",
+          "value": "，你可以像这样完成整件事："
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.14",
+      "parentId": "topic.294.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Thread t3 = new Thread(() -> {\n    System.out.println(String.format(\"Hello, I'm %s\", Thread.currentThread().getName()));\n});"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.15",
+      "parentId": "topic.294.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在你已经为 threads 创建了 objects，但还没有完成。要 perform 你需要的 tasks，你必须 start 它们。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.16",
+      "parentId": "topic.294",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Starting threads"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.17",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Thread`"
+        },
+        {
+          "kind": "text",
+          "value": " class 有一个名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`start()`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 method，用于 start 一个 thread。在你 invoke 这个 method 之后的某个时刻，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`run`"
+        },
+        {
+          "kind": "text",
+          "value": " method 会被自动 invoke，但它不会立即发生。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.18",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "假设在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**main**"
+        },
+        {
+          "kind": "text",
+          "value": " method 内部，你创建一个名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`t`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HelloThread`"
+        },
+        {
+          "kind": "text",
+          "value": " object 并 start 它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.19",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Thread t = new HelloThread(); // an object representing a thread\nt.start();"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.20",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "最终，它会打印类似这样的内容："
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.21",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Hello, I'm Thread-0"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.22",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面这张图解释了 thread 实际上是如何 start 的，以及为什么它不会立即发生。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.23",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "image",
+          "assetId": "image-79a6aeed77f77ad7674c8a67c6b1a04e117253e385e19ac6585677f76e339d2d"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.24",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，在 start 一个 thread 与它真正开始工作（running）的时刻之间存在一些延迟。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.25",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "默认情况下，一个新的 thread 以 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**non-daemon**"
+        },
+        {
+          "kind": "text",
+          "value": " mode 运行。提醒："
+        },
+        {
+          "kind": "markdown",
+          "value": "**daemon**"
+        },
+        {
+          "kind": "text",
+          "value": " 与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**non-daemon**"
+        },
+        {
+          "kind": "text",
+          "value": " mode 的区别在于，当还有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**non-daemon**"
+        },
+        {
+          "kind": "text",
+          "value": " threads 剩余时，JVM 不会 terminate 正在运行的程序，而 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**daemon**"
+        },
+        {
+          "kind": "text",
+          "value": " threads 不会阻止 JVM terminate。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.26",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "不要混淆 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`run`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`start`"
+        },
+        {
+          "kind": "text",
+          "value": " 这两个 methods。如果你想在单独的 thread 中 execute "
+        },
+        {
+          "kind": "markdown",
+          "value": "`run`"
+        },
+        {
+          "kind": "text",
+          "value": " 内的代码，你必须 invoke "
+        },
+        {
+          "kind": "markdown",
+          "value": "`start`"
+        },
+        {
+          "kind": "text",
+          "value": "。如果你直接 invoke "
+        },
+        {
+          "kind": "markdown",
+          "value": "`run`"
+        },
+        {
+          "kind": "text",
+          "value": "，代码将在你调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`run`"
+        },
+        {
+          "kind": "text",
+          "value": " 的那个 thread 中执行。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.27",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你尝试 start 一个 thread 超过一次，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`start`"
+        },
+        {
+          "kind": "text",
+          "value": " method 会抛出 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`IllegalThreadStateException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.28",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "尽管在单个 thread 内所有 statements 都是按顺序执行的，但如果没有额外的措施，就无法确定多个 threads 之间 statements 的相对顺序，我们不会在本课中考虑这些措施。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.29",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "考虑以下 code："
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.30",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class StartingMultipleThreads {\n\n    public static void main(String[] args) {\n        Thread t1 = new HelloThread();\n        Thread t2 = new HelloThread();\n\n        t1.start();\n        t2.start();\n\n        System.out.println(\"Finished\");\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.31",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "显示 messages 的 order 可能不同。以下是其中一种："
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.32",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Hello, I'm Thread-1\nFinished\nHello, I'm Thread-0\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.33",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "甚至可能所有 threads 都在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**main**"
+        },
+        {
+          "kind": "text",
+          "value": " thread 打印 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**\"Finished\"：**"
+        },
+        {
+          "kind": "text",
+          "value": "之后才打印它们的 text"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.34",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Finished\nHello, I'm Thread-0\nHello, I'm Thread-1"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.35",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这意味着，即使我们为每个 thread 依次 call "
+        },
+        {
+          "kind": "markdown",
+          "value": "`start`"
+        },
+        {
+          "kind": "text",
+          "value": " method，我们也不知道 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`run`"
+        },
+        {
+          "kind": "text",
+          "value": " method 何时会被实际 call。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.36",
+      "parentId": "topic.294.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "不要依赖不同 threads 之间 statements 的 execution 的 order，除非你采取了特殊措施。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.37",
+      "parentId": "topic.294",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个简单的 multithreaded program"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.38",
+      "parentId": "topic.294.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们考虑一个带有两个 threads 的简单 multithreaded program。第一个 thread 从 standard input 读取 numbers 并打印它们的 squares。与此同时，"
+        },
+        {
+          "kind": "markdown",
+          "value": "**main**"
+        },
+        {
+          "kind": "text",
+          "value": " thread 偶尔向 standard output 打印 messages。两个 threads 同时工作。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.39",
+      "parentId": "topic.294.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里有一个在 loop 中读取 numbers 并对它们求平方的 thread。它有一个 break statement，如果给定的 number 是 0，就停止这个 loop。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.40",
+      "parentId": "topic.294.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class SquareWorkerThread extends Thread {\n    private final Scanner scanner = new Scanner(System.in);\n\n    public SquareWorkerThread(String name) {\n        super(name);\n    }\n\n    @Override\n    public void run() {\n        while (true) {\n            int number = scanner.nextInt();\n            if (number == 0) {\n                break;\n            }\n            System.out.println(number * number);\n        }\n        System.out.println(String.format(\"%s finished\", getName()));\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.41",
+      "parentId": "topic.294.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`main`"
+        },
+        {
+          "kind": "text",
+          "value": " method 内部，程序开始执行一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SquareWorkerThread`"
+        },
+        {
+          "kind": "text",
+          "value": " class 的 object，并向 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[standard output](https://hyperskill.org/learn/step/4876)"
+        },
+        {
+          "kind": "text",
+          "value": " 写入 messages。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.42",
+      "parentId": "topic.294.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class SimpleMultithreadedProgram {\n\n    public static void main(String[] args) {\n        Thread worker = new SquareWorkerThread(\"square-worker\");\n        worker.start(); // start a worker (not run!)\n\n        for (long i = 0; i < 5_555_555_543L; i++) {\n            if (i % 1_000_000_000 == 0) {\n                System.out.println(\"Hello from the main thread!\");\n            }\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.43",
+      "parentId": "topic.294.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下是一个带有 comments 的 inputs 和 outputs 的示例："
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.44",
+      "parentId": "topic.294.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Hello from the main thread!    // the program outputs it\n2                              // the program reads it\n4                              // the program outputs it\nHello from the main thread!    // outputs it\n3                              // reads it\n9                              // outputs it\n5                              // reads it\nHello from the main thread!    // outputs it\n25                             // outputs it\n0                              // reads it\nsquare-worker finished         // outputs it\nHello from the main thread!    // outputs it\nHello from the main thread!    // outputs it\n\nProcess finished with exit code 0"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.45",
+      "parentId": "topic.294.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，这个 program 执行两个 tasks "
+        },
+        {
+          "kind": "markdown",
+          "value": "**\"at the same time\"**"
+        },
+        {
+          "kind": "text",
+          "value": "： 一个在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**main**"
+        },
+        {
+          "kind": "text",
+          "value": " thread 中，另一个在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**worker**"
+        },
+        {
+          "kind": "text",
+          "value": " thread 中。它可能不是物理意义上的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**\"the same time\"**"
+        },
+        {
+          "kind": "text",
+          "value": "，然而，两个 tasks 都被给予了一些时间来执行。"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.46",
+      "parentId": "topic.294",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结论"
+        }
+      ]
+    },
+    {
+      "id": "topic.294.body.47",
+      "parentId": "topic.294.body.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在本主题中，我们了解了在 Java 中创建 threads 的基本步骤——要么通过 extending "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Threads`"
+        },
+        {
+          "kind": "text",
+          "value": "，要么通过 implementing "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Runnable`"
+        },
+        {
+          "kind": "text",
+          "value": "，以及在 Java 中处理 threads。最后，我们创建了一个简单的 multi-threaded application 来展示 java 中的 multithreading。现在让我们做一些 practice problems 来实践我们的知识。"
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "image-79a6aeed77f77ad7674c8a67c6b1a04e117253e385e19ac6585677f76e339d2d": {
+      "mime": "image/png",
+      "base64": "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",
+      "sha256": "79a6aeed77f77ad7674c8a67c6b1a04e117253e385e19ac6585677f76e339d2d"
+    }
+  },
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/4876",
+    "upstreamTopicId": 294,
+    "originalContentSha256": "7cccaaaad91a6c80974ff0c8138ecfcc5a34fa5e1c2a83218f6b9c1a08150dbf"
+  }
+}

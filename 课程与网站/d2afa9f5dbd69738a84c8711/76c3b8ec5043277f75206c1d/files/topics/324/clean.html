@@ -1,0 +1,96 @@
+<p>如果你想理解 <a class="theory-lookup not-relevant" href="/learn/step/5761" target="_blank" title="In Java, the factory pattern is a creational design pattern that provides an interface for creating objects in a superclass, but allows subclasses to alter the type of objects that will be created. | It's like being the CEO of a factory where you have an engineer who can create any type of product based on the specifications provided. The factory method pattern defines an interface for creating an object, but lets subclasses decide which class to instantiate. The factory pattern allows a class to delegate instantiation to subclasses, which can encapsulate the code for creating objects of a hierarchy in a special place (the factory). This way, the client code is relieved from knowing the details of the object creation process and is protected from changes in the class hierarchy. The abstract factory pattern is a type of factory pattern that encapsulates the creation of related or dependent objects. It provides a way to encapsulate a group of individual factories that have a common theme without specifying their concrete classes.">factory patterns</a>，<strong>Factory Method</strong><em> </em><strong>pattern</strong> 是一个很好的起点。它可能是最简单的，也是最容易实现的。</p>
+<p>想象一种情况：你是一家工厂的 CEO。你很幸运，团队里有一位 qualified engineer，只要给出 specification：TYPE_A<em> </em>或 TYPE_B<em>，</em>他就能在你的工厂里创建任何 type of product。这就是 Factory Method<em> </em>design pattern 所讲的内容。</p>
+<p>这个 pattern 定义了一个用于创建 object 的 interface，但把决定哪个 class 去 <a class="theory-lookup not-relevant" href="/learn/step/5761" target="_blank" title="In Java, instantiation is the process of creating an object from a class blueprint. | This is done using the 'new' keyword followed by the class name, which allocates memory for the object and calls its constructor to initialize the object's state. Instantiated objects have their own identity and state, allowing them to interact with other objects and methods in the program. It's important to note that instantiation is a fundamental concept in object-oriented programming, as it enables the creation of multiple instances of a class, each with its own unique characteristics and behavior.">instantiate</a> 留给 subclasses。简单来说，Factory Method 允许 class 把 <a class="theory-lookup not-relevant" href="/learn/step/5761" target="_blank" title="In Java, instantiation is the process of creating an object from a class blueprint. | This is done using the 'new' keyword followed by the class name, which allocates memory for the object and calls its constructor to initialize the object's state. Instantiated objects have their own identity and state, allowing them to interact with other objects and methods in the program. It's important to note that instantiation is a fundamental concept in object-oriented programming, as it enables the creation of multiple instances of a class, each with its own unique characteristics and behavior.">instantiation</a> delegate 给 subclasses。任何 factory 的目标都是让 client 摆脱创建 class instances 或 class hierarchy 的任务。Factory Method 是 <strong>Template Method pattern</strong> 的一个特例，即负责创建所需 type of object 的那个 variable step。</p>
+<h5 id="the-structure-of-factory-method">Factory Method 的结构</h5>
+<p>Factory Method pattern 具有以下 components：</p>
+<ul><li><p><code class="language-java">Creator</code>;</p></li><li><p><code class="language-java">ConcreteCreator</code>;</p></li><li><p><code class="language-java">Product</code>;</p></li><li><p><code class="language-java">ConcreteProduct</code>.</p></li></ul>
+<p><picture><img alt="The structure of Factory Method" height="543" src="https://ucarecdn.com/7ddd67b8-4b2d-455e-b27c-42aab7213234/" width="895"/></picture></p>
+<p>这些 components 执行不同的 functions：</p>
+<ol><li><p><strong>Creator</strong> 声明一个用于创建 product 的 abstract 或 virtual method。它在自己的 implementation 中使用 <a class="theory-lookup not-relevant" href="/learn/step/5761" target="_blank" title="In Java, a factory method is a design pattern that provides a way to delegate the instantiation of a class to a subclass. | It allows the class to delegate the responsibility of creating class instances or class hierarchy to the subclass. The factory method pattern consists of four components: Creator, Product, ConcreteCreator, and ConcreteProduct. The Creator declares an abstract or virtual method for creating a product, and the subclass implements this method in its own way. Factory methods encapsulate the code for creating objects of a hierarchy in a special place (factory), making it easier to understand and maintain. They also protect the client code from changes in the class hierarchy. This pattern is useful when we have a hierarchy of classes with one base class or interface and several subclasses, and we need to create a new subclass object depending on its type. Instead of writing a switch-case statement in client code where we will use the object, it is convenient to encapsulate the code for creating objects in a separate place and call it from the client code.">factory method</a>。其中一些例子是 <code class="language-java">HeroFactory</code>、<code class="language-java">MusicFactory</code>、<code class="language-java">FurnitureFactory</code>、<code class="language-java">DBFactory</code>。</p></li><li><p><strong>ConcreteCreator</strong> 实现一个返回 <code class="language-java">ConcreteProduct</code> 的 factory method。例如，<code class="language-java">RockMusicFactory</code>、<code class="language-java">DoorFurnitureFactory</code>、<code class="language-java">MongoDBFactory</code>。</p></li><li><p><strong>Product</strong> 定义由 factory method 创建的 products 的 interface。例如，<code class="language-java">Robot</code>、<code class="language-java">Detail</code>、<code class="language-java">Transport</code>、<code class="language-java">Hero</code>、<code class="language-java">File</code>、<code class="language-java">Furniture</code>。</p></li><li><p><strong>ConcreteProduct</strong> 确定一种特定的 type of products，例如 <code class="language-java">RobotCleaner</code>、<code class="language-java">ElfHero</code>、<code class="language-java">MP3File</code>、<code class="language-java">Detail13</code>。</p></li></ol>
+<p>这个 pattern 在 JDK 中可用于 <code class="language-java">java.util</code>、<code class="language-java">java.io</code> 和 <code class="language-java">javax.persistence</code>。</p>
+<h5 id="practice-example">Practice example</h5>
+<p>让我们把开头那个 abstract example 变得稍微更具体、更详细一些。如你所记得的，你是一家工厂的 CEO。假设这家工厂生产 tables：它们在家里确实不可或缺。你和一位 qualified employee 一起工作，他是一位 engineer，正如你可能已经猜到的，他就是你的 factory method。</p>
+<p>首先，让我们定义 <a class="theory-lookup not-relevant" href="/learn/step/5761" target="_blank" title="In Java, an abstract class is a class declared with the keyword abstract that represents an abstract concept and is used as a base class for subclasses. | It can have fields, constructors, and abstract methods, which are declared by adding the keyword abstract and have a declaration (modifier, a return type, and a signature) but don't have an implementation. Each concrete (non-abstract) subclass must implement these abstract methods. An abstract class cannot be instantiated, and its abstract method's implementation is provided by concrete subclasses.">abstract class</a> <code class="language-java">Table</code><em>：</em></p>
+<pre><code class="language-java">abstract class Table {
+    private String name;
+
+    Table(String name) {
+        this.name = name;
+    }
+
+    String getName() {
+        return name;
+    }
+
+    void attachLegs() {
+        System.out.println("Attaching Legs");
+    }
+
+    void attachTableTop() {
+        System.out.println("Attaching tabletop");
+    }
+}</code></pre>
+<p>其次，我们应该定义两个具体的 tables：<code class="language-java">TableOffice</code><em> </em>和 <code class="language-java">TableKitchen</code> 这两个 classes。注意，这个 abstract class 有一个 constructor，这对经验不多的 Java developers 来说有时很棘手。</p>
+<pre><code class="language-java">class TableOffice extends Table {
+    TableOffice(String name) {
+        super(name);
+    }
+}
+
+class TableKitchen extends Table {
+    TableKitchen(String name) {
+        super(name);
+    }
+}</code></pre>
+<p>第三，让我们创建我们的 factory。我们把它称为 <code class="language-java">TableStore</code><em>，</em>即 abstract <code class="language-java">TableFactory</code> 的 implementation<em>：</em></p>
+<pre><code class="language-java">abstract class TableFactory {
+
+    abstract Table createTable(String type);
+
+    Table orderTable(String type) {
+        Table table = createTable(type);
+        if (table == null) {
+            System.out.println("Sorry, we are not able to create this kind of table\n");
+            return null;
+        }
+        System.out.println("Making " + table.getName());
+        table.attachLegs();
+        table.attachTableTop();
+        System.out.println("Created " + table.getName() + "\n");
+        return table;
+    }
+}
+
+class TableStore extends TableFactory {
+    @Override
+    Table createTable(String type) {
+        if (type.equals("office")) {
+            return new TableOffice("Office Table");
+        } else if (type.equals("kitchen")) {
+            return new TableKitchen("Kitchen Table");
+        } else return null;
+    }
+}</code></pre>
+<p>最后，这是我们的 <code class="language-java">TestDrive</code><em> </em>code 和 output：</p>
+<pre><code class="language-java">class TestDrive {
+    public static void main(String[] args) {
+        TableStore tableStore = new TableStore();
+        Table strangeTable = tableStore.orderTable("Mysterious table");
+        Table officeTable = tableStore.orderTable("office");
+        Table kitchenTable = tableStore.orderTable("kitchen");
+    }
+}</code></pre>
+<pre><code class="language-no-highlight">Sorry, we are unable to create this kind of table
+
+Making Office Table
+Attaching Legs
+Attaching tabletop
+Created Office Table
+
+Making Kitchen Table
+Attaching Legs
+Attaching tabletop
+Created Kitchen Table</code></pre>
+<h5 id="conclusion">Conclusion</h5>
+<p>Factory Method pattern 在你需要以下情况时很有用：</p>
+<ul><li><p>处理构造 objects 的复杂过程；</p></li><li><p>减少为添加另一个 product 所需的时间；</p></li><li><p>用一个 product 替换另一个 product。<br/> </p></li></ul>

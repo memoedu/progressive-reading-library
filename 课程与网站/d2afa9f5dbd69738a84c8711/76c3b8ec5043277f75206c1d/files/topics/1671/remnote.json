@@ -1,0 +1,820 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-1671",
+  "title": "Modules",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.1670",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Source structure"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671",
+      "parentId": "category.1670",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Modules"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.1",
+      "parentId": "topic.1671",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 9 引入了 Java modules，以将大型应用程序分解为更小、更易管理的 chunks。不幸的是，当 codebase 在规模上增长时，一些事情必然会发生。首先，如果你尝试手动进行 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[dependency management](https://hyperskill.org/learn/step/15647)"
+        },
+        {
+          "kind": "text",
+          "value": " 会变得非常困难。此外，你的应用程序的 size 开始 balloon。这些事情会使大型 codebase 不同部分之间的 interaction 复杂化。由于没有 foolproof 的方式来 enforce 对 classes 的 private access，在大型应用程序的遥远部分工作的 developer 可能对他们的 code 做一些 changes，并无意中在你的 code 中造成 breaking changes。"
+        },
+        {
+          "kind": "markdown",
+          "value": "**Java Platform Module System**"
+        },
+        {
+          "kind": "text",
+          "value": "（JPMS）是 Java 9 解决这些问题的尝试。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.2",
+      "parentId": "topic.1671",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Packages VS modules"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.3",
+      "parentId": "topic.1671.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "由于 packages 和 modules 有很多共同之处，一开始可能很难看出它们之间的区别。可以这样想。"
+        },
+        {
+          "kind": "markdown",
+          "value": "**Packages**"
+        },
+        {
+          "kind": "text",
+          "value": " 将相关的 classes 分组。通常，它们只是你 source directory 中的 folders。引入它们是为了将相关的 classes 保持在一起，但它们还服务于区分同名 classes 的额外目的。将 package name 前置到 class 是消除任何 ambiguity 的简单方法。Packages 从最开始就存在于 Java 中。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.4",
+      "parentId": "topic.1671.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "关于 Java packages 需要记住的另外两点（我们将在后续章节中看到它们如何相关）："
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.5",
+      "parentId": "topic.1671.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Packages 不能自行 deploy。它们包含应用程序的 source code，但应用程序仍然需要 JRE 来运行它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.6",
+      "parentId": "topic.1671.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "package 中的 classes 可以通过 reflection 访问，即使这些 classes 被声明为 private。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.7",
+      "parentId": "topic.1671.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "至于 Java "
+        },
+        {
+          "kind": "markdown",
+          "value": "**modules**"
+        },
+        {
+          "kind": "text",
+          "value": "，将它们视为你放入 packages 的大盒子是有帮助的。如果这些 packages 相似，或者如果它们因为贡献于一个 functionality 而在逻辑上属于一起，它们可以被捆绑到一个 Java module 中。事实上，从 Java 9 开始，Java Platform API 已被拆分为单独的 modules，而不是一个单一的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*.jar*"
+        },
+        {
+          "kind": "text",
+          "value": " 文件。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.8",
+      "parentId": "topic.1671",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Application size"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.9",
+      "parentId": "topic.1671.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "因为 Java Platform API 现在被分解为 modules，你的应用程序只需要包含你使用的 API 的 modules 中的 class files。这有一个可爱的副作用，即缩小你编译后的 program file size，使得在资源有限的计算机（embedded systems、mobile devices、RaspberryPi 等）上使用 Java programs 变得容易得多。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.10",
+      "parentId": "topic.1671.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "虽然这超出了本主题的范围，你甚至可以将 JRE 打包到你的 module 中，使其成为一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[independent executable](https://docs.oracle.com/javase/9/deploy/self-contained-application-packaging.htm#JSDPG592)"
+        },
+        {
+          "kind": "text",
+          "value": " 文件，不需要用户安装 Java 即可运行它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.11",
+      "parentId": "topic.1671",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Encapsulation"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.12",
+      "parentId": "topic.1671.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java modules 还引入了一些新方法，用于选择 module 的哪些部分让其他 developers 看到其 class files，以及哪些部分被完全 encapsulated，就像它们是一个 black box 一样。因此，module system 使得将 programs 构建为松散耦合的 modules 的集合成为可能。这样，大型程序中某一个特定 module 的 developers 别无选择，只能与其他 modules 的 developers 好好相处，管好自己的手，只在 API level 上与其他 modules 交互。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.13",
+      "parentId": "topic.1671.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当 developers 为他们的 program 提供 interface 但保持 internals 隐藏时，更新他们的 codebase 通常更容易。Users 和其他 developers 不需要知道它在内部是如何结构的，也就是说，它的 implementation。他们只需要理解对他们可见的外部 interface 如何工作。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.14",
+      "parentId": "topic.1671.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "同样，当 developers 提供 interface 但限制对 implementation 的 access 时，这允许他们优化、更新甚至完全重写 implementation。只要 interface 仍然按预期工作，任何使用此 module 作为 dependency 的 program 仍将工作。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.15",
+      "parentId": "topic.1671.body.11",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "此时，你可能在想：我们不是一直可以在 Java 中这样做吗？这怎么是一个新 feature？从技术上讲，是的，你可以设计一个以这种方式使用的应用程序，但问题在于 developers 无法 enforce implementation 的 encapsulation。其他 developers 总是可以使用 reflection 访问 internals，即使它们被声明为 private。所以 Java modules 改变了游戏规则，使得应用程序 developers 不需要信任其他 developers 使用他们的 interface 而不乱动 internals。相反，他们现在可以锁住他们选择的 implementation 的任何部分。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.16",
+      "parentId": "topic.1671",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Dependency management"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.17",
+      "parentId": "topic.1671.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java modules 必须包含一个 Module Descriptor 文件，其标题为 module-info.java。虽然它包含一些明显的数据，如 module 的 name、它提供的 services 以及它消费的 services，它还指定了一些更有针对性的信息。"
+        },
+        {
+          "kind": "markdown",
+          "value": "[Oracle ](https://www.oracle.com/corporate/features/understanding-java-9-modules.html)"
+        },
+        {
+          "kind": "text",
+          "value": "这样总结它们："
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.18",
+      "parentId": "topic.1671.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "module 的 dependencies（也就是说，此 module 依赖的其他 modules）；"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.19",
+      "parentId": "topic.1671.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它明确提供给其他 modules 的 packages（module 中的所有其他 packages 对其他 modules 隐式不可用）；"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.20",
+      "parentId": "topic.1671.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它允许 reflection 到哪些其他 modules"
+        },
+        {
+          "kind": "markdown",
+          "value": "*。*"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.21",
+      "parentId": "topic.1671.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "modules 可以 depend on 其他 modules，这是合理的，但现在 developers 必须明确说明他们的 module 中哪些 packages 可供其他 modules 使用。最好的一点是，developers 现在还可以选择哪些其他 modules 可以通过 reflection 访问它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.22",
+      "parentId": "topic.1671.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "正如我们在 introduction 中提到的，需要跟踪的 dependencies 越多，就越有可能有人意外遗漏其中一些，或者出现 dependency versions 之间的 conflicts。虽然 developers 确实经常使用 Maven 和 Gradle 这样的 build tools 来 manage dependencies，但在 Java modules 出现之前，Java 内部没有任何东西能在这方面提供帮助。例如，JVM 直到程序实际尝试使用某个 class file 时才会检测到它缺失。然而，从 Java 9 开始，JVM 会在 startup 时检查 dependency graph，并在任何 dependencies 缺失时 throw 一个 error。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.23",
+      "parentId": "topic.1671",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Modules in action"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.24",
+      "parentId": "topic.1671.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们将创建一个名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`myModuleName`"
+        },
+        {
+          "kind": "text",
+          "value": " 的基本 module。我们 module 的名称必须唯一。这就是为什么你经常看到 packages 和 modules 的名称前都加上公司 domain 作为前缀。例如，如果你的 module 名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`JsonUtil`"
+        },
+        {
+          "kind": "text",
+          "value": "，那么世界上很可能已经有人使用过这个名称，或者将来会尝试使用它。但如果你改用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`com.myCompany.JsonUtil`"
+        },
+        {
+          "kind": "text",
+          "value": "，你很可能就是安全的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.25",
+      "parentId": "topic.1671.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们从一个名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`module-info.java`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 java file 开始，它被放在该 module 的根 source directory 中。在这个 file 中，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`module`"
+        },
+        {
+          "kind": "text",
+          "value": " 这个词后面跟着我们 module 的名称和一对 curly braces。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.26",
+      "parentId": "topic.1671.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "image",
+          "assetId": "image-310251cdd17cd945ae73d22c5ff3185e9c25d1e850fa899fdf0a8b0394d2035e"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.27",
+      "parentId": "topic.1671.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个带有通用公司 domain 的空 module declaration 会像这样："
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.28",
+      "parentId": "topic.1671.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "module com.myCompany.myModuleName {\n\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.29",
+      "parentId": "topic.1671.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们可以在这个 declaration 内使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`requires`"
+        },
+        {
+          "kind": "text",
+          "value": " 来 declare 我们 module 的 dependencies。如果我们的 module 使用 JavaFX 来实现其 GUI，它 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`requires`"
+        },
+        {
+          "kind": "text",
+          "value": " 相应的 JavaFX modules。在这个例子中，我们把 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`javafx.graphics`"
+        },
+        {
+          "kind": "text",
+          "value": " module 添加到我们的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`module-info.java`"
+        },
+        {
+          "kind": "text",
+          "value": " 中。当然，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`javafx`"
+        },
+        {
+          "kind": "text",
+          "value": " 中还有其他 modules，但我们只取我们需要的那个。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.30",
+      "parentId": "topic.1671.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "module com.myCompany.myModuleName {\n    requires javafx.graphics;\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.31",
+      "parentId": "topic.1671.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果我们想让我们 module 的某些部分可供其他 modules 使用，就必须使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`exports`"
+        },
+        {
+          "kind": "text",
+          "value": " keyword 显式地这样做。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.32",
+      "parentId": "topic.1671.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "module com.myCompany.myModuleName {\n    exports com.myCompany.myModuleName;\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.33",
+      "parentId": "topic.1671.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "只有被提到的特定 packages 才会被提供。要访问某个 package 的 child packages，你需要显式地 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`export`"
+        },
+        {
+          "kind": "text",
+          "value": " 它们。例如，其他 modules 现在可以访问 base package "
+        },
+        {
+          "kind": "markdown",
+          "value": "`com.myCompany.myModuleName`"
+        },
+        {
+          "kind": "text",
+          "value": "，但它们无法访问 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`com.myCompany.myModuleName.util`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.34",
+      "parentId": "topic.1671",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Example program"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.35",
+      "parentId": "topic.1671.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "假设你想构建一个由两个 modules 组成的 program。一个 module 将是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[main module](https://hyperskill.org/learn/step/15647)"
+        },
+        {
+          "kind": "text",
+          "value": "，另一个将作为 dependency 添加到它。你创建了一个 super utilities 的 module，它可能彻底改变世界，但你只希望其他 modules 能够使用它的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`baseUtilities`"
+        },
+        {
+          "kind": "text",
+          "value": " package。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`baseUtilities`"
+        },
+        {
+          "kind": "text",
+          "value": " package 应该能够访问其他 classes 来完成它的工作，但其他任何人都无法访问它们。要做到这一点，我们只需要 export 我们想共享的那个 package。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.36",
+      "parentId": "topic.1671.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "module com.myCompany.superUtilities {\n    exports com.myCompany.superUtilities.baseUtilities;\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.37",
+      "parentId": "topic.1671.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`baseUtilities`"
+        },
+        {
+          "kind": "text",
+          "value": " package 有一个名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SuperOptimizer`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 class，我们想在 program 中使用它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.38",
+      "parentId": "topic.1671.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "package com.myCompany.superUtilities.baseUtilities;\n\npublic class SuperOptimizer {\n\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.39",
+      "parentId": "topic.1671.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们 program 的 main module 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`com.myCompany.WorldChanger`"
+        },
+        {
+          "kind": "text",
+          "value": "。只有能够访问 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SuperUtilities`"
+        },
+        {
+          "kind": "text",
+          "value": " module，它才能改变世界，因此我们需要把它添加为 dependency。既然这样，我们也把我们的 module export 出去，这样其他人也能在他们的 programs 中使用它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.40",
+      "parentId": "topic.1671.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "module com.myCompany.worldChanger {\n    requires com.myCompany.superUtilities;\n    exports com.myCompany.worldChanger;\n}\n \n"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.41",
+      "parentId": "topic.1671.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "请注意，虽然从 module 中 export packages 时你必须尽可能具体，但你可以 import 整个 module 而不指定任何 packages。当然，你只能获得在该 module 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`module-info.java file`"
+        },
+        {
+          "kind": "text",
+          "value": " 中的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`exports`"
+        },
+        {
+          "kind": "text",
+          "value": " statement 里被具体提到的那些 packages 的访问权限。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.42",
+      "parentId": "topic.1671.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在我们可以编写我们的 Java program 了。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.43",
+      "parentId": "topic.1671.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "package com.myCompany.worldChanger;\n\nimport com.myCompany.superUtilities.baseUtilities.SuperOptimizer;\n\npublic class WorldChangerImpl {\n\n    public static void main(String[] args) {\n\n        SuperOptimizer so = new SuperOptimizer();\n        // rest of code\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.44",
+      "parentId": "topic.1671",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.1671.body.45",
+      "parentId": "topic.1671.body.44",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在本主题中，我们学习了 Java modules 如何通过在 startup 时检查所有 dependencies 来帮助我们进行 dependency management，而不是等到 runtime 中它们被使用时才检查。Java modules 还帮助 developers 更好地控制谁可以访问他们代码的不同部分。这有助于 privacy，但也允许 developers 在幕后做出更实质性的更改，而不必担心破坏他人的代码。由于 JDK 本身由 modules 组成，我们还可以只使用我们需要的那些 modules 来缩小 applications 的大小。现在，让我们通过一些练习来动手实践吧！"
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "image-310251cdd17cd945ae73d22c5ff3185e9c25d1e850fa899fdf0a8b0394d2035e": {
+      "mime": "image/png",
+      "base64": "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",
+      "sha256": "310251cdd17cd945ae73d22c5ff3185e9c25d1e850fa899fdf0a8b0394d2035e"
+    }
+  },
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/15647",
+    "upstreamTopicId": 1671,
+    "originalContentSha256": "da0a1384afac7c1996d7677a1da78408d59208002a48bad177123cbc09f5dab0"
+  }
+}

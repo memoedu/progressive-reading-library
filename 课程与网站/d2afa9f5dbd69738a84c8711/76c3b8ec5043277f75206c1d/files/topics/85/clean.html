@@ -1,0 +1,138 @@
+<p>之前，当我们在讨论 type bounds 时，我们提到了 <em>Wildcards</em> 作为一种服务于类似目的并且有广泛应用的 feature。</p>
+<p>Wildcards 是一种特定的 Java 工具，它允许实现不同 generic objects 之间的某种 compatibility。本质上，wildcard 就是 "<strong>?"</strong> 符号，用于表示一个 class、method 或 field 与不同的 <a class="theory-lookup not-relevant" href="/learn/step/9455" target="_blank" title="In Java, a type parameter is a placeholder for a specific type used in a class or method declaration. | It is defined within angle brackets following the class or method name. Once declared, a type parameter can be used within the class or method body as an ordinary type. The advantage of using type parameters is that they enable you to write more abstract code and develop reusable software libraries. At the time of creating an object of the class or invoking the method, a concrete type is determined for the type parameter.">type parameters</a> 兼容。</p>
+<h5 id="why-wildcards">为什么是 Wildcards？</h5>
+<p>作为一种 <a class="theory-lookup not-relevant" href="/learn/step/9455" target="_blank" title="In Java, object-oriented programming (OOP) is a programming paradigm that revolves around the concept of objects, which can represent real-world entities or abstract concepts. | Each object has its own state, which is stored in fields, and behavior, which is defined by methods. Objects are instances of classes, which serve as blueprints that define the properties and methods of their corresponding objects. OOP emphasizes encapsulation, inheritance, and polymorphism, making software design more reusable and maintainable. It is a good practice to use interface-oriented design, which means relying on interfaces instead of concrete implementations. Interfaces define a contract that classes must adhere to, allowing for greater flexibility and modularity in programming. Java is primarily an object-oriented programming language, but it also supports other programming paradigms, such as functional programming. OOP provides a way to create well-structured and readable programs by allowing developers to define the behavior of objects and classes using methods.">object-oriented</a> 语言，Java 依赖于 inheritance 的概念。但由于 generics 是 type-safe structures，不可能为 generic objects 引入 inheritance。</p>
+<p>为了说明这个问题，让我们考虑两个 classes：</p>
+<pre><code class="language-java">class Book {}
+class Album extends Book {}</code></pre>
+<p>我们可能会假设一个 albums 的 list 可以被当作一个 books 的 list，因为 <code class="language-java">Album</code> 是 <code class="language-java">Book</code> 的 subclass。但 compiler 的想法不同：</p>
+<pre><code class="language-java">List&lt;Album&gt; albums = new ArrayList&lt;&gt;();
+List&lt;Book&gt; books = albums; // compile-time error</code></pre>
+<p>问题的根源在于 <code class="language-java">List&lt;Album&gt;</code> 不是 <code class="language-java">List&lt;Book&gt;</code> 的 subclass：inheritance 不适用于 <a class="theory-lookup not-relevant" href="/learn/step/9455" target="_blank" title="In Java, a generic class is a class that is parameterized over a type, allowing it to handle different data types in a uniform manner. | The type parameter is specified within angle brackets following the class name, and it can be used within the class body for fields, method arguments, return values, and local variables. The concrete type is determined when an object of the class is created or a method is invoked. Only reference types, such as arrays, standard classes, or custom classes, can be used as concrete types for generic classes. This approach enables the writing of more abstract and reusable code, as the same class or method can process multiple types in the same way.">generic classes</a>。这种行为被称为 invariance。<code class="language-java">Album</code> extends <code class="language-java">Book</code> 并不重要，因为像 <code class="language-java">List&lt;T&gt;</code>、<code class="language-java">Set&lt;T&gt;</code> 等 containers 被当作独立的 classes 对待。</p>
+<p>上面的例子正是 wildcards 可以帮上忙的地方。用 wildcards 声明的 generic class 或 method 可以避免 inheritance 问题。要实现 wildcards，在 angle brackets 内使用 "?"（<code class="language-java">&lt;?&gt;</code>）。让我们用它来解决 compiler error：</p>
+<pre><code class="language-java">List&lt;Album&gt; albums = new ArrayList&lt;&gt;();
+List&lt;? extends Book&gt; albumsAndBooks = albums; // it is ok</code></pre>
+<p>或者</p>
+<pre><code class="language-java">List&lt;Album&gt; albums = new ArrayList&lt;&gt;();
+List&lt;? super Album&gt; albumsAndBooks = albums; // it is ok as well</code></pre>
+<p>Wildcards 通常与 type bounds 一起使用。在 type bounds 文章中，我们学习了如何使用 <code class="language-java">extends</code> keyword；现在我们还要看一看 <code class="language-java">super</code> keyword。由于 wildcards 与 type bounding 一起使用，它们可以分为三组：<em>unbounded</em> wildcards、<em>upper bounded</em> wildcards 和 <em>lower bounded</em> 的 wildcards。</p>
+<h5 id="upper-bounded-wildcards">Upper Bounded Wildcards</h5>
+<p>Upper Bounded Wildcards 用于我们想要设置 upper bound 的时候。它用 <code class="language-java">extends</code> keyword 设置：</p>
+<pre><code class="language-java">? extends ReferenceType</code></pre>
+<p>这段代码可以读作“任何是 <code class="language-java">ReferenceType</code> 的 subtype 的 type”。换句话说，如果 <code class="language-java">S</code> 是 <code class="language-java">T</code> 的 subtype，那么 type <code class="language-java">List&lt;S&gt;</code> 就被认为是 <code class="language-java">List&lt;? extends T&gt;</code> 的 subtype。这种特性被称为 covariance。</p>
+<p>假设我们的程序表示一个 library，我们只想存储不同类型的 books：normal books、booklets、photo albums 等等。我们如何避免存储其他 media types，比如 audio recordings？假设我们还有两个 classes：</p>
+<pre><code class="language-java">public class Booklet extends Book {}
+public class AudioFile {}</code></pre>
+<p>我们可以使用 wildcards 创建一个只存储不同类型的 books 的 list：</p>
+<pre><code class="language-java">List&lt;? extends Book&gt; storage = new ArrayList&lt;&gt;();
+
+List&lt;Album&gt; albums = new ArrayList&lt;&gt;();
+storage = albums; // it works, Album is a subtype of Book
+
+List&lt;Booklet&gt; booklets = new ArrayList&lt;&gt;();
+storage = booklets; // it works, Booklet is a subtype of Book
+
+List&lt;AudioFile&gt; recordings = new ArrayList&lt;&gt;();
+storage = recordings; // compile-time error, AudioFile is not a subtype of Book</code></pre>
+<p>通过使用 upper-bounded wildcard，我们确保了 storage variable 只能被设置为 <code class="language-java">Book</code> 的 subtypes。</p>
+<p>现在让我们考虑 upper bounding 的另一个限制。</p>
+<pre><code class="language-java">/**
+* Hierarchy: Book -&gt; Album
+*                 -&gt; Booklet
+* Allowed types: List&lt;Book&gt;, List&lt;Album&gt;, List&lt;Booklet&gt;
+*/
+public void upperBoundedMethod(List&lt;? extends Book&gt; books) {
+    Book book = books.get(0); // It is fine
+
+    books.add(new Album()); // compile-time error
+    books.add(new Book());  // compile-time error
+    books.add(null); // also fine, because null is a special type-independent value
+}</code></pre>
+<p>令人惊讶的是，<code class="language-java">upperBoundedMethod</code> 的一些行不会 compile。Upper bounded wildcards 能够以 <code class="language-java">Book</code> type 读取内容，但它们不能写入任何内容，除了 null value。</p>
+<p>让我们解释这些 read 和 write permissions 背后的逻辑。因为该 method 接受由 <code class="language-java">Book</code> 或其任何 subtypes（<code class="language-java">List&lt;Book&gt;</code>、<code class="language-java">List&lt;Album&gt;</code> 或 <code class="language-java">List&lt;Booklet&gt;</code>）参数化的 lists，任何 argument 都可以作为 type <code class="language-java">Book</code> 的 object 被读取。然而，写入 wildcard argument 是被禁止的，以避免 runtime errors。要明白为什么，假设传入了一个 <code class="language-java">List&lt;Album&gt;</code>，但随后我们尝试向这个 list 添加一个 <code class="language-java">Book</code> 的 instance。这个 <code class="language-java">Book</code> object 将来会被当作一个 <code class="language-java">Album</code> object 对待，这很可能导致 runtime error。</p>
+<h5 id="lower-bounded-wildcards">Lower Bounded Wildcards</h5>
+<p>Lower bounded Wildcards 通过 <code class="language-java">super</code> keyword 引入，后面跟着 lower bound：</p>
+<pre><code class="language-java">? super ReferenceType
+</code></pre>
+<p>这意味着“任何是 <code class="language-java">ReferenceType</code> 的 supertype 的 type”。例如，如果 <code class="language-java">S</code> 是 <code class="language-java">T</code> 的 supertype，那么 <code class="language-java">List&lt;S&gt;</code> 就被认为是 <code class="language-java">List&lt;? super T&gt;</code> 的 supertype。这个特性叫做 contravariance。</p>
+<p>让我们再想想 books。现在我们想写代码，使一个 <code class="language-java">Albums</code> 及其 superclasses 的 list 能够被添加到一个 general library 中。</p>
+<p>看看下面的代码：</p>
+<pre><code class="language-java">List&lt;? super Album&gt; storage = new ArrayList&lt;&gt;();
+
+List&lt;Album&gt; albums = new ArrayList&lt;&gt;();
+storage = albums; // it works
+
+List&lt;Book&gt; books = new ArrayList&lt;&gt;();
+storage = books; // it works, Book is a supertype for Album
+
+List&lt;Booklet&gt; booklets = new ArrayList&lt;&gt;();
+storage = booklets; // compile-time error, Booklet is not a supertype for Album</code></pre>
+<p>这里我们确保只有 <code class="language-java">Album</code> class 的 supertypes 才能被添加到 storage 中。</p>
+<p>现在让我们考虑 lower bounding 的一些 limitations。</p>
+<pre><code class="language-java">/**
+* Hierarchy: Album &lt;- Book &lt;- Object  
+* Allowed types: List&lt;Album&gt;, List&lt;Book&gt;, List&lt;Object&gt;
+*/
+public void lowerBoundedMethod(List&lt;? super Album&gt; albums) {
+    Object object = albums.get(0); // it is ok. Object is upper bound of Album
+    Book book = albums.get(0);     // compile-time error
+    Album album = albums.get(0);   // compile-time error
+
+    albums.add(new Object()); // compile-time error
+    albums.add(new Book());   // compile-time error
+    albums.add(new Album());  // OK
+    albums.add(null);         // OK, null is type-independent
+}</code></pre>
+<p>与 upper-bounded wildcards 类似，涉及 lower-bounded wildcards 的某些 actions 会导致 compile-time errors。由于 <code class="language-java">List&lt;Album&gt;</code>、<code class="language-java">List&lt;Book&gt;</code>、<code class="language-java">List&lt;Object&gt;</code> 中的任何一个都可以被传递给 <code class="language-java">lowerBoundedMethod</code>，我们无法断言被读取的 object 具有 <code class="language-java">Album</code> 或 <code class="language-java">Book</code> 的 type。我们只能确定它具有 <code class="language-java">Object</code> 的 type，因为所有 classes 都继承自 <code class="language-java">Object</code>。</p>
+<p>虽然 <code class="language-java">Object</code> 是唯一能从 albums 中读取的 type，但 <code class="language-java">Album</code> 是唯一能被添加的 type。原因是只有 <code class="language-java">Album</code> 的 instance 才能同时被视为 <code class="language-java">Book</code> 和 <code class="language-java">Object</code> 的 instance。如果我们试图添加 <code class="language-java">Book</code> 的 instance，这个 instance 将来会被当作 <code class="language-java">Album</code> 处理。compiler 通过发出 compiler-time warning 来防止此类 errors。</p>
+<h5 id="get-and-put-principle">Get and Put Principle</h5>
+<p>要决定应该使用 extends 还是 super，值得记住 Get and Put principle：</p>
+<ul>
+<li>
+<p>当你只从 structure 中 get values 时（即当你只使用 getters 或类似 methods 时），使用 upper bounded wildcards。</p>
+</li>
+<li>
+<p>当你只 put values 到 structure 中时（即当你只使用 setters 或类似 methods 时），使用 lower bounded wildcards。</p>
+</li>
+<li>
+<p>当你既 get 又 put values 时（即当你需要同时使用 getters 和 setters 时），使用 Unbounded Wildcards（简单地 &lt;?&gt;）。</p>
+</li>
+</ul>
+<p> </p>
+<p></p>
+<div class="alert alert-primary">Note that putting values may require an extra step to avoid errors — we discuss this in the following section.</div>
+<p> </p>
+<p>为了记住这个 principle，你也可以使用 PECS：Producer Extends, Consumer Super。这意味着如果你从 generic class、method 或任何其他产生你所需内容的 object 中 get 一个 value，你就使用 extends。如果你 put 或 set 一个 value 到 generic class、method 或任何其他消费你所放入内容的 object 中，你就使用 super。</p>
+<p>记住，除了 null value 之外，不可能 put 任何东西到用 <code class="language-java">extends</code> wildcard 声明的 type 中，null value 可以表示任何 <a class="theory-lookup not-relevant" href="/learn/step/9455" target="_blank" title="In Java, a reference type is a type of variable that stores a reference to an object located elsewhere in memory, rather than storing the object's value directly. | When an object is created using the new operator, it returns a reference to the location of the object in memory, allowing access to its fields and methods. Reference types can be assigned to variables, passed as arguments to methods, and returned as values from methods. They are important for creating complex, object-oriented programs in Java. Unlike primitive types, which store their values directly, reference types store a reference to an object. When comparing reference types using the == operator, it compares the references (memory addresses) rather than the actual values. Additionally, assigning one value of a reference variable to another creates a copy of the reference, rather than the value itself. Reference types can also refer to a special value that represents the fact that it is not initialized yet or does not have a value. It is important to note that in Java, the heap is the region of memory where objects are stored and allocated dynamically during runtime.">reference type</a>。同样，除了 <code class="language-java">Object</code> 的 instance（每个 reference type 的 parent）之外，也不可能从用 super wildcard 声明的 type 中 retrieve 任何东西。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-warning"> You cannot use both a lower and an upper bound in wildcards or type bounds.</div>
+<p> </p>
+<p>注意，与 <code class="language-java">extends</code> 或 <code class="language-java">super</code> keyword 一起使用的 class 或 interface 本身也包含在 inheritance 中。例如，<code class="language-java">Box&lt;T&gt;</code> 与 <code class="language-java">Box&lt;? extends T&gt;</code> 和 <code class="language-java">Box&lt;? super T&gt;</code> 是 compatible 且 covariant 的。</p>
+<p>还要注意，unbounded wildcard <code class="language-java">?</code> 等价于 <code class="language-java">? extends Object</code>。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"> Remember that the purpose of inheritance prohibition in generics is to prevent run-time errors; otherwise, generics would lose their type safety.</div>
+<p> </p>
+<h5 id="wildcard-capture">Wildcard capture</h5>
+<p>让我们考虑这个 example：</p>
+<pre><code class="language-java">public static void reverse(List&lt;?&gt; list) {
+  List&lt;Object&gt; tmp = new ArrayList&lt;Object&gt;(list);
+  for (int i = 0; i &lt; list.size(); i++) {
+    list.set(i, tmp.get(list.size() - i - 1)); // compile-time error
+  }
+}</code></pre>
+<p>是什么导致了 <a class="theory-lookup not-relevant" href="/learn/step/9455" target="_blank" title="In Java, a compile-time error is a type of error that prevents a Java program from being compiled due to issues such as syntax errors, incorrect keyword usage, missing symbols, improper source code file names, invocation of non-existing methods, and other issues. | These errors are different from run-time errors, which occur during the execution of a program. Compile-time errors are typically easier to identify and fix because they prevent the program from compiling, while run-time errors may not be discovered until the program is running.">compile-time error</a>？回想一下，<code class="language-java">&lt;?&gt; </code>is equivalent to <code class="language-java">&lt;? extends Object&gt;</code>。compiler 发出 error 信号，因为它不知道被写入 list 的 object 的 type。这个 scenario 被称为 <a class="theory-lookup not-relevant" href="/learn/step/9455" target="_blank" title="In Java, wildcard capture refers to the process of determining the actual type argument of a generic class or method that uses a wildcard as its type parameter during runtime. | Wildcards are denoted by the ? symbol and are used when the specific type is unknown or unimportant. Wildcard capture is crucial in Java's type system as it enables the use of generic types in a flexible and type-safe manner. It is particularly useful in situations where inheritance is not possible or desirable, allowing for greater compatibility between different generic objects.">wildcard capture</a> problem，可以通过这个 trick 解决：</p>
+<pre><code class="language-java">public static void reverse(List&lt;?&gt; list) { 
+  reverseCaptured(list); 
+}
+
+private static &lt;T&gt; void reverseCaptured(List&lt;T&gt; list) {
+  List&lt;T&gt; tmp = new ArrayList&lt;T&gt;(list);
+  for (int i = 0; i &lt; list.size(); i++) {
+    list.set(i, tmp.get(list.size() - i - 1));
+  }
+}</code></pre>
+<p>这里我们引入了一个 helper method <code class="language-java">reverseCaptured</code>，它有一个 certain type <code class="language-java">T</code> 的 parameter，用于 a list 的所有 elements。这个 method 是 error-free 的，因为它只是一个 <a class="theory-lookup not-relevant" href="/learn/step/9455" target="_blank" title="In Java, a generic method is a method that introduces its own type parameters, which can be used to declare the return type and the types of the method's parameters. | A generic method is not restricted by wildcards, which are used to implement an equivalent of inheritance in generics. Wildcards are declared with the '?' symbol and are often used with upper or lower bounds to restrict the type parameter. A generic method can take or return values of non-generic types as well. For example, a generic method can take a generic array and return its size as an integer. A generic method's body is declared like that of any other method. A generic method can be called with any reference type as an argument, such as an array of integers or an array of strings.">generic method</a>；它不会因为 wildcards 而面临任何 restrictions。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>Wildcards 是一种方便且安全的方式，用于实现 Generics 中 inheritance 的 equivalent。它们用 <code class="language-java">&lt;?&gt;</code> symbol 声明，并被广泛与 upper or lower bounds 一起使用来 restrict type parameters。</p>

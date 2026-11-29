@@ -1,0 +1,103 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3539",
+  "knowledge_graph": {
+    "current_topic_id": 155,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      251,
+      195,
+      1265,
+      155
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Object-oriented programming / Class hierarchies / Overriding methods / Covariant return types",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 251,
+        "parent_id": 1258,
+        "title": "Object-oriented programming",
+        "url": "https://hyperskill.org/knowledge-map/251"
+      },
+      {
+        "id": 195,
+        "parent_id": 251,
+        "title": "Class hierarchies",
+        "url": "https://hyperskill.org/knowledge-map/195"
+      },
+      {
+        "id": 1265,
+        "parent_id": 195,
+        "title": "Overriding methods",
+        "url": "https://hyperskill.org/knowledge-map/1265"
+      }
+    ]
+  },
+  "topic": {
+    "id": 155,
+    "title": "Covariant return types",
+    "theory": 3539,
+    "parent_id": 1265,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      5
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 3539,
+    "title": "Covariant return types",
+    "topic": 155,
+    "topic_theory": 3539,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:35:48.883000Z",
+    "content_updated_at": "2025-02-13T11:13:35.998000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>As you already know, <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/3539\" target=\"_blank\" title=\"In Java, method overriding is a mechanism that allows a subclass to provide a specific implementation of a method that is already provided by its superclass. | The name and parameter of the overriding method in the subclass must be exactly the same as the method in the superclass. However, the return type can be the same as the superclass method or a subtype of it, which is known as the covariant return type. Method overriding enables subclasses to modify the behavior inherited from their superclass, giving it their own unique flair, similar to adding a special twist to a classic recipe.\">method overriding</a></strong> is a mechanism for providing new behavior for the superclass method in a subclass method.</p>\n<p>Method overriding follows a set of specific rules. When you override a superclass method, the name and parameters of a subclass method have to be exactly the same as that of the superclass method. The situation with the return type, however, is slightly different. The subclass method can return the same type as the superclass method or a subtype of this return type. This feature is known as the <strong>covariant return type</strong>.</p>\n<h5 id=\"how-it-works\" style=\"text-align: center;\">How it works</h5>\n<p>Covariant return type allows you to narrow (but not widen) the return type of the overridden method, that is to make it more specific.</p>\n<p>The following picture demonstrates the covariance with respect to the type B. If the superclass method returns B then an overriding subclass method can return B, D or E, but not A, C or F.</p>\n<p style=\"text-align: center;\"><picture><img alt=\"Covariance with respect to the type B\" height=\"222\" src=\"https://ucarecdn.com/34698a03-108f-4cb1-a527-05677f509415/\" width=\"446\"/></picture></p>\n<p style=\"text-align: center;\"><strong>Covariance with respect to the type B </strong></p>\n<p>Let's consider the following code:</p>\n<pre><code class=\"language-java\">class SuperType { }\n\nclass SubType extends SuperType { }\n\nclass A {\n    \n    public SuperType getType() {\n        return new SuperType();\n    }\n}\n\nclass B extends A {\n    \n    @Override\n    public SubType getType() {\n        return new SubType();\n    }\n}</code></pre>\n<p>In this example, the class <code class=\"language-java\">SubType</code> inherits from <code class=\"language-java\">SuperType</code>. The method <code class=\"language-java\">getType</code> of <code class=\"language-java\">A</code> returns an instance of <code class=\"language-java\">SuperType</code>, but the overridden method <code class=\"language-java\">getType</code> of the class <code class=\"language-java\">B</code> (that extends A) returns an instance of <code class=\"language-java\">SubType</code>. There are no compile-time errors, this overriding works perfect.</p>\n<p>The next example, though, doesn't compile:</p>\n<pre><code class=\"language-java\">class A {\n    \n    public SubType getType() {\n        return new SubType();\n    }\n}\n\nclass B extends A {\n    \n    @Override\n    public SuperType getType() {\n        return new SuperType();\n    }\n}</code></pre>\n<p>Here, the method <code class=\"language-java\">getType</code> of the class <code class=\"language-java\">A</code> returns an instance of <code class=\"language-java\">SubType</code>, while the overridden method <code class=\"language-java\">getType</code> of the class <code class=\"language-java\">B</code> returns an instance of <code class=\"language-java\">SuperType</code>. It's not a covariant return type so this code does not compile.</p>\n<h5 id=\"summary\" style=\"text-align: center;\">Summary</h5>\n<p>Remember, when overriding the return type of a subclass method can be the same type or a subclass of the return type of a superclass method. Covariance is always changing down the hierarchy.</p>\n<p> </p>\n<p></p>\n<div class=\"alert alert-primary\">It is also important to note that the covariant return types are possible only for non-primitive return types.</div>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "how-it-works",
+          "title": "How it works"
+        },
+        {
+          "id": "summary",
+          "title": "Summary"
+        }
+      ]
+    }
+  }
+}

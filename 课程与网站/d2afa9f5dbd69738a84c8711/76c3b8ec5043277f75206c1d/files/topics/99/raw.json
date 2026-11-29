@@ -1,0 +1,94 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3594",
+  "knowledge_graph": {
+    "current_topic_id": 99,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      95,
+      99
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Methods / Arrays as parameters",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 95,
+        "parent_id": 1258,
+        "title": "Methods",
+        "url": "https://hyperskill.org/knowledge-map/95"
+      }
+    ]
+  },
+  "topic": {
+    "id": 99,
+    "title": "Arrays as parameters",
+    "theory": 3594,
+    "parent_id": 95,
+    "depth": 5,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      1038,
+      4
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 3594,
+    "title": "Arrays as parameters",
+    "topic": 99,
+    "topic_theory": 3594,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:29:29.394000Z",
+    "content_updated_at": "2025-02-13T11:09:04.327000Z",
+    "block": {
+      "name": "text",
+      "text": "<h5 id=\"passing-arrays-to-methods\" style=\"text-align: center;\">Passing arrays to methods</h5>\n<p>A method can have parameters of any types including arrays, strings, <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3594\" target=\"_blank\" title=\"In Java, a primitive type is one of eight built-in data types provided by the language. | They are represented by keywords and are not objects, unlike reference types. Primitive types are divided into groups based on their meaning, and each group operates similarly but has different sizes and ranges of value. The most commonly used primitive type is `int`, which represents an integer number. Java also provides several types for integer and fractional numbers, which are often used in arithmetic expressions. Primitive types store their value directly, unlike reference types that store a reference to an object located elsewhere.\">primitive types</a>, and so on.</p>\n<p>In the following example, the method <code class=\"language-java\">processArray</code> has a single parameter of the type <code class=\"language-java\">int[]</code>:</p>\n<pre><code class=\"language-java\">public static void processArray(int[] array) { /* do something */ }\n</code></pre>\n<p>In the body of the method<strong>,</strong> we can process the input array in any way.</p>\n<p>A parameter of an array type looks like a primitive <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3594\" target=\"_blank\" title=\"In Java, a type parameter is a placeholder for a specific type used in a class or method declaration. | It is defined within angle brackets following the class or method name. Once declared, a type parameter can be used within the class or method body as an ordinary type. The advantage of using type parameters is that they enable you to write more abstract code and develop reusable software libraries. At the time of creating an object of the class or invoking the method, a concrete type is determined for the type parameter.\">type parameter</a>. But there is one important difference related to the fact that an array is a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3594\" target=\"_blank\" title=\"In Java, a reference type is a type of variable that stores a reference to an object located elsewhere in memory, rather than storing the object's value directly. | When an object is created using the new operator, it returns a reference to the location of the object in memory, allowing access to its fields and methods. Reference types can be assigned to variables, passed as arguments to methods, and returned as values from methods. They are important for creating complex, object-oriented programs in Java. Unlike primitive types, which store their values directly, reference types store a reference to an object. When comparing reference types using the == operator, it compares the references (memory addresses) rather than the actual values. Additionally, assigning one value of a reference variable to another creates a copy of the reference, rather than the value itself. Reference types can also refer to a special value that represents the fact that it is not initialized yet or does not have a value. It is important to note that in Java, the heap is the region of memory where objects are stored and allocated dynamically during runtime.\">reference type</a>.</p>\n<p>When you pass a value of a primitive type to a method, a copy of the value is created. When you pass an array to a method, a copy of the reference is created, but the value is the same. It means that if you change the actual value (elements of an array) in the body of a method, you will see these changes outside the method.</p>\n<p>The following method swaps the first and the last elements of its parameter (array).</p>\n<pre><code class=\"language-java\">public static void swapFirstAndLastElements(int[] nums) { // nums is an array\n    if (nums.length &lt; 1) {\n        return; // it returns nothing, i.e. just exits the method\n    }\n\n    int temp = nums[nums.length - 1]; // save the last element in a temporary local variable\n    nums[nums.length - 1] = nums[0];  // now, the last element becomes the first\n    nums[0] = temp;                   // now, the first element becomes the former last\n}</code></pre>\n<p>Calling the method from the main method:</p>\n<pre><code class=\"language-java\">public static void main(String[] args) {\n\n    int[] numbers = { 1, 2, 3, 4, 5 }; // numbers\n\n    System.out.println(Arrays.toString(numbers)); // before swapping\n\n    swapFirstAndLastElements(numbers); // swapping\n\n    System.out.println(Arrays.toString(numbers)); // after swapping\n}</code></pre>\n<p>The output is:</p>\n<pre><code class=\"language-java\">[1, 2, 3, 4, 5]\n[5, 2, 3, 4, 1] </code></pre>\n<p>So, in the body of the main method, an array is visible as modified.</p>\n<h5 id=\"varargs\" style=\"text-align: center;\">Varargs</h5>\n<p>It's possible to pass an arbitrary number of the same type of arguments to a method using a special syntax named <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/3594\" target=\"_blank\" title=\"In Java, varargs, short for variable number of arguments, is a feature that allows a method to take an indefinite number of arguments of the same type. | It is specified by three dots after the type in the method declaration, and in the method body, it can be processed as a regular array of the specified type. This feature is useful when you want to write a method that can handle a varying number of arguments, making the code more concise and flexible. Varargs are useful when you want to write a method that can handle a varying number of arguments, making the code more concise and flexible.\">varargs</a> (variable-length arguments)</strong>. These arguments are specified by three dots after the type. In the body of the method, you can process this parameter as a regular array of the specified type.</p>\n<p>The following method takes an integer <strong>vararg </strong>parameter and outputs the number of arguments in the standard output using the<strong> length</strong> property of arrays.</p>\n<pre><code class=\"language-java\">public static void printNumberOfArguments(int... numbers) {\n    System.out.println(numbers.length);\n}</code></pre>\n<p>As you can see, a special syntax <code class=\"language-java\"><strong>...</strong></code> is used here to specify a <strong>vararg</strong> parameter.</p>\n<p>Now, you can invoke the method by passing several integer numbers or an array of ints.</p>\n<pre><code class=\"language-java\">printNumberOfArguments(1);\nprintNumberOfArguments(1, 2);\nprintNumberOfArguments(1, 2, 3);\nprintNumberOfArguments(new int[] { }); // no arguments here\nprintNumberOfArguments(new int[] { 1, 2 });</code></pre>\n<p>This code outputs:</p>\n<pre><code class=\"language-java\">1\n2\n3\n0\n2</code></pre>\n<p>This example also demonstrates the difference between the arguments and parameters of a method. The method has only a single parameter but it can be called with several arguments.</p>\n<h5 id=\"varargs-and-other-parameters\" style=\"text-align: center;\">Varargs and other parameters</h5>\n<p>If a method has more than one parameter, the <code class=\"language-java\">vararg</code> parameter must be the last one in the declaration of the method.</p>\n<p>Here is an incorrect example:</p>\n<pre><code class=\"language-java\">public static void method(double... varargs, int a) { /* do something */ }\n</code></pre>\n<p>The correct version of the method is:</p>\n<pre><code class=\"language-java\">public static void method(int a, double... varargs) { /* do something */ }</code></pre>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "passing-arrays-to-methods",
+          "title": "Passing arrays to methods"
+        },
+        {
+          "id": "varargs",
+          "title": "Varargs"
+        },
+        {
+          "id": "varargs-and-other-parameters",
+          "title": "Varargs and other parameters"
+        }
+      ]
+    }
+  }
+}

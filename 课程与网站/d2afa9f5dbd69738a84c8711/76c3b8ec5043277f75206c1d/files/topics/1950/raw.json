@@ -1,0 +1,120 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/17881",
+  "knowledge_graph": {
+    "current_topic_id": 1950,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      47,
+      1257,
+      5391,
+      1950
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Collections / Collection implementations / The Map hierarchy implementations / IdentityHashMap",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 47,
+        "parent_id": 1215,
+        "title": "Collections",
+        "url": "https://hyperskill.org/knowledge-map/47"
+      },
+      {
+        "id": 1257,
+        "parent_id": 47,
+        "title": "Collection implementations",
+        "url": "https://hyperskill.org/knowledge-map/1257"
+      },
+      {
+        "id": 5391,
+        "parent_id": 1257,
+        "title": "The Map hierarchy implementations",
+        "url": "https://hyperskill.org/knowledge-map/5391"
+      }
+    ]
+  },
+  "topic": {
+    "id": 1950,
+    "title": "IdentityHashMap",
+    "theory": 17881,
+    "parent_id": 5391,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      1245,
+      856
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 17881,
+    "title": "IdentityHashMap",
+    "topic": 1950,
+    "topic_theory": 17881,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T23:06:24.958000Z",
+    "content_updated_at": "2025-02-13T11:13:39.152000Z",
+    "block": {
+      "name": "text",
+      "text": "<br/>\nIn this topic, you will get acquainted with the\n<a href=\"https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/IdentityHashMap.html\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">IdentityHashMap</a>\n. It is a Map implementation similar to HashMap, but it has some internal differences when performing CRUD operations. We will discuss those differences, analyze some code samples and learn when you can use\nIdentityHashMap\nso that you will have a general idea of it.\n<h5 id=\"key-comparison\">Key comparison</h5>\n<p>The first and the main feature to be aware of is the way IdentityHashMap checks the equality of keys. It uses identity comparison, which means reference equality by the <code class=\"language-java\">==</code> operator, instead of comparing it by the <code class=\"language-java\">equals()</code> method like a HashMap does. <br/>\nA good example that shows the reference comparison feature is a map where the key is an instance of a class. Suppose we have a class <code class=\"language-java\">Person</code> that has two fields and its getters/setters, parameterized constructor accepting both fields, and an overridden <code class=\"language-java\">toString()</code> method.</p>\n<pre><code class=\"language-java\">class Person {\n    private String name;\n    private int birthYear;\n\n    public Person(String name, int birthYear) {\n        this.name = name;\n        this.birthYear = birthYear;\n    }\n\n    // getters and setters\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (o == null || getClass() != o.getClass()) return false;\n        Person person = (Person) o;\n        return birthYear == person.birthYear &amp;&amp; Objects.equals(name, person.name);\n    }\n\n    @Override\n    public int hashCode() {\n        return Objects.hash(name, birthYear);\n    }\n\n    @Override\n    public String toString() {\n        return \"Person{\" +\n                \"name='\" + name + '\\'' +\n                \", birthYear=\" + birthYear +\n                '}';\n    }\n}</code></pre>\n<p></p>\n<div class=\"alert alert-primary\">We do not need to override <code class=\"language-java\">hashcode()</code> or <code class=\"language-java\">equals()</code> for IdentityHashMap. It uses <code class=\"language-java\">System.identityHashCode(Object x)</code> instead of a <code class=\"language-java\">hashcode()</code> and the <code class=\"language-java\">==</code> operator instead of <code class=\"language-java\">equals()</code>. We have overridden them because, in our example, the <code class=\"language-java\">Person</code> class is also used as a HashMap key.</div>\n<br/>\nNow let's declare an IdentityHashMap, add elements to it, and get one of them:\n<p></p>\n<pre><code class=\"language-java\">public class IdentityHashMapDemo {\n    public static void main(String[] args) {\n        Map&lt;Person, String&gt; map = new IdentityHashMap&lt;&gt;();\n        map.put(new Person(\"James Gosling\", 1955), \"Java\");\n        map.put(new Person(\"Guido van Rossum\", 1956), \"Python\");\n\n        System.out.println(map.get(new Person(\"James Gosling\", 1955))); // null\n    }\n}\n\n</code></pre>\n<p>The application will print <code class=\"language-java\">null</code>. It is possible that we searched using an instance of the <code class=\"language-java\">Person</code> class, whose fields are equal to the values of the existing element's fields, but they refer to different objects in memory. Performing the same operation with HashMap coupled with overridden <code class=\"language-java\">hashcode()</code> and <code class=\"language-java\">equals()</code> methods inside a <code class=\"language-java\">Person</code> class, the application would print <code class=\"language-java\">Java</code>.  In this case, if you want to get the element from the map, you should first create a <code class=\"language-java\">Person</code> class variable and use it as a key.</p>\n<pre><code class=\"language-java\">public class IdentityHashMapDemo {\n    public static void main(String[] args) {\n        Person james = new Person(\"James Gosling\", 1955);\n        Person guido = new Person(\"Guido van Rossum\", 1956);\n\n        Map&lt;Person, String&gt; map = new IdentityHashMap&lt;&gt;();\n        map.put(james, \"Java\");\n        map.put(guido, \"Python\");\n\n        System.out.println(map.get(james)); // Java\n    }\n}</code></pre>\n<p>Let's see another case where IdentityHashMap behaves differently from HashMap due to comparing keys by reference. It happens when we add a new element with a key that already exists in the map.</p>\n<pre><code class=\"language-java\">public class IdentityHashMapDemo {\n    public static void main(String[] args) {\n        Map&lt;Person, String&gt; map = new IdentityHashMap&lt;&gt;();\n        map.put(new Person(\"James Gosling\", 1955), \"Java\");\n        map.put(new Person(\"James Gosling\", 1955), \"Sun Microsystems\");\n        map.put(new Person(\"Guido van Rossum\", 1956), \"Python\");\n    }\n}</code></pre>\n<p>If we print the size of this map using the <code class=\"language-java\">size()</code> method, its value will be 3. In the same situation, the HashMap size would be 2. When you add a new element to HashMap and its key is equal to the already existing element key by <code class=\"language-java\">hashcode()</code> and <code class=\"language-java\">equals()</code> methods, HashMap does not add it but replaces the existing element value with the new element value.<br/>\nNow, let's modify our code:</p>\n<pre><code class=\"language-java\">public class IdentityHashMapDemo {\n    public static void main(String[] args) {\n        Person james = new Person(\"James Gosling\", 1955);\n        Person guido = new Person(\"Guido van Rossum\", 1956);\n\n        Map&lt;Person, String&gt; map = new IdentityHashMap&lt;&gt;();\n        map.put(james, \"Java\");\n        map.put(james, \"Sun Microsystems\");\n        map.put(guido, \"Python\");\n\n        System.out.println(map.get(james)); // Sun Microsystems\n    }\n}</code></pre>\n<p>By now, you can already guess what will happen. Our map size will be 2. IdentityHashMap will notice the addition of a duplicate key and behave like a HashMap. The second element value with the key <code class=\"language-java\">james</code> will replace the first one. In the end, the application will print <code class=\"language-java\">Sun Microsystems</code>.</p>\n<h5 id=\"mutable-keys\">Mutable keys</h5>\n<p>Another important advantage of IdentityHashMap is that its operation is not affected by mutations of keys. The state of a key is not important. What matters is the object it refers to. Suppose we have the same <code class=\"language-java\">Person</code> class from the previous section and the following code:</p>\n<pre><code class=\"language-java\">public class IdentityHashMapDemo {\n    public static void main(String[] args) {\n        Person james = new Person(\"James Gosling\", 1955);\n        Person guido = new Person(\"Guido van Rossum\", 1956);\n\n        Map&lt;Person, String&gt; map = new IdentityHashMap&lt;&gt;();\n        map.put(james, \"Java\");\n        map.put(guido, \"Python\");\n\n        james.setName(\"J. Gosling\");\n\n        System.out.println(map.get(james)); // Java\n    }\n}</code></pre>\n<p>Using a HashMap in the same situation, we would face a data loss issue:</p>\n<pre><code class=\"language-java\">public class IdentityHashMapDemo {\n    public static void main(String[] args) {\n        Person james = new Person(\"James Gosling\", 1955);\n        Person guido = new Person(\"Guido van Rossum\", 1956);\n\n        Map&lt;Person, String&gt; map = new HashMap&lt;&gt;();\n        map.put(james, \"Java\");\n        map.put(guido, \"Python\");\n\n        james.setName(\"J. Gosling\");\n\n        System.out.println(map.get(james)); // null\n        System.out.println(map.get(new Person(\"James Gosling\", 1955))); // null\n        System.out.println(map.get(new Person(\"J. Gosling\", 1955))); // null\n\n        System.out.println(map.size()); // 2\n    }\n}</code></pre>\n<p>We have an element with the key <code class=\"language-java\">new Person(\"J. Gosling\", 1955)</code> but we can't obtain it.<br/>\nIf you understand why it is not possible to get the element value in the given example, you are welcome to explain it in the comments!</p>\n<h5 id=\"string-as-a-key\">String as a key</h5>\n<p>When working with String keys, you should remember an important feature of Strings. If you <a class=\"theory-lookup not-relevant\" href=\"/learn/step/17881\" target=\"_blank\" title=\"In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifier, return type (for method), and initial value (for variable). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. In the context of variables, a declaration specifies the type, name, and initial value of a variable. The type of a variable determines what possible operations can be performed on the variable and which value can be stored in it. Every variable has a name (also known as an identifier) to distinguish it from others. Before using a variable, it must be declared. The general form of a variable declaration is: `type identifier = value;`\n\nIt's important to note that a declaration is not the same as an assignment.\">declare</a> two String literals with the same value, they refer to the same object in the String pool, which is a section in a Heap. When you declare a String via a <code class=\"language-java\">new</code> operator, you create a new object in the Heap, not in the String pool. Let's analyze the following snippet:</p>\n<pre><code class=\"language-java\">public class IdentityHashMapDemo {\n    public static void main(String[] args) {\n        Map&lt;String, Integer&gt; map = new IdentityHashMap&lt;&gt;();\n        map.put(\"Java\", 1);\n\n        System.out.println(map.get(\"Java\")); // 1\n        System.out.println(map.get(new String(\"Java\"))); // null\n    }\n}</code></pre>\n<p>In this example, two Strings on lines 4 and 6 with <code class=\"language-java\">Java</code> values refer to the same String pool object so you will have no issues when getting a value. On the seventh line, the situation is different. The key in the map and the String declared on line 7 refer to different objects, so the result will be <code class=\"language-java\">null</code>. However, it is possible for a String declared via a <code class=\"language-java\">new</code> operator to refer to an object in the String pool using the <code class=\"language-java\">intern()</code> method.</p>\n<pre><code class=\"language-java\">public class IdentityHashMapDemo {\n    public static void main(String[] args) {\n        Map&lt;String, Integer&gt; map = new IdentityHashMap&lt;&gt;();\n        map.put(\"Java\", 1);\n\n        System.out.println(map.get(\"Java\")); // 1\n        System.out.println(map.get(new String(\"Java\").intern())); // 1\n    }\n}</code></pre>\n<p>Now, the String key in the map and the String declared on line 7 refer to the same object and we can easily get the element value.<br/>\n</p>\n<div class=\"alert alert-primary\">The pooling approach is not implemented for Strings only. Other wrapper classes such as Integer or Long have similar behavior.</div>\n<p></p>\n<h5 id=\"collision-resolution\">Collision resolution</h5>\n<p>You are already familiar with the part of Java collections based on hash tables, with the collisions that can appear during their work, and with some ways of solving such problems. To deal with collisions, IdentityHashMap uses the <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/17881\" target=\"_blank\" title=\"In Java, open addressing is a method used to resolve collisions in a hash table. | Unlike separate chaining, which handles collisions by creating an external data structure to store the colliding elements, open addressing stores the elements directly in the hash table. When a collision occurs, open addressing looks for alternative locations in the hash table to place the colliding element, using techniques such as linear probing or quadratic probing. Open addressing is less commonly used than separate chaining and is typically used in specific cases, such as when creating a hash table that requires high performance and low memory overhead.\">open addressing</a></strong> approach based on the <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/17881\" target=\"_blank\" title=\"In Java, linear probing is a collision resolution technique used in hash tables, specifically in open addressing, to handle situations when two elements have the same hash code. | It works by probing, or checking, the next slot in the array, if the desired slot is already occupied. This process continues until an empty slot is found and the new element is inserted there. However, as the number of collisions increases, the number of table look-ups also increases, leading to a decrease in performance towards O(n) linear-time.\">linear probing</a></strong> algorithm, while regular HashMap uses a<strong> separate chaining</strong> approach. Open addressing stores elements directly in the hash table, whereas separate chaining requires external data structure in the form of an array, where elements are linked lists that store the data.</p>\n<h5 id=\"use-cases\">Use cases</h5>\n<p>IdentityHashMap is used rarely, in specific cases. Java Documentation lists <strong>serialization</strong> or <strong>deep-copying </strong>and <strong>maintaining proxy objects</strong> as typical use cases of this map. These are more advanced topics a newbie specialist is rather unlikely to encounter. A more likely situation that you can deal with is using a class object in the form of a key. Imagine you have a class with five fields. Comparing such objects with the <code class=\"language-java\">equals()</code> method means that the values of all fields will be compared. Identity comparison will be faster than comparing all five variables. We mentioned one use case earlier in this topic: when you know that the state of keys can change during the execution of the program, it will help you avoid problems with accessing elements.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>In this topic, you learned about the implementation of IdentityHashMap, which is useful in certain cases. Its main features are that it uses identity comparison when checking the equality of keys, is not affected by key mutations, and resolves collisions using the open addressing approach. It is a rare species, and you may not encounter it very often, but if you do come across it, the basic knowledge gained in this topic will come in handy! </p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "key-comparison",
+          "title": "Key comparison"
+        },
+        {
+          "id": "mutable-keys",
+          "title": "Mutable keys"
+        },
+        {
+          "id": "string-as-a-key",
+          "title": "String as a key"
+        },
+        {
+          "id": "collision-resolution",
+          "title": "Collision resolution"
+        },
+        {
+          "id": "use-cases",
+          "title": "Use cases"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

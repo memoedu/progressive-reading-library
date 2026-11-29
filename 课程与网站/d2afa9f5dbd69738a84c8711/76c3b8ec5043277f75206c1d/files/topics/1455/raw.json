@@ -1,0 +1,105 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/13983",
+  "knowledge_graph": {
+    "current_topic_id": 1455,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      196,
+      1455
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Code style / Reducing boilerplate code with Lombok",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 196,
+        "parent_id": 1258,
+        "title": "Code style",
+        "url": "https://hyperskill.org/knowledge-map/196"
+      }
+    ]
+  },
+  "topic": {
+    "id": 1455,
+    "title": "Reducing boilerplate code with Lombok",
+    "theory": 13983,
+    "parent_id": 196,
+    "depth": 5,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      24,
+      120,
+      78,
+      119,
+      313
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 13983,
+    "title": "Reducing boilerplate code with Lombok",
+    "topic": 1455,
+    "topic_theory": 13983,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T22:24:24.208000Z",
+    "content_updated_at": "2025-02-13T11:10:47.534000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>The <a href=\"https://projectlombok.org/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Project Lombok</a> library provides additional Java annotations that make your code less verbose. One of the main criticisms of the Java language has always been that it requires so much boilerplate code — that is, many repeated sections of code with minimal variation. This criticism isn't entirely unfair. However, Project Lombok provides a convenient solution by reducing some of the most common boilerplate code that clogs our codebases.</p>\n<p>The upshot is this: a concise codebase takes less time to write, is much easier to read, and is less prone to bugs. The speed at which we can write our code has accelerated significantly with modern IDEs (check out <a href=\"https://www.jetbrains.com/help/idea/generating-code.html\" rel=\"noopener noreferrer nofollow\" target=\"_blank\"><em>Generate Code</em></a> in IntelliJ if you haven't already). But the one thing that code generation shortcuts cannot do is make our code dramatically shorter. Enter Project Lombok. </p>\n<h5 id=\"installing-project-lombok\">Installing Project Lombok</h5>\n<p>Installing Project Lombok is as simple as adding it as a <a href=\"https://projectlombok.org/setup/maven\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Maven</a> or <a href=\"https://projectlombok.org/setup/gradle\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Gradle </a>dependency. </p>\n<p>For Maven, you simply need to open your <em>pom.xml</em> file and paste the dependency between the <code class=\"language-xml\">&lt;dependencies&gt;</code> tags. The resulting section should look something like this:</p>\n<pre><code class=\"language-xml\">&lt;dependencies&gt;\n    &lt;dependency&gt;\n        &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;\n        &lt;artifactId&gt;lombok&lt;/artifactId&gt;\n        &lt;version&gt;1.18.20&lt;/version&gt;\n        &lt;scope&gt;provided&lt;/scope&gt;\n    &lt;/dependency&gt;\n&lt;/dependencies&gt;</code></pre>\n<p>If you are using Gradle as your build tool, you can simply add the Lombok dependency to your <em>build.gradle</em> file. You have two options when adding the dependency, depending on whether you are using Groovy or Kotlin to write your build scripts. You don't have to understand the difference to use Lombok, just note that there is a tiny variation in the syntax. </p>\n<p>Using Groovy, it should look like this: </p>\n<pre><code class=\"language-xml\">dependencies {\n    compileOnly 'org.projectlombok:lombok:1.18.20'\n    annotationProcessor 'org.projectlombok:lombok:1.18.20'\n\n    testCompileOnly 'org.projectlombok:lombok:1.18.20'\n    testAnnotationProcessor 'org.projectlombok:lombok:1.18.20'\n}\n</code></pre>\n<p>Or just use a gradle plugin which does the same:</p>\n<pre><code class=\"language-xml\">plugins {\n    id \"io.freefair.lombok\" version \"6.0.0-m2\"\n}</code></pre>\n<p>Using Kotlin, it is almost the same:</p>\n<pre><code class=\"language-xml\">dependencies {\n    compileOnly(\"org.projectlombok:lombok:1.18.20\")\n    annotationProcessor(\"org.projectlombok:lombok:1.18.20\")\n\n    testCompileOnly(\"org.projectlombok:lombok:1.18.20\")\n    testAnnotationProcessor(\"org.projectlombok:lombok:1.18.20\")\n}\n</code></pre>\n<p>Also, see an alternative way:</p>\n<pre><code class=\"language-xml\">plugins {\n    id(\"io.freefair.lombok\") version \"6.0.0-m2\"\n}</code></pre>\n<p>The next step is integrating Lombok with IDE. IntelliJ IDEA has short instructions on Project Lombok's <a href=\"https://projectlombok.org/setup/intellij\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">setup</a> webpage. The latest versions of IntelliJ no longer require a plugin to use Lombok.</p>\n<h5 id=\"data-the-one-annotation-to-rule-them-all\">@Data — the one annotation to rule them all</h5>\n<p>Before diving into the theory behind Lombok, let's take a look at a direct comparison of a class written the standard Java way, followed by the same class written with Lombok annotations. We have a <code class=\"language-xml\">Dog</code> class that has four fields: name, breed, age, and color. We will create default and all-arguments constructors, getters and setters for each field, a readable <code class=\"language-xml\">toString()</code> method, and custom <code class=\"language-xml\">hashCode()</code> and <code class=\"language-xml\">equals()</code> methods.</p>\n<p><strong></strong></p>\n<div class=\"alert alert-primary\"><strong> </strong>All of this boilerplate can be auto-generated from the fields using the <em>alt-insert</em> shortcut in IntelliJ </div>\n<p></p>\n<pre><code class=\"language-java\">public class Dog {\n    String name;\n    String breed;\n    int age;\n    String color;\n\n    public Dog(String name, String breed, int age, String color) {\n        this.name = name;\n        this.breed = breed;\n        this.age = age;\n        this.color = color;\n    }\n\n    public Dog() {}\n\n    public String getName() {\n        return name;\n    }\n\n    public void setName(String name) {\n        this.name = name;\n    }\n\n    public String getBreed() {\n        return breed;\n    }\n\n    public void setBreed(String breed) {\n        this.breed = breed;\n    }\n\n    public int getAge() {\n        return age;\n    }\n\n    public void setAge(int age) {\n        this.age = age;\n    }\n\n    public String getColor() {\n        return color;\n    }\n\n    public void setColor(String color) {\n        this.color = color;\n    }\n\n    @Override\n    public String toString() {\n        return \"Dog{\" +\n                \"name='\" + name + '\\'' +\n                \", breed='\" + breed + '\\'' +\n                \", age=\" + age +\n                \", color='\" + color + '\\'' +\n                '}';\n    }\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (o == null || getClass() != o.getClass()) return false;\n\n        Dog dog = (Dog) o;\n\n        if (age != dog.age) return false;\n        if (!name.equals(dog.name)) return false;\n        if (!breed.equals(dog.breed)) return false;\n        if (!color.equals(dog.color)) return false;\n\n        return true;\n    }\n\n    @Override\n    public int hashCode() {\n        int result = name.hashCode();\n        result = 31 * result + breed.hashCode();\n        result = 31 * result + age;\n        result = 31 * result + color.hashCode();\n        return result;\n    }\n}</code></pre>\n<p>No matter how you slice it, that wall of code is a big hairy mess. Let's rewrite it using just 3 annotations from Project Lombok.</p>\n<p>The <code class=\"language-xml\">@Data</code> annotation does most of the work, but we can throw in <code class=\"language-xml\">@NoArgsConstructor</code> and <code class=\"language-xml\">@AllArgsConstructor</code> to give us a couple of extra constructors to work with just in case we need them:</p>\n<pre><code class=\"language-java\">@Data\n@AllArgsConstructor\n@NoArgsConstructor\nclass Dog {\n    String name;\n    String breed;\n    int age;\n    String color;\n}</code></pre>\n<p>Much better, right?</p>\n<h5 id=\"under-the-hood\">Under the hood</h5>\n<p>So how does Lombok accomplish this near-miraculous reduction in code size? Well, it's simpler than you might think.</p>\n<p>We already (hopefully) know that IDEs can generate all of that boilerplate code for us, so long as we provide the class declaration and its fields. But instead of immediately writing the boilerplate code, it is as if the annotations signal the IDE to wait until compile time to generate them. This way, we have all of the getters, setters, hashCode, equals, and toString methods when we need them, but we don't have to write them or even look at them beforehand. This is the power of Lombok annotations.</p>\n<p>Digging a little deeper, the Lombok annotation processor actually reads the annotations and precompiles the bytecode for them. Java has three different <a class=\"theory-lookup not-relevant\" href=\"/learn/step/13983\" target=\"_blank\" title=\"In Java, a retention policy is a directive that specifies the duration for which an annotation is available in the code. | It determines at what level the annotation will be applied and is specified using the @Retention annotation on a custom annotation class. There are three retention policies available in Java:\n\n1. SOURCE: These annotations are used by the compiler during the compilation process and are then discarded. 2. CLASS: These annotations are recorded in the class file on compilation, but are not available during runtime. They are used for byte code modification, such as code obfuscation or code generation. 3. RUNTIME: These annotations are recorded in the class file and can be read at runtime. They have a runtime retention policy and can be processed manually during program execution. Custom annotations typically have this retention policy.\">retention policies</a> for annotations, which determine how long the annotations will be kept in the code before potentially being discarded. Lombok annotations have a retention policy of <code class=\"language-xml\">RetentionPolicy.Source</code> , which means that the annotations only need to be present in the source code. Once the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/13983\" target=\"_blank\" title=\"In Java, a source code is the human-readable text version of a program written in the Java programming language. | It is typically stored in a file with a .java extension and can be edited using a text editor or an Integrated Development Environment (IDE). The source code is compiled by the Java compiler into bytecode, which is a low-level, platform-independent representation of the program. This bytecode can then be executed by the Java Virtual Machine (JVM) on any platform that has a JVM installed. The source code can also be decompiled back into readable Java code using a decompiler.\">source code</a> is compiled, the <code class=\"language-xml\">.class</code> files will already contain all of the information Lombok generated for us, therefore the annotations are now redundant.</p>\n<p>We have covered that boilerplate is generated during a compilation process and presented only in <code class=\"language-xml\">.class</code> files, not <code class=\"language-xml\">.java</code>.  It means that while you write code all boilerplate constructors/methods are unavailable for you.</p>\n<pre><code class=\"language-java\">@Data\nclass Product {\n    private String name;\n    private int price;\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Product p = new Product();\n        p.setName(\"bread\"); // IDE highlihts setName, because it knows nothing about it\n    }\n}</code></pre>\n<p>IDE highlights the code above with a message: <em>Cannot resolve method 'setName' in 'Product'.</em> It happens because IDE works with <code class=\"language-xml\">.java</code> code. There is no <code class=\"language-xml\">setName</code> method, it will be generated later on the compilation. The described problem is not a crucial one. You still can compile and run the code using Maven or Gradle directly. However, the problem brings inconvenience and slows down the development. This is a reason why we add a special IDE plugin, which generates Lombok boilerplate for IDE interactively without waiting for a compilation.</p>\n<p>We've used 3 Lombok notations already, but let's dig in and explore them explicitly. The <code class=\"language-xml\">@Data</code> annotation packs a pretty big punch because it is a shorthand for five other annotations. They include <code class=\"language-xml\">@ToString</code>, <code class=\"language-xml\">@EqualsAndHashCode</code>, <code class=\"language-xml\">@Getter</code> on all fields, <code class=\"language-xml\">@Setter</code> on all non-final fields, and <code class=\"language-xml\">@RequiredArgsConstructor</code>. Let's briefly explore each one. </p>\n<p>The <code class=\"language-xml\">@ToString</code> annotation gives us a <code class=\"language-xml\">toString()</code> method that returns a nicely formatted String with all of the fields contained in it. Say you want to make a <code class=\"language-xml\">Dog</code>, so you created a four-year-old black Border Collie named Ralph, then the <code class=\"language-xml\">toString()</code> method would return a String like this:</p>\n<pre><code class=\"language-java\">Dog { name = 'Ralph', breed = 'Border Collie', age = 4, color = 'black' }</code></pre>\n<p>The <code class=\"language-xml\">@EqualsAndHashCode</code> annotation is self-explanatory, provided you understand the <code class=\"language-xml\">hashCode()</code> and <code class=\"language-xml\">equals()</code> methods of the <code class=\"language-xml\">Object</code> class. The short version is that they allow you to compare objects of your class based on the values of their fields, rather than only checking if they have the same object reference. The <code class=\"language-xml\">@Getter</code> annotation provides getters to each field, while the <code class=\"language-xml\">@Setter</code> annotation gives you setters for all of the fields that are not declared final. Remember, if a field is declared final, its value cannot be changed after it is assigned, so it makes sense that Lombok would skip over those. </p>\n<h5 id=\"constructors-why-so-many\">Constructors: Why so many?</h5>\n<p>There are three different constructor annotations in Lombok. Why so many, you ask? Well, it turns out having a few different constructors in your tool kit can be pretty helpful depending on your situation. The <code class=\"language-xml\">@RequiredArgsConstructor</code> provides a constructor that only deals with parameters to initialize the fields that are <strong>required</strong>. A field is considered required if it is declared final but isn't initialized. Or if it is annotated with <a href=\"https://projectlombok.org/features/NonNull\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">@NonNull</a>, another Lombok annotation that injects a null check into the constructor. In a nutshell, any field that is allowed to start out as being equal to null is left out of this constructor. </p>\n<p>Oftentimes, you'll find yourself in need of a constructor with no parameters; this is especially true if you are working with a database framework like Hibernate, for example. The <code class=\"language-xml\">@NoArgsConstructor</code> will get the job done for you. However, it is worth pointing out that <code class=\"language-xml\">@NoArgsConstructor</code> can potentially cause problems if some fields are required (as defined earlier). You can get around this by using <code class=\"language-xml\">@NoArgsConstructor(force = true)</code>. This will automatically initialize final fields with 0, false, or null, depending on their types, and it bypasses the null check in <code class=\"language-xml\">@NonNull</code>. </p>\n<p>Finally, we have the <code class=\"language-xml\">@AllArgsConstructor</code>, which, as its name implies, provides a parameter for each field in the class. This is useful if you want to create objects of your class all at once. This results in less code than using a basic constructor and filling in the empty fields using setters.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>Hopefully, you can now see why Project Lombok is a big deal for Java developers. Lombok's annotations can reduce the massive amounts of boilerplate code significantly. Often, the single <code class=\"language-xml\">@Data</code> annotation is enough to cut through the clutter and provide everything you need. However, when you need more, annotations such as <code class=\"language-xml\">@AllArgsConstructor</code>, <code class=\"language-xml\">@NoArgsConstructor</code>, <code class=\"language-xml\">@NonNull</code> can give extra functionality without bloating your codebase. If this introduction to Lombok left you wanting more, feel free to dig deeper into Lombok's <a href=\"https://projectlombok.org/features/all\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">features</a> to see how else it can help you write more concise Java code. </p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "installing-project-lombok",
+          "title": "Installing Project Lombok"
+        },
+        {
+          "id": "data-the-one-annotation-to-rule-them-all",
+          "title": "@Data — the one annotation to rule them all"
+        },
+        {
+          "id": "under-the-hood",
+          "title": "Under the hood"
+        },
+        {
+          "id": "constructors-why-so-many",
+          "title": "Constructors: Why so many?"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

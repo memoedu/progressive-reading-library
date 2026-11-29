@@ -1,0 +1,109 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/7762",
+  "knowledge_graph": {
+    "current_topic_id": 316,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      158,
+      1764,
+      316
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Design patterns / Behavioral patterns / Command",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 158,
+        "parent_id": 1258,
+        "title": "Design patterns",
+        "url": "https://hyperskill.org/knowledge-map/158"
+      },
+      {
+        "id": 1764,
+        "parent_id": 158,
+        "title": "Behavioral patterns",
+        "url": "https://hyperskill.org/knowledge-map/1764"
+      }
+    ]
+  },
+  "topic": {
+    "id": 316,
+    "title": "Command",
+    "theory": 7762,
+    "parent_id": 1764,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      157,
+      124
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 7762,
+    "title": "Command",
+    "topic": 316,
+    "topic_theory": 7762,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T21:15:45.985000Z",
+    "content_updated_at": "2025-02-13T11:10:02.604000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>You have probably heard of <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/7762\" target=\"_blank\" title=\"In Java, a behavioral pattern is a design pattern that is concerned with the interaction between objects. | There are about 12 design patterns that belong to this category, with the command pattern being one of the most commonly used. The purpose of the command pattern is to decouple the logic between a command and its consumer. It encapsulates all the data related to a command in one object, which typically consists of a set of methods, their parameters, and one or more objects that these methods belong to. This decoupling allows for flexibility, as changing a command does not affect its consumer. Other behavioral patterns include the state pattern, which is useful when the behavior of a class depends on its current state and changes during runtime.\">behavioral patterns</a></strong> by now. These are the type of patterns concerned with the interaction of objects. While there are about 12 <a class=\"theory-lookup not-relevant\" href=\"/learn/step/7762\" target=\"_blank\" title=\"In Java, a design pattern is a reusable solution to a common problem that occurs in software design. | It provides a general template for how to solve a problem, rather than a specific implementation. The Strategy pattern, for example, is a behavioral design pattern that defines a family of algorithms, encapsulates each one in a separate class, and makes them interchangeable within that family. This allows for easier addition of new algorithms and more concise code, by moving algorithm execution into their own classes. The Command pattern, another behavioral design pattern, decouples the logic between a command and its consumer by encapsulating all the data related to a command in one object.\">design patterns</a> that belong to behavioral patterns, the <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/7762\" target=\"_blank\" title=\"In Java, the Command Pattern is a behavioral pattern that decouples the object that invokes an operation from the one that knows how to perform it. | It encapsulates all the data related to a command in one object, known as a Command interface. This interface contains a set of methods, their parameters, and the objects that these methods belong to. The main advantage of the Command Pattern is that it decouples the object that invokes the operation from the one that knows how to perform it, allowing for greater flexibility and maintainability. It is commonly used in GUI buttons and menu items, networking, and transactional behavior, and can be used to implement undo functionality and create macro commands.\">command pattern</a> </strong>has a special place among them as it's the most commonly used. The purpose of the command pattern is to <strong>decouple </strong>the logic between a command and its consumers.</p>\n<p>In a nutshell, a command pattern encapsulates<strong> </strong>all the data related to a command in one object. Usually, this data consists of a set of methods, their parameters, and one or more objects these methods belong to. We call this object <code class=\"language-java\">Receiver</code>. So, an important advantage of decoupling is that if you have to change any of these values, you only have to change one class.</p>\n<p>In its classic version, implementing the command pattern involves five steps. Let's see what they are. </p>\n<h5 id=\"the-classic-version\">The classic version</h5>\n<p>The classic version of the command pattern has the following elements:</p>\n<ul>\n<li>The<strong> </strong><code class=\"language-java\">Command</code> interface usually declares just a single method for executing the command.</li>\n<li>The<strong> </strong><code class=\"language-java\">ConcreteCommand</code> is an operation with parameters that pass the call to the receiver; in the classic approach, a command only invokes one or more methods of a <code class=\"language-java\">Receiver</code> rather than performing business logic.</li>\n<li>The<strong> </strong><code class=\"language-java\">Receiver</code> performs the action.</li>\n<li>The<strong> </strong><code class=\"language-java\">Invoker</code> asks the command to carry out the request.</li>\n<li>The<strong> </strong><code class=\"language-java\">Client</code> creates the <code class=\"language-java\">ConcreteCommand</code> object and sets the <code class=\"language-java\">Receiver</code>.</li>\n</ul>\n<p></p>\n<div class=\"alert alert-primary\"> Note that the <code class=\"language-java\">Command</code> interface is not necessarily an interface in terms of language. It can be a simple or an abstract class. The main point is that it represents an abstract command that is inherited by concrete commands. </div>\n<p>The following diagram illustrates all the elements of the pattern and how they are related.</p>\n<p style=\"text-align: center;\"><picture><img alt=\"pattern elements\" height=\"311\" src=\"https://ucarecdn.com/2ec87a27-dfe8-4105-8fa6-8705de6f9e53/\" width=\"775\"/></picture></p>\n<p>The <code class=\"language-java\">Client</code> creates an object of <code class=\"language-java\">Receiver</code> and <code class=\"language-java\">ConcreteCommand</code>, then sets up the <code class=\"language-java\">Invoker</code> to execute the command. Each type of <code class=\"language-java\">ConcreteCommand</code> (<code class=\"language-java\">CreateFileCommand</code>, <code class=\"language-java\">RemoveFileCommand</code>) has a set of fields which represent the parameters. A command calls one or more methods of <code class=\"language-java\">Receiver</code> to execute concrete actions and change the state of the application.</p>\n<p>Now let's have a look at a real-world example to understand these concepts better. </p>\n<h5 id=\"example-of-the-command-pattern\">Example of the command pattern</h5>\n<p>Suppose you are going to build a home automation system where you need to turn the light on and off. Here we have two commands which are quite similar. So first, we will create the <code class=\"language-java\">Command</code> interface. It will have only one method – <code class=\"language-java\">execute()</code>. </p>\n<pre><code class=\"language-java\">public interface Command {\n    void execute();\n}\n</code></pre>\n<p>Then we will create two classes that will implement the <code class=\"language-java\">Command</code> interface. These concrete classes encapsulate data needed for the command. So you have to create concrete classes for each command. We will be creating two concrete classes as our application has two commands, <code class=\"language-java\">LightOn</code> and <code class=\"language-java\">LightOff</code>. </p>\n<p>First. <code class=\"language-java\">LightOnCommand</code> will implement the <code class=\"language-java\">Command</code> interface. </p>\n<pre><code class=\"language-java\">public class LightOnCommand implements Command {\n\n    private Light light;\n\n    public LightOnCommand(Light light) {\n        this.light = light;\n    }\n\n    @Override\n    public void execute() {\n        light.lightOn();\n    }\n}</code></pre>\n<p>Next, <code class=\"language-java\">LightOffCommand</code> will implement the <code class=\"language-java\">Command</code> interface. <code class=\"language-java\">LightOffCommand</code> basically has the same code as <code class=\"language-java\">LightOnCommand</code>. </p>\n<pre><code class=\"language-java\">public class LightOffCommand implements Command {\n\n    private Light light;\n\n    public LightOffCommand(Light light) {\n        this.light = light;\n    }\n\n    @Override\n    public void execute() {\n        light.lightOff();\n    }\n}</code></pre>\n<p>We haven't created the <code class=\"language-java\">Light</code> class yet, which is our <code class=\"language-java\">Receiver</code>. We'll do that next:</p>\n<pre><code class=\"language-java\">public class Light {\n\n    public void lightOn() {\n        System.out.println(\"Turn on Light\");\n    }\n\n    public void lightOff() {\n        System.out.println(\"Turn off Light\");\n    }\n}\n</code></pre>\n<p>Sometimes learning design patterns with simple examples is difficult because these examples don't represent the complexity of real-world applications. For example, someone may ask, why create a separate <code class=\"language-java\">Light</code> class when we only need two methods and both of them can be implemented on the command classes itself? Well, in a real-world application, the <code class=\"language-java\">Light</code> class can be more complex with more fields and methods command classes have nothing to do with.</p>\n<p>Next, we need to create the <code class=\"language-java\">Invoker</code><strong> </strong>class. The invoker class decides how the commands are executed. For example, <code class=\"language-java\">Invoker</code> can keep a list of commands that need to be executed in a specific order. Please note that <code class=\"language-java\">Invoker</code> is just a default term we use to call the class that decides how commands are executed. You can name it any way you like, depending on the application you're developing.</p>\n<p>We will name the invoker class <code class=\"language-java\">Controller</code> here. </p>\n<pre><code class=\"language-java\">public class Controller {\n\n    private Command command;\n\n    public void setCommand(Command command) {\n        this.command = command;\n    }\n\n    public void executeCommand() {\n        command.execute();\n    }\n}</code></pre>\n<p>Finally, our client or the <code class=\"language-java\">main</code> method will use the invoker to execute the command. </p>\n<pre><code class=\"language-java\">public class HomeAutomationDemo {\n\n    public static void main(String[] args) {\n\n        Controller controller = new Controller();\n        Light light = new Light();\n\n        Command lightsOn = new LightOnCommand(light);\n        Command lightsOff = new LightOffCommand(light);\n\n        controller.setCommand(lightsOn);\n        controller.executeCommand();\n\n        controller.setCommand(lightsOff);\n        controller.executeCommand();\n    }\n}\n</code></pre>\n<p>What happens here is quite straightforward. There are three significant steps in the main method:</p>\n<ol>\n<li>Creating an object from the invoker class, which is called <code class=\"language-java\">Controller</code> in our application. </li>\n<li>Creating objects from commands that we are going to execute. </li>\n<li>Executing commands using invokers. </li>\n</ol>\n<p>There could be other steps necessary for the completion of these three main steps. For example, the <code class=\"language-java\">main()</code> method has created a <code class=\"language-java\">Light</code> object because a <code class=\"language-java\">Light</code> object has to be passed to create <code class=\"language-java\">Command</code> objects. When you execute this code, the following output will be produced:</p>\n<pre><code class=\"language-java\">Turn on Light\nTurn off Light</code></pre>\n<h5 id=\"additional-options\">Additional options</h5>\n<p>The command pattern can also be used for the following purposes:</p>\n<ul>\n<li>adding commands to a queue to execute them later;</li>\n<li>supporting <code class=\"language-java\">undo</code>/<code class=\"language-java\">redo</code> operations;</li>\n<li>storing a history of commands;</li>\n<li>serializing commands to store them on a disk;</li>\n<li>assembling a set of commands into a single composite command known as <strong>macros.</strong></li>\n</ul>\n<p>These options are not essential to the pattern but are often used in practice.</p>\n<p>Sometimes, a command performs all the work by itself instead of invoking the <code class=\"language-java\">Receiver</code> object to do the action. This option is somewhat simpler and also used in practice.</p>\n<h5 id=\"applicability\">Applicability</h5>\n<p>Possible applications of this pattern include:</p>\n<ul>\n<li><strong>GUI buttons and menu items. </strong>In Swing programming, an <code class=\"language-java\">Action</code> is a command object. In addition to the ability to perform the desired command, an Action may have an associated icon, a keyboard shortcut, tooltip text, and so on.</li>\n</ul>\n<ul>\n<li><strong>Networking. </strong>It is possible to send whole command objects across the network to be executed on other machines: for example, player actions in computer games.</li>\n</ul>\n<ul>\n<li><strong>Transactional behavior. </strong>Similar to <code class=\"language-java\">undo</code>, a database engine or software installer may keep a list of operations that have been or will be performed. Should one of them fail, all others can be reversed or discarded (this is usually called <strong>rollback</strong>).</li>\n</ul>\n<ul>\n<li><strong>Asynchronous method invocation. </strong>In multithreading programming, this pattern makes it possible to run commands asynchronously in the background of an application. In this case, the <code class=\"language-java\">Invoker</code> is running in the main thread and sends the requests to the <code class=\"language-java\">Receiver</code> which is running in a separate thread. The invoker will keep a queue of commands and send them to the receiver while it finishes running them.</li>\n</ul>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>The main advantage of the command pattern is that it decouples the object that invokes the operation from the one that knows how to perform it. Various modifications of this pattern can be used to keep a history of requests, implement the undo functionality and create macro commands. However, keep in mind that your application can become more complex because this pattern adds another layer of abstraction instead of simply <a class=\"theory-lookup not-relevant\" href=\"/learn/step/7762\" target=\"_blank\" title=\"In Java, invoking a method refers to the act of executing a method's code by calling it from another part of the program. | When a method is invoked, a new stack frame is created in the program's execution stack to store the method's parameters, local variables, and return address. The method's parameters are passed to the stack frame, and the method's code is executed. Once the method's code has completed execution, the stack frame is removed from the stack, and control is returned to the point in the program from which the method was invoked.\">invoking methods</a>.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "the-classic-version",
+          "title": "The classic version"
+        },
+        {
+          "id": "example-of-the-command-pattern",
+          "title": "Example of the command pattern"
+        },
+        {
+          "id": "additional-options",
+          "title": "Additional options"
+        },
+        {
+          "id": "applicability",
+          "title": "Applicability"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,253 @@
+<p>Java 的 Stream API 早在 Java 8 中引入，从根本上改变了你处理 collections 的方式。通过支持像 <code class="language-java">map()</code>、<code class="language-java">filter()</code> 和 <code class="language-java">reduce()</code> 这样富有表现力的 functional-style operations，它帮助你写出更简洁、更可读的代码。然而，你可能遇到过这样的情况：固定的 built-in operations 集合对于复杂的数据转换来说就是不够用。</p><p>Java 24 引入了一个改变游戏规则的功能来解决这个问题：<strong>Stream Gatherers</strong>。这一新增功能允许你定义自己的 custom intermediate operations，为你的 stream pipelines 解锁新的可能性。</p><div class="alert alert-primary"><p>Stream Gatherers 在 Java 22 中作为 preview feature 在 <a href="https://openjdk.org/jeps/461" rel="noopener noreferrer nofollow" target="_blank"><strong>JEP 461</strong></a> 下引入，并在 Java 24 中作为 standard feature 在 <a class="ng-star-inserted" href="https://openjdk.org/jeps/485" rel="noopener noreferrer nofollow" target="_blank"><strong>JEP 485</strong></a> 下最终确定。</p></div><h5 id="what-are-stream-gatherers">什么是 Stream Gatherers？</h5><p>把一个 standard stream pipeline 想象成一条带有固定工位的装配线：一个用于 filtering，一个用于 mapping，等等。一个 <strong>gatherer</strong> 就像是一个自定义的、可编程的工位，你可以把它插入到那条线的中间任何位置。</p><p>与 <code class="language-java">Collector</code> 不同——它是一个 <strong>terminal operation</strong>，会结束 stream——<code class="language-java">Gatherer</code> 是一个 <strong>intermediate operation</strong>。这意味着它可以在流中途 transform stream 的 elements，然后再将它们向下游传递给下一个 operation。这一区别至关重要。</p><p>借助 Gatherers，你可以实现复杂的、有状态的 operations。它们很灵活，支持不同种类的数据转换：</p><ul><li><p><strong>one-to-one</strong>：逐个 transform 每个 element，类似于熟悉的 <code class="language-java">map()</code> operation。</p></li><li><p><strong>many-to-one</strong>：将许多 elements 归约为单个结果，就像对一组数字求和。</p></li><li><p><strong>one-to-many</strong>：将单个 element 拆分成若干个新的 element，就像把一句话拆成单词。</p></li><li><p><strong>many-to-many</strong>：处理多个 input elements 以产生多个 output elements，其中关系不是 one-to-one。例如，消费 6 个 elements 以产生 2 个 lists。</p></li></ul><p>例如，你可以：</p><ul><li><p>将 elements 分组为固定大小的 chunks。</p></li><li><p>创建滑动或重叠的数据 windows。</p></li><li><p>计算 running totals 或其他累积值。</p></li><li><p>甚至基于特定条件提前停止（short-circuit）stream。</p></li></ul><p>这种灵活性使得处理复杂的数据处理任务变得容易得多，而这些任务以前用标准 Stream API 是繁琐或低效的。</p><h5 id="built-in-gatherers">内置 gatherers</h5><p style="text-align: start">Java 24 提供了一个工具类 <code class="language-java">java.util.stream.Gatherers</code>，其中包含若干预构建的常见 gatherers。让我们来探索其中一些。</p><ul><li><p><code class="language-java">windowFixed(int windowSize)</code>：<code class="language-java">windowFixed()</code> gatherer 是一个 <strong>many-to-many </strong>operation，它将 stream elements 分批为固定大小的非重叠 lists。当你需要分批（chunks）处理数据时，这很有用。</p><p>它接受一个参数：</p><ul><li><p><code class="language-java">windowSize</code>：一个 <code class="language-java">int</code>，它指定每个 batch 的 size。</p></li></ul><p>设想你有一个 log entries 的 stream，并且你想以三个为一批来处理它们：</p><pre><code class="language-java">import java.util.List;
+import java.util.stream.Gatherers;
+import java.time.LocalDateTime;
+
+public class FixedWindowExample {
+    public static void main(String[] args) {
+        List&lt;LogEntry&gt; logs = List.of(
+            new LogEntry(LocalDateTime.now(), "INFO", "User logged in"),
+            new LogEntry(LocalDateTime.now(), "INFO", "Viewed dashboard"),
+            new LogEntry(LocalDateTime.now(), "WARN", "API response slow"),
+            new LogEntry(LocalDateTime.now(), "INFO", "Updated profile"),
+            new LogEntry(LocalDateTime.now(), "ERROR", "Database connection failed"),
+            new LogEntry(LocalDateTime.now(), "INFO", "User logged out")
+        );
+
+        System.out.println("Processing logs in fixed batches of 3:");
+        logs.stream()
+            .gather(Gatherers.windowFixed(3))
+            .forEach(batch -&gt; {
+                System.out.println("--- New Batch ---");
+                batch.forEach(log -&gt; System.out.println("  " + log.message()));
+            });
+    }
+
+    private record LogEntry(LocalDateTime timestamp, String level, String message) {}
+}</code></pre><p>这段代码接受一个 logs 的 list，并使用 <code class="language-java">windowFixed(3)</code> 将它们分组为 lists，每个 list 包含三个 <code class="language-java">LogEntry</code> objects。</p><p>这将输出：</p><pre><code class="language-java">Processing logs in fixed batches of 3:
+--- New Batch ---
+  User logged in
+  Viewed dashboard
+  API response slow
+--- New Batch ---
+  Updated profile
+  Database connection failed
+  User logged out</code></pre></li><li><p><code class="language-java">windowSliding(int windowSize)</code>：<code class="language-java">windowSliding()</code> gatherer 是一个 <strong>many-to-many</strong> operation，它创建固定 size 的 elements 的 overlapping windows。也就是说，这个 gatherer 从你的 stream 中取出 elements 并将它们分组为 sliding、overlapping 的 lists。每个 list 恰好有 <code class="language-java">windowSize</code> 个 elements。</p><p>关键在于，这个 gatherer 在 stream 的开头不会 emit<strong> partial windows</strong>；它会等到拥有足够的 elements 来形成第一个 full window。也就是说，在收集到足够的 elements 填满第一个 full window 之前，它不会给你任何结果。之后，每个新的 element 都会将 window 向前 <strong>slides</strong>，丢弃最旧的 element 并加入最新的。例如，<code class="language-java">windowSliding(3)</code> 在处理三个 elements 之前不会 emit 它的第一个 list。</p><p>这对于诸如计算 sliding window 上的 average 或识别完整的、sequential 的 data blocks 中的 patterns 之类的任务很有用。</p><p>它接受一个参数：</p><ul><li><p><code class="language-java">windowSize</code>：一个 <code class="language-java">int</code>，指定 sliding window 的最大 size。</p></li></ul><p>假设你有一个 server response times 的 stream。并且你想先将它们分组为 3-element 的 sliding windows，然后计算每个 window 的 average：</p><pre><code class="language-java">import java.util.List;
+import java.util.stream.Gatherers;
+
+public class SlidingWindowExample {
+    public static void main(String[] args) {
+        List&lt;Integer&gt; responseTimes = List.of(120, 135, 131, 145, 150, 142, 130);
+
+        // --- Step 1: Create the windows and show the intermediate result ---
+        System.out.println("Step 1: The windows created by Gatherers.windowSliding(3)");
+        List&lt;List&lt;Integer&gt;&gt; windows = responseTimes.stream()
+            .gather(Gatherers.windowSliding(3))
+            .toList();
+            
+        windows.forEach(System.out::println);
+
+        // --- Step 2: Process the list of windows to get the averages ---
+        System.out.println("\nStep 2: The calculated average of each window");
+        windows.stream()
+            .map(window -&gt; window.stream().mapToInt(Integer::intValue).average().orElse(0.0))
+            .forEach(avg -&gt; System.out.printf("Average: %.2f ms%n", avg));
+    }
+}</code></pre><p>在这里，<code class="language-java">windowSliding(3)</code> 只有在第三个 element（<code class="language-java">131</code>）被处理之后才开始 emit lists，从而创建第一个 window <code class="language-java">[120, 135, 131]</code>。</p><p>这将输出：</p><pre><code class="language-java">Step 1: The windows created by Gatherers.windowSliding(3)
+[120, 135, 131]
+[135, 131, 145]
+[131, 145, 150]
+[145, 150, 142]
+[150, 142, 130]
+
+Step 2: The calculated average of each window
+Average: 128.67 ms
+Average: 137.00 ms
+Average: 142.00 ms
+Average: 145.67 ms
+Average: 140.67 ms</code></pre><div class="alert alert-primary"><p><strong>注意：</strong>averages 的 output stream 比 response times 的 input stream 更短。这是因为 <code class="language-java">windowSliding()</code> 只有在第一个 full window 可用之后才产生 output。要计算一个对每个 input element（包括开头的 partial windows）都有值的 "true moving average"，你需要实现一个 <strong>custom gatherer</strong>。</p></div><p></p></li><li><p><code class="language-java">scan(Supplier initial, BiFunction scanner)</code>：<code class="language-java">scan()</code> gatherer 是一个 <strong>one-to-one </strong>operation，它执行 cumulative operation，产生一个 intermediate results 的 stream。这也被称为 prefix scan。当你想要查看一个 aggregation 如何随时间累积时，它很有用。</p><p>它接受两个参数：</p><ul><li><p><code class="language-java">initial</code>：一个 <code class="language-java">Supplier</code>，它提供 accumulation 的 starting value。</p></li><li><p><code class="language-java">scanner</code>：一个 <code class="language-java">BiFunction</code>，它接受当前的 accumulated result 和下一个 stream element，并返回新的 accumulated result。</p></li></ul><p>让我们使用 <code class="language-java">scan()</code> 来创建 log messages 的 running summary：</p><pre><code class="language-java">import java.util.stream.Stream;
+import java.util.stream.Gatherers;
+
+public class ScanExample {
+    public static void main(String[] args) {
+        Stream&lt;String&gt; messages = Stream.of("Login", "View", "Update", "Logout");
+
+        System.out.println("Running user action summary:");
+        messages.gather(Gatherers.scan(
+                () -&gt; "Actions: ", // Initial value
+                (summary, action) -&gt; summary + action + " -&gt; " // Accumulator
+            ))
+            .forEach(System.out::println);
+    }
+}</code></pre><p>这段代码做了什么：</p><ul><li><p>你有一个 <strong>stream of strings</strong>：<code class="language-java">"Login"</code>、<code class="language-java">"View"</code>、<code class="language-java">"Update"</code>、<code class="language-java">"Logout"</code>。</p></li><li><p>你使用 <code class="language-java">Gatherers.scan()</code> 来 <strong>build up a running summary</strong> 这些 actions，随着你 go through 这个 stream。</p></li><li><p>在每个新的 action 之后，它显示这个 summary 的“current progress”。</p></li></ul><p><code class="language-java">scan(Supplier initial, BiFunction scanner)</code> 是这样工作的：</p><ol><li><p><strong>Initial value</strong>：<code class="language-java">() -&gt; "Actions: "</code></p><ul><li><p>在任何东西开始之前，这个 summary string 以 <code class="language-java">"Actions: "</code> 开始。</p></li></ul></li><li><p><strong>Accumulator function</strong>：<code class="language-java">(summary, action) -&gt; summary + action + " -&gt; "</code></p><ul><li><p>每次一个 new action 从 stream 到来时，它用末尾的 <code class="language-java">" -&gt; "</code> 将其 appends 到这个 summary。</p></li><li><p>Example：如果 summary = <code class="language-java">"Actions: Login -&gt; "</code>，并且下一个 action 是 <code class="language-java">"View"</code>，那么 new summary = <code class="language-java">"Actions: Login -&gt; View -&gt; "</code>。</p></li></ul></li></ol><p>这将输出：</p><pre><code class="language-java">Running user action summary:
+Actions: Login -&gt; 
+Actions: Login -&gt; View -&gt; 
+Actions: Login -&gt; View -&gt; Update -&gt; 
+Actions: Login -&gt; View -&gt; Update -&gt; Logout -&gt; </code></pre></li><li><p><code class="language-java">fold(Supplier initial, BiFunction folder)</code>：这个 <code class="language-java">fold()</code> gatherer 是一个 <strong>many-to-one</strong> operation，它 reduces 整个 stream 到一个单一的 final result。与 <code class="language-java">scan()</code> gatherer 不同，它只在所有 stream elements 都被 processed 之后才 outputs 这个 final value。</p><p>它在概念上类似于 <code class="language-java">reduce()</code> terminal operation，但它作为一个 <strong>intermediate operation</strong> 起作用。这意味着它产生一个 single-element stream，可以被传递给其他 downstream operations。</p><p>它接受两个 parameters：</p><ul><li><p><code class="language-java">initial</code>：一个 <code class="language-java">Supplier</code>，它为这个 aggregation 提供 initial value。</p></li><li><p><code class="language-java">folder</code>：一个 <code class="language-java">BiFunction</code>，它将当前的 aggregated result 与下一个 stream element 结合起来。</p></li></ul><p>现在，让我们使用 <code class="language-java">fold()</code> 将来自一个 stream 的几个 words join 成一个单一的 final string：</p><pre><code class="language-java">import java.util.stream.Stream;
+import java.util.stream.Gatherers;
+
+public class FoldExample {
+    public static void main(String[] args) {
+        Stream.of("Java", "Stream", "Gatherers")
+              .gather(Gatherers.fold(
+                  StringBuilder::new,
+                  (sb, word) -&gt; sb.append(word).append(" ")
+              ))
+              .forEach(System.out::println);
+    }
+}</code></pre><p>注意这个 <code class="language-java">fold()</code> operation 如何 processes 来自这个 stream 的所有 words，但只在最后 emits 一个单一的 final result。</p><p>这将输出：</p><pre><code class="language-java">Java Stream Gatherers </code></pre></li><li><p><code class="language-java">mapConcurrent(int maxConcurrency, Function mapper)</code>：这个 <code class="language-java">mapConcurrent()</code> gatherer 是一个 <strong>one-to-one</strong> operation，它让你并行地对 stream elements 应用一个 function，可能加速慢速 operations（如 I/O-bound 或 computationally intensive tasks）的 processing。在这个 method 中，你指定 maximum level of concurrency。</p><p>它接受两个 parameters：</p><ul><li><p><code class="language-java">maxConcurrency</code>：一个 <code class="language-java">int</code>，它 sets 要并行运行的最大任务数。</p></li><li><p><code class="language-java">mapper</code>：一个要 apply 到每个 stream element 的 <code class="language-java">Function</code>。</p></li></ul><p>设想你需要通过调用一个缓慢的外部服务来 enrich 每条 log entry。<code class="language-java">mapConcurrent()</code> 能帮你更快地完成这件事。</p><pre><code class="language-java">import java.util.List;
+import java.util.stream.Gatherers;
+import java.time.LocalDateTime;
+
+public class MapConcurrentExample {
+    // Simulate a slow network call
+    private static String enrichLog(LogEntry log) {
+        try {
+            Thread.sleep(500); // Simulate 500ms delay
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        return "Enriched: " + log.message();
+    }
+
+    public static void main(String[] args) {
+        List&lt;LogEntry&gt; logs = List.of(
+            new LogEntry(LocalDateTime.now(), "INFO", "User logged in"),
+            new LogEntry(LocalDateTime.now(), "INFO", "Viewed dashboard"),
+            new LogEntry(LocalDateTime.now(), "WARN", "API response slow"),
+            new LogEntry(LocalDateTime.now(), "INFO", "Updated profile"),
+            new LogEntry(LocalDateTime.now(), "ERROR", "Database connection failed"),
+            new LogEntry(LocalDateTime.now(), "INFO", "User logged out")
+        );
+
+        long startTime = System.currentTimeMillis();
+        System.out.println("Enriching logs concurrently (max 4 parallel tasks)...");
+
+        logs.stream()
+            .gather(Gatherers.mapConcurrent(4, MapConcurrentExample::enrichLog))
+            .forEach(System.out::println);
+
+        long duration = System.currentTimeMillis() - startTime;
+        System.out.println("Total time: " + duration + " ms");
+    }
+
+    private record LogEntry(LocalDateTime timestamp, String level, String message) {}
+}</code></pre><p>通过将 concurrency 设为 4，你可以同时 process 最多四个 <code class="language-java">enrichLog()</code> calls，与顺序的 <code class="language-java">map()</code> operation 相比显著减少总执行时间。</p></li></ul><h5 id="implementing-a-custom-gatherer">Implementing 一个 custom gatherer</h5><p style="text-align: start">虽然内置的 gatherers 很有用，但这个特性的真正潜力在于创建你自己的。Implementing 一个 custom <code class="language-java">Gatherer</code> 让你能为自己的 stream pipelines 定义高度特定的逻辑。</p><p>要 build 一个 custom gatherer，你首先需要理解定义任何 gatherer 行为的四个基本组件。把它们想象成装配线（stream）上一位专门工人的 <strong>building blocks</strong> 或 <strong>instructions</strong>。当你 create 一个 custom gatherer 时，你通过提供这四条关键指令（函数）的自己的版本，来定义这位工人的整个 workflow：</p><ul><li><p><code class="language-java">initializer()</code>（可选）：这是 <strong>setup</strong> 阶段。它创建并返回 gatherer 将使用的初始 state object。在我们的装配线类比中，这就像工人在开始工作前拿起一个“空盒子”。这个“盒子”可以是该 operation 需要的任何东西：一个空的 <code class="language-java">List</code> 或 <code class="language-java">Map</code>、一个简单的 counter，甚至一个 custom object。</p></li><li><p><code class="language-java">integrator()</code>（必需）：这是主要的 <strong>processing</strong> 循环。对于沿线下行的每个 item，这条指令告诉工人该做什么：update state（那个“盒子”），并决定是否向下游 send 一个 result。这与 collector 不同，collector 只产生单个最终 result，而 integrator 可以在任何时候 emit intermediate results。例如，在每个 element 之后或在一组 elements 之后。正是这种灵活性允许 many-to-many 行为，例如 running totals、sliding windows 或 chunked outputs。</p></li><li><p><code class="language-java">combiner()</code>（可选）：这处理 parallel streams 的 <strong>teamwork</strong>。如果两个工人同时 processing items，这条指令告诉 supervisor 如何将他们部分填充的 boxes merge 成一个单一且一致的 box。</p></li><li><p><code class="language-java">finisher()</code>（可选）：这是 <strong>cleanup</strong> 步骤。当最后一个 item 已经通过后，这条指令告诉工人将他们最终的、部分填充的 box 向下游 send，从而不留下任何工作。</p></li></ul><p style="text-align: start">在我们的类比中，工人的私有“workspace”或“box”在技术上称为 <strong>state object</strong>。这是 gatherer 在 elements 之间跟踪信息的地方。</p><p style="text-align: start">你可以 implement <code class="language-java">Gatherer</code> interface，通过提供最多四个决定其行为的函数，来定义适合你特定需求的 custom logic。<code class="language-java">Gatherer&lt;T, A, R&gt;</code> interface 使用三个 generic types 来定义整个 operation：</p><ul><li><p><code class="language-java">T</code>（Input Type）：沿装配线下行的 <strong>items</strong> 的类型（例如 <code class="language-java">LogEntry</code>）。</p></li><li><p><code class="language-java">A</code>（State Type）：工人的 <strong>box</strong> 或 workspace 的类型。</p></li><li><p><code class="language-java">R</code>（Result Type）：向下游 send 的 <strong>finished boxes</strong> 的类型（例如一个 <code class="language-java">List&lt;LogEntry&gt;</code>）。</p></li></ul><p>现在，让我们 build 一个 custom gatherer 来解决一个经典问题，这个问题用传统的 Stream API 出了名地棘手：将 stream 中共享同一 property 的连续 elements 分组。例如，把连续的 <code class="language-java">INFO</code> logs 捆绑在一起，然后是连续的 <code class="language-java">WARN</code> logs，依此类推。</p><p>让我们把我们的 gatherer 称为 <code class="language-java">groupConsecutiveBy()</code>。这个逻辑本质上是 sequential 的，因为它必须将每个 element 与紧挨在它前面的那个进行比较。</p><p>与其直接 implement <code class="language-java">Gatherer</code> interface 来 create 一个 custom gatherer，通常更方便的是使用 <code class="language-java">Gatherer</code> interface 中的某个 factory methods。<code class="language-java">Gatherer</code> interface 为此提供了两个主要的 factories：</p><ul><li><p><code class="language-java">Gatherer.of()</code>：用于创建可能 <strong>parallelizable</strong> 的 gatherers。</p></li><li><p><code class="language-java">Gatherer.ofSequential()</code>：用于创建 <strong>sequential-only</strong> 的 gatherers。</p></li></ul><p>因为我们的 <code class="language-java">groupConsecutiveBy</code> operation 是 sequential（意味着它们依赖元素的顺序且无法 parallelized），所以 <code class="language-java">Gatherer.ofSequential()</code> 是适合这项工作的工具：</p><pre><code class="language-java">import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+import java.util.stream.Gatherer;
+import java.util.stream.Stream;
+import java.time.LocalDateTime;
+
+public class CustomGathererExample {
+    public static &lt;T, K&gt; Gatherer&lt;T, ?, List&lt;T&gt;&gt; groupConsecutiveBy(Function&lt;? super T, ? extends K&gt; classifier) {
+        // Private class to hold the gatherer's state
+        class State {
+            List&lt;T&gt; currentGroup = null;
+            K currentKey = null;
+        }
+
+        // Using `Gatherer.ofSequential()` for a gatherer that is not parallelizable
+        return Gatherer.ofSequential(
+            State::new, // Initializer: creates a new State object
+            (state, element, downstream) -&gt; { // Integrator: processes each element
+                K key = classifier.apply(element);
+                if (state.currentGroup == null) {
+                    state.currentGroup = new ArrayList&lt;&gt;();
+                    state.currentKey = key;
+                }
+
+                if (!state.currentKey.equals(key)) {
+                    downstream.push(List.copyOf(state.currentGroup)); // Push the completed group
+                    state.currentGroup.clear(); // Start a new group
+                    state.currentKey = key;
+                }
+
+                state.currentGroup.add(element);
+                return true; // Continue processing
+            },
+            (state, downstream) -&gt; { // Finisher: handles the very last group
+                if (state.currentGroup != null &amp;&amp; !state.currentGroup.isEmpty()) {
+                    downstream.push(List.copyOf(state.currentGroup)); // Push the final group
+                }
+            }
+        );
+    }
+
+    public static void main(String[] args) {
+        Stream&lt;LogEntry&gt; logs = Stream.of(
+            new LogEntry(LocalDateTime.now(), "INFO", "User logged in"),
+            new LogEntry(LocalDateTime.now(), "INFO", "Viewed dashboard"),
+            new LogEntry(LocalDateTime.now(), "WARN", "API response slow"),
+            new LogEntry(LocalDateTime.now(), "WARN", "Deprecated method used"),
+            new LogEntry(LocalDateTime.now(), "WARN", "High memory usage"),
+            new LogEntry(LocalDateTime.now(), "INFO", "User logged out"),
+            new LogEntry(LocalDateTime.now(), "ERROR", "DB connection failed")
+        );
+
+        System.out.println("Grouping consecutive logs by level:");
+        logs.gather(groupConsecutiveBy(LogEntry::level))
+            .forEach(System.out::println);
+    }
+
+    private record LogEntry(LocalDateTime timestamp, String level, String message) {}
+}</code></pre><p style="text-align: start"><strong>integrator</strong> 检查当前 log 的 level 是否与前一个不同。如果不同，它就把已完成的 group pushes downstream 并开始一个新的。 <strong>finisher</strong> 确保最后一个 group 也被 pushed。</p><p style="text-align: start">这将输出：</p><pre><code class="language-java">Grouping consecutive logs by level:
+[LogEntry[..., level=INFO, message=User logged in], LogEntry[..., level=INFO, message=Viewed dashboard]]
+[LogEntry[..., level=WARN, message=API response slow], LogEntry[..., level=WARN, message=Deprecated method used], LogEntry[..., level=WARN, message=High memory usage]]
+[LogEntry[..., level=INFO, message=User logged out]]
+[LogEntry[..., level=ERROR, message=DB connection failed]]</code></pre><h5 id="composing-gatherers">组合 gatherers</h5><p>你可以把两个或更多 gatherers 组合成一个，以执行 multi-stage transformations。可以把它想象成 LEGO 积木。与其构建一个巨大而复杂的 custom gatherer，你可以把两个更小的标准 gatherers 拼接在一起，创建一个具有组合功能的新 gatherer。</p><p>这是通过 <code class="language-java">Gatherer.andThen(Gatherer anotherGatherer)</code> method 完成的。要记住的关键规则是，下面两条语句是等价的：</p><pre><code class="language-java">// Calling gather() sequentially
+stream.gather(gathererA).gather(gathererB);
+
+// Composing gatherers with andThen()
+stream.gather(gathererA.andThen(gathererB));</code></pre><p>使用 <code class="language-java">andThen()</code> 是一种将一系列 gathering operations 融合为单个可复用的 <code class="language-java">Gatherer</code> object 的方式。</p><p>让我们创建一个执行两个步骤的 composed gatherer：</p><ol><li><p><strong>Windowing：</strong>首先，它把 log entries 分组为每批 3 个。</p></li><li><p><strong>Summarizing：</strong>其次，它接收 batches 的 stream 并创建一个单一的 summary string。</p></li></ol><p>下面的示例先应用 <code class="language-java">windowingGatherer()</code>，然后立即对其输出应用 <code class="language-java">summarizingGatherer()</code>，全部都在单个 <code class="language-java">gather()</code> operation 内完成。它还展示了等价的 sequential <code class="language-java">gather()</code> calls，以证明它们产生相同的结果。</p><pre><code class="language-java">import java.util.List;
+import java.util.stream.Gatherer;
+import java.util.stream.Gatherers;
+import java.util.stream.Stream;
+import java.time.LocalDateTime;
+
+public class ComposingGatherersExample {
+    public static void main(String[] args) {
+        List&lt;LogEntry&gt; logs = List.of(
+            new LogEntry(LocalDateTime.now(), "INFO", "User logged in"),
+            new LogEntry(LocalDateTime.now(), "INFO", "Viewed dashboard"),
+            new LogEntry(LocalDateTime.now(), "WARN", "API response slow"),
+            new LogEntry(LocalDateTime.now(), "INFO", "Updated profile"),
+            new LogEntry(LocalDateTime.now(), "ERROR", "DB connection failed"),
+            new LogEntry(LocalDateTime.now(), "INFO", "User logged out"),
+            new LogEntry(LocalDateTime.now(), "INFO", "Final entry")
+        );
+
+        // Gatherer 1: Groups logs into windows of 3
+        Gatherer&lt;LogEntry, ?, List&lt;LogEntry&gt;&gt; windowingGatherer =
+            Gatherers.windowFixed(3);
+
+        // Gatherer 2: Takes a stream of lists and creates a summary string from their sizes
+        Gatherer&lt;List&lt;LogEntry&gt;, ?, String&gt; summarizingGatherer =
+            Gatherers.fold(() -&gt; "Batch sizes: ",
+                           (summary, window) -&gt; summary + window.size() + ";");
+
+        // Use the composed gatherer
+        String summary = logs.stream()
+            .gather(windowingGatherer.andThen(summarizingGatherer))
+            .findFirst()
+            .orElse("");
+
+        System.out.println("Summary from composed gatherer:");
+        System.out.println(summary);
+
+        // The result is identical to calling gather() sequentially
+        String sequentialSummary = logs.stream()
+            .gather(windowingGatherer) // First gather produces Stream&lt;List&lt;LogEntry&gt;&gt;
+            .gather(summarizingGatherer) // Second gather consumes that stream
+            .findFirst()
+            .orElse("");
+
+        System.out.println("\nSummary from sequential gather calls:");
+        System.out.println(sequentialSummary);
+    }
+
+    private record LogEntry(LocalDateTime timestamp, String level, String message) {}
+}</code></pre><p>这将输出：</p><pre><code class="language-java">Summary from composed gatherer:
+Batch sizes: 3; 3; 1; 
+
+Summary from sequential gather calls:
+Batch sizes: 3; 3; 1; </code></pre><p>如你所见，<code class="language-java">andThen()</code> 提供了一种简洁的方式，将 multi-stage gathering process 封装为单个逻辑单元。</p><h5 id="conclusion">结论</h5><p style="text-align: start">Stream Gatherers 是对 Java Stream API 的重大增强，提供了一种标准化、简洁的方式来实现复杂的、有状态的 intermediate operations，而这些操作以前很难或不可能在单个 pipeline 中表达。</p><p>下面是它们关键特性的概述：</p><ul><li><p><strong>Intermediate operations</strong>：Gatherers 在流中间操作，在将元素传递到下游之前对其进行转换，这与 <code class="language-java">Collectors</code> 不同，后者是 terminal 的。</p></li><li><p><strong>Stateful processing</strong>：它们可以跨元素维护状态，从而实现诸如 <code class="language-java">windowFixed()</code>、<code class="language-java">windowSliding()</code> 以及对连续项进行 grouping 等复杂逻辑。</p></li><li><p><strong>Fully customizable</strong>：你可以实现 <code class="language-java">Gatherer</code> interface 来定义针对你特定需求定制的 custom logic，解决标准操作未涵盖的问题。</p></li><li><p><strong>Built-in implementations</strong>：Java 24 提供了 <code class="language-java">java.util.stream.Gatherers</code> utility class，其中包含针对 common patterns 的 ready-to-use solutions。</p></li><li><p><strong>Concurrency support</strong>：你也可以为 parallel streams 设计 gatherers，以 boost performance。你可以通过实现一个 <code class="language-java">combiner()</code> 来让你的 custom gatherers parallel-ready，或者针对 common concurrent tasks 利用像 <code class="language-java">mapConcurrent()</code> 这样的 built-in concurrent operations 来做到这一点。</p></li></ul><p>由于这些 properties，当你面对用像 <code class="language-java">map()</code> 和 <code class="language-java">filter()</code> 这样的 standard operations 来解决显得 awkward 或 inefficient 的 stateful stream processing challenges 时，<strong>Stream Gatherers </strong>是理想的工具。在 Gatherers 之前，这些问题往往需要复杂的 custom collectors，或者把 stream 拆分成多个 less-readable steps。Gatherers 在 stream pipeline 本身之内提供了一种干净得多、更 integrated 的 solution。</p><p>如需更深入的了解，请查看官方 <a class="ng-star-inserted" href="https://openjdk.org/jeps/485" rel="noopener noreferrer nofollow" target="_blank"><strong>JEP 485</strong></a> 以及 <a class="ng-star-inserted" href="https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/util/stream/Gatherer.html" rel="noopener noreferrer nofollow" target="_blank"><strong>Java 24 documentation</strong></a>。Happy gathering！</p>

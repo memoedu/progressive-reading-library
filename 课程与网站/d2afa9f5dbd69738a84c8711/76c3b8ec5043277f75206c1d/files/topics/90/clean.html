@@ -1,0 +1,99 @@
+<p>有若干种方法可以在某个 condition 为 <code class="language-java">true</code> 时重复一段 code。在本课中，我们将学习如何通过使用两种 loops 来实现它。它们在重复片段的执行顺序和 condition 求值顺序上有所不同。</p>
+<h5 id="the-while-loop">while loop</h5>
+<p><strong>while</strong> loop 由一个 code block 和一个 condition 组成（一个 <a class="theory-lookup not-relevant" href="/learn/step/3498" target="_blank" title="In Java, a boolean expression is an expression that evaluates to a boolean value, either true or false. | It is used to make decisions in a program based on whether a certain condition is met or not. Boolean expressions can be assigned to a boolean variable or used in control flow statements such as if-else and loop. They can be created using logical operators such as AND, OR, and NOT, which allow you to join a sequence of relational operations into one expression. An example of a boolean expression is (x &gt; 5) &amp;&amp; (y &lt; 10), which evaluates to true if both conditions x is greater than 5 and y is less than 10 are met.">Boolean expression</a>）。如果这个 condition 为 <code class="language-java">true</code>，则执行 block 内的 code。这段 code 会重复，直到这个 condition 变为 <code class="language-java">false</code>。由于这个 loop 在执行 block 之前检查 condition，这种 control structure 也被称为 <strong>pre-test loop</strong>。你可以把这个 <strong>while</strong> loop 看作一个重复的 <a class="theory-lookup not-relevant" href="/learn/step/3498" target="_blank" title="In Java, a conditional statement is a construction that allows a program to perform different computations depending on the value of a boolean expression. | If the expression is true, the program performs one computation; otherwise, if it is false, the program performs another computation. The simplest form of the conditional statement consists of the keyword `if`, a boolean expression enclosed in parentheses, and a body enclosed in curly braces. If the expression is true, the statement inside the code block is executed; otherwise, the program skips it.">conditional statement</a>。</p>
+<p><strong>while</strong> loop 的基本 syntax 如下：</p>
+<pre><code class="language-java">while (condition) {
+    // body: do something repetitive
+}</code></pre>
+<p>一个 loop 的 body 可以包含任何正确的 Java statements，包括 conditional statements，甚至其他 loops，后者被称为 nested loops。</p>
+<p>如果 condition 始终为 <code class="language-java">true</code>，也可以编写一个 <strong>infinite loop</strong>：</p>
+<pre><code class="language-java">while (true) {
+    // body: do something indefinitely
+}</code></pre>
+<p>infinite loops 的应用将在后续主题中讨论。</p>
+<p><strong>Example 1.</strong> 下面的 loop 在一个 variable 小于 5 时打印 integer numbers。</p>
+<pre><code class="language-java">int i = 0;
+while (i &lt; 5) {
+    System.out.println(i);
+    i++;
+}
+// next statement</code></pre>
+<p>让我们解释这个 loop 如何工作。首先，值 0 被赋给 variable <code class="language-java">i</code>。在 loop 的 body 第一次执行之前，程序检查 condition <code class="language-java">i &lt; 5</code> 是否为 true。在我们的例子中，<code class="language-java">i</code> 是 0，所以这个 condition 为 true，loop 的 body 开始执行。这个 body 有两条 statements：显示 <code class="language-java">i</code> 的当前值并将其递增 1。完成之后，再次对 expression <code class="language-java">i &lt; 5</code> 求值。现在 <code class="language-java">i</code> 等于 1，所以这个 condition 仍然为 <code class="language-java">true</code>，loop 的 body 再次重复。这一过程重复进行，直到 <code class="language-java">i</code> 取值为 5，之后 expression <code class="language-java">i &lt; 5</code> 不再为 <code class="language-java">true</code>，这个 loop 的执行终止。程序继续执行 loop 之后的下一条 statement。</p>
+<p><strong>The output:</strong></p>
+<pre><code class="language-java">0
+1
+2
+3
+4</code></pre>
+<p>注意，<code class="language-java">i</code> 的最后一个值，即 5，没有被打印。</p>
+<p><strong>Example 2. </strong>下面的程序在一行中显示 English letters。</p>
+<pre><code class="language-java">public class WhileDemo {
+
+    public static void main(String[] args) {
+        char letter = 'A';
+        while (letter &lt;= 'Z') {
+            System.out.print(letter);
+            letter++;
+        }
+    }
+}</code></pre>
+<p>这个程序取第一个 letter <code class="language-java">'A'</code>，然后这样继续：</p>
+<ul><li><p>如果 <code class="language-java">letter</code> 小于或等于 <code class="language-java">'Z'</code>，程序进入 loop 的 body；</p></li><li><p>在 body 内部，它打印当前 character，并且 <code class="language-java">letter</code> 取下一个 alphabet letter。</p></li></ul>
+<p>这个程序打印：</p>
+<pre><code class="language-java">ABCDEFGHIJKLMNOPQRSTUVWXYZ</code></pre>
+<p></p>
+<p></p>
+<div class="alert alert-primary"><p>记住，通过使用 increment operator，可以根据 Unicode table 获取下一个 character。code 执行后，<code class="language-java">letter</code> <a class="theory-lookup not-relevant" href="/learn/step/3498" target="_blank" title="In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.">variable</a> 将等于 <code class="language-java">[</code>。</p></div>
+<p></p>
+<p></p>
+<h5 id="the-do-while-loop">do-while loop</h5>
+<p>在 <strong>do-while</strong> loop 中，body 先被执行，然后才测试 condition。如果这个 condition 为 <code class="language-java">true</code>，则 block 内的 statements 再次被执行。这一过程重复进行，直到这个 condition 变为 <code class="language-java">false</code>。由于 <strong>do-while</strong> loops 在 block 执行之后检查 condition，这种 control structure 也常被称为 <strong><a class="theory-lookup not-relevant" href="/learn/step/3498" target="_blank" title="In Java, a post-test loop refers to a do-while loop, which is a type of control structure that executes a block of code at least once before checking the condition. | The do-while loop consists of three parts: the keyword do, a body, and a condition. The body of the loop is always executed at least once, and then the condition is evaluated. If the condition is true, the loop repeats; if it is false, the loop terminates. A good example of using a do-while loop is a program that reads data from the standard input until a user enters a certain number or string.">post-test loop</a></strong>。与在 block 内 code 执行之前测试 condition 的 <strong>while </strong>loop 相反，<strong>do-while</strong> loop 是一个 exit-condition loop。因此，block 内的 code 总是至少执行一次。</p>
+<p>这个 loop 包含三个部分：<code class="language-java">do</code> keyword、一个 body 和 <code class="language-java">while(condition)</code>：</p>
+<pre><code class="language-java">do {
+    // body: do something
+} while (condition);</code></pre>
+<p>使用它的一个 good example 是一个 program，它从 standard input 读取 data，直到用户输入某个 number 或 string。下面的 program 从 standard input 读取 integer numbers 并显示它们。如果输入了 number 0，program 会打印它然后停止。下面的 example 演示了 <strong>do-while</strong> loop：</p>
+<pre><code class="language-java">public class DoWhileDemo {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        int value;
+        do {
+            value = scanner.nextInt();
+            System.out.println(value);
+        } while (value != 0);
+    }
+}</code></pre>
+<p>下面的 numbers 作为 input 提供。</p>
+<pre><code class="language-java">1 2 4 0 3</code></pre>
+<p><code class="language-java">nextInt()</code> method 只在你按下 <em>Enter</em> 之后接收你在 console 中输入的 input。这里，numbers 由 <em>space </em>character 分隔，digits 只在按下 <em>Enter</em> 之后才被 evaluated。这意味着你可以在 single line 中输入许多 numbers，而它们中的每一个都只在你按下 <em>Enter</em> 之后才被 processed。</p>
+<p>因此，program 打印：</p>
+<pre><code class="language-java">1
+2
+4
+0</code></pre>
+<p></p>
+<p></p>
+<div class="alert alert-primary"><p>注意，像 <strong>while </strong>loop 一样，<strong>do-while</strong> loop 可以是 infinite 的。</p></div>
+<p></p>
+<p></p>
+<p>在实践中，<strong>do-while</strong> loop 的使用少于 <strong>while </strong>loop。它用于 loop 内部的 code 必须至少执行一次的情况。</p>
+<h5 id="reading-a-sequence-with-an-unknown-length">读取一个长度未知的 sequence</h5>
+<p><code class="language-java">while</code> loop 也可以用来读取任意长度的 character sequence。为此，我们可以在 condition 内部调用 <code class="language-java">Scanner</code> 的 <code class="language-java">hasNextInt()</code> method。<code class="language-java">hasNextInt()</code> method 等待来自用户的潜在 integer input，如果下一个 element 是 integer number 则返回 <code class="language-java">true</code>；否则返回 <code class="language-java">false</code>。</p>
+<p>下面是一段计算所提供 sequence 中所有 elements 之和的 code：</p>
+<pre><code class="language-java">Scanner scanner = new Scanner(System.in);
+
+int sum = 0;
+while (scanner.hasNextInt()) {
+    int elem = scanner.nextInt();
+    sum += elem;
+}
+
+System.out.println(sum);</code></pre>
+<p>如果 input sequence 是 <code class="language-java">1 2 3</code>，code 打印 <code class="language-java">6</code>；如果是 <code class="language-java">5 18 9 23 4</code>，code 打印 <code class="language-java">59</code>。</p>
+<p><code class="language-java">hasNext()</code> method 和其他类似 methods 会等待检查是否有 token 可用于 input。如果你在 program 中实现这一点，你会看到你的 program 无限期地等待来自 console 的 input。只有当没有 token 可用于 input 时，该 method 才会返回 <code class="language-java">false</code>。要退出这样的 program，你可以向 console 发送 <strong><a class="theory-lookup not-relevant" href="/learn/step/3498" target="_blank" title="In Java, EOF (End of File) refers to the end of a file or data stream. | It is an indicator that there is no more data to read from the stream. When working with external resources such as files, it is important to close the InputStream after use to release the file descriptor and make it available for reuse, as the number of file descriptors is limited. Failing to close the InputStream can result in a file descriptor leak, causing issues with the operating system.">EOF</a></strong> (End-Of-File) signal，它表示没有进一步的 input。要发送 EOF signal，在 Windows 上按 <code class="language-java">Ctrl + Z</code> 然后按 <em>Enter</em>。对于 Linux，按 <code class="language-java">Ctrl + D</code>；对于 macOS，按 <code class="language-java">cmd + D</code>。有些 applications 如 IDEA 即使在 Windows 上也把 <code class="language-java">Ctrl + D</code> 视为 EOF，所以试一试，看看什么对你有用。</p>
+<p>然而，EOF signal 并没有被广泛使用，因为像 <code class="language-java">break</code> 和 <code class="language-java">continue</code> 这样的 statements 允许我们在必要时操纵 loop。我们将在未来的 topic 中详细讨论这两个。</p>
+<div class="alert alert-primary"><p>如你所见，<strong>while</strong> loop 可以用来解决你 programs 中各种有趣的任务。同样，我们的 platform 提供 hands-on projects，你可以在 real-world scenarios 中应用这些 concepts。你可以广泛地练习使用 loops，因为 real programs 常常涉及 repetitive tasks。从某个 project 的 first stage 开始，并考虑 <a href="https://hyperskill.org/pricing" rel="noopener noreferrer nofollow" target="_blank">upgrading</a> 以解锁所有 stages，并获得构建 portfolio 以展示给你未来 employer 的机会。</p></div>
+<h5 id="conclusion">结论</h5>
+<p>有多种方式可以多次执行你 code 的某些 fragments。在本 topic 中，我们讨论了两种基于 conditional statement evaluation 使用 loops 的替代方式。如果你想先检查 condition，并根据结果执行 operations 或完全忽略它们，那么 <strong>while </strong>loop 是你的选择。如果你想无论如何都执行一次 loop iteration，然后再评估 condition 以决定是否重复，那么选择 <strong>do-while</strong>。两种 loops 都可以用来从 standard input 读取 sequence：对于 <strong>do-while</strong>，你可以使用某个 stop value 来终止 loop；对于 <strong>while</strong>，使用 <code class="language-java">hasNext()</code> method 来检查 input 是否结束。</p>

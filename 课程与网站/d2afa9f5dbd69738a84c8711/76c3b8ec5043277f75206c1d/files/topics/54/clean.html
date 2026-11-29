@@ -1,0 +1,36 @@
+<p>Filtering 是一个重要的 operation，它允许我们只获取 collection 中那些满足指定 condition 的 elements。例如，要从你所有的 music libraries 中获取超过七分钟长的 songs，我们可以按 duration 来 filter songs。在本主题中，我们将弄清楚如何使用 Java Stream API 的 intermediate filter operation 来应对这类挑战。</p>
+<h5 id="the-filter-method">filter method</h5>
+<p style="text-align: left;">为了 filter elements，streams 提供了 <code class="language-java">filter</code> method。它返回一个新的 stream，仅由那些匹配给定 predicate 的 elements 组成。</p>
+<p style="text-align: center;"><picture><img alt="filter diagram" height="291" src="https://ucarecdn.com/680bfcba-ce0e-4633-af01-9e267214c296/" width="393"/></picture></p>
+<p style="text-align: left;">作为一个例子，这里有一个 prime numbers 的 list（一个 prime number 是大于 1 的 whole number，其唯一的 factors 是 1 和它本身）：</p>
+<pre><code class="language-java">List&lt;Integer&gt; primeNumbers = Arrays.asList(2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31);</code></pre>
+<p style="text-align: left;">我们想要创建一个新的 list，由属于从 11 到 23（含两端）范围的 prime numbers 组成。</p>
+<pre><code class="language-java">List&lt;Integer&gt; filteredPrimeNumbers = primeNumbers.stream() // create a stream from the list
+        .filter(n -&gt; n &gt;= 11 &amp;&amp; n &lt;= 23) // filter elements
+        .collect(Collectors.toList());   // collect elements in a new list</code></pre>
+<p>因此，<code class="language-java">filteredPrimeNumbers</code> list 是：</p>
+<pre><code class="language-java">[11, 13, 17, 19, 23]</code></pre>
+<p style="text-align: left;">由于 <code class="language-java">filter</code> method 接受一个 predicate，因此可以直接实例化一个 object 并将其传递给该 method。</p>
+<pre><code class="language-java">Predicate&lt;Integer&gt; between11and23 = n -&gt; n &gt;= 11 &amp;&amp; n &lt;= 23; // instantiate the predicate
+
+List&lt;Integer&gt; filteredPrimeNumbers = primeNumbers.stream() // create a stream from the list
+        .filter(between11and23)        // pass the predicate to the filter method
+        .collect(Collectors.toList()); // collect elements in a new list</code></pre>
+<p style="text-align: left;">当然，结果与之前相同。</p>
+<h5 id="using-multiple-filters">使用多个 filters</h5>
+<p style="text-align: left;">有时，两个或更多 filters 会一起使用。例如：</p>
+<ul>
+<li style="text-align: left;">将 complex logic 从单个 filter 中分离出来；</li>
+<li style="text-align: left;">先 filter 这个 stream，然后用其他 methods 处理它，然后再 filter 一次。</li>
+</ul>
+<p style="text-align: left;">让我们考虑一个例子。给定一个包含 empty strings 的 programming languages 的 list。</p>
+<pre><code class="language-java">List&lt;String&gt; programmingLanguages = Arrays.asList("Java", "", "scala", "Kotlin", "", "clojure");</code></pre>
+<p style="text-align: left;">我们想要 count 有多少 programming languages 以 upper letter 开头，忽略所有 empty strings。</p>
+<pre><code class="language-java">long count = programmingLanguages.stream()
+        .filter(lang -&gt; lang.length() &gt; 0) // consider only non-empty strings
+        .filter(lang -&gt; Character.isUpperCase(lang.charAt(0)))
+        .count(); // count suitable languages</code></pre>
+<p style="text-align: left;">这个 count 是 2（<code class="language-java">"Java"</code>，<code class="language-java">"Kotlin"</code>）。</p>
+<p style="text-align: left;">这两个 filter operations 可以替换为单个接受 complex predicate 的 operation：</p>
+<pre><code class="language-java">filter(lang -&gt; lang.length() &gt; 0 &amp;&amp; Character.isUpperCase(lang.charAt(0)))</code></pre>
+<p style="text-align: left;">但这段代码的可读性稍差一些。</p>

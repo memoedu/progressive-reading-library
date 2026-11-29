@@ -1,0 +1,113 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/14456",
+  "knowledge_graph": {
+    "current_topic_id": 1495,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      251,
+      195,
+      1267,
+      1495
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Object-oriented programming / Class hierarchies / Interfaces and abstract classes / Comparable",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 251,
+        "parent_id": 1258,
+        "title": "Object-oriented programming",
+        "url": "https://hyperskill.org/knowledge-map/251"
+      },
+      {
+        "id": 195,
+        "parent_id": 251,
+        "title": "Class hierarchies",
+        "url": "https://hyperskill.org/knowledge-map/195"
+      },
+      {
+        "id": 1267,
+        "parent_id": 195,
+        "title": "Interfaces and abstract classes",
+        "url": "https://hyperskill.org/knowledge-map/1267"
+      }
+    ]
+  },
+  "topic": {
+    "id": 1495,
+    "title": "Comparable",
+    "theory": 14456,
+    "parent_id": 1267,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      6,
+      124,
+      42
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 14456,
+    "title": "Comparable",
+    "topic": 1495,
+    "topic_theory": 14456,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T22:25:45.500000Z",
+    "content_updated_at": "2024-08-15T11:25:54.388000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>While working with data, you will likely need to order it in a convenient way. For example, you may have to put numbers in ascending order, group lines in alphabetical order, and organize anything you work with by date, by price, or by other custom characteristics. </p>\n<p>In Java, it's possible to implement various sorting algorithms for any type of data. What if you have to work with custom types, sort elements of a collection, and try to compare objects that are not directly comparable? That's where the <code class=\"language-java\">Comparable</code> interface comes in handy. In this topic, we will learn all about this interface and its <code class=\"language-java\">compareTo()</code> method.</p>\n<h5 id=\"preparing-to-compare\">Preparing to compare</h5>\n<p>Let's look at an example. We created a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/14456\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, a list is an ordered collection of elements, where each element has a position specified by an integer index. | The size of a list can be changed dynamically, unlike arrays. Lists provide more advanced behavior than arrays and are part of the Java Collection Framework. The List interface represents a list as an abstract data type and extends the Collection interface, acquiring its methods and adding new ones such as replace( ) and get( ). Unlike arrays, which store data in a contiguous block of memory, lists can store data in different locations and have the flexibility to resize dynamically. There are two types of lists: mutable and immutable.\">list</a> of <code class=\"language-java\">Integer</code>'s, added some elements and then sorted them.</p>\n<pre><code class=\"language-java\">public static void main(String[] args) {\n    List&lt;Integer&gt; list = new ArrayList&lt;&gt;();\n    list.add(55);\n    list.add(13);\n    list.add(47);\n\n    Collections.sort(list);\n    System.out.println(list);\n}</code></pre>\n<p>As expected, we get:</p>\n<pre><code class=\"language-java\">[13, 47, 55]</code></pre>\n<p>Now, let's create a simple class <code class=\"language-java\">Car </code> where we want to sort cars by their numbers.</p>\n<pre><code class=\"language-java\">public class Car {\n    private int number;\n    private String model;\n    private String color;\n    private int weight;\n\n    // constructor\n\n    // getters, setters\n}</code></pre>\n<p>Now we try to write some code for the <code class=\"language-java\">main</code> method, create our collection and sort it using the <code class=\"language-java\">Collections.sort()</code> method.</p>\n<pre><code class=\"language-java\">public static void main(String[] args) {\n    List&lt;Car&gt; cars = new ArrayList&lt;&gt;();\n    Car car1 = new Car(876, \"BMW\", \"white\", 1400);\n    Car car2 = new Car(345, \"Mercedes\", \"black\", 2000);\n    Car car3 = new Car(470, \"Volvo\", \"blue\", 1800);\n    cars.add(car1);\n    cars.add(car2);\n    cars.add(car3);\n\n    Collections.sort(cars);\n    System.out.println(cars);\n}</code></pre>\n<p>As a result, we get a compilation error:</p>\n<pre><code class=\"language-no-highlight\">The method sort(List&lt;T&gt;) in the type Collections \n  is not applicable for the arguments (ArrayList&lt;Car&gt;)</code></pre>\n<p>The reason for this is that standard classes like <code class=\"language-java\">Integer</code>, <code class=\"language-java\">String</code> and so on implement a special interface, so we can compare them without any problems. As for our custom class <code class=\"language-java\">Car</code>, it doesn't work like that. Let's see how we can fix this.</p>\n<h5 id=\"comparable-interface\">Comparable interface</h5>\n<p><code class=\"language-java\">Comparable</code> provides the <code class=\"language-java\">compareTo()</code> method which allows comparing an object with other objects of the same type. It's also important to comply with the conditions: all objects can be compared to other objects of the same type in the most widely used way, which means <code class=\"language-java\">compareTo()</code> should be consistent with the <code class=\"language-java\">equals</code> method. A sequence of data has the <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/14456\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, natural ordering is the order defined by the compareTo() method of the Comparable interface. | It is used to sort objects of a class that has a natural or inherent order, such as numbers or dates. When a class has an obvious natural ordering, implementing the Comparable interface is a suitable choice. However, if a class has multiple properties and it's not possible to define a natural order for such objects, or if a class doesn't implement the Comparable interface and cannot be modified, then using other methods for comparison may be necessary.\">natural ordering</a></strong>, if for each 2 elements <code class=\"language-java\">a</code> and <code class=\"language-java\">b</code>, where <code class=\"language-java\">a</code> is located to the left of <code class=\"language-java\">b</code>, the condition is true: <code class=\"language-java\">a.compareTo(b) &lt;= 0</code></p>\n<p>It's easy to understand how to compare an <code class=\"language-java\">Integer</code> or <code class=\"language-java\">String</code> because they already implement the <code class=\"language-java\">Comparable</code> interface, but how do we compare objects of our custom type? We can do it in different ways depending on the task. We can compare them by any single field or several fields.</p>\n<p>To be able to sort, we must rewrite our <code class=\"language-java\">Car</code> class using the <code class=\"language-java\">Comparable</code> interface. For example, we can compare our <code class=\"language-java\">Car</code> objects by their <code class=\"language-java\">number</code>. Here's how you can implement it:</p>\n<pre><code class=\"language-java\">public class Car implements Comparable&lt;Car&gt; {\n\n    private int number;\n    private String model;\n    private String color;\n    private int weight;\n\n    // constructor\n\n    // getters, setters\n\n    @Override\n    public int compareTo(Car otherCar) {\n        return Integer.valueOf(getNumber()).compareTo(otherCar.getNumber());\n    }\n\n}</code></pre>\n<p>Now if we run our new code we get the correct result.</p>\n<h5 id=\"implementing-the-compareto-method\">Implementing the compareTo method</h5>\n<p>Let's talk about the <code class=\"language-java\">compareTo()</code> method. It compares the current object with the object sent as a parameter. To implement it correctly we need to make sure that the method returns:</p>\n<ul>\n<li>A positive integer (for example, 1), if the current object is greater;</li>\n<li>A negative integer (for example, -1), if the current object is less;</li>\n<li>Zero, if they are equal.</li>\n</ul>\n<p>Below you can see an example of how the <code class=\"language-java\">compareTo()</code> method is implemented in the <code class=\"language-java\">Integer</code> class.</p>\n<pre><code class=\"language-java\">@Override\npublic int compareTo(Integer anotherInteger) {\n    return compare(this.value, anotherInteger.value);\n}\n\npublic static int compare (int x, int y) {\n    return (x &lt; y) ? -1 : ((x == y) ? 0 : 1);\n}</code></pre>\n<p>There are some other rules for implementing the <code class=\"language-java\">compareTo()</code> method. To demonstrate them, imagine we have a class called <code class=\"language-java\">Coin:</code></p>\n<pre><code class=\"language-java\">class Coin implements Comparable&lt;Coin&gt; {\n    private final int nominalValue;    // nominal value\n    private final int mintYear;        // the year the coin was minted\n\n    Coin(int nominalValue, int mintYear) {\n        this.nominalValue = nominalValue;\n        this.mintYear = mintYear;\n    }\n\n    @Override\n    public int compareTo(Coin other) {\n        // This method we have to implement\n    }\n\n    // We consider two coins equal if they have the same nominal value\n    @Override\n    public boolean equals(Object that) {\n        if (this == that) return true;\n        if (that == null || getClass() != that.getClass()) return false;\n        Coin coin = (Coin) that;\n        return nominalValue == coin.nominalValue;\n    }\n\n    // getters, setters, hashCode and toString\n}\n</code></pre>\n<p>Let's create some objects of <code class=\"language-java\">Coin</code>.</p>\n<pre><code class=\"language-java\">public static void main(String[] args) {\n\n    Coin big = new Coin(25, 2006);\n    Coin medium1 = new Coin(10, 2016);\n    Coin medium2 = new Coin(10, 2001);\n    Coin small = new Coin(2, 2000);\n}</code></pre>\n<p>One of the rules is to keep the <code class=\"language-java\">compareTo()</code> implementation consistent with the implementation of the <code class=\"language-java\">equals()</code> method. For example:</p>\n<ul>\n<li><code class=\"language-java\">medium1.compareTo(medium2) == 0</code> should have the same boolean value as <code class=\"language-java\">medium2.equals(medium1)</code></li>\n</ul>\n<p>If we compare our coins and <code class=\"language-java\">big</code> is bigger than <code class=\"language-java\">medium1</code> and <code class=\"language-java\">medium1</code> is bigger than <code class=\"language-java\">small</code>, then <code class=\"language-java\">big</code> is bigger than <code class=\"language-java\">small</code>:</p>\n<ul>\n<li><code class=\"language-java\">(big.compareTo(medium1) &gt; 0 &amp;&amp; medium1.compareTo(small) &gt; 0)</code> implies <code class=\"language-java\">big.compareTo(small) &gt; 0</code></li>\n</ul>\n<p><code class=\"language-java\">big</code> is bigger than <code class=\"language-java\">small</code>, hence <code class=\"language-java\">small</code> is smaller than <code class=\"language-java\">big</code>:</p>\n<ul>\n<li><code class=\"language-java\">big.compareTo(small) &gt; 0</code> and <code class=\"language-java\">small.compareTo(big) &lt; 0</code></li>\n</ul>\n<p>if <code class=\"language-java\">medium1</code> is equal to <code class=\"language-java\">medium2</code>, they both must be bigger or smaller than <code class=\"language-java\">small</code> and <code class=\"language-java\">big</code> respectively:</p>\n<ul>\n<li><code class=\"language-java\">medium1.compareTo(medium2) == 0</code> implies that <code class=\"language-java\">big.compareTo(medium1) &gt; 0</code> and  <code class=\"language-java\">big.compareTo(medium2) &gt; 0</code>  or <code class=\"language-java\">small.compareTo(medium1) &lt; 0</code> and  <code class=\"language-java\">small.compareTo(medium2) &lt; 0</code> </li>\n</ul>\n<p>This will ensure that we can safely use such objects in sorted sets and sorted maps.</p>\n<p>In this case, we can comply with all these requirements if we compare our coins by their nominal value:</p>\n<pre><code class=\"language-java\">class Coin implements Comparable&lt;Coin&gt; {\n\n    // fields, constructor, equals, hashCode, getters and setters\n\n    @Override\n    public int compareTo(Coin other) {\n        if (nominalValue == other.nominalValue) {\n            return 0;\n        } else if (nominalValue &lt; other.nominalValue) {\n            return -1;\n        } else {\n            return 1;\n        }\n    }\n\n    @Override\n    public String toString() {\n        return \"Coin{nominal=\" + nominalValue + \", year=\" + mintYear + \"}\";\n    }\n}</code></pre>\n<p>Now we can add the coins to a list and sort them:</p>\n<pre><code class=\"language-java\">List&lt;Coin&gt; coins = new ArrayList&lt;&gt;();\n\ncoins.add(big);\ncoins.add(medium1);\ncoins.add(medium2);\ncoins.add(small);\n\nCollections.sort(coins);\ncoins.forEach(System.out::println);</code></pre>\n<p>In the output, we can see that the coins have been successfully sorted:</p>\n<pre><code class=\"language-no-highlight\">Coin{nominal=2, year=2000}\nCoin{nominal=10, year=2016}\nCoin{nominal=10, year=2001}\nCoin{nominal=25, year=2006}</code></pre>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>In this topic, we explored how to use the <code class=\"language-java\">Comparable</code> interface in our custom classes to define natural ordering algorithms. We also learned how to properly implement the <code class=\"language-java\">compareTo</code> method.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "preparing-to-compare",
+          "title": "Preparing to compare"
+        },
+        {
+          "id": "comparable-interface",
+          "title": "Comparable interface"
+        },
+        {
+          "id": "implementing-the-compareto-method",
+          "title": "Implementing the compareTo method"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

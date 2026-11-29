@@ -1,0 +1,92 @@
+<p>你可能记得，一个 <a class="theory-lookup not-relevant" href="/learn/step/6692" target="_blank" title="In Java, access modifiers are special keywords that specify who is allowed to use your code or a part of it. | They can be placed in front of any field, method, or class. There are four different access modifiers in Java: private, package-private (also known as default), protected, and public. The private access modifier is only accessible within the class itself. The package-private access modifier is accessible to classes from the same package. The protected access modifier is accessible to classes from the same package and any extending class. The public access modifier can be accessed from anywhere.">access modifier</a> 描述了谁可以使用你的代码。Java 有四种不同的 access modifiers：</p>
+<ul><li><p><code class="language-java">private</code>：仅在 class 本身内部可访问；</p></li><li><p><code class="language-java">default</code>：对来自同一个 package 的 classes 可访问，也称为<strong> package-private</strong>；</p></li><li><p><code class="language-java">protected</code>：对来自同一个 package 的 classes 以及任何 extending classes 可访问。</p></li><li><p><code class="language-java">public</code>：可以从任何地方被访问；</p></li></ul>
+<p>你已经了解了其中大部分，但最引人注目的之一仍然是：<code class="language-java">protected</code> access modifier。让我们把它放到你已经熟悉的 modifiers 之中：</p>
+<p style="text-align: center;"><picture><img alt="Access Modifiers" height="286" src="https://ucarecdn.com/ce702533-fd2b-45f4-a605-a53261bef3cb/" width="792"/></picture></p>
+<p>这个 modifier 表明只有 subclasses 和同一个 package 内的任何 classes 才能使用一个 class member。你不能 protect 一个 top-level class，也就是定义在 <code class="language-java">.java</code> 文件中的独立 class，但你可以 protect 一个 inner one。这凸显了 proper package decomposition 的重要性。</p>
+<p>现在，让我们把 <code class="language-java">protected</code> 与它相邻的 modifiers，<code class="language-java">private</code> 和 <strong>"</strong>package-private<strong>" </strong>（<code class="language-java">default</code>）进行对比。</p>
+<h5 id="protected-vs-default">Protected vs default</h5>
+<p><strong> </strong>把来自同一个 package 的 classes 想象成邻居，把 subclasses 想象成某个特定 class 的孩子。有些东西你可以与邻居分享或一起做，例如讨论一个 maintenance plan 或共用地下室。这些事物和 actions 会是 package-private<strong> </strong>（<code class="language-java">default</code>）。</p>
+<p>也有一些事情你可以为孩子或亲密朋友做，比如借钱或在周日享受一次 park trip。这些 actions 会归入 <code class="language-java">protected</code> 类别。</p>
+<h5 id="protected-vs-private">Protected vs private</h5>
+<p><strong> </strong>这个区别更简单：如果一个 <a class="theory-lookup not-relevant" href="/learn/step/6692" target="_blank" title="In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.">variable</a>、一个 method 或一个 <a class="theory-lookup not-relevant" href="/learn/step/6692" target="_blank" title="In Java, an inner class is a class that is defined within another class or interface. | They are non-static nested classes, which means they have access to the members (variables and methods) of the outer class, including private ones. This increases encapsulation as the inner class can hide some code from other classes. Inner classes can be of two types: local and member. Local inner classes are defined within a block and have a scope restricted to that block. They are used when you need a class for a specific task within a method. Member inner classes are defined within a class but outside any method.">inner class</a> 仅由 class 本身使用，那么它就是 <code class="language-java">private</code>；否则，它就是 <code class="language-java">protected</code>。记住这条 guideline：</p>
+<p> </p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p></p><p>使用适合特定 member 的最严格的 access level。</p><p></p></div>
+<p></p>
+<p> </p>
+<p> </p>
+<p>如果你不确定其他 classes 是否需要使用这个 method，先把它设为 private。如果需要，你之后随时可以授予更多 access。</p>
+<h5 id="example">示例</h5>
+<p>现在让我们看看这一切在实践中如何运作。在下面的示例中，package <code class="language-java">org.hyperskill.bluetooth</code> 有三个 classes：<code class="language-java">Laptop</code>、<code class="language-java">SmartPhone</code> 和 <code class="language-java">SmartWatch</code>。这个 package 中的所有 gadgets 都可以通过 Bluetooth 连接。<code class="language-java">Laptop</code> 有一个 method <code class="language-java">receiveInfo()</code>，负责从已连接的 gadgets 获取任何信息。</p>
+<pre><code class="language-java">package org.hyperskill.bluetooth;
+
+public class Laptop {
+
+    private String info;
+
+    void receiveInfo(String info) {
+        this.info = info;
+    }
+
+}
+</code></pre>
+<p><code class="language-java">Laptop</code> class 只有一个 field <code class="language-java">info</code>，它不能被直接访问，因为它被声明为 private。但来自同一个 package 的所有 classes 都可以调用 <code class="language-java">receiveInfo</code> method 来访问它，该 method 被声明为 package-private（没有 modifier）。</p>
+<p>我们认为 <code class="language-java">SmartPhone</code> 和 <code class="language-java">SmartWatch</code> classes 用 <code class="language-java">printNotification</code> method 扩展了同一个 <code class="language-java">MobileGadget</code> class：</p>
+<pre><code class="language-java">package org.hyperskill.bluetooth;
+
+public class MobileGadget {
+
+    protected void printNotification(String data) {
+        System.out.println(data);
+    }
+}</code></pre>
+<p><code class="language-java">printNotification</code> method 对这个 class 的所有 subclasses 以及同一个 package 中的所有 classes（包括 <code class="language-java">Laptop</code> class）都可访问。</p>
+<p><code class="language-java">SmartPhone</code> class 可以访问 <code class="language-java">Laptop</code> class 的 <code class="language-java">receiveInfo</code> method 以及 <code class="language-java">MobileGadget</code> class 的 <code class="language-java">printNotification</code> method。</p>
+<pre><code class="language-java">package org.hyperskill.bluetooth;
+
+public class SmartPhone extends MobileGadget {
+
+    private Laptop connectedLaptop;
+
+    public SmartPhone() {
+        this.connectedLaptop = new Laptop();
+    }
+
+    private void sendInfoToLaptop(String info) {
+        printNotification("Sending info to laptop : "  + info);
+        connectedLaptop.receiveInfo(info);
+    }
+}</code></pre>
+<p><code class="language-java">SmartWatch</code> class 有一个 private method <code class="language-java">countHeartRate</code>，它对其他 classes 不可用（即使是从一个“brother”class <code class="language-java">SmartPhone</code> 中也不可用）。它还使用了 <code class="language-java">Laptop</code> 的接收 info 的 method 以及一个 parent 的 method 来 print 这个 notification：</p>
+<pre><code class="language-java">package org.hyperskill.bluetooth;
+
+public class SmartWatch extends MobileGadget {
+
+    private int avgHeartRate;
+    private Laptop connectedLaptop;
+
+    public SmartWatch() {
+        this.avgHeartRate = 75;
+        this.connectedLaptop = new Laptop();
+    }
+
+    private int countHeartRate() {
+        System.out.println("Counting heart rate");
+        return avgHeartRate;
+    }
+
+    private void sendInfoToLaptop(String info) {
+        printNotification("Sending info to laptop : "  + info);
+        connectedLaptop.receiveInfo(info);
+    }
+}
+</code></pre>
+<p>我们希望现在所有 modifiers 都清楚了！</p>
+<p>完整的 code example <a href="https://github.com/hyperskill/hs-java-samples/tree/master/src/main/java/org/hyperskill/samples/oop/protectedmodifier" rel="noopener noreferrer nofollow" target="_blank">available on GitHub</a>。它有一个略有不同的 package structure，更接近一个真实 project。你可以在 GitHub web interface 中浏览它。你可以复制这段 code 并尝试修改它，以更好地理解这个 example。</p>
+<h5 id="lets-recap">让我们 recap</h5>
+<p>现在，是时候把所有 access modifiers 放在一起了：</p>
+<p style="text-align: center;"><picture><img alt="how to choose access modifier diagram" height="345" src="https://ucarecdn.com/5c6eeffe-edba-4125-a9a5-13bc0dab2767/" width="789"/></picture></p>
+<p>这个 scheme 与之前相同，但现在这些问题都是针对 inheritance 来指定的。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>在本 topic 中，你学习了 <code class="language-java">protected</code> access modifier、它在其他 access modifiers 中的位置，以及它与 <code class="language-java">private</code> 和 <strong>"</strong>package-private<strong>" </strong>（<code class="language-java">default</code>）modifiers 的区别。我们还通过一个 example 看到了这些 modifiers 如何工作，以及如何在它们之间进行选择。现在，是时候 practice 了！</p>

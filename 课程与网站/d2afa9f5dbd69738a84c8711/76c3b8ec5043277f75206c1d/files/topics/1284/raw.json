@@ -1,0 +1,104 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/12299",
+  "knowledge_graph": {
+    "current_topic_id": 1284,
+    "full_path_ids": [
+      1162,
+      1163,
+      357,
+      5091,
+      1028,
+      1287,
+      1284
+    ],
+    "path_text": "Computer science / Software development foundations / Computer science fundamentals / Version control / Git / Git commands / Working with remote repository",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1163,
+        "parent_id": 1162,
+        "title": "Software development foundations",
+        "url": "https://hyperskill.org/knowledge-map/1163"
+      },
+      {
+        "id": 357,
+        "parent_id": 1163,
+        "title": "Computer science fundamentals",
+        "url": "https://hyperskill.org/knowledge-map/357"
+      },
+      {
+        "id": 5091,
+        "parent_id": 357,
+        "title": "Version control",
+        "url": "https://hyperskill.org/knowledge-map/5091"
+      },
+      {
+        "id": 1028,
+        "parent_id": 5091,
+        "title": "Git",
+        "url": "https://hyperskill.org/knowledge-map/1028"
+      },
+      {
+        "id": 1287,
+        "parent_id": 1028,
+        "title": "Git commands",
+        "url": "https://hyperskill.org/knowledge-map/1287"
+      }
+    ]
+  },
+  "topic": {
+    "id": 1284,
+    "title": "Working with remote repository",
+    "theory": 12299,
+    "parent_id": 1287,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Software development foundations",
+    "prerequisites": [
+      1030
+    ],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 12299,
+    "title": "Working with remote repository",
+    "topic": 1284,
+    "topic_theory": 12299,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T22:08:18.104000Z",
+    "content_updated_at": "2024-07-19T20:19:33.003000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>Imagine you and your dream team are developing a large and complex project. You decided to divide it into parts so that everyone could concentrate on doing one of them. In the end, you plan to join forces. What is the best way to do it? The simplest approach is to set up a remote repository to which everyone will upload their versions. This way, you won't be confused by the new code versions and will not lose important features.</p><p>In other words, when someone completes one part of the project, the new data is uploaded to the remote repository. After you've updated the data, the other team member may download it and continue working on it.</p><p>There are useful commands: <strong>git clone</strong>, <strong>git push</strong>, and <strong>git pull</strong>,<strong> </strong>to upload and download data from there. Let's take a look at how they all work.</p> <h5 id=\"git-clone\">Git clone</h5><p>You can start working after you've created a remote repository, for example, on GitHub. To do this, you should clone the repository to your computer. You can do it with the <code class=\"language-shell\">git clone</code> command. The syntax is really simple:</p><pre><code class=\"language-shell\">$ git clone &lt;remote url&gt;</code></pre><p>For example, imagine there is a fictional GitHub account for a team called <code class=\"language-shell\">dream_team</code>, where they collaborate on all their projects. It contains a new repository: <code class=\"language-shell\">project</code>. Here is how you'd clone the repository:</p><pre><code class=\"language-shell\">$ git clone https://github.com/dream_team/project.git</code></pre><p>The syntax is as follows: first, we type the command <code class=\"language-shell\">git clone</code> and then add the address of the remote GitHub-hosted Git repository. Once you clone it, you will get the whole repository with all its content. The example above used HTTPS. You could also use SSH or the GitHub CLI to clone the repo. Also, you can download the source code as a <code class=\"language-shell\">.zip</code> file and extract it locally. Here is how the URLs/command would look like in each case:</p><pre><code class=\"language-shell\"># SSH\n$ git@github.com:dream_team/project.git\n\n# HTTPS\n$ https://github.com/dream_team/project.git\n\n# GitHub CLI command\n$ gh repo clone dream_team/project</code></pre><p>For SSH, you need to <a href=\"https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">create</a> SSH keys and <a href=\"https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">add the public key</a> to your GitHub account before you can use it. Here is how you generate SSH keys:</p><pre><code class=\"language-shell\">$ ssh-keygen -t ed25519 -C \"youremail@example.com\"</code></pre><p>You will be prompted for a location to store the keys and an optional secure passphrase. Once you generate the keys, retrieve the public key from the folder where you stored your keys. On Linux, you can use the <code class=\"language-shell\">cat</code> command:</p><pre><code class=\"language-shell\">$ cat /home/username/.ssh/id_ed25519.pub\nssh-ed25519 JJJKC3NzaC1lBDI1NTE5LKMJIHGbatN+FN3zbbpFOyNFKnSxW1ezasNSFKPLCDAS1b6 youremail@example.com</code></pre><p>Copy this key and add it in your GitHub <a href=\"https://github.com/settings/keys\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">account settings</a>. For the GitHub CLI, you need to <a href=\"https://github.com/cli/cli?tab=readme-ov-file#github-cli\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">install and authenticate</a> it with your GitHub account before you can use the command. HTTPS is the easiest to use since it requires no additional setup. However, in some cases, other options are more suitable.</p><p>When cloning, you don't have to clone the entire repository. For instance, with the <code class=\"language-shell\">--depth</code> option, you can specify that you only need a certain number of commits. With the <code class=\"language-shell\">--branch</code> option, you can specify that you want to clone a specific branch. Check out the <a href=\"https://git-scm.com/docs/git-clone#_options\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">official documentation</a> to see all the options you can use.</p><p>Cool, now you have a working area. You can now start or continue coding!</p> <h5 id=\"git-push\">Git push</h5><p>When you use Git push, you send commits and branches to a remote repository on the server. That is, every time you make some changes to the code and commit them, you then upload the updated data to the server. This way, your colleagues will always see the current version of the code. Also, it is essential to have such a backup in case of data loss on your computer.</p><p>When pushing to the remote repository, on GitHub in our case, authentication and authorization is required. The authentication method depends on whether you are using HTTPS or SSH. For HTTPS, Git will ask for a username and password. Instead of your password, you will need to enter a <strong>personal access token</strong>.</p><div class=\"alert alert-primary\"><p>Review the topic on <a href=\"https://hyperskill.org/learn/step/40645\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Personal Access Tokens</a> for more information on setting them up.</p></div><p>If you used SSH, good news, no additional configuration is required. Your SSH key pairs (public and private keys) will be used for authentication.</p><p>The command syntax is as follows:<code class=\"language-shell\">git push origin &lt;branch_name&gt;</code>. This means you push the data to the remote server (origin) and push it to a concrete branch. In the example below, this is the <code class=\"language-shell\">main</code> branch:</p><pre><code class=\"language-shell\">$ git push origin main</code></pre><p>If you want, you can push to another branch. If there is no such branch on the server, then it will be created. If you have already pushed to it before, then new commits will simply be sent there, and in this case, you can use short versions of the command: just <code class=\"language-shell\">git push</code>.</p><p>If you have not previously set an upstream branch, Git will prompt you to do so. To explicitly set an upstream branch, use:</p><pre><code class=\"language-shell\">$ git push --set-upstream origin &lt;branch_name&gt;</code></pre><p>Remember, before pushing changes, you must first commit them.</p><p>Okay, now you've pushed your changes to the server. But what about the opposite situation when you need to download them from the server? You've probably guessed it: you may clone the repository one more time by <code class=\"language-shell\">git clone</code>, but it will copy all the changes ever committed. What if you are interested only in the latest changes that are more current? Then you should use the <code class=\"language-shell\">git pull</code> command.</p> <h5 id=\"git-pull\">Git pull</h5><p>Git pull is downloading data from the server and only the most recent ones. This way, you won't get confused about the commits and will be sure you only copied the freshest and most current of them. So, you just do: <code class=\"language-shell\">git pull origin &lt;branch_name&gt;</code>, i.e., you download the latest changes from the remote repository branch on the server. In the example, we download data from the <code class=\"language-shell\">main</code> branch.</p><pre><code class=\"language-shell\">$ git pull origin main</code></pre><p>You can choose all the branches you need and use a short version of the command. Just write a <code class=\"language-shell\">git pull</code> if the local branch already belongs to some remote branch from which you are downloading the changes.</p><p>Awesome, now with all the latest changes, you can start making your own and push them again. And so on in a circle, until the project is finished. In a large project with a lot of constant changes, there may arise some problems. Let's discuss one of the most frequent ones below to understand why it happens and how it can be solved.</p><p>Sometimes, you will make a new commit, try to push it, and git throws you a <code class=\"language-shell\">git push rejected error</code> in response. This happens to you if someone has made changes you didn't pull yet. Before you send your commits to the server, you need to pull new commits from it. The ones that your colleagues did. That is, do a <code class=\"language-shell\">git pull</code>, and the problem is solved!</p> <h5 id=\"conclusion\">Conclusion</h5><p>Now you know how to clone a remote repository from the server using the <code class=\"language-shell\">git clone</code> command, how to upload changes to the server using the <code class=\"language-shell\">git push</code> command, and how to download the most recent updates using the <code class=\"language-shell\">git pull</code> command.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "git-clone",
+          "title": "Git clone"
+        },
+        {
+          "id": "git-push",
+          "title": "Git push"
+        },
+        {
+          "id": "git-pull",
+          "title": "Git pull"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

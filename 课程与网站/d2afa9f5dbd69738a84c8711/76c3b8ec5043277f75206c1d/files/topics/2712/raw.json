@@ -1,0 +1,119 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/26422",
+  "knowledge_graph": {
+    "current_topic_id": 2712,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      158,
+      1763,
+      2712
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Design patterns / Creational patterns / Thread-safe singleton",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 158,
+        "parent_id": 1258,
+        "title": "Design patterns",
+        "url": "https://hyperskill.org/knowledge-map/158"
+      },
+      {
+        "id": 1763,
+        "parent_id": 158,
+        "title": "Creational patterns",
+        "url": "https://hyperskill.org/knowledge-map/1763"
+      }
+    ]
+  },
+  "topic": {
+    "id": 2712,
+    "title": "Thread-safe singleton",
+    "theory": 26422,
+    "parent_id": 1763,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      1087,
+      156,
+      86,
+      1299
+    ],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 26422,
+    "title": "Thread-safe singleton",
+    "topic": 2712,
+    "topic_theory": 26422,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-23T00:33:03.792000Z",
+    "content_updated_at": "2025-02-13T11:11:58.369000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>The <strong>singleton</strong> <a class=\"theory-lookup not-relevant\" href=\"/learn/step/26422\" target=\"_blank\" title=\"In Java, a design pattern is a reusable solution to a common problem that occurs in software design. | It provides a general template for how to solve a problem, rather than a specific implementation. The Strategy pattern, for example, is a behavioral design pattern that defines a family of algorithms, encapsulates each one in a separate class, and makes them interchangeable within that family. This allows for easier addition of new algorithms and more concise code, by moving algorithm execution into their own classes. The Command pattern, another behavioral design pattern, decouples the logic between a command and its consumer by encapsulating all the data related to a command in one object.\">design pattern</a> is often considered the easiest to understand. Sometimes it is required that the Java Virtual Machine only held one instance of a certain class. In <a class=\"theory-lookup not-relevant\" href=\"/learn/step/26422\" target=\"_blank\" title=\"In Java, object-oriented design is a programming approach that focuses on the design of software using objects, which are instances of a particular class that defines their properties and behaviors. | Each object has its own state, separated from other objects, and they interact with each other to form a typical object-oriented program. The keyword new is used to create an object of a particular class. Object-oriented design emphasizes functionality, making software design more reusable and clean. It is a good practice to rely on interfaces instead of concrete implementations in object-oriented design.\">object-oriented design</a>, the singleton design pattern is implemented so that there is only one instance of the desired class per JVM at a particular time.</p>\n<p>Previously, we looked at singleton design patterns that were not <strong>thread-safe</strong>. However, in the real world, we multitask, and resources are shared among individuals who work on them simultaneously. For example, one team of engineers works on upgrading the database, and another team updates the records. This obviously can't be done simultaneously, and if there is miscommunication between the teams, the situation will turn into a developer's nightmare!</p>\n<p>To solve this problem, we can use a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/26422\" target=\"_blank\" title=\"In Java, a thread-safe singleton is a design pattern that ensures a class has only one instance and provides a global point of access to it, while also making sure that the creation and access to this instance are thread-safe. | This means that multiple threads can access and use the singleton instance simultaneously without causing any inconsistencies or errors. There are several ways to implement a thread-safe singleton in Java, including eager initialization, lazy initialization, double-checked locking, and enum-based implementation. These methods aim to balance between resource utilization and performance, and they can be extended and improved to suit specific use cases.\">thread-safe singleton</a> design pattern. It seems intuitive to use a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/26422\" target=\"_blank\" title=\"In Java, a synchronized block is a section of code within a method that is synchronized for thread safety. | It uses the `synchronized` keyword, followed by the object that will be used as the lock, and then the code block to be synchronized. Only one thread can execute the code in a synchronized block at a time, ensuring that concurrent access to shared resources is controlled and that no two threads can modify the shared data simultaneously. This is useful when you want to synchronize only a specific part of a method, rather than the entire method.\">synchronized block</a> to implement a thread-safe pattern, but this approach can be summarised with a quote from an unknown Java programmer:</p>\n<p>I achieved thread safety but at the cost of performance, an increase in average wait time, and a dissatisfying user experience. I am both happy and unhappy.</p>\n<p>In other words, there is always a trade-off between thread safety and performance.</p>\n<h5 id=\"common-properties-of-the-singleton-class\">Common properties of the Singleton class</h5>\n<p>Here are the main things to know about the Singleton class:</p>\n<ul>\n<li>\n<p>One cannot create a direct object of the class, which can be achieved by making class constructors private.</p>\n</li>\n<li>\n<p>We use the <code class=\"language-java\">getInstance()</code> <a class=\"theory-lookup not-relevant\" href=\"/learn/step/26422\" target=\"_blank\" title=\"In Java, a static factory method is a static method that creates, initializes, and returns an instance of a class. | It is a simple factory that has a single static method which creates objects of a hierarchy, taking a required type as a string or enum argument and returning a corresponding subclass instance through the base class. The static factory method is useful for encapsulating the code for creating objects of a hierarchy in a special place (factory), protecting the client code from changes in the class hierarchy and making it simpler to understand and maintain. It also protects it from change when new classes are added to the hierarchy.\">static factory method</a> to return the object reference which is stored using a static variable (try to figure out why we use a static variable here).</p>\n</li>\n</ul>\n<p>Let's move on and see various approaches aimed at achieving thread safety!</p>\n<h5 id=\"static-field-initialization\">Static field initialization</h5>\n<p>Consider a hypothetical yet simple way to launch an operating system. When the user powers up the system, there is a booting process that loads the OS into the main memory. This process ensures that all system resources are available to the OS. Now consider that the following code is used to ensure that our OS is booted as soon as BootSystem is loaded (or we can say when the machine is powered) so that we can play our favorite game once our machine is up &amp; running!</p>\n<pre><code class=\"language-java\">public class BootSystem {\n\n    // BootOS object is created as soon as the class is loaded.\n    private static BootSystem bootSystemObject = new BootSystem();\n\n    private BootSystem() {}\n    \n    // Other utility methods and variables\n}\n</code></pre>\n<p>Due to the fact that BootSystem will be initialized only once by the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/26422\" target=\"_blank\" title=\"In Java, a class loader is an abstract class responsible for loading classes into the Java Virtual Machine (JVM). | There are three standard implementations: the bootstrap class loader, the extension class loader, and the application class loader. The bootstrap class loader loads core classes, followed by the extension class loader, which loads classes from the JDK extension directory. Finally, the application class loader loads classes from the application's classpath. Classes are loaded on-demand during interpretation, starting with a class containing the method. Custom class loaders can override the default loading behavior, allowing for flexibility in resolving classes.\">class loader</a>, the above implementation is guaranteed to be thread-safe. An advantage of using eager implementation is that it guarantees object creation and global availability throughout the application, right from the point of initialization. It also helps save system resources when object creation is time-consuming and resource-intensive, hampering the user experience compared to keeping the object in heap memory.</p>\n<p>Now let's see the disadvantages. Consider loading and creating a singleton object that takes 5-10 seconds for pre-computation, and your industry standard is 3 seconds. Isn't that too slow for your business? What is more, if there is an error while creating an object, we won't be able to handle exceptions, and the application could crash.</p>\n<p> </p>\n<p></p>\n<div class=\"alert alert-primary\">\n<p>Implementing any design pattern is a trade-off between readability, performance, and ease of future enhancement in the codebase. It's up to the developer to come up with the most appropriate and optimized solution to the problem based on their wisdom, experience, and demands.</p>\n<p></p></div>\n<p> </p>\n<h5 id=\"static-block-initialization\">Static block initialization</h5>\n<p>This is similar to eager initialization. Additionally, it supports exception handling through <a href=\"https://hyperskill.org/learn/step/3533\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">static blocks</a>. The <a class=\"theory-lookup not-relevant\" href=\"/learn/step/26422\" target=\"_blank\" title=\"In Java, a static block is a block of code enclosed in braces and preceded by the keyword static. | It is used to initialize static fields and constants, similar to how a constructor helps initialize instance fields. A class can have multiple static blocks, which will be executed in the order they appear in the source code. The values initialized in the first block will be overwritten by the following blocks. However, direct assignments to static fields are performed before static blocks.\">static block</a> only gets called once, when the class itself is initialized.</p>\n<pre><code class=\"language-java\">public class Singleton{\n\n    private static Singleton singletonObject;\n    static {\n        try {\n            singletonObject = new Singleton();\n        } catch (IOException e) {\n            throw new RuntimeException(\"Bruh we have a problem!☹️\", e);\n        }\n    }\n    private Singleton() {}\n    \n    // Other utility methods &amp; variables\n}\n</code></pre>\n<p>Although we've prevented our app from crashing, the issue of slow loading still persists. To solve this, we will now look at something called <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/26422\" target=\"_blank\" title=\"In Java, double-checked locking is a thread-safe implementation of lazy initialization, which ensures that an object is created only when it is required. | It uses synchronization within an if-condition, along with the volatile keyword, to ensure that all threads work with the updated value and avoid visibility and atomicity problems associated with shared data. The volatile keyword ensures that changes made by one thread are instantly visible to all other threads accessing the variable. The monitor mechanism associated with each object in Java controls concurrent access to the object, allowing only one thread to acquire the monitor at a time, preventing other threads from accessing it until the owner releases it.\">double-checked locking</a></strong>.</p>\n<h5 id=\"double-checked-locking\">Double-checked locking</h5>\n<p>It is a thread-safe implementation of <a class=\"theory-lookup not-relevant\" href=\"/learn/step/26422\" target=\"_blank\" title=\"In Java, lazy initialization is a design pattern that delays the creation of an object or the execution of a method until it is actually needed. | This approach can be useful when the initialization process is time-consuming or resource-intensive, as it allows you to postpone the cost of initialization until the point of use. In the context of the provided text, lazy initialization is used in the implementation of a singleton pattern. The singleton pattern ensures that a class has only one instance throughout the application and provides a global point of access to it. By using lazy initialization, the singleton instance is not created until the method that returns the instance is called for the first time. This can improve performance by avoiding unnecessary initialization. It's important to note that lazy initialization can introduce thread-safety issues, especially in a multi-threaded environment.\">lazy initialization</a>. The implementation ensures that the object is created only when it is required. Consider the following code which has the keyword <code class=\"language-java\">volatile</code> and a <strong>synchronized</strong> <strong>block</strong> nested inside the if-condition.</p>\n<pre><code class=\"language-java\">public class Singleton {\n    private static volatile Singleton singletonObject;\n\n    public static Singleton getInstance() {\n        if (singletonObject == null) { // outer if condition\n            synchronized(Singleton.class) {\n                if (singletonObject == null) { // inner if condition\n                    singletonObject = new Singleton();\n                }\n            }\n        }\n        return singletonObject;\n    }\n    // Other utility methods &amp; variables\n}</code></pre>\n<ul>\n<li>\n<p>The<strong> </strong><code class=\"language-java\">volatile</code> keyword  means the changes made by one thread are instantly <a href=\"https://hyperskill.org/learn/step/3610#visibility-between-threads\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">visible</a> to all the other threads accessing the variable. Here it will ensure that all threads are working with updated values.</p>\n</li>\n<li>\n<p>A<strong> synchronized block</strong> in layman's terms means that if thread A is accessing  <code class=\"language-java\">singletonObject</code>, all other <a href=\"https://hyperskill.org/learn/step/17871\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">threads have to wait</a> till thread A has finished processing <code class=\"language-java\">singletonObject</code>.</p>\n</li>\n</ul>\n<p>Could you guess why we nested synchronized blocks inside the outer if-condition and not the other way around (give your brain a bit of exercise)? First, to prevent additional overhead. If we had done it the other way around, then every time the <code class=\"language-java\">getInstance()</code> method was called, it would be synchronized and block all other threads. Isn't it what we want? It is, but this would devalue the purpose of using the <code class=\"language-java\">volatile</code> keyword and negatively affect the application. When the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/26422\" target=\"_blank\" title=\"In Java, an instance method is a method that belongs to each object created of a particular class. | It can access fields of the specific object of the class. For example, if we have a class with two instance methods: method1() and method2(), and two objects: object1 and object2, the output of these methods will be different for each object because they have different values for the fields. To use an instance method, you must first create an object.\">instance method</a> is first called, it will be called if the condition is true and all other threads in the meantime will have to wait. This will ensure that no partial or null reference is accessed. In subsequent accesses, its reference with updated values (due to the <code class=\"language-java\">volatile</code> keyword) will be returned as outer if the condition is always false.</p>\n<p> </p>\n<p></p>\n<div class=\"alert alert-primary\">\n<p>Before discussing the next two approaches, keep in your curious mind that the next two approaches support thread safety by default (much like eager &amp; static block initialization) because of the way they are implemented by almighty Java Developers.</p>\n<p></p></div>\n<p> </p>\n<h5 id=\"enum-based\">Enum-based</h5>\n<p>Enums are guaranteed to have thread safety by the JVM during <a class=\"theory-lookup not-relevant\" href=\"/learn/step/26422\" target=\"_blank\" title=\"In Java, object initialization is the process of assigning initial values to an object, ensuring it is properly set up before use in a program. | This can be achieved through various methods such as constructors, instance initialization blocks, or static initialization blocks. The Java compiler also facilitates automatic type inference during initialization, determining the type based on the assigned value. Proper initialization is crucial in Java as it helps establish object characteristics and behaviors, enabling the creation of multiple instances of a class with unique attributes and actions.\">object initialization</a>. Also, the amount of code that is required to create a singleton class is reduced due to enum types. Just like this:</p>\n<pre><code class=\"language-java\">public enum EnumSingletonClass {\n    singletonInstance\n     \n   // As opposed to \n   // static final Singleton = new Singleton(); \n   // + Much more benefits \n}\n</code></pre>\n<ul>\n</ul>\n<h5 id=\"on-demand-holder\">On-demand holder</h5>\n<p>Consider the following Java class:</p>\n<pre><code class=\"language-java\">public class Singleton {\n    \n    public static Singleton getInstance() {\n        return NestedSingletonHelper.singletonObject;\n    }\n    \n    // Other utility methods &amp; variables\n    \n    // Private Class\n    private static class NestedSingletonHelper{\n        public static Singleton singletonObject = new Singleton(); // 1\n    }\n}\n</code></pre>\n<p>We will not dive deep into the principles and the way the following code is handled by the JVM. However, for now, you need to remember the following points:</p>\n<ul>\n<li>\n<p>The above approach combines the principles of eager and lazy initialization.</p>\n</li>\n<li>\n<p><code class=\"language-java\">NestedSingletonHelper</code> will not be loaded until it's referenced, which will happen when the <code class=\"language-java\">getInstance()</code> method is called for the first time. This principle is based on the theory of lazy initialization.</p>\n</li>\n<li>\n<p>On the first and only call, the line commented with \"1\" will be executed, and on the next call, it will return a reference to the <code class=\"language-java\">singletonObject</code>. This principle is based on how the classes are loaded by JVM during runtime.</p>\n</li>\n</ul>\n<p>Usually, this approach is considered the most effective way to create a singleton.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>This was all about making a singleton class thread-safe. It could seem overwhelming at first, but it's one of the simplest and beginner-friendly design patterns which is quite famous in the Java community. Broadly speaking, the two ways to implement the pattern are eager &amp; lazy initialization, while all others extend their advantages and improve their weaknesses. The singleton pattern helps save system resources, as an object is not created at each request and a single instance is reused over and over upon request. The pattern is most applicable to multi-threaded and database applications, as well as caching, logging, and configuration modules.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "common-properties-of-the-singleton-class",
+          "title": "Common properties of the Singleton class"
+        },
+        {
+          "id": "static-field-initialization",
+          "title": "Static field initialization"
+        },
+        {
+          "id": "static-block-initialization",
+          "title": "Static block initialization"
+        },
+        {
+          "id": "double-checked-locking",
+          "title": "Double-checked locking"
+        },
+        {
+          "id": "enum-based",
+          "title": "Enum-based"
+        },
+        {
+          "id": "on-demand-holder",
+          "title": "On-demand holder"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

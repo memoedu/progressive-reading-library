@@ -1,0 +1,1475 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-50",
+  "title": "Functional data processing with streams",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.950",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functional programming"
+        }
+      ]
+    },
+    {
+      "id": "category.57",
+      "parentId": "category.950",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functional streams"
+        }
+      ]
+    },
+    {
+      "id": "topic.50",
+      "parentId": "category.57",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Functional data processing with streams"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.1",
+      "parentId": "topic.50",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你已经知道如何使用 loops 和 collections 来处理 sequences of objects。然而，这种方法由于 mutable variables 和复杂的 looping logic 而相当 error-prone。它还可能使你的代码 less readable，从而导致其进一步开发的 complications。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.2",
+      "parentId": "topic.50",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 8 给了我们一个名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**Stream API**"
+        },
+        {
+          "kind": "text",
+          "value": " 的新工具，它提供了一种 "
+        },
+        {
+          "kind": "markdown",
+          "value": "<u>functional approach</u>"
+        },
+        {
+          "kind": "text",
+          "value": " 来处理 collections of objects。通过使用 Stream API，程序员不需要编写 explicit loops，因为每个 stream 都有一个内部的 optimized loop。Streams 让我们能够专注于“"
+        },
+        {
+          "kind": "markdown",
+          "value": "**what should the code do?**"
+        },
+        {
+          "kind": "text",
+          "value": "”而不是“"
+        },
+        {
+          "kind": "markdown",
+          "value": "**how should the code do it?**"
+        },
+        {
+          "kind": "text",
+          "value": "”这个问题。此外，这种方法使 parallelizing 变得容易。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.3",
+      "parentId": "topic.50",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在本主题中，你将学习这个新的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[data processing](https://hyperskill.org/learn/step/3582)"
+        },
+        {
+          "kind": "text",
+          "value": " concept 的基础知识，并了解如何创建 streams 以及可以对它们执行哪些 operations。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.4",
+      "parentId": "topic.50",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "streams 的基本概念"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.5",
+      "parentId": "topic.50.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在某种意义上，一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**stream**"
+        },
+        {
+          "kind": "text",
+          "value": " 可能会让我们联想到一个 collection。但它实际上并不存储 elements。相反，它从 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**source**"
+        },
+        {
+          "kind": "text",
+          "value": "（例如一个 collection、一个 generator function、一个 file、一个 I/O channel、另一个 stream 或其他东西）传递 elements，然后通过使用组合成单个 pipeline 的一系列 predefined operations 来处理这些 elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.6",
+      "parentId": "topic.50.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "image",
+          "assetId": "image-4f136ebc8d9a536e99977d88773aedc7a5bd11213275dbdcdfbece2e2818e539"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.7",
+      "parentId": "topic.50.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用一个 stream 有三个阶段："
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.8",
+      "parentId": "topic.50.body.7",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "从 source 获取 stream。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.9",
+      "parentId": "topic.50.body.7",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "对 stream 执行 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[intermediate operations](https://hyperskill.org/learn/step/3582)"
+        },
+        {
+          "kind": "text",
+          "value": " 以处理 data。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.10",
+      "parentId": "topic.50.body.7",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "执行一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[terminal operation](https://hyperskill.org/learn/step/3582)"
+        },
+        {
+          "kind": "text",
+          "value": " 以产生一个 result。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.11",
+      "parentId": "topic.50.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "It is important that a stream always has only a single terminal operation and an arbitrary number of intermediate operations. We will learn the main differences between them later in this topic."
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.12",
+      "parentId": "topic.50.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在你已经了解了 streams 的基本概念，是时候看看一些代码了！"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.13",
+      "parentId": "topic.50",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 loop 与一个 stream 的示例"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.14",
+      "parentId": "topic.50.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "所有与 streams 相关的 classes 都位于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.util.stream`"
+        },
+        {
+          "kind": "text",
+          "value": " package 中。有几个常见的 stream classes："
+        },
+        {
+          "kind": "markdown",
+          "value": "`Stream<T>`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`IntStream`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`LongStream`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`DoubleStream`"
+        },
+        {
+          "kind": "text",
+          "value": "。generic stream 处理 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[reference types](https://hyperskill.org/learn/step/3582)"
+        },
+        {
+          "kind": "text",
+          "value": "，其他的则处理相应的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[primitive types](https://hyperskill.org/learn/step/3582)"
+        },
+        {
+          "kind": "text",
+          "value": "。在本主题中，我们只考虑 generic stream。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.15",
+      "parentId": "topic.50.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们考虑一个简单的例子。假设我们有一个 numbers 的 list，我们想 count 大于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`5`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 numbers："
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.16",
+      "parentId": "topic.50.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Integer> numbers = List.of(1, 4, 7, 6, 2, 9, 7, 8);"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.17",
+      "parentId": "topic.50.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一种“传统”的做法是编写如下所示的 loop："
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.18",
+      "parentId": "topic.50.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "long count = 0;\nfor (int number : numbers) {\n    if (number > 5) {\n        count++;\n    }\n}\nSystem.out.println(count); // 5"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.19",
+      "parentId": "topic.50.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这段代码打印“5”，因为初始 list 只包含五个大于 5 的 numbers（7、6、9、7、8）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.20",
+      "parentId": "topic.50.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "带有 filtering condition 的 loop 是编程中常用的构造。通过使用 stream 重写这段代码可以简化它："
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.21",
+      "parentId": "topic.50.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "long count = numbers.stream()\n        .filter(number -> number > 5)\n        .count(); // 5"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.22",
+      "parentId": "topic.50.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里我们从 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`numbers`"
+        },
+        {
+          "kind": "text",
+          "value": " list 获取一个 stream，然后通过使用 predicate lambda expression 对其 elements 进行 filter，然后 count 满足条件的 numbers。尽管这段代码产生相同的结果，但它更易于阅读和修改。例如，我们可以轻松地将其改为跳过 list 中的前四个 numbers。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.23",
+      "parentId": "topic.50.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "long count = numbers.stream()\n        .skip(4)  // skip 1, 4, 7, 6\n        .filter(number -> number > 5)\n        .count();  // 3"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.24",
+      "parentId": "topic.50.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "看看这有多简单！我们只需在 stream 上调用另一个 operation 就能让它工作。在使用 loop 时执行相同的修改会更困难。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.25",
+      "parentId": "topic.50.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "The processing of a stream is performed as a chain of method calls separated by dots with a single terminal operation. To improve readability it is recommended to put each call on a new line if the stream contains more than one operation."
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.26",
+      "parentId": "topic.50.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在你对 streams 在代码中的样子有了一个概念。让我们详细看看它们的方法。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.27",
+      "parentId": "topic.50",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "创建 streams"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.28",
+      "parentId": "topic.50.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有很多方式可以创建 stream，包括使用 list、set、string、array 等作为 source。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.29",
+      "parentId": "topic.50.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "1) 创建 stream 最常见的方式是从一个 collection 中获取它。任何 collection 都有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`stream()`"
+        },
+        {
+          "kind": "text",
+          "value": " 用于此目的的 method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.30",
+      "parentId": "topic.50.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Integer> famousNumbers = List.of(0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55);\nStream<Integer> numbersStream = famousNumbers.stream();\n\nSet<String> usefulConcepts = Set.of(\"functions\", \"lazy\", \"immutability\");\nStream<String> conceptsStream = usefulConcepts.stream();"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.31",
+      "parentId": "topic.50.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "2) 也可以从 array 获得 stream："
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.32",
+      "parentId": "topic.50.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Stream<Double> doubleStream = Arrays.stream(new Double[]{ 1.01, 1d, 0.99, 1.02, 1d, 0.99 });"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.33",
+      "parentId": "topic.50.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "3) 或直接从一些 values 获得："
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.34",
+      "parentId": "topic.50.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Stream<String> persons = Stream.of(\"John\", \"Demetra\", \"Cleopatra\");"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.35",
+      "parentId": "topic.50.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "4) 或将其他 streams concatenate 在一起："
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.36",
+      "parentId": "topic.50.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Stream<String> stream1 = Stream.of(/* some values */);\nStream<String> stream2 = Stream.of(/* some values */);\nStream<String> resultStream = Stream.concat(stream1, stream2);"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.37",
+      "parentId": "topic.50.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "5) 有一些方式可以创建 empty streams（可用作方法的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[return values](https://hyperskill.org/learn/step/3582)"
+        },
+        {
+          "kind": "text",
+          "value": "）："
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.38",
+      "parentId": "topic.50.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Stream<Integer> empty1 = Stream.of();\nStream<Integer> empty2 = Stream.empty();"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.39",
+      "parentId": "topic.50.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "还有其他方法可以从不同来源创建 streams：从 file、从 I/O stream 等。我们将在相关主题中考虑其中一些。本主题的目的是给你一个介绍，而不是列出所有现有的方法。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.40",
+      "parentId": "topic.50",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "stream operations 的分组"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.41",
+      "parentId": "topic.50.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "所有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[stream operations](https://hyperskill.org/learn/step/3582)"
+        },
+        {
+          "kind": "text",
+          "value": " 分为两组："
+        },
+        {
+          "kind": "markdown",
+          "value": "**intermediate**"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**terminal**"
+        },
+        {
+          "kind": "text",
+          "value": " operations。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.42",
+      "parentId": "topic.50.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Intermediate operations**"
+        },
+        {
+          "kind": "text",
+          "value": " 在 invoking 时不会立即 evaluated。它们只是返回新的 streams，以便在其上调用下一个 operations。这类 operations 被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**lazy**"
+        },
+        {
+          "kind": "text",
+          "value": "，因为它们实际上不做任何有用的事。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.43",
+      "parentId": "topic.50.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Terminal operations**"
+        },
+        {
+          "kind": "text",
+          "value": " 开始对 stream 进行所有 evaluations，以产生一个 result 或产生一个 side effect。正如我们之前提到的，一个 stream 始终只有一个 terminal operation。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.44",
+      "parentId": "topic.50.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Once a terminal operation has been evaluated, it is impossible to reuse the stream again. If you try doing that the program will throw "
+        },
+        {
+          "kind": "markdown",
+          "value": "`IllegalStateException`"
+        },
+        {
+          "kind": "text",
+          "value": "."
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.45",
+      "parentId": "topic.50.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Streams 提供了大量要在 elements 上执行的 operations。学会它们的唯一方法是通过良好的练习。这就是为什么我们每组只给你一小部分 operations。其他 operations 将在后续主题中考虑。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.46",
+      "parentId": "topic.50.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Intermediate operations**"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.47",
+      "parentId": "topic.50.body.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`filter`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回一个新的 stream，其中包含匹配 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**predicate**"
+        },
+        {
+          "kind": "text",
+          "value": " 的 elements；"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.48",
+      "parentId": "topic.50.body.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`limit`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回一个新的 stream，它由这个 stream 的前 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`n`"
+        },
+        {
+          "kind": "text",
+          "value": " 个 elements 组成；"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.49",
+      "parentId": "topic.50.body.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`skip`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回一个新的 stream，不包含这个 stream 的前 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`n`"
+        },
+        {
+          "kind": "text",
+          "value": " 个 elements；"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.50",
+      "parentId": "topic.50.body.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`distinct`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回一个新的 stream，根据 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals`"
+        },
+        {
+          "kind": "text",
+          "value": " 的结果仅由 unique elements 组成；"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.51",
+      "parentId": "topic.50.body.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`sorted`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回一个新的 stream，其中包含根据 natural order 或给定的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**comparator**"
+        },
+        {
+          "kind": "text",
+          "value": " sorted 的 elements；"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.52",
+      "parentId": "topic.50.body.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`peek`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回相同的 elements stream，但允许观察 stream 的当前 elements 以进行 debugging；"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.53",
+      "parentId": "topic.50.body.46",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`map`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回一个新的 stream，它由通过 applying 一个 function 获得的 elements 组成（即 transforming 每个 element）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.54",
+      "parentId": "topic.50.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Terminal operations**"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.55",
+      "parentId": "topic.50.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`count`"
+        },
+        {
+          "kind": "text",
+          "value": " 将 stream 中的 elements 数量作为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`long`"
+        },
+        {
+          "kind": "text",
+          "value": " value 返回；"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.56",
+      "parentId": "topic.50.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`max`"
+        },
+        {
+          "kind": "text",
+          "value": " / "
+        },
+        {
+          "kind": "markdown",
+          "value": "`min`"
+        },
+        {
+          "kind": "text",
+          "value": " 根据给定的 comparator 返回 stream 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Optional`"
+        },
+        {
+          "kind": "text",
+          "value": " maximum/minimum element；"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.57",
+      "parentId": "topic.50.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`reduce`"
+        },
+        {
+          "kind": "text",
+          "value": " 将 stream 中的 values 合并为单个 value（an aggregate value）；"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.58",
+      "parentId": "topic.50.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`findFirst`"
+        },
+        {
+          "kind": "text",
+          "value": " / "
+        },
+        {
+          "kind": "markdown",
+          "value": "`findAny`"
+        },
+        {
+          "kind": "text",
+          "value": " 将 stream 的 first / any element 作为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Optional`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回；"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.59",
+      "parentId": "topic.50.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果至少有一个 element matches 一个 predicate，则 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`anyMatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "（另见："
+        },
+        {
+          "kind": "markdown",
+          "value": "`allMatch`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`noneMatch`"
+        },
+        {
+          "kind": "text",
+          "value": "）；"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.60",
+      "parentId": "topic.50.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`forEach`"
+        },
+        {
+          "kind": "text",
+          "value": " 接收一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**consumer**"
+        },
+        {
+          "kind": "text",
+          "value": " 并将其 applies 到 stream 的每个 element（例如打印它）；"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.61",
+      "parentId": "topic.50.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`collect`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回 stream 中 values 的 collection；"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.62",
+      "parentId": "topic.50.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`toArray`"
+        },
+        {
+          "kind": "text",
+          "value": " 返回 stream 中 values 的 array。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.63",
+      "parentId": "topic.50.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "诸如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`filter`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`map`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`reduce`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`forEach`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`anyMatch`"
+        },
+        {
+          "kind": "text",
+          "value": " 以及其他一些这样的 operations（methods）被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**[higher-order functions](https://hyperskill.org/learn/step/3582)**"
+        },
+        {
+          "kind": "text",
+          "value": "，因为它们将其他 functions 作为 arguments 接收。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.64",
+      "parentId": "topic.50.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Some terminal operations return an "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Optional`"
+        },
+        {
+          "kind": "text",
+          "value": " because the stream can be empty and you need to specify a default value or an action if it is empty."
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.65",
+      "parentId": "topic.50",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个示例"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.66",
+      "parentId": "topic.50.body.65",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "作为示例，让我们使用 stream operations 以大写形式打印所有不重复的公司名称。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.67",
+      "parentId": "topic.50.body.65",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<String> companies = List.of(\n        \"Google\", \"Amazon\", \"Samsung\",\n        \"GOOGLE\", \"amazon\", \"Oracle\"\n);\n\ncompanies.stream()\n        .map(String::toUpperCase) // transform each name to the upper case\n        .distinct() // intermediate operation: keep only unique words\n        .forEach(System.out::println); // print every company"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.68",
+      "parentId": "topic.50.body.65",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里我们使用两个 intermediate operations（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`map`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`distinct`"
+        },
+        {
+          "kind": "text",
+          "value": "）以及一个 terminal operation "
+        },
+        {
+          "kind": "markdown",
+          "value": "`forEach`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.69",
+      "parentId": "topic.50.body.65",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "正如我们所预期的，这段代码只打印唯一的公司名称："
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.70",
+      "parentId": "topic.50.body.65",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "GOOGLE\nAMAZON\nSAMSUNG\nORACLE"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.71",
+      "parentId": "topic.50.body.65",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Using method references (like "
+        },
+        {
+          "kind": "markdown",
+          "value": "`String::toUpperCase`"
+        },
+        {
+          "kind": "text",
+          "value": " or "
+        },
+        {
+          "kind": "markdown",
+          "value": "`System.out::println`"
+        },
+        {
+          "kind": "text",
+          "value": ") makes your stream-based code even more readable than using lambda expressions. It is recommended to use this way or small single-line lambda expressions rather than complex long-body lambda expressions."
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.72",
+      "parentId": "topic.50",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结论"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.73",
+      "parentId": "topic.50.body.72",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Stream API 通过将复杂逻辑分离为一系列定义良好的 operations（\"stages\"）来使数据处理更容易。这样的代码比使用经典 loops 和 mutable states 的代码更容易阅读和修改。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.74",
+      "parentId": "topic.50.body.72",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在本主题末尾，有几点你应该记住："
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.75",
+      "parentId": "topic.50.body.74",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "可以通过调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`stream()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 从任何 collection 创建一个 stream；"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.76",
+      "parentId": "topic.50.body.74",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "operations 有两种类型：intermediate 和 terminal；"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.77",
+      "parentId": "topic.50.body.74",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 intermediate operation 只是返回一个新的 stream；"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.78",
+      "parentId": "topic.50.body.74",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 terminal operation 会启动 evaluation process；"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.79",
+      "parentId": "topic.50.body.74",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "不可能 reuse 一个已经被 evaluated 一次的 stream；"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.80",
+      "parentId": "topic.50.body.74",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有许多 methods 用于 processing streams，其中一些把 functions 作为 arguments。"
+        }
+      ]
+    },
+    {
+      "id": "topic.50.body.81",
+      "parentId": "topic.50.body.72",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在解决问题时，总是可以在 documentation 或 IDE 中的 tips 里找到更多信息。"
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "image-4f136ebc8d9a536e99977d88773aedc7a5bd11213275dbdcdfbece2e2818e539": {
+      "mime": "image/png",
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAbAAAADoCAYAAACO5LEEAAAFenRFWHRteGZpbGUAJTNDbXhmaWxlJTIwaG9zdCUzRCUyMmFwcC5kaWFncmFtcy5uZXQlMjIlMjBtb2RpZmllZCUzRCUyMjIwMjAtMDYtMDVUMTYlM0E0NSUzQTA1LjQ4NFolMjIlMjBhZ2VudCUzRCUyMjUuMCUyMChYMTEpJTIyJTIwZXRhZyUzRCUyMllsY3BBNU5WTnc3VXZ1WFYzalJrJTIyJTIwdmVyc2lvbiUzRCUyMjEzLjEuMSUyMiUyMHR5cGUlM0QlMjJkZXZpY2UlMjIlM0UlM0NkaWFncmFtJTIwaWQlM0QlMjI5cDh5azBlc3JERFUxVk9PZFJyRiUyMiUyMG5hbWUlM0QlMjJQYWdlLTElMjIlM0U1VmhkYjVzd0ZQMDFlZXdFR0doNGJOTnVxN1pxVmJOcHk2T0RMMkRWd1puak5HUyUyRmZuWXczN1JKbzN4MFdoNGklMkI5aSUyQjJPY2V6Z1VHYURUTFBnazhUJTJCNDVBVFp3TEpJTjBNM0FjUUxrcW44TnJIUEFRMTRPeElLU0hMSXJZRXolMkZnQUV0Z3k0cGdVVmpvdVNjU1RwdmdpRlBVd2hsQThOQzhGVnpXc1JaODZwekhFTUhHSWVZZGRHZmxNZ2tSNGVlVmVHZmdjWkpjV1hiTWlNelhFdzJ3Q0xCaEs5cUVMb2RvSkhnWE9hdFdUWUNwcmtyZU1uWGZYeGh0TnlZZ0ZUdXNtRGxqNzdjMzElMkZBd3hQJTJCOGZ0eGNwZDVqMWNYS0klMkZ5ak5uU0hIak1seUlFczJXNUxuaFF1NSUyRnJacmhtTkNVZ0J1aDZsVkFKNHprT05iNVMyVmRZSW1kTTlXelZuUEtsbWtpJTJCVGtzQWgwJTJCeDBPaTNwVlJSd09BaW4yaDZNY01MblROTHRTUEsySWd6TGpaN1FGRVFYZXA1MXdzcCUyQkJQVVJwQ1BBcVJIekhGQVNNaGU1TWt1MlZlcUJUNERLZFpxU3JFQVhYNHdHaldhTFRLNHFnVGdteGxKTGZkRE13MGJ5Y1ZsNkNvcnFtRVM4NFlrdVowazNhVVN4QXdJeFZLbHl1SnpFRmhTbm5iUzF1UjJTOFplb1Q0TXdZdWlvMU5mM1BXR2VOdnhPc3piUlRicTFIdkhvdDclMkZYNmd2RmYxdXFMJTJGc1VOJTJCaEdGSnlwVDFlJTJCNUlta0laTlZpR2o4cGRtVmQzUWVXOVNHN25KRE9HYnpycm9wR3J6dFVXNk82bVBWY3MydlhWJTJGMWdpR1lSVDJaYzNhJTJGTXFzQWVrVW9GYk8xSkZ6VDk1cTR4S0xHT1EySiUyQmxxb0paajc1VVVDMkJLNnMlMkZON2ZibDNWemhnVk4xa0ZKaXJ0JTJCNnU5dUdtUiUyRlRyS3BYc2xZZ3IyMFRxQlVvNTZFVGFDUEQ4dGo3SzNONE9HWGFOVjFXS3UxWDVsa1Y1dTZvTVAlMkJjQ2tOdVN4alduZ3JyQkRxeHdvSWVoZmxNa1hWTjZMTnF4cnI1WGRVaG1tSWRyQmlkaW1Ld1FOVGxhMHQ2b3RRS1dQJTJCS1k1VTFBdFBoOU5obHpYWGUyeE9GN2Z3cjdsRlZ3a1lkck1yaUM1WHdnSzdqNyUyQmc2d2J0eW5YM3JXanRRJTJCUko4SXRleHV5OGFqN0JZTW5rMEU0aWlVUDFPYlFLTzFYMmhPN0VKbk9uaHRtMENIZ3lKdTZNSnZPMXglMkJJQW1FT3hvQXZaWm4yNVIwSHFCOHZkMEFSZFpyd2ZhMndWVXQlMkZyY2xFJTJCdnZ0bWgyNzglM0QlM0MlMkZkaWFncmFtJTNFJTNDJTJGbXhmaWxlJTNFd0g4twAAIABJREFUeJzt3XdYU2f/BvD0VVDrxIGlWGfr3htUNoQpuMC996gDRXEhWgUFFRVkKIoDRUFFRYa1LkBFg9XW1rqrFVfE1lblxbft/fuDH0dwtNVinuTk/lzXfV2GQ0JyePK9OSQcFZCBu3fvIfvs10g6kIyoddFYsHARFi5egsFDR8Cz7wB079EL9o4u6GZlhzFjx6OblR3sHV3QvUcvePYdgMFDh2PR4iVYsPALRK2LRtKBZJz9+hzu3r0n+qEREdEbKETfgbf1+PFjpGdkImxtOEaNHY8x4ybAzb0nRo8Zi3l+8xEREYZ9exOQnZ2J8+eycOniOdz88SLu372Bxz/fQX5eLh7/fAf3797AzR8v4tLFczh/LgvZZzKxNzEeERFhmOc3H6PGjIWbe0+MGTcBo8dNQGhYODIyTuDxr7+K3gVERAQdKbBLly4jZHUoBg4ZBnulM6Z6eyM6Ogqns9Lx32cPkZ+X+96S91SNrFPHER0dhclTp8JO6YzBw0Zg1ZpQXL58RfSuISLSW1pbYHfu3MXGmM3w7DsAAwYPwaZN0bh29cJ7Lat/mmtXv0VMTDQGDBoCr34DEbNpC+7cuSt6lxER6RWtK7AHajXmzl+AEaNGY/WaEFz64ZzwwvqrXLp4DqvXhGDYiFGYO38B1OqHonchEZFe0JoCe/78OYJXrISzmweSkvYIL6Z3SVLSHji7umPFyhD8/vvvoncpEZGsaUWBHT5yFF0tbbFt22bhJVQS2bo1BubdrHH4yDHRu5aISLaEF1jMps3wnT1beOm8j8zw8cHmLVtF72IiIlkSWmCLvliM1WtChBfN+0xIyAosXhIocjcTEcmSsALbvHUrojdECS8YTWTdugjExm4TtauJiGRJSIGlph2Ej+8s4cWiyczw8cGhr74SsbuJiGRJSIGZdbXCsycPhJeKJvPb43voYmEjYncTEcmSxgtsRcgqpKbuE14oInLgQCJWrlqj6V1ORCRLGi8wO6UzHty7IbxMROTenWtQOrlqepcTEcmSRgvs/v37cO3eQ3iRiIyzmwceqNWa3O1ERLKk0QI7np6Bad7ewktEZKZMm4b0jExN7nYiIlnSaIEFLw9B4NIA4SUiMkuXBWJZ8ApN7nYiIlnSaIEt/GIJ3Nx7Ci8RkXFz74GFi5ZocrcTEcmSRgts3foN6GjWDXlP1cKLRESe/nYfncwtELUuWpO7nYhIljReYMOGj8DBg0nCy0REUlP3YfiIkSwwIqISoPECCw8PxbARI5GtyhReKJrM6ax0jBw9GhERYSwwIqISIKTA8vNyMXL0aL05EktOTsSYceOQn5fLAiMiKiHCCuzZkweYNHky5sydI7xg3lfynqrhO9sXk6dOlU6dxQIjIioZwgqsMPv370ZncwusXx8pmzN03L93A1FR4ehkboEDBxKLbWOBERGVDOEFVpjVa0Jgp3TGjJk+yMw8LLyE3iWZGYcxw8cH9kpnhIatfu3nsMCIiEqG1hRYYdJS92Pc+AkYNGQo5s6bi8TEeNy+dVl4Ob0ut29dRmJiPObMnYNBQ4Zi3IQJSEvb/5fXYYEREZUMrSuwwtzJuYp9+3Zhvt98OLu5o49XPyxZ8gU2b9mIjPSvkPPTFY2WVc5PV5Cefgibt2zEkoDF6O3ZF85u7pjvNx/79+/Gndv/7P6wwIiISobWFtjLufTDOezZsxPBwcswfuJEOLl2h429IxYsXICZs2ZhWdBSREdHITExHunph/D992dx5fI3uHnjIu7mXEOu+hZ+e3wP+XkF/zdXrvoW7uZcw80bF3Hl8je4+P1ZHD9+CImJ8YiOjsKyoKWYOWsWFvgvgI2dI5xcu2PCxEkIDl6GxMR4XL50/p0eBwuMiKhk6EyBvS4PH9xE9pkMpKTsxdatMVi1eiXm+83HhImT4DtnNnr18YKbR08onV1hbadEFwtrjBk7Dl0srGFtp4TS2RVuHj3Rq48XZs+dg4mTJmG+33ysWr0SW7fGICVlL7JVJ/BQfavE7jMLjIioZOh0geliWGBERCWDBcYCIyLSSSwwFhgRkU5igbHAiIh0EguMBUZEpJNYYCwwIiKdxAJjgRER6SQWGAuMiEgnscBYYEREOokFxgIjItJJLDAWGBGRTmKBscCIiHQSC4wFRkSkk1hgLDAiIp3EAmOBERHpJBYYC4yISCexwFhgREQ6iQXGAiMi0klaXWBPfr2HzyeNg52tFbp3d0a3ruYYPmwQ7uZcFV5ELDAiIrG0usAWLZwLzz49pcu56pto0KA+vjl3UngRscCIiMTS6gJzdXXC0sCFxT62IXotfrz+nfAiYoEREYml1QU2buwING7c8I1HXOr7P2LI4P7o69Ubbm7OUtlduXweFt26oE7tT5Cfl4uzqgx06NAW5madkJ+Xi+QDu2Fi8hHatm2NuXN88EktU5QqVQr5ebm48E0WXF2dMKC/F+ztrDFx4hjp6+3ZtQ1KB1sM6O8FDw9X3LzxPQuMiEgQrS6wK5fPo1Gjz/DBBx+gW1dzrFkdjEcPb0nbB/T3wnTvycjPy8XT3+6jbdvW2LwpCvl5uTiRcUgqsPy8XMTv2CwVWH5eLvbt3Yny5ctj396d+O+zh/Dy7IXfHt9Fg/r1sH9fPPLzcvHLo9toUL8e8vNy8e35U6hUqaJUWiErl0KptGOBEREJotUFlp+Xi2dPHmDH9k3o0cMNhoaGaFC/Hm79eBG/Pb6LUqVK4UTGIelzF/jNhp2t1T8usKLb8/NykZK8GxUrVsB/nz2UPnbqxGHk5+XCd5Y3lA620sd/vP4dFAoF7ty+wgIjIhJA6wusaK5e+QZ169TGAr/ZuHzpHBQKBX64eFbavnpVEBo3bviPC6xt29bFbn/9ujDU/qTWa7/24EH9UK9uHfTp3QN9evdA714eaNq0Mc5//XZvKGGBERGVDK0usBnTp+D2rUvFPjZkcH9M95782iMwv/m+0hGY6vRxmJh8JG2LXh/2twWWmrIHFSoUPwL7/jsVfnt8F7N9p8PDw7XY56vv/4i8p2oWGBGRAFpdYP369in2LsRc9U189tmn2Ld3J/LzCl4D8572OfLzCl4Da9OmlfQa2P2711G2bFnpb8b69/P82wJ78us9NKhfD3sTdyA/LxcPH/yIVq1a4NmTB7jwTRZq1jSWbu/O7Sto2bI5nv52nwVGRCSAVhfY3sQdcLC3gYO9DVxdnWBu1gkhK5cWOwIaPKgfevfygJOTwytvufdfMAdt27bGkMH9MW/uTFSrVhU+M6bg6+xMdDHvDCOjKujRww2Pf86RrvPt+VNwdlbCy7MXXFwcceRwsrQtcfd22NtZo1/fPnBzcy529McCIyLSLK0uMDmGBUZEVDJYYCwwIiKdxAJjgRER6SQWGAuMiEgnscBYYEREOokFxgIjItJJLDAWGBGRTtJogcXtTMCWLRuFl4jIbN0ag+1xOzW524mIZEmjBXY8PQPTvL2Fl4jITJk2DekZmZrc7UREsqTRArt//z5cu/cQXiIi4+LmgQdqtSZ3OxGRLGm0wADATumMB/duCC8SEbmbcw2Ozm6a3uVERLKk8QJbuWoNkpP3Ci8TEUlK2oPVa0I1vcuJiGRJ4wUGAGZdrd76LO66nl9/uYNuVnYidjcRkSwJKbAvDx3CDB8f4aWiyUybPh2HjxwVsbuJiGRJSIEBQOy2bVi3PlJ4sWgiEZFrERe3Q9SuJiKSJWEFBgBLApZiZchy4QXzPrN8RRAClwWJ3M1ERLIktMAAYMvWWMyYOVN40byPTPX2Ruy27aJ3MRGRLAkvMAA4djwDZl0ssXnzBuGlUxKJiYlGJ3MLHDueLnrXEhHJllYUGAD88ccfWBmyCo7Obti7N0F4Cb1L9u5NgNLZDSGr14jenUREsqc1BVYo99Ej+PkvwtDhI7EyZAW+/+6s8GL6q3x3IRsrQ1Zg2IiR8PNfhEePfha9C4mI9ILWFVihBw/U2Lw1Fv0GDkbf/gOxYcM6XL50Xnhh5efl4tIP5xAdHYW+/Qei38DB2Lw1Fg8e8PRQRESapLUFVtTVa9cQGhaOIcNHwsbeEZMmT0ZUVDhOnjiKJ7/ee69l9duv93DixBFERYVj0ueTYWWrxLARoxG2NgLXrl0XvWuIiPSWThRYUU+ePMGJk6cQERmFcRMmYfzEz+Hs6o4Ro0Zjztw5CA1bjd27dyAr6zjOZp/Adxeycf3aBeTcvoJHD3/CsycP8OjhT8i5fQXXr13AdxeycTb7BLKy0rFrVxxCw1Zjztw5GD5yFJxd3TH+/79GeEQUTp7KwpOnT0XvAiIigg4W2Ouo1Q9x/ptvkZp2EBs2xmDhF0uwJGApho0Yjf4Dh6BHL084ubrDylaJDh07wspWCSdXd/To5Yn+Awdj2IjRWBKwFIsWB2DDxhikph3EN998C7X6oeiHRkREbyCLAnsbCoXePWQiIlnSu2nOAiMikge9m+YsMCIiedC7ac4CIyKSB72b5iwwIiJ50LtpzgIjIpIHvZvmLDAiInnQu2nOAiMikge9m+YsMCIiedC7ac4CIyKSB72b5iwwIiJ50LtpzgIjIpIHvZvmLDAiInnQu2nOAiMikge9m+YsMCIiedC7ac4CIyKSB9lP84MHD8LIyAgxMTEAXhRYTEwMjIyMkJaWJvLuERHRO5J9gQFAmTJlYGxsDBMTEygUCpiYmKBGjRowNDQUfdeIiOgd6UWBBQQEwMDAAAqFApUrV4ZCoYCBgQGWLFki+q4REdE70osCA4CyZctCoVBIKVOmjOi7RERE/4LeFFhgYKB0FGZgYICAgADRd4mIiP4FvSkw4MVRGI++iIh0n14VWGBgIEqXLs2jLyIiGdCrAnv+/DmGDBmC/Px80XeFiIj+pVcKTK1+iDVhEfCeNRcW1g7oaNaN0fJYWDtguu88hIZHIjc3V8Q6eidca7oX3V5rofCe5Q0La1vh+5H5B2vNxhbTfacjNDzsjWutWIFt3b4DSpceCF6XgNSzOci89gyqHDBanoyrT5Giuo3gdQmwd3LH1u07NTIU/g2uNd2Mbq61rVC6OiF44zikfbsAJ34KQLY6iNHyZN4KQOo3fgjeMA72zkrEbt/6yvdWKrDE/SnwXx4l/AnC/PvMWxqOpJQvNTok3gbXmnyi9WstaRf8Q8YJH8bMv8/84NFISkks9v1VAMCWbTuwgANFVlkQFIHYuHghQ+OvcK3JL9q71rbAP2Ss8MHLlFwWrBiH2LhY6XusUKsfQuniIfxJwJR87J2649GjnwWOkOK41uQb7VxrTsIHLlPysXdylNaaYnVoOIKiEoQ/AZiSz7LInVgbsU7wKHlhdVg4gtZxrckx2rbW1oSFIngjf3UoxyyLHou1EREAAMVUnzlIO3tH+BOAKfkkn7kF71nzBY+SF6b5zEHq2Rzh+4XRg7U2czLSvl0gfNgyJZ+U837w9p0KAFB0s7LnO8BkmoyrT2FpqxQ8Sl6wsHbgWpNptG+t2fHdhjJN5s0AWNraAwAUHc26CV/8zPtLR7NugkfJC1xr8o62rTXRg5Z5fylcaywwmUfbhoro/cHoz1oTPWQZFhgjs6Eien8w+rPWRA9ZhgXGyGyoiN4fjP6sNdFDlmGBMTIbKqL3B6M/a030kGV0tMA8h05A1erGqN+wKeYs0/2zLgwc441KVYywctN+qHKAUzf/B9M69bH35HXh903XhgrXGteaJmhDgdVraIzWneqidae6qG5cEdWNK0qX6zSo8d6//owl7ug9zOxf384Uf1eYfGKEiXO15w/D3/sRmJmVEhN9A/7x55f7sDz2nboh/En4pjRv20kaKqocICBiB07eyNf6x6ZtQ4VrjWtNE7ShwMxsGkn/7jWkM3oN6fzabe8re7J8EJM6qURuy2NARxaYtj7x3mWovE04VApwrXGtaYo2FNj6/ePfWGBFt+lC9LrAwuK+RPWaJmjSsh1GTJ6Ljz+pi8Yt2iLpzC2ocgA3z6EoVaoUOlnYw1LpjmTVbahygJWb9sPc2hHOvQfBxrknUr++C1UOYGHvBsMyZTDVbzlad+wKA0NDjJgyF6Z16kOhUMBv5UbU+6wJatf7DFvTzmLIhJkwqVUH7cwscfTiL9J9TDj+A7rZucK59yCYWzsiZv8paduGfSfQuEVbtDO3wuDxPsWGSv9RU4r9mmf9nnR0tXVB977DYePSC/4hm6Tbed1jO3P7T4yfuRhWjh6wd/NEv5GTcerH53oxVLjWuNY0QRsKrGheLrBsdRCOXV8EV692cOzVBt0cmmDuyt7IVgdhbcJoVK9ZCU1a1cLoGfb4yLQKSpX6D8bPdkTFyuXQe6gZrF2ao5pxRfQZbo6d6d5o2aEOqhtXxII1XshWByEmdRJadqiDJq1qvXKbI6fZ4uPaRmjc0hQHzs0pdh8de7VB934d4NirDb783o8FVnh59dYUlPuwPCITjkKVA9i49MKQCTOl7S//5Jhw/AeUr1hJGiQ+i0NhbuMkbW/ethO62DrjxPX/Yn1iBmZ8sQaZ1/KgUCgwY9FqqHKAkVPm4SPT2li/Jx1nbv+J9l2s4bM4FKoc4OSNfNSq2wDLN+6FKgeI++pbGFWrgfQrT5Bx9Rmq1aiJ5RsSocoBNiefgYGhYbGfiosOmfWJGdidfhmqHODM7T/RpGW7Yo/l5cc2L3g9mrXugKxbv0OVA9i59sGkOUv1YqhwrXGtaYIuFJhzn7YYMLbgfmbeWoKPalWRfuW3Jm4EypU3xJq4EVA9WAbHnq2RrQ7C0M+tUbt+dRy+7I8jV/xRoWJZeAzsiNP3liIycSyqVCsv3f6auBFSgRW9zai9BWfot3VrgaGfW0vbF6z2lP4dtHEwPAZ2ZIEVHSqmtetJl6f6rYCda583PvFGTJ4Lc2tH6XLq2TtQKBQ4dOGh9KT2W7mx2NcsHCqFP22v2nwAH5nWlrYPm+SL/qOmQpUDrN1xCGXLfYgzt/+Uttep3xDL1u3CmthUfFi+QrFttet99sahcvi7R/AcNhFdbJ1hqXRH1erGCFq/+42PrXXHrpg0O1C6vDhsGz5t0kIvhgrXGteaJmh7gZ3KCUCpUv8p9hpVz8Gd0HdkF6lsTD4xeuV2hn5uDff+HaTLzdp8Ar9VntJtKhQKHLu+6I0FZlqnqnR52iI32HVvKV0OiR2GrvZNYOnYFG3N6uOzZiYssKJDpUnLdtJl34BwWCrd3/jEc/McCtPa9eDQ3QsO3b1g7+aJBo2aIf7o9688qV8eKscv/wZVTsGvkxo2bSVtHz3ND55DJ0CVAywIiUG5D8tLt+/Q3QvNWneAf8gm+K3cWGwYve7rFb3s1HMAeg4cXeyxL1y95Y2P7eNP6qJ5207S1+1q64LmbTvpxVDhWuNa0wRtL7Cks7OhUChgoWwKB49WcPBohfZdGsCrSIEVLZ+iBTZwvIV0uXWnugjeNES6rFAocOiHBW8ssKKXfYN6wsqpGbLVQUg4MQPlK5RB4umZyFYHISZlImrVq8YCe9ehMnLKPNg49yx2m0d/eIzTP/1RIkMlfMdXqFylarHrZ1x9hhPX/4vQbWlv9VOxaZ36WBoZL23r0MXmL4dKm07dpF89Febwd4/0YqhwrXGtaYK2F1jhEVjcsWnSx7LuBiL9xhdCCmxhWF80aFxT2rZ+/zgW2NsMlWrGHyH+6PdYEbMPy9btwq70S6hWoya+upALVQ5w6MJDNGzaCqdu/q9EhsqpH5+jVt0GiIw/AlVOwesJHbvZYeeR75B5LQ/Va5pIv5rZnHwGH3zwwRuHSmdLB+k1lsPfPULlKlWLDZWXH9u85dHo0MVGGpCRCUfh0N1L54fKwYMH/3I71xrXWkn5J2tN9JD9qwLLVgfBxbMdxvg4SJfH+DjAN6inkALbmDwR5cobStcd4+OgvwXWd8TnqFajJho0bo55weux4/AFtO7YFZWqGGHMdH9s3HcSjZq3QY2PPsb0haugygHGTPdH645dYWallN4ZFrIpCZ0tHeDUcwAsle7YnHwGqhxg1NT5qFylKlp16FLsXVjWTj2gUChg49wTiSeuoU2nbqhQqTJGTZ2PkE1JqPdZE9Sq20C6zq70S+hm5wqlRz9YOXrAf9Vm6bZi9p9C4xZtYWalRO/B49CkZTu06tAFG/edxKCx06Wvv+nAaew4fAGNW7SFuY0TnHsPwqdNWqBZ6w7YdOD0ax/bmdt/YqJvALrausC510AoPfrh0LdqnR8qlStXRtmyZREcHPzGocK1xrWmqbUmesgWZuJcJ9SqWw216lbD+NmO0sePXV8Et37tYde9JRw8WmHwRCucub8UO9O90bpTPVSqUg62bi1w4qclyFYHIXD9QNT9tAbqNKiBZRsGYeJcJ1Sp+iFadqiDnenecPVqJ/1aMjppvHQbgyZYFrvNsTMdEJMyEY1bmKLGR5UwfYk7stVBGDbZBvUb1YRjz9Zw7dse5cobYtAES3h/0R0f1zbCp00+wrINg4Tvz/deYIz2RJNDZePGjahYsSI+/PBDlCtX7pXhwrUm72jbWhM9ZBkWGKNDQwUAqlevDoVCAYVCUWy4PH/+nAUm82jbWhM9ZBkWGPMvY1qrtvQk11RKlSpV7HLZsmUxatQoFpjMo21rTfSQZVhgzL+MyJ+Ky5cvj7JlyyIoKAj5+fksMJlH29aa6CHLsMCEZkuKCo2atRZ+P3RlqBS+LlF0mBTFtca1psm1JnrIamu2HpqMRs0/Fn4/WGAlnJf/hubYpV+lU/zoajT9zrAyZcq8MkyKDhXR+0NbwrX2/tea6CGrLSlX3hD7s32ly8dvLMLyzUOF3y8W2HseKnKIJodKWlraX27nWuNaKyn/ZK2JHrLakpcLTA7RmgIL2ZRU8DctvQbCytEDiZlXocoBpswPhkmtOujedzgs7N3QrE1HWDl64Mj3P0vXfZsziI/zWfRWZ/LenX4ZFvZuxf5Y9egPj9Hdaxgce/SHpdIdU+YHQ5VT8NNz4dnJ/UM2oUGjZqj58ScI235Qr4bK3+Fa41rTFNEFFrJtOLrYNoZzn7awcm4mnaKp8D+HdO/fARbKpmje9hNYOTfD0asLX1w3dhjMbRvBxbMdbFxbIO3CPGSrg2ChbArDMqUxdaEbWneqBwPDUhjnq8T6/ePR1b4J3Pt3gK1bC/iHekm35davPUqV+g86WzWElVMz7DnlAwtlUygUCumsH8euL5LOQG/l1AxT/F2RrS44UqtVt1rBWgv1QoPGNfGRaRWExY9igalyCs4CXqmKEb785gFUOUDQ+t2o37CpdOZs934jUO+zJsi4+hSqHMC510D0GDBKuu7bnkH8bc/k/fLZFpx7D5LOgnDq5v/QpGU7LA7bVuxzJ88LgioHmPHFmvd2zjldHipca1xrmiCywHadnIFKVcrh0MWC/44kOGYI6jeqidP3liJbXXBWi3oNjZFxczGy1QVnpe8xqJN03QoVy0qlNTPQA11sG0u33bxdbXS1a4yTtwMQnTQePgEeiE4ajz1ZPshWB0H1YBmatKpV7Ijr5SOwEz8tKVZgLp7tpLPSZ90NRJNWtbA4sn+xz52yoKDUfAI80LxdbRaYKqfgLOBdbV2ky1m3foeBoSGi92ZKQ2XweB9p+6otyShfoaJ03bc9g/jbnsm76FA5eSMfpUqVks7QoMoBxvksQicL+2Kfm3T6JlQ5wNa0szCqVoNDpQiuNa41TRFZYCOn2aKrfRPp8ul7S2FgWAobDkyQCmzIJCtp++rtI1C+Qhnpuua2L/635tQL86BQKPDVpQVSgRX9b0+y1UE4csUfXiO7oKtdY1g5NUPVGhUQHPPi9FJ/VWCF52Tc8uXn0vZxvkp0tmpY7HOTvp6NbHUQYg9PgVH18iwwVU7Br1Jceg8u9rGq1Y0RELFDGipFz3EXk5RVsOOvPHmnM4i/7Zm8iw6V/Vk/QqFQYO/J69L2WQFrUe+zJq98rioHSDh2ERUqVeZQKYJrjWtNU0QWmFu/9nD1alfsY1VrVEDg+oFSgRU9r+CmtElQKBTI+HEx3Pq1h2mdqtIZ6u3dW6FB45pIyJwuFVhI7LBit+3Uuw16Du4kXTazaYRFa/v9owIrPCv+PtWL7bOW9UC9hsavfG62uuCs9RUqlWWBqXIKzgL+8k/FpQ0M3vxT8eYD0k/F73IG8bc9k/ff/VQ8dsbCV34q5lB5M641rjVNEXoE5m33yhFYaYM3H4Gt2j78xRGYtx1sXFsUu71j1xfhzP2lbyywWnWrYWn0i3MUduj26T8usNcdgY2d9eoRGAvsNdmVfulvX5f4rGlLZFx9BlUO4Nijv/S6xLucQfxtz+T9utclCofcqZv/Q+MWbV95XYJD5c241rjWNEVkge0+5fO3r4F91swEmbcKTtLr2KuN9BrY7lM+qGZcEYcv+yNbHYSvLi1Aw+YfI+tu4BsLrLN1Q+k1rCNX/FHZ6MNiBVbduCISMqdj5dZhCNo4+LWvgRUWatbdQDRuafrKa2AssDckZFMSzKyUUHr0g4VDd+mdYYVDpe+Iz2Hr2hvNWneApdK92DvD3vYM4m9zJu/dGVekM45bOXog4+pTHP3hMdw8h8LezRNdbV2kd4apcoqfnfzYpV/R2dIBpQ0Miv0aiUOFa41rTTO04V2IZjaN4NizNSwdm0rvQiwssL6jusKue0s0a/MJrJxeehfituHobN0QTr0L3hVYeHQ0arodKht9iNad6hZ7p+HOdG80bmmKLraN4eLZDp82/QjN2nyCzQcLrjd2pgNad6oHM5tG2JM1E9YuzQvWmnMzZNxcLJ0V3969FbraN5HehZitDpI+18a1BY7fWITO1g1R2qBUsV9Z6nWB/VVefl2C0f2hInp/cK3pz1oTfZTwpmjb/62li2GB6Um0baiI3h9ca/qz1kQPWRaYHhdY4R+X1m/YFIERO4XfH12Ntg0V0fuDa01/1proIfu6FP4hc/3VapoAAAAI5UlEQVRGNaV3JTIyLDBGnkNF9P5g9GetiR6yDAuMkdlQEb0/GP1Za6KHLMMCY2Q2VETvD0Z/1proIctooMAsbBykv31h5JWMq09haasUPEpeKFhrT4XvF0Yf1podMm8FCB+0TMkn82YALG3tAQCKaTPnIvXsbeFPAKbkc0B1C9NnzRc8Sl7wnjkPKSquNTlG69barClI/cZP+LBlSj7J5/ww3XcqAEARGh6J4HUJwp8ATMlnWeROhEetFzxKXggLj+Jak2m0b62FY/nGccKHLVPyCYoei4ioSACAIjc3Fw7OHsKfAEzJx1bpil9++UXwKHmBa02+0cq15uIofNgyJR9bpYO01hQAEBsXj3lLw4U/CZiSy7ylYYiL3yV0iLwO15r8oq1rbVtcLOYHjxY+cJmSy/ygMYiLj5O+x4rCfySlfAm/ZRHCnwxMyQyUlC8PCxka/wTXmnyi9WstNRF+y8cIH7zMv8+8ZWOQ8mVSse+vouiF2Lh42Dt1x9LIHUg+c4vvGNORZFx9igOqW1gWuQO2SlfExe/W6JB4F1xruhldXGvb4mJh76TEsvVjkXLeD5k3+e5EXUjmzQAkn/PDsuixsFU6FDvyKqR4+QOPHv2MsIh1mDF7Pixtleho1o3R8ljaKjFj9nyER67Xqtch/g7Xmu5Ft9daOGbMngFLWzvh+7GkY1qrtvD7UPJrzQ4zZk9HeGTEG9faKwVGRES6RaHQz1Gun4+aiEhGWGBERKSTWGBERKSTWGBERKSTWGBERKSTWGBERKSTWGBERKSTWGBERKSTWGBERKSTWGBERKSTWGBERKSTWGBERKSTWGBERKSTWGBERKSTWGBERKSTWGBERKQTDh48CCMjI8TExAB4UWAxMTEwMjJCWlqayLunMSwwIiIdVKZMGRgbG8PExAQKhQImJiaoUaMGDA0NRd81jWGBERHpoICAABgYGEChUKBy5cpQKBQwMDDAkiVLRN81jWGBERHpqLJly0KhUEgpU6aM6LukUSwwIiIdFRgYKB2FGRgYICAgQPRd0igWGBGRDis8CtO3oy+ABUZEpNMCAwNRunRpvTv6AlhgREQ67fnz5xgyZAjy8/NF3xWNY4ERkeyp1Q8RGroWM2fMgqW1PTqadWO0PJbW9pjl44u1ayOQm5v72u8rC4yIZG177DY4O7thx/IVuJ2ahmeZmYBKxWh5nmZm4lZKCnYsXwFHR1fExca98r1lgRGRbB3Ytx/hC78QPoyZf581CxYi9UBKse8vC4yIZGlb7DaEL1wsfPAyJZcw/y8Qt2279D1mgRGR7KjVD+Hs5CZ84DIlH0dHFzx69DMAFhgRyVBo6FrsWL5S+LBlSj7bg5cjPDwSAAuMiGRoprcPbqemCh+2TMnnZnIyfH1mAWCBEZEMWVrb892GMs2TjAxY2TgAYIERkQx1NOsmfNAy7y8dzboBYIERkQyxwOQdFhgRyRYLTN5hgRGRbLHA5B0WGBHJFgtM3mGBEZFsscDkHRYYEckWC0zeYYERkWyxwOQdFhgRyRYLTN5hgRGRbLHA5B0WGBHJFgtM3mGBEZFsscDkHRYYEcmWLhRYuK8vmtavD+OqVeFuaQknc3M0rV8fSyZMeK9fd6ibG8qXK4eTGzcK3wcsMCKil+hCgUGlQsDEiVCamUmXv4+Px3/+8x8cWrv2vX7dBrVqSQV2ZvNm1DExEb4vWGBERNDdAoNKhboff4yAiRNZYCwwItJHulxgpsbG2OTvL13ev3IlHM3NMcjZGT1tbHD3//+jzl+OHkUfOzsMdnGBu6UlxvTsCahUWDppEmpWq4aNfn6ASoU5w4ejUvny+DIs7JUCu52cDMt27VCuTBm4W1piqJub8H3CAiMivaarBXYkMhKe9vbIP3kSUKnwQ0ICKpUvL5VWqI8PnMzNpevOGT4cUKnw55kzsG7fXrodl65dpQKDSoVWDRu+tsCg4hEYEZFW0aUCK3wTR/MGDWBqbIxTMTHS9rkjRsDx/wsLKhXupKZCoVDg4aFDWD1jBhrVqYPUNWvwe1ZWsdtlgRER6ShdKrDCI7D8kydh3b492jdtKm0f6uaGeqam8HJwgJeDAzzt7dGsQQN8Hx+P37OyEDR5MuqbmsKkenWsmj6dBUZEpOt0scCgUuHr2FgoFAqc2LABUKkwb+RI9LSxKXadx0eP4o/Tp/HzkSP488wZ/HnmDPavXIkyhoY4u3UroFKhh7U1ImfPlq5Tz9SUBUZEpAt0tcCgUsG5Sxf0d3QEVCpc2rULNatVQ+5XXwEqFR4eOoRWDRvif6dOYYKnJ85s3gyoVPjj9GnUqlkT57dvB1QqeA8ciKn9+wMqFS4mJMCgdOk3FtgPCQkwrloVUKmwYPRo3Ni3T/h+YYERkd7ShQKLnD0bzRs0QM1q1TDQ2Vn6eGZ0NAwNDNDLxga/HjuGpJAQOHTujAFOTnC3tJRKa09wMGw6dMBAZ2e4dO2KwEmTpNu4sW8fOjRrBg8rK3wxbhxaNWyIbm3a4OvYWIz08ED5cuVg3b49LiYk4M8zZ+Bkbg43Cwt4OTjgj9Onhe8bFhgR6S1dKDCGBUZE9AoWmLzDAiMi2WKByTssMCKSLRaYvMMCIyLZYoHJOywwIpItFpi8wwIjItligck7LDAiki0WmLzDAiMi2WKByTssMCKSLRaYvMMCIyLZYoHJOywwIpItFpi8wwIjItligck7LDAiki1La3s8zcwUPmiZks+TjAxY2TgAYIERkQzNmj4Tt1JShA9bpuRzKzkFvjNmAWCBEZEMrV0bgR3LVwoftkzJZ3vQckRGrgPAAiMiGcrNzYWTk6vwYcuUfOwdnPDLL78AYIERkUzFbY/Daj9/4QOXKbmsnu+P+B0J0veYBUZEspV2IBmhCxYKH7zMv88qP38cSksr9v1lgRGRrMVtj4NS6YJty4JxMzkZTzIyhA9j5u/zJCMDt5JTsC1oORwcnBC/M/6V7y0LjIhk79GjnxEeEQXfmbNhZeOAjmbdGC2PlY0DfGfORkRElPSa18tYYEREpJP+D1kDl2vpQg4eAAAAAElFTkSuQmCC",
+      "sha256": "4f136ebc8d9a536e99977d88773aedc7a5bd11213275dbdcdfbece2e2818e539"
+    }
+  },
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3582",
+    "upstreamTopicId": 50,
+    "originalContentSha256": "016acb84c4a2a39160b722da75e5266b236db84aafde65f9d08b7dcacb87706b"
+  }
+}

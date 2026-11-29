@@ -1,0 +1,103 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3533",
+  "knowledge_graph": {
+    "current_topic_id": 121,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      251,
+      13,
+      1262,
+      121
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Object-oriented programming / Classes and objects / Classes and members / Initialization blocks",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 251,
+        "parent_id": 1258,
+        "title": "Object-oriented programming",
+        "url": "https://hyperskill.org/knowledge-map/251"
+      },
+      {
+        "id": 13,
+        "parent_id": 251,
+        "title": "Classes and objects",
+        "url": "https://hyperskill.org/knowledge-map/13"
+      },
+      {
+        "id": 1262,
+        "parent_id": 13,
+        "title": "Classes and members",
+        "url": "https://hyperskill.org/knowledge-map/1262"
+      }
+    ]
+  },
+  "topic": {
+    "id": 121,
+    "title": "Initialization blocks",
+    "theory": 3533,
+    "parent_id": 1262,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      38
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 3533,
+    "title": "Initialization blocks",
+    "topic": 121,
+    "topic_theory": 3533,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:32:10.288000Z",
+    "content_updated_at": "2025-02-13T11:13:27.702000Z",
+    "block": {
+      "name": "text",
+      "text": "<h5 id=\"static-initialization-block\" style=\"text-align: center;\">Static initialization block</h5>\n<p>A <strong>static initialization block</strong> is a block of code enclosed in braces <code class=\"language-java\">{}</code> and preceded by the <code class=\"language-java\">static</code> keyword:</p>\n<pre><code class=\"language-java\">static {\n    // code\n}</code></pre>\n<p>It's used to initialize <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/3533\" target=\"_blank\" title=\"In Java, a static field is a field declared with the `static` keyword that is shared by all objects of a class, rather than belonging to an individual instance. | It can hold any primitive or reference type, and all instances of the class share the same value for a static field. Static fields are useful for storing global variables that all instances of a class should share, as they help save memory by not creating separate copies for each instance. However, it's typically not recommended to declare non-final public static fields, as they can be accessed and modified by any code that has access to the class. Additionally, it's important to note that static fields cannot access instance fields or methods, as there is no instance context.\">static fields</a></strong> and <strong>constants</strong>, just like constructors help to initialize <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3533\" target=\"_blank\" title=\"In Java, an instance field is a field declared with the keyword instance variable that is associated with an object (instance) of a class, rather than the class itself. | It can hold any primitive or reference type, and each object of the class has its own unique instance field value, which can be different from other objects of the same class. Instance fields can be accessed within the class using the this keyword. They are often used to store and manipulate the state of an object, and provide more functionality compared to static fields.\">instance fields</a>. We can create objects and invoke <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3533\" target=\"_blank\" title=\"In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.\">static methods</a> in a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3533\" target=\"_blank\" title=\"In Java, a static block is a block of code enclosed in braces and preceded by the keyword static. | It is used to initialize static fields and constants, similar to how a constructor helps initialize instance fields. A class can have multiple static blocks, which will be executed in the order they appear in the source code. The values initialized in the first block will be overwritten by the following blocks. However, direct assignments to static fields are performed before static blocks.\">static block</a>.</p>\n<p>Here is an example.</p>\n<pre><code class=\"language-java\">import java.util.Date;\n\npublic class StaticInitBlockExample {\n\n    private static String stringField;\n    private static Date dateField;\n\n    private static final String A_STRING_CONSTANT;\n\n    static {\n        stringField = getEmptyString();\n        dateField = new Date();\n        A_STRING_CONSTANT = \"unknown\";\n    }\n\n    private static String getEmptyString() {\n        return \"empty\";\n    }\n}\n</code></pre>\n<p>A class can have multiple static blocks which will be executed in the order in which they appear in the source code. The values initialized in the first block are overwritten by the following blocks.</p>\n<p>But the question is, what is performed earlier — the direct assignment to static fields or the static block?</p>\n<p>See the following example.</p>\n<pre><code class=\"language-java\">public class StaticInitOrderExample {\n\n    static int field = 30; // the first assignment\n\n    static {\n        field = 50; // the second assignment\n    }\n}</code></pre>\n<p>First, the direct assignment to the static field is performed. After that, the static block is executed. If you print the value of <code class=\"language-java\">field</code>, it will be equal to 50.</p>\n<p></p>\n<div class=\"alert alert-primary\"><strong>Note,</strong> it's impossible to access instance fields and methods in a <strong>static block</strong>.</div>\n<p></p>\n<p>A static initialization block is executed once for the whole class, not for each instance of the class.</p>\n<h5 id=\"instance-initialization-block\" style=\"text-align: center;\">Instance initialization block</h5>\n<p>There is also an <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/3533\" target=\"_blank\" title=\"In Java, an instance initialization block is a block of code enclosed in braces and is used to initialize instance fields. | It is executed before any constructor of a class, but after the superclass constructor. This is useful when more complex logic is needed before a constructor is invoked, such as filling an array. The Java compiler invokes the instance initialization block as the first statement in the constructor, before other statements. All instances of this class will be initialized during creation. This is different from a static initialization block, which is used to initialize static fields and constants.\">instance initialization block</a></strong>. It's used to initialize instance data members. It is run each time an object of the class is created. An instance initialization block is code enclosed in braces <code class=\"language-java\">{}</code>.</p>\n<pre><code class=\"language-java\">class InstanceInitBlockExample {\n\n    private int field;\n\n    {\n        field = 40;\n    }\n}</code></pre>\n<p>Of course, we can also directly assign values to fields:</p>\n<pre><code class=\"language-java\">private int field = 40;</code></pre>\n<p>But if we need to perform more complex logic before a constructor is invoked, it's convenient to write an instance initialization block. For example, an instance initialization block is useful when we need to fill an array:</p>\n<pre><code class=\"language-java\">class ArrayInitExample {\n\n    private int[] array;\n\n    { \n        System.out.println(\"Before the constructor\");\n\n        array = new int[10];\n        for (int i = 0; i &lt; array.length; i++) {\n            array[i] = i * i;\n        } \n    }\n    \n    public void print() {\n        for (int num : array) {\n            System.out.printf(\"%d \", num);\n        }\n    }\n}</code></pre>\n<p>The <strong>instance initialization block </strong>is executed before any constructor of a class (but after the superclass constructors). The java compiler invokes the block as the first <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3533\" target=\"_blank\" title=\"In Java, a statement is a unit of code that performs a specific action. | It can be a standalone instruction or a part of a larger block of code. A statement can take various forms, such as assignment statements, object creation statements, method invocation statements, or control flow statements. Control flow statements, such as if-else statements or switch statements, allow for decision-making and conditional execution of code based on certain conditions. A statement's execution order is determined by the program's control flow, which can be affected by blocks, loops, and other control structures.\">statement</a> in the constructor, before other statements.</p>\n<p>All instances of this class will be initialized during creation. There is an example:</p>\n<pre><code class=\"language-java\">public class UsingArrayExample {\n    public static void main(String args[]) {\n        ArrayInitExample obj = new ArrayInitExample();\n        obj.print();\n    }\n}</code></pre>\n<p>This code outputs:</p>\n<pre><code class=\"language-java\">Before the constructor\n0 1 4 9 16 25 36 49 64 81 </code></pre>\n<p>You can write as many initialization blocks as you need. They will be performed in the order in which they appear in your code.</p>\n<p></p>\n<div class=\"alert alert-primary\"><strong>Note,</strong> static class members can be accessed in an <strong>instance initialization block</strong>.</div>\n<p></p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "static-initialization-block",
+          "title": "Static initialization block"
+        },
+        {
+          "id": "instance-initialization-block",
+          "title": "Instance initialization block"
+        }
+      ]
+    }
+  }
+}

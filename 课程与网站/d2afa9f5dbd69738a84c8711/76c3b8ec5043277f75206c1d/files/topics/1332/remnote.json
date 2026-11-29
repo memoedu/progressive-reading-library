@@ -1,0 +1,1050 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-1332",
+  "title": "Custom annotations and types of annotations",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.251",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Object-oriented programming"
+        }
+      ]
+    },
+    {
+      "id": "category.1268",
+      "parentId": "category.251",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Other concepts"
+        }
+      ]
+    },
+    {
+      "id": "category.1270",
+      "parentId": "category.1268",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Annotations"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332",
+      "parentId": "category.1270",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Custom annotations and types of annotations"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.1",
+      "parentId": "topic.1332",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java annotations 向 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[source code](https://hyperskill.org/learn/step/12806)"
+        },
+        {
+          "kind": "text",
+          "value": " 提供 meta information。你很可能已经见过并使用过其中一些——比如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Override`"
+        },
+        {
+          "kind": "text",
+          "value": " 就是一个。\n还有许多其他 predefined annotations，但有时它们并不够用。这里我们将看看如何创建你自己的 annotation 以及如何处理它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.2",
+      "parentId": "topic.1332",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "定义一个 new annotation"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.3",
+      "parentId": "topic.1332.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Custom annotations 必须在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@interface`"
+        },
+        {
+          "kind": "text",
+          "value": " files 中定义。让我们创建一个特殊的 annotation，它表示 class 或 method description 及其 author 和 version number。首先，我们定义 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@interface`"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.4",
+      "parentId": "topic.1332.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public @interface Description {}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.5",
+      "parentId": "topic.1332.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "然后在这个 class 中有几样东西可以被指定。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.6",
+      "parentId": "topic.1332",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Retention policies"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.7",
+      "parentId": "topic.1332.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "第一个是 annotation "
+        },
+        {
+          "kind": "markdown",
+          "value": "**Retention**"
+        },
+        {
+          "kind": "text",
+          "value": "。它指定你的 annotation 将在哪个 level 被应用。它通过在你的 custom annotation class 上的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Retention`"
+        },
+        {
+          "kind": "text",
+          "value": " annotation 来指定，如下面的 snippet 所示："
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.8",
+      "parentId": "topic.1332.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "@Retention(RetentionPolicy.RUNTIME)\npublic @interface Description {}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.9",
+      "parentId": "topic.1332.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 中有 3 个可用的 retention types："
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.10",
+      "parentId": "topic.1332.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**SOURCE**"
+        },
+        {
+          "kind": "text",
+          "value": "\n这些 annotations 在 compilation process 期间被 compiler 使用。例如，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Override`"
+        },
+        {
+          "kind": "text",
+          "value": " annotation 具有这种类型的 retention："
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.11",
+      "parentId": "topic.1332.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "@Retention(RetentionPolicy.SOURCE)\npublic @interface Override { }"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.12",
+      "parentId": "topic.1332.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**CLASS**"
+        },
+        {
+          "kind": "text",
+          "value": "\n它是 default retention。这些 annotations 在 compilation 时被记录在 class file 中，但随后在 run time 期间不可用。它基本上用于执行 byte code modifications。它可用于 code obfuscation 或 code generation libraries（例如 Lombok）。例如，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`@NotNull`"
+        },
+        {
+          "kind": "text",
+          "value": " annotation 具有这种类型的 retention："
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.13",
+      "parentId": "topic.1332.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "@Retention(RetentionPolicy.CLASS)\npublic @interface NotNull { }"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.14",
+      "parentId": "topic.1332.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**RUNTIME**"
+        },
+        {
+          "kind": "text",
+          "value": "\nRuntime annotations 也被记录在 class file 中，然后它们可以在 run time 被读取。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Deprecated`"
+        },
+        {
+          "kind": "text",
+          "value": " annotation 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Retention`"
+        },
+        {
+          "kind": "text",
+          "value": " 本身具有 runtime "
+        },
+        {
+          "kind": "markdown",
+          "value": "[retention policy](https://hyperskill.org/learn/step/12806)"
+        },
+        {
+          "kind": "text",
+          "value": "。这一个通常用于 custom annotations，因为它是唯一可以在 program execution 期间被手动处理的 policy。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.15",
+      "parentId": "topic.1332.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们的 custom "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Description`"
+        },
+        {
+          "kind": "text",
+          "value": " annotation 也将具有它（检查 construction）："
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.16",
+      "parentId": "topic.1332.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "@Retention(RetentionPolicy.RUNTIME)\npublic @interface Description {}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.17",
+      "parentId": "topic.1332",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Target types"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.18",
+      "parentId": "topic.1332.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`@Target`"
+        },
+        {
+          "kind": "text",
+          "value": " 告诉 annotation 可以放在哪里：methods、packages、annotations 本身等。你可以查看表格来找出所有可用的 values。如果你不设置它的 value，该 annotation 将适用于所有 elements。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.19",
+      "parentId": "topic.1332.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "对于我们的 annotation，我们将使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**METHOD**"
+        },
+        {
+          "kind": "text",
+          "value": " value："
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.20",
+      "parentId": "topic.1332.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "@Retention(RetentionPolicy.RUNTIME)\n@Target(ElementType.METHOD)\npublic @interface Description {}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.21",
+      "parentId": "topic.1332.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下表显示了所有可用的 target types。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.22",
+      "parentId": "topic.1332.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "latex",
+          "value": "\\begin{array}{|l|l|}\\hline\n\\text{} & \\text{ } \\\\ \\hline\n\\text{\\texttt{ElementType.ANNOTATION\\_TYPE}} & \\text{Annotations} \\\\ \\hline\n\\text{\\texttt{ElementType.CONSTRUCTOR}} & \\text{Constructors} \\\\ \\hline\n\\text{\\texttt{ElementType.FIELD}} & \\text{Fields} \\\\ \\hline\n\\text{\\texttt{ElementType.LOCAL\\_VARIABLE}} & \\text{Local variables} \\\\ \\hline\n\\text{\\texttt{ElementType.METHOD}} & \\text{Methods} \\\\ \\hline\n\\text{\\texttt{ElementType.MODULE}} & \\text{Modules} \\\\ \\hline\n\\text{\\texttt{ElementType.PACKAGE}} & \\text{Packages} \\\\ \\hline\n\\text{\\texttt{ElementType.PARAMETER}} & \\text{Parameters} \\\\ \\hline\n\\text{\\texttt{ElementType.RECORD\\_COMPONENT}} & \\text{Record components} \\\\ \\hline\n\\text{\\texttt{ElementType.TYPE}} & \\text{Class、interface、enum、record 或 annotation} \\\\ \\hline\n\\text{\\texttt{ElementType.TYPE\\_PARAMETER}} & \\text{Type parameter}\\text{ }\\text{declaration} \\\\ \\hline\n\\text{\\texttt{ElementType.TYPE\\_USE}} & \\text{Use of a type} \\\\ \\hline\n\\end{array}",
+          "block": true
+        },
+        {
+          "kind": "text",
+          "value": "\n表格链接 1："
+        },
+        {
+          "kind": "markdown",
+          "value": "[Type parameter](https://hyperskill.org/learn/step/12806)"
+        },
+        {
+          "kind": "text",
+          "value": "\n表格链接 2："
+        },
+        {
+          "kind": "markdown",
+          "value": "[declaration](https://hyperskill.org/learn/step/12806)"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.23",
+      "parentId": "topic.1332",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Annotations parameters"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.24",
+      "parentId": "topic.1332.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们给我们的 annotation 添加一些 parameters，这些 parameters 应当指定我们 description 的不同部分。这些 parameters 对 type 有限制："
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.25",
+      "parentId": "topic.1332.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "primitives；"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.26",
+      "parentId": "topic.1332.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`String`"
+        },
+        {
+          "kind": "text",
+          "value": ";"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.27",
+      "parentId": "topic.1332.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Class`"
+        },
+        {
+          "kind": "text",
+          "value": ";"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.28",
+      "parentId": "topic.1332.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Enum`"
+        },
+        {
+          "kind": "text",
+          "value": ";"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.29",
+      "parentId": "topic.1332.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "annotation；"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.30",
+      "parentId": "topic.1332.body.24",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这些 types 的 array。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.31",
+      "parentId": "topic.1332.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "注意，"
+        },
+        {
+          "kind": "markdown",
+          "value": "[default value](https://hyperskill.org/learn/step/12806)"
+        },
+        {
+          "kind": "text",
+          "value": " 不能为 null。现在我们可以定义我们的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Description`"
+        },
+        {
+          "kind": "text",
+          "value": " annotation parameters："
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.32",
+      "parentId": "topic.1332.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "method 本身的 description；"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.33",
+      "parentId": "topic.1332.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "author name；"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.34",
+      "parentId": "topic.1332.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "version number。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.35",
+      "parentId": "topic.1332.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "@Retention(RetentionPolicy.RUNTIME)\n@Target(ElementType.METHOD)\npublic @interface Description {\n    String author();\n    String description();\n    int version() default 0;\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.36",
+      "parentId": "topic.1332",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Additional meta-annotations"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.37",
+      "parentId": "topic.1332.body.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 annotation 可以被标记为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Repeatable`"
+        },
+        {
+          "kind": "text",
+          "value": "，然后它就可以在同一个地方被多次使用。你应当提供一个 container class name：这个 class 带有一个收集 repeatable annotations 的 array："
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.38",
+      "parentId": "topic.1332.body.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "@Retention(RetentionPolicy.RUNTIME)\n@Target(ElementType.METHOD)\npublic @interface Descriptions {\n    Description[] value();\n}\n\n@Retention(RetentionPolicy.RUNTIME)\n@Target(ElementType.METHOD)\n@Repeatable(Descriptions.class)\npublic @interface Description {...}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.39",
+      "parentId": "topic.1332.body.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在这个 annotation 可以被应用不止一次："
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.40",
+      "parentId": "topic.1332.body.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "@Description(author = \"John Doe\", description = \"first description\")\n@Description(author = \"Richard Roe\", description = \"second description\")\npublic void testMethod() {"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.41",
+      "parentId": "topic.1332.body.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`@Documented`"
+        },
+        {
+          "kind": "text",
+          "value": " 不接受 parameters，并在 Javadoc documentation 中包含一个 annotation。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.42",
+      "parentId": "topic.1332.body.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果这个 annotation 被标记为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Inherited`"
+        },
+        {
+          "kind": "text",
+          "value": "，那么它将被应用到被标注类的所有 subclasses。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.43",
+      "parentId": "topic.1332",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Processing annotations"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.44",
+      "parentId": "topic.1332.body.43",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在当我们已经定义了自定义的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Description`"
+        },
+        {
+          "kind": "text",
+          "value": " annotation，我们还应该描述它的 processing。我们希望它把 method description、author name 和 version number 写到 console。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.45",
+      "parentId": "topic.1332.body.43",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们将编写一个特殊的类来处理这个 annotation，并构造要打印 method 的 message。由于我们把它做成了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Repeatable`"
+        },
+        {
+          "kind": "text",
+          "value": "，我们需要先 retrieve container annotation "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Descriptions`"
+        },
+        {
+          "kind": "text",
+          "value": "，然后 iterate 它的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Description`"
+        },
+        {
+          "kind": "text",
+          "value": " annotations："
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.46",
+      "parentId": "topic.1332.body.43",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class DescriptionProcessor {\n\n    public void printDescription(Object o) {\n        // Get processing object class\n        Class<?> processingClass = o.getClass();\n        for (Method m : processingClass.getDeclaredMethods()) {\n            // Check if method has container @Descriptions annotation\n            if (m.isAnnotationPresent(Descriptions.class)) {\n                // Get container annotation\n                Descriptions descriptions = m.getAnnotation(Descriptions.class);\n                StringBuilder sb = new StringBuilder();\n                // Iterate over exact @Description annotations\n                for (Description d : descriptions.value()) {\n                    sb.append(\"Description: \")\n                            .append(d.description())\n                            .append(\" Author : \" )\n                            .append(d.author())\n                            .append(\" Version : \")\n                            .append(d.version())\n                            .append(\"\\n\");\n                }\n                // Print result\n                System.out.println(m.getName() + \" Descriptions: \");\n                System.out.println(sb.toString());\n            }\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.47",
+      "parentId": "topic.1332.body.43",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里我们使用了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**[java reflection](https://hyperskill.org/learn/step/12806)**"
+        },
+        {
+          "kind": "text",
+          "value": " 来获取 object class 的 methods。然后我们 iterate 它们以找到 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Description`"
+        },
+        {
+          "kind": "text",
+          "value": " annotated methods，并创建要显示的 message。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.48",
+      "parentId": "topic.1332.body.43",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在是 testing time。让我们创建一个 test method，并在那里添加一个 annotated method："
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.49",
+      "parentId": "topic.1332.body.43",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class TestClass {\n    @Description(\n            author = \"John Doe\", \n            description = \"Testing method\"\n    )\n    @Description(\n            author = \"Richard Roe\", \n            description = \"Repeatable description\", \n            version = 1\n    )\n    public void testMethod() {\n        System.out.println(\"The method to test the @Description annotation\");\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.50",
+      "parentId": "topic.1332.body.43",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在我们可以在这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Main`"
+        },
+        {
+          "kind": "text",
+          "value": " method 中测试它："
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.51",
+      "parentId": "topic.1332.body.43",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class Main {\n    public static void main(String[] args) {\n        // Creating processor object\n        DescriptionProcessor processor = new DescriptionProcessor();\n        // Creating test object with annotated method\n        TestClass test = new TestClass();\n        // Call processing method\n        processor.printDescription(test);\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.52",
+      "parentId": "topic.1332.body.43",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "然后看看 console output："
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.53",
+      "parentId": "topic.1332.body.43",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "testMethod Descriptions: \nDescription: Testing method Author : John Doe Version : 0\nDescription: Repeatable description Author : Richard Roe Version : 1"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.54",
+      "parentId": "topic.1332",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.55",
+      "parentId": "topic.1332.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里你学习了如何在 Java 中 define custom annotation："
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.56",
+      "parentId": "topic.1332.body.55",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "define annotation retention（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`SOURCE`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`CLASS`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`RUNTIME`"
+        },
+        {
+          "kind": "text",
+          "value": "），或者使用默认的，"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.57",
+      "parentId": "topic.1332.body.55",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "specify annotation target type，或者使用默认的，"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.58",
+      "parentId": "topic.1332.body.55",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你想让它成为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Repeatable`"
+        },
+        {
+          "kind": "text",
+          "value": "，就创建一个 container class，"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.59",
+      "parentId": "topic.1332.body.55",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "决定这个 annotation 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Documented`"
+        },
+        {
+          "kind": "text",
+          "value": " 还是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Inherited`"
+        },
+        {
+          "kind": "text",
+          "value": "，"
+        }
+      ]
+    },
+    {
+      "id": "topic.1332.body.60",
+      "parentId": "topic.1332.body.55",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 java reflection 编写 processing class。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/12806",
+    "upstreamTopicId": 1332,
+    "originalContentSha256": "b9846ea63ea5f548d63799cd61a537d27c036df0b228b05a775e824a72d453dc"
+  }
+}

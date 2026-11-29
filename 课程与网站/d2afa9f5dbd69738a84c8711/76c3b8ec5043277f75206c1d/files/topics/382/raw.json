@@ -1,0 +1,103 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/5732",
+  "knowledge_graph": {
+    "current_topic_id": 382,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      158,
+      1763,
+      382
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Design patterns / Creational patterns / Abstract factory",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 158,
+        "parent_id": 1258,
+        "title": "Design patterns",
+        "url": "https://hyperskill.org/knowledge-map/158"
+      },
+      {
+        "id": 1763,
+        "parent_id": 158,
+        "title": "Creational patterns",
+        "url": "https://hyperskill.org/knowledge-map/1763"
+      }
+    ]
+  },
+  "topic": {
+    "id": 382,
+    "title": "Abstract factory",
+    "theory": 5732,
+    "parent_id": 1763,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      124,
+      160,
+      324,
+      1833
+    ],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 5732,
+    "title": "Abstract factory",
+    "topic": 382,
+    "topic_theory": 5732,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:55:39.452000Z",
+    "content_updated_at": "2025-02-13T11:10:14.507000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>Imagine that you are the boss of a factory<em>, </em>any factory producing any product you could imagine. You have a perfect creational algorithm that is being used. However, one day you decide to expand your business and open one more factory in another city. That means that you have to encapsulate your creational algorithm for old and new factories. This is what the <em>Abstract Factory</em> is about.</p>\n<h5 id=\"the-abstract-factory-pattern\">The Abstract Factory pattern</h5>\n<p><strong>Abstract Factory</strong> is one of the creational patterns. It encapsulates the creational process of related or dependent objects. The most interesting thing here is that there is no need to specify the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/5732\" target=\"_blank\" title=\"In Java, a concrete class is a class that implements or extends a generic class or interface and provides concrete, non-generic types for its type parameters. | When creating an instance of a generic class, you must specify a concrete type that will replace the type parameter. This means that instead of using primitive types, you must use wrapper classes such as Integer, Double, or Character when creating an object of a generic class. A concrete class can process many different types in the same way, making it a powerful tool for writing flexible and reusable code.\">concrete classes</a> of these objects.</p>\n<p><picture><img alt=\"The Abstract Factory pattern\" height=\"394\" src=\"https://ucarecdn.com/832526da-d80c-454c-8baa-b4203db94645/\" width=\"1361\"/></picture></p>\n<p>Let's get down to business and create a <em>TableFactory</em>. We want to be an outstanding company, so like IKEA, we will be producing something that is easy to build. For this reason, it is also necessary to create the <em>ToolsFactory</em>. Before we begin implementing, it is important to clarify the definition of <em>Abstract Factory. </em>This pattern is creational, so in general, it should not modify the provided objects, it should just provide them in a simple manner.</p>\n<h5 id=\"example-tablefactory\">Example: TableFactory</h5>\n<p>First of all, let's define our <em>Table</em><strong> </strong>interface and <em>Kitchen</em> and <em>Office</em> implementations of it:</p>\n<pre><code class=\"language-java\">interface Table {\n    String getTable();\n}\n\npublic class KitchenTable implements Table {\n    @Override\n    public String getTable() {\n        return \"This is a kitchen table\";\n    }\n}\n\npublic class OfficeTable implements Table {\n    @Override\n    public String getTable() {\n        return  \"This is an office table\";\n    }\n}</code></pre>\n<p>Secondly, we need tools which we will provide for the full kit:</p>\n<pre><code class=\"language-java\">interface TableTools {\n    String getTool();\n}\n\npublic class KitchenTableTool implements TableTools {\n    @Override\n    public String getTool() {\n        return \"These are kitchen table tools\";\n    }\n}\n\npublic class OfficeTableTool implements TableTools {\n    @Override\n    public String getTool() {\n        return \"These are office table tools\";\n    }\n}</code></pre>\n<p>Third things third, it is time to create an <em>AbstractFactory</em>. We have all the pieces we need for our relational objects. For example, <em>KitchenTableTools </em>are related to <em>KitchenTable.</em> That means that we need to encapsulate the creational process in a <em>TableFactory</em> and we will finally get the <strong>Abstract Factory </strong>pattern.</p>\n<pre><code class=\"language-java\">interface TableFactory {\n    Table makeTable();\n    TableTools makeTableTools();\n}\n\npublic class KitchenTableFactory implements TableFactory {\n    @Override\n    public Table makeTable() {\n        return new KitchenTable();\n    }\n\n    @Override\n    public TableTools makeTableTools() {\n        return new KitchenTableTool();\n    }\n}\n\npublic class OfficeTableFactory implements TableFactory {\n    @Override\n    public Table makeTable() {\n        return new OfficeTable();\n    }\n\n    @Override\n    public TableTools makeTableTools() {\n        return new OfficeTableTool();\n    }\n}\n</code></pre>\n<p>Finally, let's test what we have created. Two lucky customers come to our shop, a<em> cook </em>and an <em>office manager. </em>They want to buy tables for work.</p>\n<pre><code class=\"language-java\">Table table;\nTableTools tableTools;\n\nTableFactory kitchenTableFactory = new KitchenTableFactory();\nTableFactory officeTableFactory = new OfficeTableFactory();\n\nSystem.out.println(\"-I work as a cook. I need a kitchen table\");\nSystem.out.println(\"-Got It! Give me a sec,- Calling the KitchenTableFactory. - Bring me the KitchenTable with KitchenTableTools\");\nThread.sleep(5000);\n        \ntable = kitchenTableFactory.makeTable();\ntableTools = kitchenTableFactory.makeTableTools();\n\nSystem.out.println(table.getTable() + \"\\n\" + tableTools.getTool());\nSystem.out.println(\"-There they are!\\n\");\nThread.sleep(5000);\n\nSystem.out.println(\"-I am an office manager. I need an office table\");\nSystem.out.println(\"-Got It! Give me a sec,- Calling the OfficeTableFactory. - Bring me the OfficeTable with OfficeTableTools\");\nThread.sleep(5000);\n        \ntable = officeTableFactory.makeTable();\ntableTools = officeTableFactory.makeTableTools();\n\nSystem.out.println(table.getTable() + \"\\n\" + tableTools.getTool());\nSystem.out.println(\"-There they are!\");</code></pre>\n<p>And the final output is: </p>\n<pre><code class=\"language-no-highlight\">-I work as a cook. I need a kitchen table\n-Got It! Give me a sec,- Calling the KitchenTableFactory. - Bring me the KitchenTable with KitchenTableTools\nThis is a kitchen table\nThese are kitchen table tools\n-There they are!\n\n-I am an office manager. I need an office table\n-Got It! Give me a sec,- Calling the OfficeTableFactory. - Bring me the OfficeTable with OfficeTableTools\nThis is an office table\nThese are office table tools\n-There they are!</code></pre>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>We’ve implemented a <em>TableFactory</em> that controls the creational process. Each factory implementation encapsulated its product. For example, <em>KitchenTableFactory </em>encapsulated <em>KitchenTable </em>and <em>KitchenTableTools. </em>One of the benefits is that we can be sure that we will get the correct <em>TableTools</em> with the corresponding <em>Table. </em></p>\n<p>1) Abstract Factory provides an interface (or <a class=\"theory-lookup not-relevant\" href=\"/learn/step/5732\" target=\"_blank\" title=\"In Java, an abstract class is a class declared with the keyword abstract that represents an abstract concept and is used as a base class for subclasses. | It can have fields, constructors, and abstract methods, which are declared by adding the keyword abstract and have a declaration (modifier, a return type, and a signature) but don't have an implementation. Each concrete (non-abstract) subclass must implement these abstract methods. An abstract class cannot be instantiated, and its abstract method's implementation is provided by concrete subclasses.\">abstract class</a>) for creating a family of related objects without specifying their concrete classes.</p>\n<p>2) Abstract Factory is based on composition: object creation occurs in a method that is accessed through the factory interface (or abstract class).</p>\n<p>3) Abstract Factory ensures low coupling<em> </em>by decreasing concrete dependencies of classes in the running code.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "the-abstract-factory-pattern",
+          "title": "The Abstract Factory pattern"
+        },
+        {
+          "id": "example-tablefactory",
+          "title": "Example: TableFactory"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

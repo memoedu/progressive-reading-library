@@ -1,0 +1,868 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-86",
+  "title": "Thread synchronization",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.79",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Multithreading"
+        }
+      ]
+    },
+    {
+      "id": "category.1280",
+      "parentId": "category.79",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Synchronization"
+        }
+      ]
+    },
+    {
+      "id": "topic.86",
+      "parentId": "category.1280",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Thread synchronization"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.1",
+      "parentId": "topic.86",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "并发地使用来自多个 threads 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[shared data](https://hyperskill.org/learn/step/3557)"
+        },
+        {
+          "kind": "text",
+          "value": " 可能导致 unexpected 或 erroneous 的 behavior。幸运的是，Java 提供了一种 mechanism 来控制多个 threads 对任意类型的 shared resource 的 access。这个 mechanism 被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[**thread synchronization**](https://hyperskill.org/learn/step/3557)"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.2",
+      "parentId": "topic.86",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "重要的 terms 和 concepts"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.3",
+      "parentId": "topic.86.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在我们开始在代码中使用 synchronization 之前，让我们介绍一下我们将要使用的 terms 和 concepts。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.4",
+      "parentId": "topic.86.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "1）一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[**critical section**](https://hyperskill.org/learn/step/3557)"
+        },
+        {
+          "kind": "text",
+          "value": " 是一段访问 shared resources 的代码区域，并且不应由多个 threads 在同一时间执行。一个 shared resource 可以是 variable、file、input/output port、database 或其他东西。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.5",
+      "parentId": "topic.86.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们考虑一个例子。一个 class 有一个名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`counter`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[static field](https://hyperskill.org/learn/step/3557)"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.6",
+      "parentId": "topic.86.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static long counter = 0;"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.7",
+      "parentId": "topic.86.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "两个 threads 并发地 increment 这个 field（increase by 1）10 000 000 次。最终的 value 应该是 20 000 000。但是，正如我们在之前的 topics 中讨论过的，结果常常可能是错的，例如 10 999 843。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.8",
+      "parentId": "topic.86.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "发生这种情况是因为有时一个 thread 看不到另一个 thread 对 shared data 所做的 changes，并且有时一个 thread 可能看到 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[non-atomic operation](https://hyperskill.org/learn/step/3557)"
+        },
+        {
+          "kind": "text",
+          "value": " 的一个 intermediate value。这些就是我们在处理 shared data 时应对的 visibility 和 atomicity 问题。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.9",
+      "parentId": "topic.86.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这就是为什么由多个 threads 进行 increasing value 是一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**critical section**"
+        },
+        {
+          "kind": "text",
+          "value": "。当然，这个例子非常简单，一个 critical section 可能复杂得多。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.10",
+      "parentId": "topic.86.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "2） 这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**monitor**"
+        },
+        {
+          "kind": "text",
+          "value": " 是一种特殊的 mechanism，用于控制对一个 object 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[concurrent access](https://hyperskill.org/learn/step/3557)"
+        },
+        {
+          "kind": "text",
+          "value": "。在 Java 中，每个 object 都有一个关联的 implicit monitor。一个 thread 可以 acquire 一个 monitor，然后其他 threads 不能在同一时间 acquire 这个 monitor。它们会等待，直到 owner（acquire 了这个 monitor 的 thread）release 它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.11",
+      "parentId": "topic.86.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "因此，一个 thread 可以被一个 object 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**monitor**"
+        },
+        {
+          "kind": "text",
+          "value": " locked，并等待它的 release。这个 mechanism 让 programmers 能够保护 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**critical sections**"
+        },
+        {
+          "kind": "text",
+          "value": " 不被多个 threads concurrently accessed 。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.12",
+      "parentId": "topic.86",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "synchronized keyword"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.13",
+      "parentId": "topic.86.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "保护代码不被多个 threads 并发访问的“经典”且最简单的方式是使用 keyword "
+        },
+        {
+          "kind": "markdown",
+          "value": "**synchronized**"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.14",
+      "parentId": "topic.86.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它以两种不同的形式使用："
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.15",
+      "parentId": "topic.86.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "[synchronized method](https://hyperskill.org/learn/step/3557)"
+        },
+        {
+          "kind": "text",
+          "value": "（一个 static 或一个 instance method）"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.16",
+      "parentId": "topic.86.body.14",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "[synchronized blocks](https://hyperskill.org/learn/step/3557)"
+        },
+        {
+          "kind": "text",
+          "value": " 或 statements（在一个 static 或一个 instance method 内部）"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.17",
+      "parentId": "topic.86.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 synchronized method 或 block 需要一个 object 来锁定 threads。与这个 object 关联的 monitor 控制对指定 critical section 的 concurrent access。在同一时间，只有一个 thread 可以执行一个 synchronized block 或 method 中的代码。其他 threads 会被阻塞，直到 synchronized block 或 method 内的 thread 退出它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.18",
+      "parentId": "topic.86",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Static synchronized methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.19",
+      "parentId": "topic.86.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当我们使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**synchronized**"
+        },
+        {
+          "kind": "text",
+          "value": " keyword 来 synchronize static methods 时，monitor 就是这个 class 本身。在同一时间，只有一个 thread 可以执行一个 synchronized static method 的 body。这可以概括为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*\"one thread per class\"*"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.20",
+      "parentId": "topic.86.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里是一个 class 的 example，它有一个单独的 synchronized "
+        },
+        {
+          "kind": "markdown",
+          "value": "[static method](https://hyperskill.org/learn/step/3557)"
+        },
+        {
+          "kind": "text",
+          "value": "，名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`doSomething`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.21",
+      "parentId": "topic.86.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class SomeClass {\n    public static synchronized void doSomething() {\n        String threadName = Thread.currentThread().getName();\n        System.out.println(String.format(\"%s entered the method\", threadName));\n        System.out.println(String.format(\"%s leaves the method\", threadName));\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.22",
+      "parentId": "topic.86.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`doSomething`"
+        },
+        {
+          "kind": "text",
+          "value": " 被声明为 synchronized，所以同一时间只有一个 thread 能 execute 它。这个 method 是在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SomeClass`"
+        },
+        {
+          "kind": "text",
+          "value": " class 的 object 上 synchronized 的，这个 static method 属于该 class。Java 为每个 class 创建一个单独的特殊 object。要获取它，使用 class name 加上 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`.class`"
+        },
+        {
+          "kind": "text",
+          "value": " prefix。在我们的情况下它是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SomeClass.class`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.23",
+      "parentId": "topic.86.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们从两个 threads 并发地 call 这个 method。结果将总是类似于："
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.24",
+      "parentId": "topic.86.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Thread-0 entered the method\nThread-0 leaves the method\nThread-1 entered the method\nThread-1 leaves the method"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.25",
+      "parentId": "topic.86.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "不可能有多个 thread 同时 execute 这个 method 内部的 code。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.26",
+      "parentId": "topic.86",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Instance synchronized methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.27",
+      "parentId": "topic.86.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Instance methods 是在 instance（object）上 synchronized 的。这个 monitor 是拥有该 method 的当前 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`this`"
+        },
+        {
+          "kind": "text",
+          "value": " object。如果我们有一个 class 的两个 instances，每个 instance 都有自己的 monitor 用于 synchronization。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.28",
+      "parentId": "topic.86.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "只有一个 thread 能在特定 instance 的 synchronized "
+        },
+        {
+          "kind": "markdown",
+          "value": "[instance method](https://hyperskill.org/learn/step/3557)"
+        },
+        {
+          "kind": "text",
+          "value": " 中 execute code。但不同的 threads 可以同时 execute 不同 objects 的 methods。这可以总结为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*\"one thread per instance\"*"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.29",
+      "parentId": "topic.86.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里是一个 class 的 example，它有一个单独的 synchronized instance method，名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`doSomething`"
+        },
+        {
+          "kind": "text",
+          "value": "。这个 class 还有一个 constructor 用于区分 instances。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.30",
+      "parentId": "topic.86.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class SomeClass {\n    private String name;\n\n    public SomeClass(String name) {\n        this.name = name;\n    }\n\n    public synchronized void doSomething() {\n        String threadName = Thread.currentThread().getName();\n        System.out.println(String.format(\"%s entered the method of %s\", threadName, name));\n        System.out.println(String.format(\"%s leaves the method of %s\", threadName, name));\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.31",
+      "parentId": "topic.86.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里是一个用于创建 threads 的 class，它接收一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SomeClass`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 instance："
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.32",
+      "parentId": "topic.86.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class MyThread extends Thread {\n    private SomeClass someClass;\n\n    public MyThread(SomeClass someClass) {\n        this.someClass = someClass;\n    }\n\n    @Override\n    public void run() {\n        someClass.doSomething();\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.33",
+      "parentId": "topic.86.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们创建这个 class 的两个 instances 以及三个 threads 来 invoke "
+        },
+        {
+          "kind": "markdown",
+          "value": "`doSomething`"
+        },
+        {
+          "kind": "text",
+          "value": "。第一个和第二个 threads 接收这个 class 的同一个 instance，而第三个 thread 接收另一个。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.34",
+      "parentId": "topic.86.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SomeClass instance1 = new SomeClass(\"instance-1\");\nSomeClass instance2 = new SomeClass(\"instance-2\");\n\nMyThread first = new MyThread(instance1);\nMyThread second = new MyThread(instance1);\nMyThread third = new MyThread(instance2);\n\nfirst.start();\nsecond.start();\nthird.start();"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.35",
+      "parentId": "topic.86.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结果将看起来像这样："
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.36",
+      "parentId": "topic.86.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Thread-0 entered the method of instance-1\nThread-2 entered the method of instance-2\nThread-0 leaves the method of instance-1\nThread-1 entered the method of instance-1\nThread-2 leaves the method of instance-2\nThread-1 leaves the method of instance-1"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.37",
+      "parentId": "topic.86.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，没有 threads 同时 execute "
+        },
+        {
+          "kind": "markdown",
+          "value": "`instance-1`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`doSomething`"
+        },
+        {
+          "kind": "text",
+          "value": " 中的 code。试着运行它很多次。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.38",
+      "parentId": "topic.86",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Synchronized blocks (statements)"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.39",
+      "parentId": "topic.86.body.38",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有时你只需要 synchronize 一个 method 的一部分。这可以通过使用 synchronized blocks (statements) 来实现。它们必须指定一个 object 用于 locking threads。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.40",
+      "parentId": "topic.86.body.38",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里是一个 class，它有一个 static 和一个 instance method。两个 methods 都是 unsynchronized 的，但内部有 synchronized 的部分。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.41",
+      "parentId": "topic.86.body.38",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class SomeClass {\n    public static void staticMethod() {\n        // unsynchronized code\n        ...\n        synchronized (SomeClass.class) { // synchronization on object of SomeClass class\n            // synchronized code\n            ...\n        }\n    }\n\n    public void instanceMethod() {\n        // unsynchronized code\n        ...\n        synchronized (this) { // synchronization on this instance\n            // synchronized code\n            ...\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.42",
+      "parentId": "topic.86.body.38",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`staticMethod`"
+        },
+        {
+          "kind": "text",
+          "value": " 内部的 block 是在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SomeClass.class`"
+        },
+        {
+          "kind": "text",
+          "value": " object 上 synchronized 的，这意味着只有一个 thread 能在这个 block 中 execute code。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.43",
+      "parentId": "topic.86.body.38",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`instanceMethod`"
+        },
+        {
+          "kind": "text",
+          "value": " 内部的 block 是在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`this`"
+        },
+        {
+          "kind": "text",
+          "value": " instance 上 synchronized 的，这意味着只有一个 thread 能 execute 这个 instance 的 block。但其他某个 thread 能够同时 execute 不同 instances 的 block。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.44",
+      "parentId": "topic.86.body.38",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Synchronized blocks 可能类似于 synchronized methods，但它们允许 programmers 只 synchronize methods 中必要的部分。"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.45",
+      "parentId": "topic.86",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.86.body.46",
+      "parentId": "topic.86.body.45",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们已经涵盖了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**synchronized**"
+        },
+        {
+          "kind": "text",
+          "value": " keyword——基本的 thread synchronization mechanism。使用它，你可以 control 对 critical sections 的 access，并确保只有一个 thread 处理受保护的 code 片段。这个 keyword 既可以应用于 static 和 instance methods，也可以应用于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[code blocks](https://hyperskill.org/learn/step/3557)"
+        },
+        {
+          "kind": "text",
+          "value": "。static 和 instance methods 之间的主要区别是 synchronization monitor。将 synchronized keyword 应用于 static method 会使用 class object 作为 monitor。Instance method synchronization 使用 instance 本身作为 monitor。将 synchronization 应用于 block 是最灵活的方式。它允许配置 critical section 的边界以及指定 synchronization monitor。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3557",
+    "upstreamTopicId": 86,
+    "originalContentSha256": "3e2f3905a40ae214b661fc4b88bd22f75d747b151e37851d104012d550338f4f"
+  }
+}

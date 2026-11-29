@@ -1,0 +1,87 @@
+<p>有时有必要对单独的 object 而不是整个 class 施加 additional responsibilities。一个用于在 user interface 中构建 graphics 的 library 应该能够添加新的 property，比如 frames 或新的 behavior（例如，scroll 到任意 element 的能力）。通过 inheritance 添加新的 responsibilities 是允许的。然而，这个 solution 是 static 的，因此不够 flexible。</p>
+<h5 id="decorator">Decorator</h5>
+<p>更 flexible 的方法是把这个 component 放进另一个称为 <strong>decorator</strong> 的 object 中。Decorator 是一种 <a class="theory-lookup not-relevant" href="/learn/step/5216" target="_blank" title="In Java, a structural pattern is a design pattern that focuses on the organization of classes and objects to form larger structures, while keeping them flexible and easy to modify. | The Builder pattern, for example, is a structural pattern that encapsulates the step-by-step process of creating an object, allowing for a more concise and flexible instantiation process. Another structural pattern, the Strategy pattern, defines a family of algorithms, encapsulates each one in a separate class, and makes them interchangeable, making it easier to add new algorithms and write more concise code.">structural pattern</a>，用于在不 extending functionality 的情况下动态地向一个 object 添加新的 responsibilities。这个 pattern 让你在 runtime 通过把一个 object 包装进一个 decorator class 的 object 来动态地改变它的 behavior。</p>
+<p>Decorators 用于向所有 interface methods 添加一些不属于 core functionality 的 behavior。decorator pattern 完美适合以下任务：</p>
+<ul><li><p>caching 工作结果；</p></li><li><p>measuring methods 的 execution time；</p></li><li><p>user access control。</p></li></ul>
+<p>decorator pattern 有以下 components：</p>
+<ul><li><p><em>Component</em> 是将从 decorators 获得新的 responsibilities 的 objects 的 interface；</p></li><li><p><em>Concrete Component</em> 定义实现 Component interface 并将从 concrete decorators 获得新的 responsibilities 的 objects；</p></li><li><p><em>Decorator</em> 持有一个对 Component 的 reference 并 overrides component methods；</p></li><li><p><em>Concrete Decorator</em> extends Decorator class 并添加新的 functions、properties 或 state，而不创建新的 classes；</p></li></ul>
+<p style="text-align: center;"><picture><img alt="The decorator pattern" height="602" src="https://ucarecdn.com/8422f83b-451b-442a-8588-86ec6507b72f/" width="760"/></picture></p>
+<p style="text-align: center;"> </p>
+<p><br/>JDK 中的 decorator pattern：</p>
+<ul><li><p>Streams：java.io package；</p></li><li><p>Collections：java.util package。</p></li></ul>
+<h5 id="practical-example">Practical example</h5>
+<p>让我们考虑一个更具体的 example。我们的 components 是必须完成一些 job 的 software developers，这就是为什么我们创建 Developer interface：</p>
+<pre><code class="language-java">public interface Developer {
+
+    public String makeJob();
+}
+</code></pre>
+<p>接下来，我们创建一个 concrete developer：</p>
+<pre><code class="language-java">public class JavaDeveloper implements Developer {
+
+    public String makeJob() {
+        return "Write Java Code.";
+    }
+}
+</code></pre>
+<p>现在，描述 developer decorator 以动态地向我们的 developers 添加 functionality：</p>
+<pre><code class="language-java">public class DeveloperDecorator implements Developer {
+    private Developer developer;
+
+    public DeveloperDecorator(Developer developer) {
+        this.developer = developer;
+    }
+
+    public String makeJob() {
+        return developer.makeJob();
+    }
+}
+</code></pre>
+<p>concrete decorator 是 senior java developer，他有一个重要的 additional responsibility：code review。</p>
+<pre><code class="language-java">public class SeniorJavaDeveloper extends DeveloperDecorator {
+
+    public SeniorJavaDeveloper(Developer developer) {
+        super(developer);
+    }
+
+ 
+    public String makeCodeReview() {
+        return "Make code review.";
+    }
+
+    public String makeJob() {
+        return super.makeJob() + " " + makeCodeReview();
+    }
+}
+</code></pre>
+<p>第二个 decorator 是 team leader：这个 leader 是一个 developer，但 additionally 必须与 customers 进行 communicate 并 send weekly reports：</p>
+<pre><code class="language-java">public class JavaTeamLead extends DeveloperDecorator {
+
+    public JavaTeamLead(Developer developer) {
+        super(developer);
+    }
+
+    public String sendWeekReport() {
+        return "Send weekly report to customers.";
+    }
+
+    public String makeJob() {
+        return super.makeJob() + " " + sendWeekReport();
+    }
+}
+</code></pre>
+<p>这里是 Decorator pattern 的最终 demo：</p>
+<pre><code class="language-java">public class Task {
+
+    public static void main(String[] args) {
+        Developer developer = new JavaTeamLead(
+                                  new SeniorJavaDeveloper(
+                                      new JavaDeveloper()));
+        
+        System.out.println(developer.makeJob());
+    }
+}
+</code></pre>
+<h5 id="conclusion">Conclusion</h5>
+<p>decorator pattern 适用于以下情况：</p>
+<ul><li><p>当你想要动态地向这个 object 添加新的 properties 和 functions 时；</p></li><li><p>当 classes 的 extension 是 superfluous 时。</p></li></ul>

@@ -1,0 +1,67 @@
+<p>Generics 被引入以实现 <a class="theory-lookup not-relevant" href="/learn/step/10086" target="_blank" title="In Java, generic programming is a programming paradigm that allows for the creation of reusable code that can work with different data types. | It was introduced in Java 5 to implement generic programming and control type-safety at compile-time. The feature includes the use of type parameters, which are represented by a single uppercase letter, such as T, E, or K. When a program is translated into bytecode, the compiler erases the type information of the generic type, replacing it with its bound. This process, called type erasure, ensures that all objects of a generic class have the same type at runtime. Generic programming enables the parameterization of types when defining classes or interfaces and methods, allowing for the reuse of the same code while processing different concrete types.">generic programming</a> 并在 compile-time 控制 type-safety。这个 feature 自 Java 5 起就可用。为了支持与之前 Java 版本的 backward compatibility，关于 generic types 的信息被 compiler erased。我们将在后续主题中涵盖究竟哪些类型被 erased。</p>
+<p>这意味着在 runtime 时所有这些 objects 将具有相同的 type：</p>
+<pre><code class="language-java">// Generic types
+List&lt;Integer&gt; integers = new List&lt;&gt;();
+List&lt;String&gt; strings = new List&lt;&gt;();
+
+// Raw type
+List objects = new List();</code></pre>
+<p>这个 transformation process 被称为 <a class="theory-lookup not-relevant" href="/learn/step/10086" target="_blank" title="In Java, type erasure is the process of replacing generic type parameters with their bounds or Object if the type parameters are unbounded. | This means that information about the generic type is erased during the compilation process, resulting in bytecode that contains only ordinary non-generic classes and interfaces. For example, a generic class like `Box&lt;T&gt;` would be replaced by `Box` during type erasure. This is because `T` is an unbounded type. If `Box` were parameterized by a bounded type like `&lt;T extends Number&gt;`, then `T` would be replaced by `Number` during type erasure. This process can affect the accuracy of operations that depend on the generic type. Type parameters that are replaced during type erasure are called non-reifiable, while types that are available at runtime and compile-time are called reifiable.">type erasure</a>。让我们更仔细地看看它实际做了什么。</p>
+<h5 id="generics-replacement">Generics replacement</h5>
+<p>首先，type erasure 用它们的 bounds 替换 generic types 的 parameters。Unbounded types 被替换为 <code class="language-java">Object</code>。这意味着当程序被 translated 为 byte code 时，关于 types 的信息被 erased。因此，byte code 只包含普通的非 <a class="theory-lookup not-relevant" href="/learn/step/10086" target="_blank" title="In Java, a generic class is a class that is parameterized over a type, allowing it to handle different data types in a uniform manner. | The type parameter is specified within angle brackets following the class name, and it can be used within the class body for fields, method arguments, return values, and local variables. The concrete type is determined when an object of the class is created or a method is invoked. Only reference types, such as arrays, standard classes, or custom classes, can be used as concrete types for generic classes. This approach enables the writing of more abstract and reusable code, as the same class or method can process multiple types in the same way.">generic classes</a> 和 interfaces。</p>
+<p>让我们考虑这个 generic class <code class="language-java">Data</code>：</p>
+<pre><code class="language-java">class Data&lt;T&gt; {
+    private T data;
+
+    public T get() {
+        return data;
+    }
+
+    public void set(T data) {
+        this.data = data;
+    }
+}
+</code></pre>
+<p>Java compiler 将用 <code class="language-java">Object</code> 替换 parameter <code class="language-java">T</code>，因为 <code class="language-java">T</code> 是 unbounded。下面是编译后实际上与 <code class="language-java">Data&lt;T&gt;</code> 相同的代码：</p>
+<pre><code class="language-java">class Data {
+    private Object data;
+
+    public Object get() {
+        return data;
+    }
+
+    public void set(Object data) {
+        this.data = data;
+    }
+}</code></pre>
+<p>现在假设 <code class="language-java">Data</code> 由 <code class="language-java">&lt;T extends Number&gt;</code> parameterized。在这种情况下，transformed code 将与上一个代码片段相似，只有一个区别：<code class="language-java">Object</code> 将被替换为 <code class="language-java">Number</code>。</p>
+<p>如果赋值了一个 value，generic replacement 可能影响程序的 accuracy。如果需要保留 type safety，compiler 会插入 <a class="theory-lookup not-relevant" href="/learn/step/10086" target="_blank" title="In Java, type casting is the process of converting a value from one data type to another. | This can be done explicitly, which means the programmer manually specifies the conversion using parentheses, or implicitly, where the conversion is automatically done by the compiler. Explicit casting is used when converting to a narrower type, which can result in loss of information or precision. Implicit casting, on the other hand, occurs when the target type is wider than the source type, such as converting a smaller integer type to a larger integer type.">type casting</a>。让我们看看代码：</p>
+<pre><code class="language-java">Data&lt;String&gt; data = new Data("stored value");
+String stored = data.get();</code></pre>
+<p>执行 type erasure 之后，上面的代码等价于：</p>
+<pre><code class="language-java">Data data = new Data("stored value");
+String stored = (String) data.get();</code></pre>
+<h5 id="bridge-methods">Bridge methods</h5>
+<p>为了通过 type casting 保留 polymorphism，有时 compiler 必须生成 synthetic methods。让我们考虑 <code class="language-java">Data</code> class 的一个 extension：</p>
+<pre><code class="language-java">public class NumberData extends Data&lt;Number&gt; {
+    public void set(Number number) {
+        System.out.println("NumberData set");
+        super.set(number);
+    }
+}</code></pre>
+<p>在 type erasure 之后，<code class="language-java">NumberData</code> method 保持为 <code class="language-java">set(Number number)</code>，而原来的 <code class="language-java">Data</code> method 是 <code class="language-java">set(Object obj)</code>。因为 <code class="language-java">NumberData extends Data</code>，可以从 <code class="language-java">NumberData</code> 的一个 instance 调用 <code class="language-java">set(Object obj)</code> 并设置任意 type 的 objects。但我们只想设置 <code class="language-java">Number</code> type 的 objects。为了解决这个问题并在 type erasure 之后保留 generic types 的 polymorphism，Java compiler 在 <code class="language-java">NumberData</code> class 中生成一个所谓的 <em><a class="theory-lookup not-relevant" href="/learn/step/10086" target="_blank" title="In Java, a bridge method is a synthetic method created by the compiler as a part of the type erasure process. | It exists in byte code only and is not available for direct usage from Java code. Type erasure is a process where the Java Virtual Machine (JVM) replaces generic type parameters with their upper bound during the compilation of source code to byte code. It also inserts type casting and generates bridge methods to preserve type safety. Bridge methods are generated to solve problems that may arise due to type erasure, such as invoking a method from an instance of a class with arbitrary type.">bridge method</a></em>。它 overrides parameterized parent methods 并提供到特定 parameters 的 type casting：</p>
+<pre><code class="language-java">public class NumberData extends Data {
+    // Bridge method generated by the compiler
+    public void set(Object object) {
+        set((Number) object);
+    }
+
+    public void set(Number number) {
+        super.set(number);
+    }
+
+    ...
+}</code></pre>
+<p>bridge method 是 compiler 作为 type erasure process 的一部分创建的 synthetic method。它只存在于 byte code 中，不能从 Java code 直接使用。通常你不会直接遇到 bridge methods，尽管有时它们可能出现在 <a class="theory-lookup not-relevant" href="/learn/step/10086" target="_blank" title="In Java, a stack trace is a feature that helps you understand the sequence of method calls during program execution, and can be useful for debugging applications. | It represents the call stack in the application at the point where the stack trace message was generated, and appears as a message in your Integrated Development Environment (IDE) when the application throws an error. The call stack is a Last-In-First-Out (LIFO) data structure, where the method that was called when the application was launched is at the bottom and will be the last printed element of the stack trace.">stack trace</a> 中。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>Type erasure 是 Java Virtual Machine (JVM) 在将 source code 编译为 byte code 期间运行的一个 operation。它用 generic <a class="theory-lookup not-relevant" href="/learn/step/10086" target="_blank" title="In Java, a type parameter is a placeholder for a specific type used in a class or method declaration. | It is defined within angle brackets following the class or method name. Once declared, a type parameter can be used within the class or method body as an ordinary type. The advantage of using type parameters is that they enable you to write more abstract code and develop reusable software libraries. At the time of creating an object of the class or invoking the method, a concrete type is determined for the type parameter.">type parameters</a> 的 upper bounds 替换它们。它还插入 type casting 并生成 bridge methods 以保留 type safety。Type erasure 在 Java 对 generics 的实现中扮演着重要角色。</p>

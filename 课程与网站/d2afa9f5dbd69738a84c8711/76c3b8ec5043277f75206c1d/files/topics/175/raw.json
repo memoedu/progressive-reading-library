@@ -1,0 +1,94 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3638",
+  "knowledge_graph": {
+    "current_topic_id": 175,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      174,
+      175
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / File processing / File hierarchies",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 174,
+        "parent_id": 1215,
+        "title": "File processing",
+        "url": "https://hyperskill.org/knowledge-map/174"
+      }
+    ]
+  },
+  "topic": {
+    "id": 175,
+    "title": "File hierarchies",
+    "theory": 3638,
+    "parent_id": 174,
+    "depth": 5,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      164,
+      172
+    ],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 3638,
+    "title": "File hierarchies",
+    "topic": 175,
+    "topic_theory": 3638,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:38:14.974000Z",
+    "content_updated_at": "2025-02-06T11:15:36.956000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>As you know, an application can store data in files on a disk. To structure the data, files can be organized into<em> </em><a class=\"theory-lookup not-relevant\" href=\"/learn/step/3638\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, a directory is a type of file that contains other files and directories. | It helps to organize and structure data stored in the file system. Directories can be organized in a hierarchical manner, with a parent directory containing subdirectories. The Java File class provides several methods to work with directories, such as getting the parent directory, listing the files in a directory, and deleting a directory. However, it's important to note that a directory cannot be deleted if it contains subdirectories or files, and all nested files and directories must be deleted first before removing a directory.\">directories</a>. One directory, <em>a parent</em>, can include other directories, <em>subdirectories</em>. This is how a hierarchy of files is created. For example, consider the filesystem hierarchy in Linux: it has the root directory <code class=\"language-java\">/</code> that includes all other files and directories, even if they are stored on different physical devices.</p>\n<h5 id=\"methods-for-iterating-through-file-hierarchies\">Methods for iterating through file hierarchies</h5>\n<p>It is possible to iterate through a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3638\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, a file hierarchy refers to the organization of files and directories in a hierarchical structure, where directories can contain other directories (also known as subdirectories) or files. | This hierarchy allows for a logical and structured way to store and access files within an application. For instance, in a Linux file system, there is a root directory that includes all other files and directories, even if they are stored on different physical devices. In Java, you can iterate through a file hierarchy using various methods provided by the File class, such as getting the parent directory or subdirectories of a file.\">file hierarchy</a> in Java programs by using the <code class=\"language-java\">java.io.File</code> class. Let's consider four methods for doing it:</p>\n<ul><li><p><code class=\"language-java\">File getParentFile()</code> returns an instance of <code class=\"language-java\">java.io.File</code> representing the parent directory of this file, or <code class=\"language-java\">null</code> if this file does not have the parent (it means it is the root);</p></li><li><p><code class=\"language-java\">String getParent()</code> returns a string representation of the parent directory of this file, or <code class=\"language-java\">null</code> if this file does not have a parent;</p></li><li><p><code class=\"language-java\">File[] listFiles()</code> returns an array of files that are located in this directory, or <code class=\"language-java\">null</code> if this instance is not a directory;</p></li><li><p><code class=\"language-java\">String[] list()</code> returns an array of strings naming the files and directories in the directory denoted by this abstract pathname.</p></li></ul>\n<p>Any instance of <code class=\"language-java\">java.io.File</code> has all these methods.</p>\n<p>In the next section, we'll find out how to apply these methods while dealing with a simple hierarchy. </p>\n<h5 id=\"a-hierarchy-example\">A hierarchy example</h5>\n<p>Let's consider a file hierarchy with a root directory named <code class=\"language-java\">Files</code>. It contains two subdirectories: <code class=\"language-java\">CompletedProjects</code> and <code class=\"language-java\">Music</code>. They also have subdirectories. The <code class=\"language-java\">HelloWorld</code> directory contains two files related to the project, the <code class=\"language-java\">JCalculator</code> directory contains only one file and the<code class=\"language-java\">Soundtracks</code> directory is empty.</p>\n<p>Take a look at the illustration of this hierarchy below.</p>\n<p style=\"text-align: center;\"><picture><img alt=\"the files hierarchy\" height=\"416\" src=\"https://ucarecdn.com/9aa61bd1-2d05-40a2-8284-f9d2e2992a2f/\" width=\"711\"/></picture></p>\n<p style=\"text-align: center;\"><strong>An example of a file hierarchy</strong></p>\n<p>You can reproduce this hierarchy in your file system to try and execute the following examples.</p>\n<p>Let's suppose we have an instance of <code class=\"language-java\">java.io.File</code> named <code class=\"language-java\">completedProjsDirectory</code>. It corresponds to the <code class=\"language-java\">CompletedProjects</code> directory. Let's now get both of its subdirectories, containing data on projects.</p>\n<pre><code class=\"language-java\">File[] projects = completedProjsDirectory.listFiles(); // HelloWorld and JCalculator</code></pre>\n<p>The particular order of files in the array is not guaranteed. To find the <code class=\"language-java\">HelloWorld</code> project we will use a special custom method called <code class=\"language-java\">findFileByName</code> that returns either a found file or <code class=\"language-java\">null</code>.</p>\n<pre><code class=\"language-java\">File helloWorldProject = findFileByName(projects, \"HelloWorld\"); // just find a file</code></pre>\n<p>We assume that it is not <code class=\"language-java\">null</code> just to simplify the code for education purposes. Still, it is better to check because the actual hierarchy may be changed.<br/>Let's now get the <code class=\"language-java\">Reviews.txt</code> file by using the same method.</p>\n<pre><code class=\"language-java\">File reviews = findFileByName(helloWorldProject.listFiles(), \"Reviews.txt\");\n</code></pre>\n<p>We assume here that it is found (but keep NPE  in mind in your future work). Now let's try to get a list of files from our current File instance.</p>\n<pre><code class=\"language-java\">File[] files = reviews.listFiles(); // null</code></pre>\n<p>The array list is <code class=\"language-java\">null</code>, because <code class=\"language-java\">reviews</code> is not a directory at all and cannot include other files or subdirectories.</p>\n<p>Now let's go back to the <code class=\"language-java\">CompletedProjects</code> directory to try and get its parent named <code class=\"language-java\">Files</code>.</p>\n<pre><code class=\"language-java\">File filesDirectory = completedProjsDirectory.getParentFile();\n</code></pre>\n<p>In the following code, we get the directory <code class=\"language-java\">Soundtracks</code> (skipping again all null checking).</p>\n<pre><code class=\"language-java\">File music = findFileByName(filesDirectory.listFiles(), \"Music\");\nFile soundtracks = findFileByName(music.listFiles(), \"Soundtracks\");</code></pre>\n<p>The directory does not include other files, so the method <code class=\"language-java\">listFiles()</code> returns the empty array.</p>\n<pre><code class=\"language-java\">int length = soundtracks.listFiles().length; // 0, but not null\n</code></pre>\n<p>As you can see, it returns 0 but not <code class=\"language-java\">null</code> as in the case when the instance is not a directory.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>We've learned how directories can be included in each other, forming a hierarchy of files. We've considered several methods for file hierarchies traversal working on an example hierarchy. However, these methods allow developing general algorithms to traverse any file hierarchy. We skipped the <code class=\"language-java\">null</code> checking to simplify the example, but do not forget about it to avoid <strong>NPE</strong> in your programs.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "methods-for-iterating-through-file-hierarchies",
+          "title": "Methods for iterating through file hierarchies"
+        },
+        {
+          "id": "a-hierarchy-example",
+          "title": "A hierarchy example"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

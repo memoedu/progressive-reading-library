@@ -1,0 +1,98 @@
+<p>在 Java 中，<code class="language-java">Deque</code> interface 由诸如 <strong><code class="language-java">ArrayDeque</code></strong> 和 <strong><code class="language-java">LinkedList</code></strong> 这样的 classes 实现。本节简要介绍 <code class="language-java">Deque</code> interface 的两个主要 Java implementations：</p>
+<ol>
+<li>
+<p><code class="language-java">ArrayDeque</code>：<code class="language-java">Deque</code> interface 的一个 resizable-array implementation。当用作 queue 时，它通常比 <code class="language-java">LinkedList</code> 更快；当用作 stack 时，它优于 <code class="language-java">Stack</code>。<code class="language-java">ArrayDeque</code> 不允许 null elements。如果你需要一个支持 null elements 的 resizable <code class="language-java">Deque</code>，请考虑 <code class="language-java">LinkedList</code>。</p>
+</li>
+<li>
+<p><code class="language-java">LinkedList</code>：<code class="language-java">Deque</code> interface 的一个 doubly-linked list implementation。它支持所有 optional list operations，并允许所有 elements，包括 null。除了 deque operations 之外，<code class="language-java">LinkedList</code> class 还提供各种用于在两端操作 elements 的 methods。</p>
+</li>
+</ol>
+<h5 id="api">API</h5>
+<p>Java 的 <code class="language-java">ArrayDeque</code> 有两个 constructors：</p>
+<ol>
+<li><code class="language-java"><strong>ArrayDeque()</strong></code>：这个 no-argument constructor 初始化一个空的 array deque，其 initial capacity 足以容纳 16 elements。当你创建一个没有预定大小的空 <code class="language-java">ArrayDeque</code> 时，它很有用。
+
+	<pre><code class="language-java">Deque&lt;String&gt; deque = new ArrayDeque&lt;String&gt;();</code></pre>
+</li>
+<li><code class="language-java"><strong>ArrayDeque(int numElements)</strong></code>：这个 constructor 初始化一个空的 array deque，其 initial capacity 由 elements 的数量指定。当你已经知道 <code class="language-java">ArrayDeque</code> 将包含多少个 elements 时，这很有用。
+	<pre><code class="language-java">Deque&lt;String&gt; deque = new ArrayDeque&lt;String&gt;(100);</code></pre>
+</li>
+</ol>
+<p>在第二个示例中，<code class="language-java">ArrayDeque</code> 以一个足以容纳 100 elements 的 capacity 初始化。如果你预计会向 deque 添加大量 items，这可能更高效。</p>
+<p>请记住，Java 中的 <code class="language-java">ArrayDeque</code> objects 是 dynamic 的，这意味着它们可以在 runtime 增长和收缩。因此，即使你以一个特定的 capacity 初始化一个 <code class="language-java">ArrayDeque</code>，它在必要时仍可以扩展到该 capacity 之外。设置 initial capacity 主要是为了 performance optimization；它通过减少频繁 resizing 的需要，使 <code class="language-java">ArrayDeque</code> 更高效地运行。</p>
+<p>添加 elements：</p>
+<ul>
+<li><strong><code class="language-java">addFirst(E e)</code></strong>：在 deque 的开头添加指定的 element。</li>
+<li><strong><code class="language-java">addLast(E e)</code></strong>：将指定的 element 添加到 deque 的末尾。
+	<pre><code class="language-java">deque.addFirst("Element 1");
+deque.addLast("Element 2");</code></pre>
+</li>
+</ul>
+<p>移除 elements<strong>：</strong></p>
+<ul>
+<li><strong><code class="language-java">removeFirst()</code></strong>：从 deque 中移除并返回第一个 element。如果 deque 为空，这个 method 会抛出 <strong><code class="language-java">NoSuchElementException</code></strong></li>
+<li><strong><code class="language-java">removeLast()</code></strong>：从 deque 中移除并返回最后一个 element。如果 deque 为空，这个 method 会抛出一个 <code class="language-java">NoSuchElementException</code>。
+	<pre><code class="language-java">String firstElement = deque.removeFirst();
+String lastElement = deque.removeLast();</code></pre>
+</li>
+</ul>
+<p>Deque 大小<strong>：</strong></p>
+<ul>
+<li><strong><code class="language-java">size()</code></strong>：返回 deque 中 elements 的数量。</li>
+<li><strong><code class="language-java">isEmpty()</code></strong>：如果 deque 不包含任何 elements，则返回 <code class="language-java">true</code>。
+	<pre><code class="language-java">int size = deque.size();
+boolean isEmpty = deque.isEmpty();</code></pre>
+</li>
+</ul>
+<p>清空 deque：</p>
+<ul>
+<li><strong><code class="language-java">clear()</code></strong>：从 deque 中移除所有 elements。
+
+	<pre><code class="language-java">deque.clear();</code></pre>
+</li>
+</ul>
+<p>对 deque 进行 Iterating：</p>
+<ul>
+<li>你可以使用 foreach loop 来 iterate through deque 中的 elements。注意，<code class="language-java">ArrayDeque</code> 的 iterator 以 queue-like order 返回 elements，从 first（head）到 last（tail）。
+
+	<pre><code class="language-java">for (String element : deque) {
+    System.out.println(element);
+}</code></pre>
+</li>
+</ul>
+<p>记住，<code class="language-java">ArrayDeque</code> 不允许 null elements。尝试使用 <code class="language-java">addFirst(null)</code>、<code class="language-java">addLast(null)</code>、<code class="language-java"> offerFirst(null)</code> 或 <code class="language-java">offerLast(null)</code>，将导致一个 <code class="language-java">NullPointerException</code>。</p>
+<h5 id="example-checking-for-palindrome">示例：检查 palindrome</h5>
+<p>可以用一个 <code class="language-java">Deque</code> 来检查一个 string 是否为 palindrome，即它正着读和反着读都相同。为此，将 string 的每个 character 添加到 <code class="language-java">Deque</code> 中。然后，反复 compare 并 remove 第一个和最后一个 characters，以判断该 string 是否为 palindrome。</p>
+<pre><code class="language-java">import java.util.ArrayDeque;
+import java.util.Deque;
+
+public class Main {
+    public static boolean isPalindrome(String str) {
+        Deque&lt;Character&gt; deque = new ArrayDeque&lt;Character&gt;();
+
+        for (int i = 0; i &lt; str.length(); i++) {
+            deque.addLast(str.charAt(i));
+        }
+
+        while (deque.size() &gt; 1) {
+            char first = deque.removeFirst();
+            char last = deque.removeLast();
+            if (first != last) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        String str = "radar";
+        if (isPalindrome(str)) {
+            System.out.println(str + " is a palindrome.");
+        } else {
+            System.out.println(str + " is not a palindrome.");
+        }
+    }
+}
+</code></pre>
+<h5 id="conclusion">结论</h5>
+<p><code class="language-java">ArrayDeque</code> 是 Java 中一种多用途的 data structure，它 implements <code class="language-java">Deque</code> interface。它为 double-ended queue 和 stack 都提供了 functionality。值得注意的是，它从任一端 add 或 remove elements 都具有 constant time complexity，这使得它在特定任务中比其他 data structure 实现更高效。至关重要的是要理解，<code class="language-java">ArrayDeque</code> 不允许 null elements，并且不是 thread-safe；如果在 multi-threaded environment 中使用，它需要 external synchronization。总体而言，<code class="language-java">ArrayDeque</code> 是开发者在需要动态、可调整大小的 data structures 且要求高效 operations 时的强大工具。</p>

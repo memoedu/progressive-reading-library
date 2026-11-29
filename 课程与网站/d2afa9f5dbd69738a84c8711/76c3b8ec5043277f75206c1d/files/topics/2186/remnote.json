@@ -1,0 +1,808 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-2186",
+  "title": "PriorityQueue",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.47",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collections"
+        }
+      ]
+    },
+    {
+      "id": "category.1257",
+      "parentId": "category.47",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collection implementations"
+        }
+      ]
+    },
+    {
+      "id": "category.5390",
+      "parentId": "category.1257",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "The Collection hierarchy implementations"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186",
+      "parentId": "category.5390",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "PriorityQueue"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.1",
+      "parentId": "topic.2186",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Queue`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 有不同 characteristics 的不同 implementations。本主题将专注于其中之一："
+        },
+        {
+          "kind": "markdown",
+          "value": "`PriorityQueue`"
+        },
+        {
+          "kind": "text",
+          "value": " class。你将探索它的 behavior，理解它如何 stores elements，并学习在使用 custom classes 时如何使用它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.2",
+      "parentId": "topic.2186",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "简要概述"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.3",
+      "parentId": "topic.2186.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 class 不像普通 queue 那样基于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**FIFO**"
+        },
+        {
+          "kind": "text",
+          "value": " 运作。它基于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**[priority heap](https://hyperskill.org/learn/step/20178)**"
+        },
+        {
+          "kind": "text",
+          "value": "，当你需要按 elements 的 priority 来 store elements 时很有用。默认情况下，它对 comparable objects 应用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**[natural ordering](https://hyperskill.org/learn/step/20178)**"
+        },
+        {
+          "kind": "text",
+          "value": " ，或者使用 comparator 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**[custom ordering](https://hyperskill.org/learn/step/20178)**"
+        },
+        {
+          "kind": "text",
+          "value": "，这个 comparator 可以在创建 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`PriorityQueue`"
+        },
+        {
+          "kind": "text",
+          "value": " object 时通过向其 constructor 传递 comparator 来设置。\n"
+        },
+        {
+          "kind": "markdown",
+          "value": "`PriorityQueue`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个 unbounded queue。它的 initial capacity 为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**11**"
+        },
+        {
+          "kind": "text",
+          "value": " elements，但可以自动增长大小。此外，你可以使用适当的 constructor 手动设置 default capacity。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.4",
+      "parentId": "topic.2186",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "带 basic types 的 PriorityQueue"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.5",
+      "parentId": "topic.2186.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在本节中，我们将探索 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`PriorityQueue`"
+        },
+        {
+          "kind": "text",
+          "value": " 如何与实现了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`compareTo()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 的 basic "
+        },
+        {
+          "kind": "markdown",
+          "value": "[data types](https://hyperskill.org/learn/step/20178)"
+        },
+        {
+          "kind": "text",
+          "value": " 一起运作。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.6",
+      "parentId": "topic.2186.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "    Queue<Integer> queue = new PriorityQueue();\n    queue.add(5);\n    queue.add(15);\n    queue.add(20);\n    queue.add(10);\n\n    System.out.println(queue.poll()); // 5\n    System.out.println(queue.poll()); // 10"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.7",
+      "parentId": "topic.2186.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果我们使用普通 queue，第二个 element 会是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`15`"
+        },
+        {
+          "kind": "text",
+          "value": "，而 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`10`"
+        },
+        {
+          "kind": "text",
+          "value": " 会被添加到 queue 的 tail。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.8",
+      "parentId": "topic.2186.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "image",
+          "assetId": "image-d22116ed43124fabca2ead1598231e74a36bf6bef17fcfcb1b32d7577973ea28"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.9",
+      "parentId": "topic.2186.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "得益于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`PriorityQueue`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 natural ordering behavior，这里 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`10`"
+        },
+        {
+          "kind": "text",
+          "value": " 在 queue 中被 stored 在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`5`"
+        },
+        {
+          "kind": "text",
+          "value": " 之后。\n在上面的例子中，我们看到了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`PriorityQueue`"
+        },
+        {
+          "kind": "text",
+          "value": " 如何 orders 数值。现在让我们看看 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`PriorityQueue`"
+        },
+        {
+          "kind": "text",
+          "value": " 如何 stores strings。这里的 head element 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`A`"
+        },
+        {
+          "kind": "text",
+          "value": "：处理 strings 时，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`PriorityQueue`"
+        },
+        {
+          "kind": "text",
+          "value": " 按字典序 compares elements，而 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`A`"
+        },
+        {
+          "kind": "text",
+          "value": " 是最小的 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.10",
+      "parentId": "topic.2186.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "    Queue<String> queue = new PriorityQueue();\n    queue.add(\"B\");\n    queue.add(\"C\");\n    queue.add(\"D\");\n    queue.add(\"A\");\n\n    System.out.println(queue.poll()); // A\n    System.out.println(queue.poll()); // B"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.11",
+      "parentId": "topic.2186.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`PriorityQueue`"
+        },
+        {
+          "kind": "text",
+          "value": " 不接受 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " values。如果你添加一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " value，应用将抛出 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NullPointerException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.12",
+      "parentId": "topic.2186",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "带 custom classes 的 PriorityQueue"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.13",
+      "parentId": "topic.2186.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "既然我们已经看到了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`PriorityQueue`"
+        },
+        {
+          "kind": "text",
+          "value": " 如何与 basic types 一起工作，让我们研究一些 custom classes 的例子。首先，让我们创建一个带有一个 field 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Person`"
+        },
+        {
+          "kind": "text",
+          "value": " class，以及实现 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparator`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`PersonComparator`"
+        },
+        {
+          "kind": "text",
+          "value": " class，以便将其 object 传递给 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`PriorityQueue`"
+        },
+        {
+          "kind": "text",
+          "value": " constructor。没有这个，应用将抛出 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ClassCastException`"
+        },
+        {
+          "kind": "text",
+          "value": "，因为你不能将 non-comparable objects 添加到 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`PriorityQueue`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.14",
+      "parentId": "topic.2186.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Person {\n    private int mathScore;\n\n    public Person(int age) {\n        this.mathScore = age;\n    }\n\n    // getter\n\n    @Override\n    public String toString() {\n        return \"Person{\" +\n                \"mathScore=\" + mathScore +\n                '}';\n    }\n}\n\nclass PersonComparator implements Comparator<Person> {\n    @Override\n    public int compare(Person p1, Person p2) {\n        return Integer.compare(p1.getMathScore(), p2.getMathScore());\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.15",
+      "parentId": "topic.2186.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`compare()`"
+        },
+        {
+          "kind": "text",
+          "value": " implementation 会将最小的 value 存储在 head 中。现在让我们创建一个 queue，将 comparator 传递给其 constructor，并向其中添加一些 elements："
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.16",
+      "parentId": "topic.2186.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "    Queue<Person> queue = new PriorityQueue(new PersonComparator());\n    queue.add(new Person(90));\n    queue.add(new Person(80));\n    queue.add(new Person(85));\n\n    System.out.println(queue.poll()); // 80\n    System.out.println(queue.poll()); // 85"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.17",
+      "parentId": "topic.2186.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这个例子中，class 中只有一个 field。但如果我们有不止一个呢？更新代码后，我们将得到基于两个 field comparisons 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`compare()`"
+        },
+        {
+          "kind": "text",
+          "value": " method，其中 head 将存储具有最大 value 的 element。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.18",
+      "parentId": "topic.2186.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Person {\n    private int mathScore;\n    private int physicsScore;\n\n    public Person(int mathScore, int physicsScore) {\n        this.mathScore = mathScore;\n        this.physicsScore = physicsScore;\n    }\n \n    // getters\n\n    @Override\n    public String toString() {\n        return \"Person{\" +\n                \"mathScore=\" + mathScore +\n                \", physicsScore=\" + physicsScore +\n                '}';\n    }\n}\n\nclass PersonComparator implements Comparator<Person> {\n    @Override\n    public int compare(Person p1, Person p2) {\n        // Part 1\n        int result = (p1.getMathScore() > p2.getMathScore()) ? -1 :\n                ((p1.getMathScore() == p2.getMathScore()) ? 0 : 1);\n        if (result != 0) return result;\n\n        // Part 2\n        return (p1.getPhysicsScore() > p2.getPhysicsScore()) ? -1 :\n                ((p1.getPhysicsScore() == p2.getPhysicsScore()) ? 0 : 1);\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.19",
+      "parentId": "topic.2186.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里，我们首先 compare "
+        },
+        {
+          "kind": "markdown",
+          "value": "`mathScore`"
+        },
+        {
+          "kind": "text",
+          "value": "，如果它相等，我们再 compare "
+        },
+        {
+          "kind": "markdown",
+          "value": "`physicsScore`"
+        },
+        {
+          "kind": "text",
+          "value": "。让我们分析 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`compare()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 的代码，以便你更好地理解它如何工作。这是调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Integer.compare()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 时执行的代码的略微修改版本。如果我们在 queue 中不加修改地使用它，最小的 element 会被存储在 head 中，所以我们必须修改其代码以将最大的 element 存储在 head 中。在第一部分，"
+        },
+        {
+          "kind": "markdown",
+          "value": "[ternary operator](https://hyperskill.org/learn/step/20178)"
+        },
+        {
+          "kind": "text",
+          "value": " 检查 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`p1.getMathScore()`"
+        },
+        {
+          "kind": "text",
+          "value": " 是否大于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`p2.getMathScore()`"
+        },
+        {
+          "kind": "text",
+          "value": "。如果是，它返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`-1`"
+        },
+        {
+          "kind": "text",
+          "value": "，如果不是，则检查它们是否相等。如果它们相等，ternary operator 返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`0`"
+        },
+        {
+          "kind": "text",
+          "value": "，否则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`1`"
+        },
+        {
+          "kind": "text",
+          "value": "。之后，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`if`"
+        },
+        {
+          "kind": "text",
+          "value": " block 检查 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`result`"
+        },
+        {
+          "kind": "text",
+          "value": " variable 的值：如果它不是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`0`"
+        },
+        {
+          "kind": "text",
+          "value": "，则 values 不相等，method 返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`result`"
+        },
+        {
+          "kind": "text",
+          "value": " variable 的值。如果值是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`0`"
+        },
+        {
+          "kind": "text",
+          "value": "，则 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[variables](https://hyperskill.org/learn/step/20178)"
+        },
+        {
+          "kind": "text",
+          "value": " 相等，因此它需要对 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`physicsScore`"
+        },
+        {
+          "kind": "text",
+          "value": " field 执行额外的 comparison。\n现在让我们向 queue 添加 elements，看看这段代码如何工作："
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.20",
+      "parentId": "topic.2186.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "    Queue<Person> queue = new PriorityQueue(new PersonComparator());\n    queue.add(new Person(90, 95));\n    queue.add(new Person(90, 100));\n    queue.add(new Person(80, 100));\n    queue.add(new Person(80, 95));\n    queue.add(new Person(85, 90));\n\n    System.out.println(queue.poll()); // Person{mathScore=90, physicsScore=100}\n    System.out.println(queue.poll()); // Person{mathScore=90, physicsScore=95}\n    System.out.println(queue.poll()); // Person{mathScore=85, physicsScore=90}\n    System.out.println(queue.poll()); // Person{mathScore=80, physicsScore=100}\n    System.out.println(queue.poll()); // Person{mathScore=80, physicsScore=95}"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.21",
+      "parentId": "topic.2186.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这正是我们预期的 behavior。elements 按照我们实现的逻辑被 sorted。应用首先根据 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`mathScore`"
+        },
+        {
+          "kind": "text",
+          "value": " value 对 elements 进行 sorts：如果这些 values 相等，它再 compares "
+        },
+        {
+          "kind": "markdown",
+          "value": "`physicsScore`"
+        },
+        {
+          "kind": "text",
+          "value": " values。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.22",
+      "parentId": "topic.2186",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结论"
+        }
+      ]
+    },
+    {
+      "id": "topic.2186.body.23",
+      "parentId": "topic.2186.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在本主题中，我们讨论了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`PriorityQueue`"
+        },
+        {
+          "kind": "text",
+          "value": " class 并解释了如何在实践中使用它。你学习了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`PriorityQueue`"
+        },
+        {
+          "kind": "text",
+          "value": " 如何与 basic types 和 custom classes 一起运作。你可以编写任何逻辑来 compare 其 elements。为此，我们为你准备了一些实践任务。所以，仔细研究理论部分中的代码示例，然后进入练习！"
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "image-d22116ed43124fabca2ead1598231e74a36bf6bef17fcfcb1b32d7577973ea28": {
+      "mime": "image/png",
+      "base64": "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",
+      "sha256": "d22116ed43124fabca2ead1598231e74a36bf6bef17fcfcb1b32d7577973ea28"
+    }
+  },
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/20178",
+    "upstreamTopicId": 2186,
+    "originalContentSha256": "25253e79972f43ccee5c98e187335b56efb6047ca4bf03c7e5aceff6ee984f52"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/4984",
+  "knowledge_graph": {
+    "current_topic_id": 304,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      79,
+      1281,
+      304
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Multithreading / Thread-safe collections / Collections and thread-safety",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 79,
+        "parent_id": 1215,
+        "title": "Multithreading",
+        "url": "https://hyperskill.org/knowledge-map/79"
+      },
+      {
+        "id": 1281,
+        "parent_id": 79,
+        "title": "Thread-safe collections",
+        "url": "https://hyperskill.org/knowledge-map/1281"
+      }
+    ]
+  },
+  "topic": {
+    "id": 304,
+    "title": "Collections and thread-safety",
+    "theory": 4984,
+    "parent_id": 1281,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      197,
+      86
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 4984,
+    "title": "Collections and thread-safety",
+    "topic": 304,
+    "topic_theory": 4984,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:47:31.069000Z",
+    "content_updated_at": "2025-02-13T11:12:23.003000Z",
+    "block": {
+      "name": "text",
+      "text": "<h5 id=\"classic-collections-and-multithreading\">Classic collections and multithreading</h5>\n<p>As you already know, several threads may access the same data concurrently. This often leads to different problems if we do not use some kind of synchronization.</p>\n<p>Similar problems occur when multiple threads access a collection:</p>\n<ul><li><p>most of the classic collections like <code class=\"language-java\">ArrayList</code>, <code class=\"language-java\">LinkedList</code>, <code class=\"language-java\">HashMap</code> and others are non-synchronized and, as a consequence, they do not provide thread-safety;</p></li><li><p>there is a set of old collections like <code class=\"language-java\">Vector</code>, <code class=\"language-java\">Stack</code>, and <code class=\"language-java\">Hashtable</code> that are totally synchronized and <a class=\"theory-lookup not-relevant\" href=\"/learn/step/4984\" target=\"_blank\" title=\"In Java, thread-safety refers to the ability of a program to function correctly when accessed by multiple threads concurrently. | When shared data is accessed by multiple threads, there can be issues related to visibility and atomicity. To address these issues, Java provides the concept of a monitor, which is a special mechanism that controls concurrent access to an object. Each object in Java has an associated implicit monitor, and a thread can acquire a monitor, preventing other threads from acquiring it until the owner releases it. When it comes to collections, classic collections like ArrayList, HashMap, and HashSet are not thread-safe, which means that they do not provide thread-safety guarantees. As a result, when multiple threads access and modify these collections concurrently, it can lead to problems such as data inconsistency or runtime exceptions. To address this, Java provides synchronized collections like Vector, Hashtable, and Collections.synchronizedList, which are thread-safe but have lower performance.\">thread-safe</a>, but they have low performance;</p></li><li><p>when one thread is iterating over a non-thread-safe collection and another thread tries to add a new element to it then we get a runtime exception called <code class=\"language-java\">ConcurrentModificationException</code>;</p></li><li><p>when multiple threads write to and read from a non-thread-safe collection, some writes made by one thread may not be visible to the other threads.</p></li></ul>\n<p>The following program demonstrates a race condition that appears when two threads add elements to the same collection.</p>\n<pre><code class=\"language-java\">import java.util.ArrayList;\n\npublic class NeedOfConcurrentCollectionsDemo {\n\n    public static void main(String[] args) throws InterruptedException {\n        ArrayList&lt;Integer&gt; numbers = new ArrayList&lt;&gt;();\n\n        Thread writer = new Thread(() -&gt; addNumbers(numbers));\n        writer.start();\n\n        addNumbers(numbers); // add number from the main thread\n\n        writer.join(); // wait for writer thread\n\n        System.out.println(numbers.size()); // the result can be any\n    }\n\n    private static void addNumbers(ArrayList&lt;Integer&gt; target) {\n        for (int i = 0; i &lt; 100_000; i++) {\n            target.add(i);\n        }\n    }\n}</code></pre>\n<p>The expected result is 200000 (100000 + 100000), but in fact, it changes every time you run this code. Some elements of a list are lost.</p>\n<p>We started the program three times and get the following results:</p>\n<pre><code class=\"language-java\">196797\n154802\n181359</code></pre>\n<p>You may also try it yourself.</p>\n<p>So, it is a bad idea to use standard collections in multithreaded environments without explicit synchronization. Again, though, such synchronization may lead to poor performance and hard-to-find errors in large programs.</p>\n<h5 id=\"concurrent-collections\">Concurrent collections</h5>\n<p>To avoid all the problems associated with custom synchronization, Java Class Library provides alternative collection implementations that are adapted to be used in multithreaded applications and they are fully thread-safe. You may find them in the <code class=\"language-java\">java.util.concurrent</code> package that includes lists, queues, maps and other collections which make it easier to develop modern Java applications.</p>\n<p>These <a class=\"theory-lookup not-relevant\" href=\"/learn/step/4984\" target=\"_blank\" title=\"In Java, a concurrent collection is a type of collection that is designed to be used in concurrent programming, where multiple threads need to access and modify the collection simultaneously. | They are thread-safe, meaning that they are designed to handle concurrent access by multiple threads without compromising on data consistency. Unlike classic collections, which can become a bottleneck in a multithreaded environment, concurrent collections are optimized for concurrent access and provide high-performance even when multiple threads are accessing and modifying the collection simultaneously. One popular type of concurrent collection is a concurrent queue, which is often used to organize communication between multiple threads within an application by exchanging data. Concurrent collections use various techniques such as lock-striping, fine-grained locking, and lock-free algorithms to achieve thread-safety and high-performance.\">concurrent collections</a> allow you to avoid custom synchronization in many cases as well as they have high performance close to classic collections. Concurrent collections do not use the <code class=\"language-java\">synchronized</code> keyword but rely on more complex synchronization primitives and lock-free algorithm that allows them to be both thread-safe and high-performance. However, if you do not really need multithreading, use classic collections, since they are still more efficient than concurrent ones.</p>\n<p>You will learn the different types of concurrent collections later on.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "classic-collections-and-multithreading",
+          "title": "Classic collections and multithreading"
+        },
+        {
+          "id": "concurrent-collections",
+          "title": "Concurrent collections"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/20768",
+  "knowledge_graph": {
+    "current_topic_id": 2229,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      79,
+      1281,
+      2229
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Multithreading / Thread-safe collections / CopyOnWriteArrayList",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 79,
+        "parent_id": 1215,
+        "title": "Multithreading",
+        "url": "https://hyperskill.org/knowledge-map/79"
+      },
+      {
+        "id": 1281,
+        "parent_id": 79,
+        "title": "Thread-safe collections",
+        "url": "https://hyperskill.org/knowledge-map/1281"
+      }
+    ]
+  },
+  "topic": {
+    "id": 2229,
+    "title": "CopyOnWriteArrayList",
+    "theory": 20768,
+    "parent_id": 1281,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      166,
+      304
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 20768,
+    "title": "CopyOnWriteArrayList",
+    "topic": 2229,
+    "topic_theory": 20768,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T23:35:22.022000Z",
+    "content_updated_at": "2025-02-13T11:11:48.060000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>You are becoming a more experienced developer and conquering the peaks of multithreading. And today, our guest is the <code class=\"language-java\">CopyOnWriteArrayList</code> class, a member of the <code class=\"language-java\">java.util.concurrent</code> package. Look closely at the name: <code class=\"language-java\">ArrayList</code> plus the copy-on-write technique. Together, they give you a <a class=\"theory-lookup not-relevant\" href=\"/learn/step/20768\" target=\"_blank\" title=\"In Java, thread-safety refers to the ability of a program to function correctly when accessed by multiple threads concurrently. | When shared data is accessed by multiple threads, there can be issues related to visibility and atomicity. To address these issues, Java provides the concept of a monitor, which is a special mechanism that controls concurrent access to an object. Each object in Java has an associated implicit monitor, and a thread can acquire a monitor, preventing other threads from acquiring it until the owner releases it. When it comes to collections, classic collections like ArrayList, HashMap, and HashSet are not thread-safe, which means that they do not provide thread-safety guarantees. As a result, when multiple threads access and modify these collections concurrently, it can lead to problems such as data inconsistency or runtime exceptions. To address this, Java provides synchronized collections like Vector, Hashtable, and Collections.synchronizedList, which are thread-safe but have lower performance.\">thread-safe</a> representation of the <code class=\"language-java\">ArrayList</code> class. </p>\n<h5 id=\"copyonwritearraylist\">CopyOnWriteArrayList</h5>\n<p>Note that <code class=\"language-java\">CopyOnWriteArrayList</code> is an \"old class\" — it has existed since Java 5.</p>\n<p>The creation of a <code class=\"language-java\">CopyOnWriteArrayList</code> looks like the creation of an <code class=\"language-java\">ArrayList</code>:</p>\n<pre><code class=\"language-java\">List&lt;String&gt; onWriteArrayList = new CopyOnWriteArrayList&lt;&gt;();</code></pre>\n<p>Now let's look at how its methods allow thread safety. Imagine that our <code class=\"language-java\">CopyOnWriteArrayList</code> looks like this:</p>\n<p style=\"text-align: center;\"><picture><img alt=\"List in memory\" height=\"333\" src=\"https://ucarecdn.com/eb9631f8-aa5f-427a-928a-6a74ca828048/\" width=\"1474\"/></picture></p>\n<p>We want to add a new element to the end of this list:</p>\n<pre><code class=\"language-java\">onWriteArrayList.add(\"List!\"); </code></pre>\n<p> These are the steps the <code class=\"language-java\">add</code> method goes through:</p>\n<p style=\"text-align: center;\"><picture><img alt=\"the steps the add method\" height=\"1146\" src=\"https://ucarecdn.com/5d79f9ba-d96c-4a24-8bcc-21dc2ef063de/\" width=\"1474\"/></picture></p>\n<p>First, a lock is set. Second, a copy of our list will be created. Third, the copy is updated with a new element. Then, our list is set to the updated copy. The final step is to unlock. This technique is called <strong>Copy-On-Write</strong><em> </em>and it ensures thread safety.</p>\n<p> </p>\n<p>All mutative operations (<code class=\"language-java\">add</code>, <code class=\"language-java\">set</code>, <code class=\"language-java\">remove</code>, etc.) use the copy-on-write technique: they create a cloned copy of the original list. As a consequence, performing many update operations can be very costly.</p>\n<p> </p>\n<p>If you are curious about the details of <code class=\"language-java\">CopyOnWriteArrayList</code>s, you should know that their underlying structure is an array of <code class=\"language-java\">Object</code>s.</p>\n<p>And now, ladies and gentlemen, the highlight of our program — two threads but only one list.</p>\n<h5 id=\"two-threads-one-list\">Two threads, one list</h5>\n<p>Here is an example with two threads: <code class=\"language-java\">main</code> and <code class=\"language-java\">writer</code>. Both of them add numbers to the same <code class=\"language-java\">CopyOnWriteArrayList</code>.</p>\n<pre><code class=\"language-java\">public static void main(String[] args) throws InterruptedException {\n    CopyOnWriteArrayList&lt;Integer&gt; onWriteArrayList = new CopyOnWriteArrayList&lt;&gt;();\n\n    Thread writer = new Thread(() -&gt; addNumbers(onWriteArrayList));\n    writer.start();\n\n    addNumbers(onWriteArrayList); // add numbers from the main thread\n\n    writer.join(); // wait for the writer thread to finish\n\n    System.out.println(onWriteArrayList.size()); // the result is always the same\n}\n\nprivate static void addNumbers(CopyOnWriteArrayList&lt;Integer&gt; list) {\n    for (int i = 0; i &lt; 100_000; i++) {\n        list.add(i);\n    }\n}</code></pre>\n<p>If you try to run this code, the result will always be 200_000.</p>\n<p>But what if one thread added numbers while the second thread removed them?</p>\n<pre><code class=\"language-java\">public static void main(String[] args) throws InterruptedException {\n    CopyOnWriteArrayList&lt;Integer&gt; onWriteArrayList = new CopyOnWriteArrayList&lt;&gt;();\n\n\n    Thread writer = new Thread(() -&gt; addNumbers(onWriteArrayList));\n    writer.start();\n\n    removeNumbers(onWriteArrayList); // remove numbers from the main thread\n\n    writer.join(); // wait for the writer thread to finish\n\n    System.out.println(onWriteArrayList.size()); // the result is always the same\n}\n\nprivate static void addNumbers(CopyOnWriteArrayList&lt;Integer&gt; list) {\n    for (int i = 0; i &lt; 100_000; i++) {\n        list.add(i);\n    }\n}\n\nprivate static void removeNumbers(CopyOnWriteArrayList&lt;Integer&gt; list) {\n    int index = 0;\n    while (index &lt; 100_000) {\n        if (!list.isEmpty()) {\n            list.remove(0);\n            index++;\n        }\n    }\n}</code></pre>\n<p>In this example, we wanted to add 100_000 numbers and remove 100_000 numbers from the same list. Everything works fine, thanks to the copy-on-write<em> </em>technique. While an element is added, the removal is paused and vice versa. But you can never guarantee that the selected index will exist at any moment. That's why we were removing only the zero-index elements.</p>\n<p> </p>\n<p>If you perform any <code class=\"language-java\">read</code> operations while updating the list, you will always get the \"old\" version of the list, that is, how your list looked before the update started.</p>\n<p> </p>\n<h5 id=\"what-about-iterators\">What about iterators?</h5>\n<p>Let's consider a simple example:</p>\n<pre><code class=\"language-java\">CopyOnWriteArrayList&lt;Integer&gt; onWriteArrayList = new CopyOnWriteArrayList&lt;&gt;();\nonWriteArrayList.add(1);\nonWriteArrayList.add(2);\nonWriteArrayList.add(3);\n\nIterator&lt;Integer&gt; iterator = onWriteArrayList.iterator();\n\nonWriteArrayList.add(4);\n\nwhile(iterator.hasNext()) {\n    System.out.print(iterator.next() + \" \"); // we will see only \"1 2 3\"\n}</code></pre>\n<p>Do you think we will see three or four elements? The answer is only three. The iterator uses an <strong>immutable snapshot</strong> of the <code class=\"language-java\">CopyOnWriteArrayList</code>, which is created when the iterator is requested. </p>\n<p>Also, because of the immutability, you can't use <code class=\"language-java\">iterator.remove()</code>.</p>\n<p> </p>\n<p>A <code class=\"language-java\">CopyOnWriteArrayList</code> allows thread-safe iterating over its elements while the underlying list gets modified by other threads.</p>\n<p> </p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p><code class=\"language-java\">CopyOnWriteArrayList</code>s come to the rescue when you'd like to use <code class=\"language-java\">ArrayList</code>s in a multithreading environment.</p>\n<p>What to remember:</p>\n<ul>\n<li>\n<p>A <code class=\"language-java\">CopyOnWriteArrayList</code> creates a new internal copy for every update operation (with the copy-on-write technique).</p>\n</li>\n<li>\n<p><code class=\"language-java\">Read</code> operations return the \"old\" version of the list while an update operation is in progress.</p>\n</li>\n<li>\n<p><code class=\"language-java\">CopyOnWriteArrayList</code> iterators use an immutable snapshot of the list.</p>\n</li>\n<li>\n<p>It's very costly to update <code class=\"language-java\">CopyOnWriteArrayList</code> often.</p>\n</li>\n</ul>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "copyonwritearraylist",
+          "title": "CopyOnWriteArrayList"
+        },
+        {
+          "id": "two-threads-one-list",
+          "title": "Two threads, one list"
+        },
+        {
+          "id": "what-about-iterators",
+          "title": "What about iterators?"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

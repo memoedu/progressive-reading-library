@@ -1,0 +1,60 @@
+<p>既然我们已经学习了如何 create 和 manage files，接下来我们讨论如何 write text 到一个 file。Java 提供了不同的方式来实现，在本课中，我们将考虑两种最简单的方式：使用 <code class="language-java">java.io.FileWriter</code> 和 <code class="language-java">java.io.PrintWriter</code> 类。</p>
+<h5 id="the-filewriter-class">FileWriter 类</h5>
+<p>类 <code class="language-java">FileWriter</code> 有一组 constructors，用于将 characters 和 strings write 到指定的 file：</p>
+<ul><li><p><code class="language-java">FileWriter(String fileName)</code>;</p></li><li><p><code class="language-java">FileWriter(String fileName, boolean append)</code>;</p></li><li><p><code class="language-java">FileWriter(File file)</code>;</p></li><li><p><code class="language-java">FileWriter(File file, boolean append)</code>;</p></li></ul>
+<p>两个 constructors 接受一个额外的参数 <code class="language-java">append</code>，它指示是 append（<code class="language-java">true</code>）还是 overwrite（<code class="language-java">false</code>）一个已存在的 file。</p>
+<p>所有这些 constructors 都可能因若干原因 throw 一个 <code class="language-java">IOException</code>：</p>
+<ul><li><p>如果指定的 file 存在但它是一个 directory；</p></li><li><p>如果一个 file 不存在且无法被 created；</p></li><li><p>如果一个 file 存在但无法被 opened。</p></li></ul>
+<p>在本课中，有时我们会跳过 <a class="theory-lookup not-relevant" href="/learn/step/3652" target="_blank" title="In Java, exception handling is a method to manage and respond to unexpected conditions, or exceptions, that occur during program execution, allowing the program to continue running instead of abruptly stopping. | Java has a hierarchy of exception classes that can be caught and handled using the try-catch block, with the finally block ensuring certain code runs regardless of exception occurrence. When a line of code throws an exception, the Java runtime system attempts to find a suitable handler for it. Handlers can be located in the same method where the exception occurred or in the calling method. The order of exception handling is important, with more specific handlers written before more general ones.">exception handling</a> 机制来简化我们的示例。</p>
+<p>让我们考虑以下代码：</p>
+<pre><code class="language-java">File file = new File("/home/username/path/to/your/file.txt");
+FileWriter writer = new FileWriter(file); // overwrites the file
+
+writer.write("Hello");
+writer.write("Java");
+
+writer.close();</code></pre>
+<p>如果指定的 file 不存在，它将在执行这段代码后被 created。如果该 file 已经存在，这段代码会 overwrites 其中的数据。</p>
+<p>该 file 将包含文本 <strong>HelloJava</strong>。</p>
+<p>如果你想 append 一些新数据，你应该将第二个参数指定为 true。</p>
+<pre><code class="language-java">File file = new File("/home/username/path/to/your/file.txt");
+FileWriter writer = new FileWriter(file, true); // appends text to the file
+
+writer.write("Hello, World\n");
+writer.close();</code></pre>
+<p>这段代码向该 file append 一个新行。多次运行它看看会发生什么。注意，这里我们使用的是 Unix-like OS 的 line breaks。不同平台上的 line break characters 之间存在差异：</p>
+<ul><li><p><code class="language-java">\n</code> Unix-like OS</p></li><li><p><code class="language-java">\r\n</code> Windows OS</p></li></ul>
+<h5 id="closing-a-filewriter">Closing 一个 FileWriter</h5>
+<p>在使用完一个 <code class="language-java">FileWriter</code> 之后 close 它是很重要的，以避免 resource leak。这是通过调用 close 方法完成的：</p>
+<pre><code class="language-java">writer.close();</code></pre>
+<p>自 Java 7 起，close 一个 <code class="language-java">FileWriter</code> 对象的便捷方式是使用 <strong>try-with-resources</strong> 语句。</p>
+<pre><code class="language-java">File file = new File("/home/username/path/to/your/file.txt");
+
+try (FileWriter writer = new FileWriter(file)) {
+    writer.write("Hello, World");
+} catch (IOException e) {
+    System.out.printf("An exception occurred %s", e.getMessage());
+}</code></pre>
+<p>它会自动 close 这个 writer。</p>
+<h5 id="the-printwriter-class">这个 PrintWriter class</h5>
+<p>这个 <code class="language-java">PrintWriter</code> class 允许你将 formatted data 写入一个文件。它可以输出 strings、primitive types，甚至一个 array of characters。这个 class 提供了几个 overloaded methods：<code class="language-java">print</code>、<code class="language-java">println</code> 和 <code class="language-java">printf</code>。</p>
+<pre><code class="language-java">File file = new File("/home/art/Documents/file.txt");
+try (PrintWriter printWriter = new PrintWriter(file)) {
+    printWriter.print("Hello"); // prints a string
+    printWriter.println("Java"); // prints a string and then terminates the line
+    printWriter.println(123); // prints a number
+    printWriter.printf("You have %d %s", 400, "gold coins"); // prints a formatted string
+} catch (IOException e) {
+    System.out.printf("An exception occurred %s", e.getMessage());
+}</code></pre>
+<p>这个例子首先创建一个 <code class="language-java">File</code> 的 instance，其次在 <strong>try-with-resources</strong> statement 中创建一个 <code class="language-java">PrintWriter</code> 以便正确地 close 它。它在同一行上 writes <code class="language-java">"Hello"</code>和 <code class="language-java">"Java"</code>，然后在新的一行上 writes <code class="language-java">123</code>。这个例子还调用了高级的 <code class="language-java">printf</code> method，它可以 format 一个 text 使用 <code class="language-java">%d</code>、<code class="language-java">%s</code> 等等。最后，<code class="language-java">PrintWriter</code> 被 closed。</p>
+<p>这个 result 包含：</p>
+<pre><code class="language-java">HelloJava
+123
+You have 400 gold coins</code></pre>
+<p>这个 class 有几个 constructors。其中一些类似于 FileWriter 的 constructors：</p>
+<ul><li><p><code class="language-java">PrintWriter(String fileName)</code>;</p></li><li><p><code class="language-java">PrintWriter(File file)</code>.</p></li></ul>
+<p>其他的允许传入 <code class="language-java">FileWriter</code> 作为一个 class，它 extends 这个 <code class="language-java">Writer</code> <a class="theory-lookup not-relevant" href="/learn/step/3652" target="_blank" title="In Java, an abstract class is a class declared with the keyword abstract that represents an abstract concept and is used as a base class for subclasses. | It can have fields, constructors, and abstract methods, which are declared by adding the keyword abstract and have a declaration (modifier, a return type, and a signature) but don't have an implementation. Each concrete (non-abstract) subclass must implement these abstract methods. An abstract class cannot be instantiated, and its abstract method's implementation is provided by concrete subclasses.">abstract class</a>：</p>
+<ul><li><p><code class="language-java">PrintWriter(Writer writer)</code>.</p></li></ul>
+<h5 id="conclusion">Conclusion</h5>
+<p><code class="language-java">FileWriter</code> 和 <code class="language-java">PrintWriter</code> 都 extends 这个 <code class="language-java">Writer</code> abstract class，并且有许多相似之处。然而，<code class="language-java">PrintWriter</code> 更是一个 high-level 的，并提供了几个有用的 methods。其中有 formatting methods 和 overloaded print methods，用于写入 <a class="theory-lookup not-relevant" href="/learn/step/3652" target="_blank" title="In Java, a primitive type is one of eight built-in data types provided by the language. | They are represented by keywords and are not objects, unlike reference types. Primitive types are divided into groups based on their meaning, and each group operates similarly but has different sizes and ranges of value. The most commonly used primitive type is `int`, which represents an integer number. Java also provides several types for integer and fractional numbers, which are often used in arithmetic expressions. Primitive types store their value directly, unlike reference types that store a reference to an object located elsewhere.">primitive types</a>。</p>

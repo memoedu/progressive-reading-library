@@ -1,0 +1,946 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-1455",
+  "title": "Reducing boilerplate code with Lombok",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.196",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code style"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455",
+      "parentId": "category.196",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Reducing boilerplate code with Lombok"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.1",
+      "parentId": "topic.1455",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "[Project Lombok](https://projectlombok.org/)"
+        },
+        {
+          "kind": "text",
+          "value": " library 提供了额外的 Java annotations，它们让你的 code 更少 verbose。对 Java 语言的批评之一一直是它需要如此多的 boilerplate code——也就是说，许多重复的 code 片段，变化极小。这个批评并非完全不公平。然而，Project Lombok 通过减少一些最常见的、堵塞我们 codebases 的 boilerplate code，提供了一个方便的解决方案。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.2",
+      "parentId": "topic.1455",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结果是：一个简洁的 codebase 写起来花更少时间，读起来容易得多，也更不容易出现 bugs。借助现代 IDEs，我们写 code 的速度已显著加快（如果你还没试过，看看 IntelliJ 中的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[*Generate Code*](https://www.jetbrains.com/help/idea/generating-code.html)"
+        },
+        {
+          "kind": "text",
+          "value": "）。但 code generation 快捷方式做不到的一件事，是让我们的 code 大幅变短。于是 Project Lombok 登场。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.3",
+      "parentId": "topic.1455",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "安装 Project Lombok"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.4",
+      "parentId": "topic.1455.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "安装 Project Lombok 就像把它添加为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[Maven](https://projectlombok.org/setup/maven)"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[Gradle ](https://projectlombok.org/setup/gradle)"
+        },
+        {
+          "kind": "text",
+          "value": "dependency 一样简单。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.5",
+      "parentId": "topic.1455.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "对于 Maven，你只需打开你的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*pom.xml*"
+        },
+        {
+          "kind": "text",
+          "value": " 文件，并把 dependency 粘贴到 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`<dependencies>`"
+        },
+        {
+          "kind": "text",
+          "value": " tags 之间。得到的部分应该看起来像这样："
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.6",
+      "parentId": "topic.1455.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "<dependencies>\n    <dependency>\n        <groupId>org.projectlombok</groupId>\n        <artifactId>lombok</artifactId>\n        <version>1.18.20</version>\n        <scope>provided</scope>\n    </dependency>\n</dependencies>"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.7",
+      "parentId": "topic.1455.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你使用 Gradle 作为 build tool，你只需把 Lombok dependency 添加到你的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*build.gradle*"
+        },
+        {
+          "kind": "text",
+          "value": " 文件。添加 dependency 时你有两个选项，取决于你使用 Groovy 还是 Kotlin 来写 build scripts。你不必理解其中的区别就能使用 Lombok，只需注意语法上有一个微小的变化。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.8",
+      "parentId": "topic.1455.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 Groovy，它应该看起来像这样："
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.9",
+      "parentId": "topic.1455.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "dependencies {\n    compileOnly 'org.projectlombok:lombok:1.18.20'\n    annotationProcessor 'org.projectlombok:lombok:1.18.20'\n\n    testCompileOnly 'org.projectlombok:lombok:1.18.20'\n    testAnnotationProcessor 'org.projectlombok:lombok:1.18.20'\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.10",
+      "parentId": "topic.1455.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "或者直接使用一个做同样事情的 gradle plugin："
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.11",
+      "parentId": "topic.1455.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "plugins {\n    id \"io.freefair.lombok\" version \"6.0.0-m2\"\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.12",
+      "parentId": "topic.1455.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 Kotlin，几乎一样："
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.13",
+      "parentId": "topic.1455.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "dependencies {\n    compileOnly(\"org.projectlombok:lombok:1.18.20\")\n    annotationProcessor(\"org.projectlombok:lombok:1.18.20\")\n\n    testCompileOnly(\"org.projectlombok:lombok:1.18.20\")\n    testAnnotationProcessor(\"org.projectlombok:lombok:1.18.20\")\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.14",
+      "parentId": "topic.1455.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "另外，看看另一种方式："
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.15",
+      "parentId": "topic.1455.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "plugins {\n    id(\"io.freefair.lombok\") version \"6.0.0-m2\"\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.16",
+      "parentId": "topic.1455.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下一步是把 Lombok 与 IDE 集成。IntelliJ IDEA 在 Project Lombok 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[setup](https://projectlombok.org/setup/intellij)"
+        },
+        {
+          "kind": "text",
+          "value": " 网页上有简短说明。最新版本的 IntelliJ 不再需要 plugin 就能使用 Lombok。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.17",
+      "parentId": "topic.1455",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "@Data——统御一切的 annotation"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.18",
+      "parentId": "topic.1455.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在深入 Lombok 背后的理论之前，让我们直接对比一个用标准 Java 方式写的 class，以及随后用 Lombok annotations 写的同一个 class。我们有一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Dog`"
+        },
+        {
+          "kind": "text",
+          "value": " class，它有四个 fields：name、breed、age 和 color。我们将创建 default 和 all-arguments constructors、每个 field 的 getters 和 setters、一个可读的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString()`"
+        },
+        {
+          "kind": "text",
+          "value": " method，以及自定义的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals()`"
+        },
+        {
+          "kind": "text",
+          "value": " methods。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.19",
+      "parentId": "topic.1455.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": " All of this boilerplate can be auto-generated from the fields using the "
+        },
+        {
+          "kind": "markdown",
+          "value": "*alt-insert*"
+        },
+        {
+          "kind": "text",
+          "value": " shortcut in IntelliJ "
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.20",
+      "parentId": "topic.1455.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class Dog {\n    String name;\n    String breed;\n    int age;\n    String color;\n\n    public Dog(String name, String breed, int age, String color) {\n        this.name = name;\n        this.breed = breed;\n        this.age = age;\n        this.color = color;\n    }\n\n    public Dog() {}\n\n    public String getName() {\n        return name;\n    }\n\n    public void setName(String name) {\n        this.name = name;\n    }\n\n    public String getBreed() {\n        return breed;\n    }\n\n    public void setBreed(String breed) {\n        this.breed = breed;\n    }\n\n    public int getAge() {\n        return age;\n    }\n\n    public void setAge(int age) {\n        this.age = age;\n    }\n\n    public String getColor() {\n        return color;\n    }\n\n    public void setColor(String color) {\n        this.color = color;\n    }\n\n    @Override\n    public String toString() {\n        return \"Dog{\" +\n                \"name='\" + name + '\\'' +\n                \", breed='\" + breed + '\\'' +\n                \", age=\" + age +\n                \", color='\" + color + '\\'' +\n                '}';\n    }\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (o == null || getClass() != o.getClass()) return false;\n\n        Dog dog = (Dog) o;\n\n        if (age != dog.age) return false;\n        if (!name.equals(dog.name)) return false;\n        if (!breed.equals(dog.breed)) return false;\n        if (!color.equals(dog.color)) return false;\n\n        return true;\n    }\n\n    @Override\n    public int hashCode() {\n        int result = name.hashCode();\n        result = 31 * result + breed.hashCode();\n        result = 31 * result + age;\n        result = 31 * result + color.hashCode();\n        return result;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.21",
+      "parentId": "topic.1455.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "无论你怎么看，那一大堵 code 都是一团乱麻。让我们只用 Project Lombok 的 3 annotations 重写它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.22",
+      "parentId": "topic.1455.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`@Data`"
+        },
+        {
+          "kind": "text",
+          "value": " annotation 完成了大部分工作，但我们可以加入 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@NoArgsConstructor`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@AllArgsConstructor`"
+        },
+        {
+          "kind": "text",
+          "value": "，给我们多几个 constructors 备用，以防我们需要它们："
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.23",
+      "parentId": "topic.1455.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "@Data\n@AllArgsConstructor\n@NoArgsConstructor\nclass Dog {\n    String name;\n    String breed;\n    int age;\n    String color;\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.24",
+      "parentId": "topic.1455.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "好多了，对吧？"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.25",
+      "parentId": "topic.1455",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "底层原理"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.26",
+      "parentId": "topic.1455.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "那么 Lombok 是如何实现这种近乎奇迹般的 code 体积缩减的？嗯，它比你想的要简单。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.27",
+      "parentId": "topic.1455.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们（希望）已经知道 IDEs 可以为我们生成所有这些 boilerplate code，只要我们提供 class declaration 及其 fields。但不是立即写出 boilerplate code，而是仿佛这些 annotations 向 IDE 发出信号，等到 compile time 再生成它们。这样，我们在需要时就有了所有的 getters、setters、hashCode、equals 和 toString methods，但我们不必事先写它们，甚至不必看它们。这就是 Lombok annotations 的力量。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.28",
+      "parentId": "topic.1455.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "再深入一点，Lombok annotation processor 实际上读取这些 annotations 并为它们 precompiles bytecode。Java 对 annotations 有三种不同的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[retention policies](https://hyperskill.org/learn/step/13983)"
+        },
+        {
+          "kind": "text",
+          "value": "，它们决定这些 annotations 在被丢弃之前会在 code 中保留多久。Lombok annotations 的 retention policy 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`RetentionPolicy.Source`"
+        },
+        {
+          "kind": "text",
+          "value": "，这意味着这些 annotations 只需存在于 source code 中。一旦 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[source code](https://hyperskill.org/learn/step/13983)"
+        },
+        {
+          "kind": "text",
+          "value": " 被 compiled，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`.class`"
+        },
+        {
+          "kind": "text",
+          "value": " files 就已经包含 Lombok 为我们生成的所有信息，因此这些 annotations 现在就是多余的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.29",
+      "parentId": "topic.1455.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们已经讲过，boilerplate 是在 compilation process 期间生成的，并且只出现在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`.class`"
+        },
+        {
+          "kind": "text",
+          "value": " files 中，而不是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`.java`"
+        },
+        {
+          "kind": "text",
+          "value": " 中。这意味着当你写代码时，所有 boilerplate constructors/methods 对你来说都是不可用的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.30",
+      "parentId": "topic.1455.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "@Data\nclass Product {\n    private String name;\n    private int price;\n}\n\nclass Main {\n    public static void main(String[] args) {\n        Product p = new Product();\n        p.setName(\"bread\"); // IDE highlihts setName, because it knows nothing about it\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.31",
+      "parentId": "topic.1455.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "IDE 会用一条消息高亮上面的代码："
+        },
+        {
+          "kind": "markdown",
+          "value": "*Cannot resolve method 'setName' in 'Product'.*"
+        },
+        {
+          "kind": "text",
+          "value": " 发生这种情况是因为 IDE 处理的是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`.java`"
+        },
+        {
+          "kind": "text",
+          "value": " code。不存在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`setName`"
+        },
+        {
+          "kind": "text",
+          "value": " method，它会在 compilation 时稍后生成。所描述的问题并不是关键问题。你仍然可以直接使用 Maven 或 Gradle 来 compile 并 run 这段代码。然而，这个问题带来了不便，并拖慢了开发。这就是我们添加一个特殊 IDE plugin 的原因，它会以交互方式为 IDE 生成 Lombok boilerplate，而无需等待 compilation。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.32",
+      "parentId": "topic.1455.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们已经使用过 3 Lombok notations，但让我们深入并明确地探索它们。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Data`"
+        },
+        {
+          "kind": "text",
+          "value": " annotation 威力相当大，因为它是另外五个 annotations 的简写。它们包括 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@ToString`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`@EqualsAndHashCode`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Getter`"
+        },
+        {
+          "kind": "text",
+          "value": " 作用于所有 fields、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Setter`"
+        },
+        {
+          "kind": "text",
+          "value": " 作用于所有 non-final fields，以及 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@RequiredArgsConstructor`"
+        },
+        {
+          "kind": "text",
+          "value": "。让我们简要探索每一个。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.33",
+      "parentId": "topic.1455.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`@ToString`"
+        },
+        {
+          "kind": "text",
+          "value": " annotation 为我们提供了一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString()`"
+        },
+        {
+          "kind": "text",
+          "value": " method，它返回一个格式良好的 String，其中包含所有 fields。假设你想创建一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Dog`"
+        },
+        {
+          "kind": "text",
+          "value": "，于是你创建了一只四岁的黑色 Border Collie，名叫 Ralph，那么 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 会返回一个像这样的 String："
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.34",
+      "parentId": "topic.1455.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Dog { name = 'Ralph', breed = 'Border Collie', age = 4, color = 'black' }"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.35",
+      "parentId": "topic.1455.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`@EqualsAndHashCode`"
+        },
+        {
+          "kind": "text",
+          "value": " annotation 不言自明，前提是你理解 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Object`"
+        },
+        {
+          "kind": "text",
+          "value": " class 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals()`"
+        },
+        {
+          "kind": "text",
+          "value": " methods。简而言之，它们允许你根据对象的 fields 的值来比较你 class 的对象，而不是只检查它们是否具有相同的 object reference。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Getter`"
+        },
+        {
+          "kind": "text",
+          "value": " annotation 为每个 field 提供 getters，而 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Setter`"
+        },
+        {
+          "kind": "text",
+          "value": " annotation 为所有未声明为 final 的 fields 提供 setters。记住，如果一个 field 被声明为 final，它的值在赋值后就不能更改，所以 Lombok 会跳过这些是合理的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.36",
+      "parentId": "topic.1455",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Constructors：为什么这么多？"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.37",
+      "parentId": "topic.1455.body.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Lombok 中有三种不同的 constructor annotations。你问为什么这么多？嗯，事实证明，根据你的情况，在工具箱中拥有几个不同的 constructors 可能相当有帮助。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`@RequiredArgsConstructor`"
+        },
+        {
+          "kind": "text",
+          "value": " 提供一个 constructor，它只处理用于初始化那些 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**required**"
+        },
+        {
+          "kind": "text",
+          "value": " 的 fields 的 parameters。一个 field 如果被声明为 final 但未被初始化，就被视为 required。或者如果它被标注为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[@NonNull](https://projectlombok.org/features/NonNull)"
+        },
+        {
+          "kind": "text",
+          "value": "，这是另一个 Lombok annotation，它会将 null check 注入 constructor。简而言之，任何允许初始值等于 null 的 field 都被排除在这个 constructor 之外。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.38",
+      "parentId": "topic.1455.body.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "通常，你会发现自己需要一个没有 parameters 的 constructor；例如，如果你正在使用像 Hibernate 这样的 database framework，情况尤其如此。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`@NoArgsConstructor`"
+        },
+        {
+          "kind": "text",
+          "value": " 会为你完成这项工作。然而，值得指出的是，如果某些 fields 是 required（如前所定义），"
+        },
+        {
+          "kind": "markdown",
+          "value": "`@NoArgsConstructor`"
+        },
+        {
+          "kind": "text",
+          "value": " 可能会潜在地导致问题。你可以通过使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@NoArgsConstructor(force = true)`"
+        },
+        {
+          "kind": "text",
+          "value": " 来绕过这一点。这会根据其类型自动用 0、false 或 null 初始化 final fields，并且它会绕过 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@NonNull`"
+        },
+        {
+          "kind": "text",
+          "value": " 中的 null check。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.39",
+      "parentId": "topic.1455.body.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "最后，我们有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@AllArgsConstructor`"
+        },
+        {
+          "kind": "text",
+          "value": "，顾名思义，它为 class 中的每个 field 提供一个 parameter。如果你想一次性创建你 class 的对象，这很有用。与使用 basic constructor 并通过 setters 填充空 fields 相比，这会减少代码量。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.40",
+      "parentId": "topic.1455",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结论"
+        }
+      ]
+    },
+    {
+      "id": "topic.1455.body.41",
+      "parentId": "topic.1455.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "希望你现在能明白为什么 Project Lombok 对 Java developers 来说是一件大事。Lombok 的 annotations 可以显著减少大量的 boilerplate code。通常，单个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@Data`"
+        },
+        {
+          "kind": "text",
+          "value": " annotation 就足以理清杂乱并提供你所需的一切。然而，当你需要更多功能时，诸如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`@AllArgsConstructor`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`@NoArgsConstructor`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`@NonNull`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 annotations 可以在不使你的 codebase 膨胀的情况下提供额外功能。如果这个 Lombok 介绍让你意犹未尽，请随意深入了解 Lombok 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[features](https://projectlombok.org/features/all)"
+        },
+        {
+          "kind": "text",
+          "value": "，看看它还能如何帮助你编写更简洁的 Java code。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/13983",
+    "upstreamTopicId": 1455,
+    "originalContentSha256": "dc75fa388612b2ebf0b8ad2b3d5d2ada0d60e2f3040dbcc1605a59b6db9c6d96"
+  }
+}

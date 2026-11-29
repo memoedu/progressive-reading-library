@@ -1,0 +1,34 @@
+<p>如你所知，一个 application 可以将数据存储在磁盘上的 files 中。为了组织这些数据，files 可以被组织到<em> </em><a class="theory-lookup not-relevant" href="/learn/step/3638" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a directory is a type of file that contains other files and directories. | It helps to organize and structure data stored in the file system. Directories can be organized in a hierarchical manner, with a parent directory containing subdirectories. The Java File class provides several methods to work with directories, such as getting the parent directory, listing the files in a directory, and deleting a directory. However, it's important to note that a directory cannot be deleted if it contains subdirectories or files, and all nested files and directories must be deleted first before removing a directory.">directories</a> 中。一个 directory，即 <em>a parent</em>，可以包含其他 directories，即 <em>subdirectories</em>。这就是一个 files 的 hierarchy 被创建的方式。例如，考虑 Linux 中的 filesystem hierarchy：它有一个 root directory <code class="language-java">/</code>，其中包含所有其他 files 和 directories，即使它们存储在不同的物理设备上。</p>
+<h5 id="methods-for-iterating-through-file-hierarchies">用于遍历 file hierarchies 的 methods</h5>
+<p>在 Java 程序中，通过使用 <code class="language-java">java.io.File</code> class，可以 iterate through 一个 <a class="theory-lookup not-relevant" href="/learn/step/3638" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a file hierarchy refers to the organization of files and directories in a hierarchical structure, where directories can contain other directories (also known as subdirectories) or files. | This hierarchy allows for a logical and structured way to store and access files within an application. For instance, in a Linux file system, there is a root directory that includes all other files and directories, even if they are stored on different physical devices. In Java, you can iterate through a file hierarchy using various methods provided by the File class, such as getting the parent directory or subdirectories of a file.">file hierarchy</a>。让我们考虑用于实现它的四个 methods：</p>
+<ul><li><p><code class="language-java">File getParentFile()</code> 返回一个 <code class="language-java">java.io.File</code> 的 instance，它表示这个 file 的 parent directory，或者如果这个 file 没有 parent（这意味着它是 root），则返回 <code class="language-java">null</code>；</p></li><li><p><code class="language-java">String getParent()</code> 返回这个 file 的 parent directory 的 string representation，或者如果这个 file 没有 parent，则返回 <code class="language-java">null</code>；</p></li><li><p><code class="language-java">File[] listFiles()</code> 返回一个 files 的 array，这些 files 位于这个 directory 中，或者如果这个 instance 不是 directory，则返回 <code class="language-java">null</code>；</p></li><li><p><code class="language-java">String[] list()</code> 返回一个 strings 的 array，其中命名了由这个 abstract pathname 表示的 directory 中的 files 和 directories。</p></li></ul>
+<p><code class="language-java">java.io.File</code> 的任何 instance 都具有所有这些 methods。</p>
+<p>在下一节中，我们将了解在处理一个简单的 hierarchy 时如何应用这些 methods。</p>
+<h5 id="a-hierarchy-example">一个 hierarchy 示例</h5>
+<p>让我们考虑一个 file hierarchy，其 root directory 名为 <code class="language-java">Files</code>。它包含两个 subdirectories：<code class="language-java">CompletedProjects</code> 和 <code class="language-java">Music</code>。它们也有 subdirectories。<code class="language-java">HelloWorld</code> directory 包含两个与项目相关的 files，<code class="language-java">JCalculator</code> directory 只包含一个 file，而<code class="language-java">Soundtracks</code> directory 是空的。</p>
+<p>看看下面这个 hierarchy 的图示。</p>
+<p style="text-align: center;"><picture><img alt="the files hierarchy" height="416" src="https://ucarecdn.com/9aa61bd1-2d05-40a2-8284-f9d2e2992a2f/" width="711"/></picture></p>
+<p style="text-align: center;"><strong>一个 file hierarchy 的示例</strong></p>
+<p>你可以在你的 file system 中重现这个 hierarchy，以尝试并执行以下示例。</p>
+<p>让我们假设我们有一个名为 <code class="language-java">completedProjsDirectory</code> 的 <code class="language-java">java.io.File</code> 的 instance。它对应于 <code class="language-java">CompletedProjects</code> directory。现在让我们获取它的两个 subdirectories，其中包含关于项目的数据。</p>
+<pre><code class="language-java">File[] projects = completedProjsDirectory.listFiles(); // HelloWorld and JCalculator</code></pre>
+<p>array 中 files 的特定顺序是不保证的。为了找到 <code class="language-java">HelloWorld</code> project，我们将使用一个名为 <code class="language-java">findFileByName</code> 的特殊 custom method，它返回找到的 file 或 <code class="language-java">null</code>。</p>
+<pre><code class="language-java">File helloWorldProject = findFileByName(projects, "HelloWorld"); // just find a file</code></pre>
+<p>我们假设它不是 <code class="language-java">null</code>，只是为了教学目的简化代码。不过，最好还是检查一下，因为实际的 hierarchy 可能会被更改。<br/>现在让我们使用相同的方法获取 <code class="language-java">Reviews.txt</code> file。</p>
+<pre><code class="language-java">File reviews = findFileByName(helloWorldProject.listFiles(), "Reviews.txt");
+</code></pre>
+<p>我们在这里假设它被找到了（但在你未来的工作中要记住 NPE）。现在让我们尝试从我们当前的 File instance 获取一个 files 的 list。</p>
+<pre><code class="language-java">File[] files = reviews.listFiles(); // null</code></pre>
+<p>这个 array list 是 <code class="language-java">null</code>，因为 <code class="language-java">reviews</code> 根本不是 directory，不能包含其他 files 或 subdirectories。</p>
+<p>现在让我们回到 <code class="language-java">CompletedProjects</code> directory，尝试获取其名为 <code class="language-java">Files</code> 的 parent。</p>
+<pre><code class="language-java">File filesDirectory = completedProjsDirectory.getParentFile();
+</code></pre>
+<p>在下面的 code 中，我们 get 这个 directory <code class="language-java">Soundtracks</code>（再次 skipping 所有 null checking）。</p>
+<pre><code class="language-java">File music = findFileByName(filesDirectory.listFiles(), "Music");
+File soundtracks = findFileByName(music.listFiles(), "Soundtracks");</code></pre>
+<p>这个 directory 不 include 其他 files，所以 method <code class="language-java">listFiles()</code> returns 这个 empty array。</p>
+<pre><code class="language-java">int length = soundtracks.listFiles().length; // 0, but not null
+</code></pre>
+<p>如你所见，它 returns 0 而不是 <code class="language-java">null</code>，就像 instance 不是 directory 时的情况那样。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>我们已经了解 directories 如何能 included 在彼此之中，forming 一个 files 的 hierarchy。我们考虑了几种 file hierarchies traversal 的 methods，它们在一个 example hierarchy 上工作。然而，这些 methods 允许开发 general algorithms 来 traverse 任何 file hierarchy。为了简化这个 example，我们 skipped 了 <code class="language-java">null</code> checking，但不要忘记它，以避免你的 programs 中出现 <strong>NPE</strong>。</p>

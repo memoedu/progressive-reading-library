@@ -1,0 +1,114 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3586",
+  "knowledge_graph": {
+    "current_topic_id": 118,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      251,
+      195,
+      1266,
+      118
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Object-oriented programming / Class hierarchies / The base class / hashCode() and equals()",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 251,
+        "parent_id": 1258,
+        "title": "Object-oriented programming",
+        "url": "https://hyperskill.org/knowledge-map/251"
+      },
+      {
+        "id": 195,
+        "parent_id": 251,
+        "title": "Class hierarchies",
+        "url": "https://hyperskill.org/knowledge-map/195"
+      },
+      {
+        "id": 1266,
+        "parent_id": 195,
+        "title": "The base class",
+        "url": "https://hyperskill.org/knowledge-map/1266"
+      }
+    ]
+  },
+  "topic": {
+    "id": 118,
+    "title": "hashCode() and equals()",
+    "theory": 3586,
+    "parent_id": 1266,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      22,
+      5,
+      129,
+      288
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 3586,
+    "title": "hashCode() and equals()",
+    "topic": 118,
+    "topic_theory": 3586,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:31:58.747000Z",
+    "content_updated_at": "2025-02-13T11:08:52.820000Z",
+    "block": {
+      "name": "text",
+      "text": "<h5 id=\"the-behavior-of-hashcode-and-equals-methods\">The behavior of hashCode() and equals() methods</h5>\n<p>Sometimes, you need to compare objects of your custom class with each other. The <code class=\"language-java\">java.lang.Object</code> class, which is the superclass of any class, provides two methods for that: <code class=\"language-java\">equals(Object obj)</code> and <code class=\"language-java\">hashCode()</code>. Their default behavior is the following:</p>\n<ul><li><p><code class=\"language-java\">boolean equals(Object obj)</code> checks whether this object and another one are stored in the same memory address;</p></li><li><p><code class=\"language-java\">int hashCode()</code> returns an integer <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3586\" target=\"_blank\" title=\"In Java, a hash code is a numerical value that is returned by the `hashCode()` method for an object. | It is important to not include fields that are not used in the `equals()` method when calculating the hash code. The hash code should be overridden in your class if you want to compare objects based on the value of their fields, rather than just their object references. The default behavior of the `hashCode()` method only checks if object references are equal, which may not be sufficient for certain use cases.\">hash code</a> that is unique for each object (object's identity).</p></li></ul>\n<p>Let's look at how they behave. Here's a simple <code class=\"language-java\">Person</code> class with three fields:</p>\n<pre><code class=\"language-java\">class Person {\n\n    private String firstName;\n    private String lastName;\n    private int age;\n\n    // constructor, getters and setters\n}</code></pre>\n<p>There are two objects that basically represent the same person (i.e., the objects are logically equivalent):</p>\n<pre><code class=\"language-java\">Person p1 = new Person(\"John\", \"Smith\", 31);\nPerson p2 = new Person(\"John\", \"Smith\", 31);</code></pre>\n<p>However, the <code class=\"language-java\">equals</code> method considers them to be different since it compares references rather than the values of their fields:</p>\n<pre><code class=\"language-java\">System.out.println(p1.equals(p2)); // false</code></pre>\n<p>The <code class=\"language-java\">hashCode</code> method also says nothing about their equality:</p>\n<pre><code class=\"language-java\">System.out.println(p1.hashCode()); // 242131142\nSystem.out.println(p2.hashCode()); // 1782113663</code></pre>\n<p></p>\n<div class=\"alert alert-primary\"><p>Note, you may see other values than 242131142 and 1782113663!</p></div>\n<p></p>\n<p>So, the default behavior of methods <code class=\"language-java\">equals(Object obj)</code> and <code class=\"language-java\">hashCode()</code> is not enough to compare objects of a custom class by the values of their fields.</p>\n<p>What's interesting is how these methods behave with standard classes, for example, <code class=\"language-java\">String</code> :</p>\n<pre><code class=\"language-java\">String person1 = new String(\"John Smith\");\nString person2 = new String(\"John Smith\");\n\nSystem.out.println(person1.equals(person2)); // true\n\nSystem.out.println(person1.hashCode()); // 2314539\nSystem.out.println(person2.hashCode()); // 2314539</code></pre>\n<p>If we want to define a similar logic for equality testing in the <code class=\"language-java\">Person</code> class, we should override <strong>both</strong> of the described methods. It is not enough to override just one of them.</p>\n<h5 id=\"overriding-equals\">Overriding equals()</h5>\n<p>To test the <strong>logical equality</strong> of objects, we should override the <code class=\"language-java\">equals</code> method of our class. It is not as trivial as it may sound.</p>\n<p>There are some math restrictions placed on the behavior of <code class=\"language-java\">equals</code>, which are listed in the documentation for <code class=\"language-java\">Object</code>.</p>\n<ul><li><p><strong>Reflexivity:</strong> for any non-null reference value <code class=\"language-java\">x</code>, <code class=\"language-java\">x.equals(x)</code> should return  <code class=\"language-java\">true</code>.</p></li><li><p><strong>Symmetry: </strong>for any non-null reference values <code class=\"language-java\">x</code> and <code class=\"language-java\">y</code>, <code class=\"language-java\">x.equals(y)</code> should return <code class=\"language-java\">true</code> if and only if <code class=\"language-java\">y.equals(x)</code> returns <code class=\"language-java\">true</code>.</p></li><li><p><strong>Transitivity:</strong> for any non-null reference values <code class=\"language-java\">x</code>, <code class=\"language-java\">y</code>, and <code class=\"language-java\">z</code>, if <code class=\"language-java\">x.equals(y)</code> returns <code class=\"language-java\">true</code> and <code class=\"language-java\">y.equals(z)</code> returns <code class=\"language-java\">true</code>, then <code class=\"language-java\">x.equals(z)</code> should return <code class=\"language-java\">true</code>.</p></li><li><p><strong>Consistency:</strong> for any non-null reference values <code class=\"language-java\">x</code> and <code class=\"language-java\">y</code>, multiple invocations of <code class=\"language-java\">x.equals(y)</code> consistently return <code class=\"language-java\">true</code> or consistently return <code class=\"language-java\">false</code>, provided that no information used in <code class=\"language-java\">equals</code> comparisons on the objects is modified.</p></li><li><p><strong>Non-nullity:</strong> for any non-null reference value <code class=\"language-java\">x</code>, <code class=\"language-java\">x.equals(null)</code> should return <code class=\"language-java\">false</code>.</p></li></ul>\n<p>To create a method that satisfies the listed restrictions, first, you need to select the field that you want to compare. Then you should perform three tests inside the <code class=\"language-java\">equals</code> method:</p>\n<ol><li><p>if this and other object have the same reference, <strong>the objects are equal</strong>, otherwise — go to step 2;</p></li><li><p>if the other object is <code class=\"language-java\">null</code><strong> </strong>or has an unsuitable type, <strong>the objects are not equal</strong>, otherwise — go to step 3;</p></li><li><p>if all selected fields are equal, <strong>the objects are equal</strong>, otherwise, they are <strong>not equal</strong>.</p></li></ol>\n<p>If you do not perform all of these tests, in some cases, the <code class=\"language-java\">equals</code> method will not work properly.</p>\n<p>Here is a modified class <code class=\"language-java\">Person</code> that overrides the <code class=\"language-java\">equals</code> method. It uses all three fields in comparison.</p>\n<pre><code class=\"language-java\">class Person {\n\n    private String firstName;\n    private String lastName;\n    private int age;\n\n    // constructor, getters and setters\n\n    @Override\n    public boolean equals(Object other) {\n        /* Check this and other refer to the same object */\n        if (this == other) {\n            return true;\n        }\n\n        /* Check other is Person and not null */\n        if (!(other instanceof Person)) {\n            return false;\n        }\n\n        Person person = (Person) other;\n\n        /* Compare all required fields */\n        return age == person.age &amp;&amp; \n                Objects.equals(firstName, person.firstName) &amp;&amp;\n                Objects.equals(lastName, person.lastName);\n    }\n}</code></pre>\n<p>In the example above, we use <code class=\"language-java\">java.util.Objects.equals(obj1, obj2)</code> to check if the string fields are equal. This approach allows us to avoid a <code class=\"language-java\">NullPointerException</code>.</p>\n<p>Below is an example where we test three objects for equality. Two of the objects represent the same person.</p>\n<pre><code class=\"language-java\">Person p1 = new Person(\"John\", \"Smith\", 31); // a person\nPerson p2 = new Person(\"John\", \"Smith\", 31); // the same person\nPerson p3 = new Person(\"Marry\", \"Smith\", 30); // another person\n\nSystem.out.println(p1.equals(p2)); // true\nSystem.out.println(p2.equals(p3)); // false\nSystem.out.println(p3.equals(p3)); // true (reflexivity)</code></pre>\n<p>As you can see, now the <code class=\"language-java\">equals</code> method compares two objects and returns <code class=\"language-java\">true</code> if their fields are equal, otherwise — <code class=\"language-java\">false</code>.</p>\n<h5 id=\"overriding-hashcode\">Overriding hashCode()</h5>\n<p>If you override <code class=\"language-java\">equals</code>, a good practice is to override <code class=\"language-java\">hashCode()</code> as well. Otherwise, your class cannot be used correctly in any collection that applies a hashing mechanism (such as <code class=\"language-java\">HashMap</code>, <code class=\"language-java\">HashSet</code> or <code class=\"language-java\">HashTable</code>).</p>\n<p>Below are three requirements for the <code class=\"language-java\">hashCode()</code> method (taken from the <a href=\"https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">documentation</a>).</p>\n<p>1) Whenever it is invoked on the same object more than once during an execution of a Java application, the <code class=\"language-java\">hashCode</code> method must consistently return the same integer, provided no information used in <code class=\"language-java\">equals</code> comparisons on the object is modified. This integer doesn't have to remain the same from one execution of an application to another.</p>\n<pre><code class=\"language-java\">person1.hashCode(); // 400000 - ok\nperson1.hashCode(); // 400000 - ok\nperson1.hashCode(); // 500000 - not ok\n</code></pre>\n<p>2) If two objects are equal according to the <code class=\"language-java\">equals(Object)</code> method, then calling the <code class=\"language-java\">hashCode</code> method on each of the two objects must produce the same integer result.</p>\n<pre><code class=\"language-java\">person1.equals(person2); // true\nperson1.hashCode() == person2.hashCode(); // false - not ok, it must be true\n</code></pre>\n<p>3) It is not required for unequal objects to produce distinct hash codes. However, the programmer should be aware that producing distinct integer results for unequal objects may improve the performance of hash tables.</p>\n<pre><code class=\"language-java\">person1.equals(person3); // false\nperson1.hashCode() == person3.hashCode(); // true - will work</code></pre>\n<p>The simplest implementation of the <code class=\"language-java\">hashCode()</code> method may look as follows:</p>\n<pre><code class=\"language-java\">@Override\npublic int hashCode() {\n    return 42;\n}</code></pre>\n<p>It always returns the same value and satisfies both required conditions 1 and 2, but does not satisfy the optional condition 3. Unfortunately, this method is very inefficient for industrial programming since it totally degrades the power of hash-based collections. A good hash function tends to generate different hash codes for unequal objects.</p>\n<p>To develop a valid and effective <code class=\"language-java\">hashCode</code> method, we recommend the algorithm proposed by Joshua Bloch in his book \"<strong>Effective Java\"</strong>.</p>\n<ol><li><p>Create a <code class=\"language-java\">int result</code> and assign a <strong>non-zero</strong> value (i.e. <code class=\"language-java\">17</code>).</p></li><li><p>For <em>every field</em> <code class=\"language-java\">f</code> tested in the <code class=\"language-java\">equals()</code> method, calculate a hash code <code class=\"language-java\">code</code>:</p><ol><li><p>Calculate the integer hash code for <code class=\"language-java\">f</code> :</p><ul><li><p>If the field <code class=\"language-java\">f</code> is a <code class=\"language-java\">boolean</code>: calculate <code class=\"language-java\">(f ? 0 : 1)</code>;</p></li><li><p>If the field <code class=\"language-java\">f</code> is a <code class=\"language-java\">byte</code>, <code class=\"language-java\">char</code>, <code class=\"language-java\">short</code> or <code class=\"language-java\">int</code>: calculate <code class=\"language-java\">(int) f</code>;</p></li><li><p>If the field <code class=\"language-java\">f</code> is a <code class=\"language-java\">long</code>: calculate <code class=\"language-java\">(int)(f ^ (f &gt;&gt;&gt; 32))</code>;</p></li><li><p>If the field <code class=\"language-java\">f</code> is a <code class=\"language-java\">float</code>: calculate <code class=\"language-java\">Float.floatToIntBits(f)</code>;</p></li><li><p>If the field <code class=\"language-java\">f</code> is a <code class=\"language-java\">double</code>: calculate <code class=\"language-java\">Double.doubleToLongBits(f)</code> and handle the return value like every long value;</p></li><li><p>If the field <code class=\"language-java\">f</code> is an <em>object</em>: use the result of the <code class=\"language-java\">hashCode()</code> method or 0 if <code class=\"language-java\">f == null</code>;</p></li><li><p>If the field <code class=\"language-java\">f</code> is an <em>array</em>: see every field as a separate element and calculate the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3586\" target=\"_blank\" title=\"In Java, a hash value is a result of a mathematical algorithm applied to a plain-text message. | It is also referred to as a digest. The hash value is a fixed-length string that is generated from the input data, and it is a one-way function, meaning that you cannot revert a hash value to the original value. In Java, you can use the MessageDigest class to create a hash value from a plain-text message. This class contains the method for processing plain-text value into a secure digest message. Hashing is often employed as a part of an overall security strategy. For example, in a database system that stores user profile information, along with each username, the database saves a password hash value or digest, but not the actual user password. This way, even if an attacker gains access to the database, they will not be able to see the actual passwords, only the hash values. Upon login, the user provides their plain-text password, and the system calculates the hash value.\">hash value</a> in a <em>recursive fashion</em>. Then, combine the values as described.</p></li></ul></li><li><p>Combine the hash value <code class=\"language-java\">code</code> with <code class=\"language-java\">result</code> as follows: <code class=\"language-java\">result = 31 * result + code;</code>.</p></li></ol></li><li><p>Return <code class=\"language-java\">result</code> as a hash code of the object.</p></li></ol>\n<p></p>\n<div class=\"alert alert-warning\"><p>It is important, do <strong>NOT include</strong> fields that are not used in <code class=\"language-java\">equals</code> to <strong>this algorithm</strong>.</p></div>\n<p></p>\n<p>Here we apply the described algorithm to the <code class=\"language-java\">Person</code> class.</p>\n<pre><code class=\"language-java\">class Person {\n\n    private String firstName;\n    private String lastName;\n    private int age;\n\n    // constructor, getters and setters\n\n    // overridden equals method\n\n    @Override\n    public int hashCode() {\n        int result = 17;\n        result = 31 * result + (firstName == null ? 0 : firstName.hashCode());\n        result = 31 * result + (lastName == null ? 0 : lastName.hashCode());\n        result = 31 * result + age;\n        return result;\n    }\n}</code></pre>\n<p>Below you can see an example of invoking <code class=\"language-java\">hashCode()</code> for three objects. Two of the objects represent the same person.</p>\n<pre><code class=\"language-java\">Person p1 = new Person(\"John\", \"Smith\", 31);  // a person\nPerson p2 = new Person(\"John\", \"Smith\", 31);  // the same person\nPerson p3 = new Person(\"Marry\", \"Smith\", 30); // another person\n\nSystem.out.println(p1.hashCode()); // 409937238\nSystem.out.println(p2.hashCode()); // 409937238\nSystem.out.println(p3.hashCode()); // 689793455</code></pre>\n<p>As you can see, we have the same hash code for equal objects.</p>\n<p></p>\n<div class=\"alert alert-primary\"><p>Note, since Java 7, we have an <code class=\"language-java\">java.util.Objects.hash(Object... values)</code> utility method for hashing <code class=\"language-java\">Objects.hash(firstName, secondName, age)</code>. It hides all magic constants and null-checks inside.</p></div>\n<p></p>\n<h5 id=\"summary\">Summary</h5>\n<p>The default behavior of the <code class=\"language-java\">equals</code> method provided by the <code class=\"language-java\">java.lang.Object</code> class checks whether objects references are equal. This is not enough if you would like to compare objects by the values of their fields. In this case, you should override the <code class=\"language-java\">equals</code> method in your class.</p>\n<p>The correct implementation should satisfy the following conditions: <strong>reflexivity</strong>, <strong>symmetry, transitivity, consistency, </strong>and <strong>non-nullity</strong>. You should also override the <code class=\"language-java\">hashCode</code> method, taking into account that:</p>\n<ul><li><p>if two objects are equal, they MUST also have the same hash code;</p></li><li><p>if two objects have the same hash code, they do NOT have to be equal too.</p></li></ul>\n<p>While it is good to understand <code class=\"language-java\">hashCode()</code> and <code class=\"language-java\">equals()</code> methods, we do not recommend to implement them manually in industrial programming. Modern IDEs such as IntelliJ IDEA or Eclipse can generate correct implementations for both these methods automatically. This approach will help you to avoid bugs since overriding these methods is quite error-prone.</p>\n<p>If you'd like to know more, read the book \"Effective Java\" by Joshua Bloch.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "the-behavior-of-hashcode-and-equals-methods",
+          "title": "The behavior of hashCode() and equals() methods"
+        },
+        {
+          "id": "overriding-equals",
+          "title": "Overriding equals()"
+        },
+        {
+          "id": "overriding-hashcode",
+          "title": "Overriding hashCode()"
+        },
+        {
+          "id": "summary",
+          "title": "Summary"
+        }
+      ]
+    }
+  }
+}

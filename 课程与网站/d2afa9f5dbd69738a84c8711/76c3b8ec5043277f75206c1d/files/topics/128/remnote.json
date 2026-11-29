@@ -1,0 +1,724 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-128",
+  "title": "Referencing subclass objects",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.251",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Object-oriented programming"
+        }
+      ]
+    },
+    {
+      "id": "category.195",
+      "parentId": "category.251",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Class hierarchies"
+        }
+      ]
+    },
+    {
+      "id": "category.1264",
+      "parentId": "category.195",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Building class hierarchies"
+        }
+      ]
+    },
+    {
+      "id": "topic.128",
+      "parentId": "category.1264",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Referencing subclass objects"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.1",
+      "parentId": "topic.128",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所知，在 Java 中，classes 被组织成一个 hierarchy，这允许我们以不同方式 refer to objects。一个从另一个 class 派生出来的 class 称为 subclass。subclass 所派生自的那个 class 称为 superclass。在本主题中，你将学习 refer to 一个 subclass object 的两种方式。你将了解何时使用 superclass reference 是个好主意，以及你应该记住哪些 restrictions。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.2",
+      "parentId": "topic.128",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如何 refer to 一个 subclass object"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.3",
+      "parentId": "topic.128.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有两种方式 refer to 一个 subclass object："
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.4",
+      "parentId": "topic.128.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**1. 使用 subclass reference**"
+        },
+        {
+          "kind": "text",
+          "value": "：你可以使用 subclass reference 来 refer to 它的 object；"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.5",
+      "parentId": "topic.128.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**2. 使用 superclass reference**"
+        },
+        {
+          "kind": "text",
+          "value": "：你可以使用 superclass 的一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[reference variable](https://hyperskill.org/learn/step/3585)"
+        },
+        {
+          "kind": "text",
+          "value": " 来 refer to 任何派生自该 superclass 的 subclass object，因为一个 subclass 是 superclass 的一个特殊情况。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.6",
+      "parentId": "topic.128.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们考虑一个 class hierarchy 的例子。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.7",
+      "parentId": "topic.128.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Person {\n\n    protected String name;\n    protected int yearOfBirth;\n    protected String address;\n\n    // public getters and setters for all fields\n}\n\nclass Client extends Person {\n\n    protected String contractNumber;\n    protected boolean gold;\n\n    // public getters and setters for all fields\n}\n\nclass Employee extends Person {\n\n    protected Date startDate;\n    protected Long salary;\n\n    // public getters and setters for all fields\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.8",
+      "parentId": "topic.128.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所知，所展示的每个 class 都有一个 default no-args constructor。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.9",
+      "parentId": "topic.128.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在让我们看看 reference 的两种方法在实际中的表现。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.10",
+      "parentId": "topic.128.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "1. "
+        },
+        {
+          "kind": "markdown",
+          "value": "**Subclass reference**"
+        },
+        {
+          "kind": "text",
+          "value": "。我们可以使用 constructor 创建 subclasses 的 instances："
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.11",
+      "parentId": "topic.128.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Person person = new Person(); // the reference is Person, the object is Person\nClient client = new Client(); // the reference is Client, the object is Client\nEmployee employee = new Employee(); // the reference is Employee, the object is Employee"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.12",
+      "parentId": "topic.128.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这种情况下，我们使用了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**subclass references**"
+        },
+        {
+          "kind": "text",
+          "value": "，因为 references 的类型和所创建的 object 是相同的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.13",
+      "parentId": "topic.128.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "2. "
+        },
+        {
+          "kind": "markdown",
+          "value": "**Superclass reference**"
+        },
+        {
+          "kind": "text",
+          "value": "。当使用 constructor 创建 objects 时，我们可以使用对 superclass 的 reference 来 refer to 一个 subclass object："
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.14",
+      "parentId": "topic.128.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Person client = new Client(); // the reference is Person, the object is Client\nPerson employee = new Employee(); // the reference is Person, the object is Employee\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.15",
+      "parentId": "topic.128.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这种情况下，我们使用了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**superclass reference**"
+        },
+        {
+          "kind": "text",
+          "value": "，因为 references 具有 superclass 的类型，而所创建 objects 的实际类型是 subclasses。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.16",
+      "parentId": "topic.128.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "记住："
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.17",
+      "parentId": "topic.128.body.16",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你不能将一个 subclass 的 object assign 给另一个 subclass 的 reference，因为它们不互相 inherit："
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.18",
+      "parentId": "topic.128.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Client whoIsIt = new Employee(); // it's impossible"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.19",
+      "parentId": "topic.128.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你不能将 parent class 的 object assign 给它的 subclass 的 reference："
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.20",
+      "parentId": "topic.128.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Client client = new Person(); // it's impossible too"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.21",
+      "parentId": "topic.128.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "基本规则是这样的：\n如果 class A 是 class B 的 superclass，且 class B 是 class C 的 superclass，那么 class A 的一个 variable 可以 reference 任何派生自该 class 的 object（例如，class B 和 class C 的 objects）。这是可能的，因为每个 subclass object 都是其 superclass 的一个 object，但反之则不然。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.22",
+      "parentId": "topic.128",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "通过 superclass reference 访问 fields 和 methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.23",
+      "parentId": "topic.128.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们可以对任何派生自它的 subclass object 使用 superclass reference。然而，我们无法通过 base class reference 访问 subclass 的特定 members。我们只能访问 object 中由 reference 的类型所定义的那些 members。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.24",
+      "parentId": "topic.128.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里有一个例子；在所考虑的 hierarchy 中，每个 class 都有 getters 和 setters，以便从外部访问 protected fields。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.25",
+      "parentId": "topic.128.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Person employee = new Employee();\n\nemployee.setName(\"Ginger R. Lee\"); // Ok\nemployee.setYearOfBirth(1980); // Ok\nemployee.setSalary(30000); // Compile-time error, the base class \"doesn't know\" about the method\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.26",
+      "parentId": "topic.128.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "superclass "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Person`"
+        },
+        {
+          "kind": "text",
+          "value": " 没有 class "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Employee`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`setSalary`"
+        },
+        {
+          "kind": "text",
+          "value": "。你不能通过 superclass reference invoke 该 method。同样的规则也适用于 fields。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.27",
+      "parentId": "topic.128",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 superclass 和 subclass 之间进行 Casting"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.28",
+      "parentId": "topic.128.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你总是可以把一个 subclass 的 object cast 到它的 superclass。也可能把一个 superclass 类型的 object cast 到一个 subclass，但仅当这个 object 是 this subclass 的一个 instance 时才可能，否则会抛出 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ClassCastException`"
+        },
+        {
+          "kind": "text",
+          "value": "。在把一个 class cast 到它的 subclass 时要小心。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.29",
+      "parentId": "topic.128.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Person person = new Client();\n\nClient clientAgain = (Client) person; // it's ok\nEmployee employee = (Employee) person; // the ClassCastException occurs here\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.30",
+      "parentId": "topic.128.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在成功地把一个 superclass cast 到一个 subclass 之后，我们可以访问 subclass-specific members。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.31",
+      "parentId": "topic.128",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "何时使用 superclass reference"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.32",
+      "parentId": "topic.128.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在实践中何时使用 superclass reference 可能并不那么明显。此外，使用 superclass reference 会对访问 class members 施加一些限制。有两种常见情况："
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.33",
+      "parentId": "topic.128.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "处理一个由来自同一 hierarchy 但具有不同 types 的 objects 组成的 array（或另一个 collection）；"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.34",
+      "parentId": "topic.128.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 method，它接受 base class 的一个 object，但也能处理它的 subclasses 的 objects。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.35",
+      "parentId": "topic.128.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们所做的是把这两种情况合并成一个示例。我们名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`printNames`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 method 接受一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Person`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 array 并显示 names。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.36",
+      "parentId": "topic.128.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static void printNames(Person[] persons) {\n    for (Person person : persons) {\n        System.out.println(person.getName());\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.37",
+      "parentId": "topic.128.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 method 将适用于一个包含 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Person`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Client`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Employee`"
+        },
+        {
+          "kind": "text",
+          "value": " objects 的 array。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.38",
+      "parentId": "topic.128.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Person person = new Employee();\nperson.setName(\"Ginger R. Lee\");\n\nClient client = new Client();\nclient.setName(\"Pauline E. Morgan\");\n\nEmployee employee = new Employee();\nemployee.setName(\"Lawrence V. Jones\");\n\nPerson[] persons = {person, client, employee};\n\nprintNames(persons);"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.39",
+      "parentId": "topic.128.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "输出与我们所期望的完全一致："
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.40",
+      "parentId": "topic.128.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Ginger R. Lee\nPauline E. Morgan\nLawrence V. Jones"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.41",
+      "parentId": "topic.128.body.31",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，base class references 在一些实际情况下有应用。使用 superclass references 的其他情况将在与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**polymorphism**"
+        },
+        {
+          "kind": "text",
+          "value": " 相关的 topics 中考虑。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.42",
+      "parentId": "topic.128",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结论"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.43",
+      "parentId": "topic.128.body.42",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你可以用两种方式引用一个 subclass object，使用 subclass 或 superclass reference。一个 superclass reference 可用于它的任何 subclass objects，但你不能把一个 parent class 的 object 赋给它的 subclass 的 reference。记住，当用 superclass reference 引用 objects 时，你不能 invoke 一个 subclass 的 methods 和 fields。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.44",
+      "parentId": "topic.128.body.42",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你总是可以把一个 subclass 的 object cast 到一个 superclass——反之亦然，但仅当这个 object 确实是这个 subclass 的一个 instance 时。"
+        }
+      ]
+    },
+    {
+      "id": "topic.128.body.45",
+      "parentId": "topic.128.body.42",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在实践中，当处理一个由具有相同 parent class 的 objects 组成的 array 时，或者当存在一个接受 base class 的一个 object 的 method 时，一个 superclass reference 可以被成功应用。你将在与 polymorphism 相关的 topics 中了解 superclass references 的其他情况。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3585",
+    "upstreamTopicId": 128,
+    "originalContentSha256": "a76ed364dd219df54f2d133ae94c40a343cb7c8d4175727b01477c3ab5d87c67"
+  }
+}

@@ -1,0 +1,82 @@
+<p>我们已经覆盖了 synchronized keyword 的基础。主要思想很简单，但正如经常发生的那样，devil is in the details。还有一些更复杂的情况需要理解。让我们通过例子来看它们。</p> <h5 id="a-synchronized-counter">一个 synchronized counter</h5><p>这里有一个例子。它是一个 synchronized counter，带有两个 synchronized instance methods：<code class="language-java">increment</code> 和 <code class="language-java">getValue</code>。</p><pre><code class="language-java">class SynchronizedCounter {
+    
+    private int count = 0;
+
+    public synchronized void increment() {
+        count++;
+    }
+
+    public synchronized int getValue() {
+        return count;
+    }
+}</code></pre><p>当多个 threads 在同一个 instance 上 invoke <code class="language-java">increment</code> 时，不会出现问题，因为 <strong>synchronized</strong> keyword 保护着 shared field。一次只有一个 thread 能 change 这个 field。其他 threads 会等待，直到当前 thread releases 这个 monitor。对变量 <code class="language-java">count</code><strong> </strong>的所有 changes 都是 visible 的。</p><p><em>Java Language Specification</em> 保证，如果一个 thread 所做的 changes 对其他 threads 是 visible 的，前提是它们 synchronize 在同一个 monitor 上。具体来说，如果一个 thread 在一个 <a class="theory-lookup not-relevant" href="/learn/step/36501" rel="noopener noreferrer nofollow" target="_blank" title="In Java, shared data refers to the data that is accessible and can be modified by multiple threads within the same application. | This common memory space, called the heap, allows threads to communicate and share data through object references. However, accessing shared data from multiple threads can lead to visibility and atomicity issues. For instance, a thread may not see changes made to shared data by another thread, or it may see an intermediate value during a non-atomic operation. These problems can result in incorrect results, as demonstrated by the example where two threads increment a static field, but the final value is not as expected.">shared data</a>（例如一个 variable）中 change 了内容，并且在一个 <a class="theory-lookup not-relevant" href="/learn/step/36501" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a synchronized block is a section of code within a method that is synchronized for thread safety. | It uses the `synchronized` keyword, followed by the object that will be used as the lock, and then the code block to be synchronized. Only one thread can execute the code in a synchronized block at a time, ensuring that concurrent access to shared resources is controlled and that no two threads can modify the shared data simultaneously. This is useful when you want to synchronize only a specific part of a method, rather than the entire method.">synchronized block</a> 或 method 中 releases 这个 monitor，那么其他 threads 在 acquiring 同一个 monitor 之后就能看到所有 changes。</p><p>方法 <code class="language-java">getValue</code> 不 modify 这个 field；它只 reads 当前值。我们 synchronize 这个方法，以便 reading thread 总是 gets 实际值。没有 synchronization，就无法保证 reading thread 会 see <code class="language-java">count</code> 的更新值。</p><p>这里有一个名为 <code class="language-java">Worker</code> 的 class，它 extends <code class="language-java">Thread</code>。这个 class 接收一个 <code class="language-java">SynchronizedCounter</code> 的 instance，并 calls 方法 <code class="language-java">increment</code> 10,000,000 次。</p><pre><code class="language-java">class Worker extends Thread {
+
+    private final SynchronizedCounter counter;
+
+    public Worker(SynchronizedCounter counter) {
+        this.counter = counter;
+    }
+
+    @Override
+    public void run() {
+        for (int i = 0; i &lt; 10_000_000; i++) {
+            counter.increment();
+        }
+    }
+}</code></pre><p>以下代码创建一个 <code class="language-java">SynchronizedCounter</code> 的 instance，starts threads，并 prints 结果。</p><pre><code class="language-java">SynchronizedCounter counter = new SynchronizedCounter();
+
+Worker worker1 = new Worker(counter);
+Worker worker2 = new Worker(counter);
+
+worker1.start();
+worker2.start();
+
+worker1.join();
+worker2.join();
+
+System.out.println(counter.getValue()); // the result is 20_000_000</code></pre><p>有时，在以下这些情况下，你不需要 synchronize 那些只 read shared data 的 methods（包括 getters）：</p><ul><li><p>当你确定 reading thread 在读取一个 field 之前，在所有 writing threads 上都成功 returns from <code class="language-java">join</code>。这适用于上面的代码，所以我们可以从 <code class="language-java">getValue</code> 中移除 synchronized keyword。</p></li></ul><ul><li><p>当一个 shared field 使用 <code class="language-java">volatile</code> keyword 时。<strong> </strong>在这种情况下，你总是会 see 这个 field 的实际值。</p></li></ul><p>在决定不 synchronize read methods 时要小心。</p> <h5 id="one-monitor-and-multiple-synchronized-methods-and-blocks">一个 monitor 与多个 synchronized methods 和 blocks</h5><p><strong>重要：</strong>一个 object 或一个 class 只有一个 monitor，并且只有一个 thread 能在同一个 monitor 上 execute synchronized code。</p><p>这意味着，如果一个 class 有多个 synchronized <a class="theory-lookup not-relevant" href="/learn/step/36501" rel="noopener noreferrer nofollow" target="_blank" title="In Java, an instance method is a method that belongs to each object created of a particular class. | It can access fields of the specific object of the class. For example, if we have a class with two instance methods: method1() and method2(), and two objects: object1 and object2, the output of these methods will be different for each object because they have different values for the fields. To use an instance method, you must first create an object.">instance methods</a>，并且一个 thread invokes 其中一个，那么其他 threads 在第一个 thread releases 这个 instance 的 monitor 之前，不能在同一个 instance 上 execute 这些 methods 中的任何一个。</p><p>这里有一个例子：一个带有三个 instance methods 的 class。两个 methods 是 synchronized 的，第三个有一个内部的 synchronized block。两个 methods 和这个 block 都 synchronize 在 <code class="language-java">this</code> instance 的 monitor 上。</p><pre><code class="language-java">class SomeClass {
+    public synchronized void method1() {
+        // do something useful
+    }
+
+    public synchronized void method2() {
+        // do something useful
+    }
+
+    public void method3() {
+        synchronized (this) {
+            // do something useful
+        }
+    }
+}</code></pre><p>如果一个 thread invokes <code class="language-java">method1</code> 并 executes 方法内部的 statements，那么其他 thread 不能 execute <code class="language-java">method2</code> 内部的 statements，也不能 execute <code class="language-java">method3</code> 中 synchronized block 内的 statements，因为 <code class="language-java">this</code> monitor 已经被 acquired。这些 threads 会等待 monitor 的 release。</p><p>当使用一个 class monitor 时，同样的行为也是正确的。</p> <h5 id="reentrant-synchronization">Reentrant synchronization</h5><p>一个 thread 不能 acquire 另一个 thread 拥有的 lock。但一个 thread 可以 acquire 它已经拥有的 lock。这种行为被称为 <a class="theory-lookup not-relevant" href="/learn/step/36501" rel="noopener noreferrer nofollow" target="_blank" title="In Java, reentrant synchronization refers to a thread's ability to acquire a lock that it already owns. | This behavior is in contrast to acquiring a lock owned by another thread, which is not allowed. Reentrant synchronization allows a thread to enter a synchronized block or method even if it already holds the lock, as long as the lock is acquired on the same object. This is demonstrated in the example where a thread can invoke another synchronized method while it is in a synchronized method, as both methods are synchronized on the same object."><strong>reentrant synchronization</strong></a>。</p><p>看一下下面的 example：</p><pre><code class="language-java">class SomeClass {
+
+    public static synchronized void method1() {
+        method2(); // legal invocation because a thread has acquired monitor of SomeClass
+    }
+
+    public static synchronized void method2() {
+        // do something useful
+    }
+}</code></pre><p>上面的 code 是正确的。当一个 thread 位于 <code class="language-java">method1</code> 内部时，它可以 invoke <code class="language-java">method2</code>，因为这两个 methods 都在同一个 object（<code class="language-java">SomeClass.class</code>）上 synchronized。</p> <h5 id="fine-grained-synchronization">Fine-grained synchronization</h5><p>有时一个 class 有几个从不一起使用的 fields。可以用同一个 monitor 来保护这些 fields，但在这种情况下，尽管它们相互独立，也只有一个 thread 能访问其中一个 field。为了提高 concurrency rate，可以使用一种以额外 objects 作为 monitors 的 idiom。</p><p>下面是一个 example：一个带有两个 methods 的 class。这个 class 在一个特殊 field 中存储对每个 method 的 calls 次数。</p><pre><code class="language-java">class SomeClass {
+    private int numberOfCallingMethod1 = 0;
+    private int numberOfCallingMethod2 = 0;
+
+    private final Object lock1 = new Object(); // an object for locking
+    private final Object lock2 = new Object(); // another object for locking
+
+    public void method1() {
+        System.out.println("method1...");
+
+        synchronized (lock1) {
+            numberOfCallingMethod1++;
+        }
+    }
+
+    public void method2() {
+        System.out.println("method2...");
+        
+        synchronized (lock2) {
+            numberOfCallingMethod2++;
+        }
+    }
+}</code></pre><p>如你所见，这个 class 有两个额外的 fields，它们是用于为每个 <a class="theory-lookup not-relevant" href="/learn/step/36501" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a critical section is a region of code that accesses shared resources and should not be executed by more than one thread at the same time. | Shared resources can be variables, files, input/output ports, databases, or other types of resources. For example, if a class has a static field named two thread increment, and two threads increment it, sometimes a thread may see an intermediate value of the non-atomic operation. This is a visibility and atomicity problem that can occur while working with shared data. To prevent this, Java provides a mechanism called thread synchronization. Each object in Java has an associated implicit monitor that controls concurrent access to the object. A thread can acquire a monitor, and while it holds the monitor, other threads cannot acquire it. They will wait until the owner (the thread that acquired the monitor) releases it. This mechanism allows programmers to protect critical sections from being accessed by multiple threads concurrently.">critical section</a> 分离 monitors 的 locks。</p><p>如果我们有一个该 class 的 instance，一个 thread 可以在第一个 method 的 synchronized block 内工作，同时另一个 thread 可以在第二个 method 的 synchronized block 内工作。</p> <h5 id="synchronization-and-performance-of-programs">Synchronization 与程序的 performance</h5><p>记住，由 synchronization mechanism 保护的 code 在同一时间只能由一个 thread 执行。这会降低程序的 parallelism 和 responsiveness。</p><p>不要 synchronize 你所有的 code。尽量只在确实必要时使用 synchronization。确定要 synchronized 的 code 的小部分。有时，与其 synchronizing 整个 method（如果该 method 很复杂），不如使用一个 synchronization block。</p>

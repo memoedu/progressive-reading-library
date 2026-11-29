@@ -1,0 +1,1085 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-1495",
+  "title": "Comparable",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.251",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Object-oriented programming"
+        }
+      ]
+    },
+    {
+      "id": "category.195",
+      "parentId": "category.251",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Class hierarchies"
+        }
+      ]
+    },
+    {
+      "id": "category.1267",
+      "parentId": "category.195",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Interfaces and abstract classes"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495",
+      "parentId": "category.1267",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Comparable"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.1",
+      "parentId": "topic.1495",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在处理 data 时，你很可能需要以方便的方式对它进行 order。例如，你可能需要将 numbers 按 ascending order 排列、将 lines 按 alphabetical order 分组，并按 date、按 price 或按其他 custom characteristics 来 organize 你所处理的任何内容。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.2",
+      "parentId": "topic.1495",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 Java 中，可以为任何类型的 data implement 各种 sorting algorithms。如果你必须处理 custom types、对 collection 的 elements 进行 sort，并尝试 compare 那些并非直接 comparable 的 objects，该怎么办？这正是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 派上用场的地方。在本主题中，我们将全面学习这个 interface 及其 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`compareTo()`"
+        },
+        {
+          "kind": "text",
+          "value": " method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.3",
+      "parentId": "topic.1495",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为 compare 做准备"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.4",
+      "parentId": "topic.1495.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们看一个例子。我们创建了一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Integer`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[list](https://hyperskill.org/learn/step/14456)"
+        },
+        {
+          "kind": "text",
+          "value": "，添加了一些 elements，然后对它们进行了 sort。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.5",
+      "parentId": "topic.1495.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static void main(String[] args) {\n    List<Integer> list = new ArrayList<>();\n    list.add(55);\n    list.add(13);\n    list.add(47);\n\n    Collections.sort(list);\n    System.out.println(list);\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.6",
+      "parentId": "topic.1495.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "正如预期的那样，我们得到："
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.7",
+      "parentId": "topic.1495.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "[13, 47, 55]"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.8",
+      "parentId": "topic.1495.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在，让我们创建一个简单的 class "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Car `"
+        },
+        {
+          "kind": "text",
+          "value": "，在其中我们想按 cars 的 numbers 对它们进行 sort。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.9",
+      "parentId": "topic.1495.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class Car {\n    private int number;\n    private String model;\n    private String color;\n    private int weight;\n\n    // constructor\n\n    // getters, setters\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.10",
+      "parentId": "topic.1495.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在我们尝试为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`main`"
+        },
+        {
+          "kind": "text",
+          "value": " method 编写一些代码，创建我们的 collection 并使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collections.sort()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 对它进行 sort。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.11",
+      "parentId": "topic.1495.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static void main(String[] args) {\n    List<Car> cars = new ArrayList<>();\n    Car car1 = new Car(876, \"BMW\", \"white\", 1400);\n    Car car2 = new Car(345, \"Mercedes\", \"black\", 2000);\n    Car car3 = new Car(470, \"Volvo\", \"blue\", 1800);\n    cars.add(car1);\n    cars.add(car2);\n    cars.add(car3);\n\n    Collections.sort(cars);\n    System.out.println(cars);\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.12",
+      "parentId": "topic.1495.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结果，我们得到一个 compilation error："
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.13",
+      "parentId": "topic.1495.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "The method sort(List<T>) in the type Collections \n  is not applicable for the arguments (ArrayList<Car>)"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.14",
+      "parentId": "topic.1495.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "原因在于，像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Integer`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`String`"
+        },
+        {
+          "kind": "text",
+          "value": " 等标准 classes 实现了一个特殊的 interface，因此我们可以毫无问题地 compare 它们。至于我们的 custom class "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Car`"
+        },
+        {
+          "kind": "text",
+          "value": "，它并非如此工作。让我们看看如何修复这一点。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.15",
+      "parentId": "topic.1495",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Comparable interface"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.16",
+      "parentId": "topic.1495.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " 提供了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`compareTo()`"
+        },
+        {
+          "kind": "text",
+          "value": " method，它允许将一个 object 与同类型的其他 objects 进行 compare。同样重要的是遵守这些条件：所有 objects 都能以最广泛使用的方式与同类型的其他 objects 进行 compare，这意味着 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`compareTo()`"
+        },
+        {
+          "kind": "text",
+          "value": " 应当与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals`"
+        },
+        {
+          "kind": "text",
+          "value": " method 保持一致。一个 data 序列具有 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**[natural ordering](https://hyperskill.org/learn/step/14456)**"
+        },
+        {
+          "kind": "text",
+          "value": "，如果对于每对 2 elements "
+        },
+        {
+          "kind": "markdown",
+          "value": "`a`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`b`"
+        },
+        {
+          "kind": "text",
+          "value": "，其中 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`a`"
+        },
+        {
+          "kind": "text",
+          "value": " 位于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`b`"
+        },
+        {
+          "kind": "text",
+          "value": " 的左侧，该条件为真："
+        },
+        {
+          "kind": "markdown",
+          "value": "`a.compareTo(b) <= 0`"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.17",
+      "parentId": "topic.1495.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "理解如何 compare 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Integer`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`String`"
+        },
+        {
+          "kind": "text",
+          "value": " 很容易，因为它们已经实现了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " interface，但我们如何 compare 我们 custom type 的 objects 呢？我们可以根据任务以不同方式进行。我们可以按任意单个 field 或多个 fields 对它们进行 compare。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.18",
+      "parentId": "topic.1495.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了能够进行 sort，我们必须使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 重写我们的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Car`"
+        },
+        {
+          "kind": "text",
+          "value": " class。例如，我们可以按 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Car`"
+        },
+        {
+          "kind": "text",
+          "value": " objects 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`number`"
+        },
+        {
+          "kind": "text",
+          "value": " 对它们进行 compare。以下是你如何 implement 它："
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.19",
+      "parentId": "topic.1495.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class Car implements Comparable<Car> {\n\n    private int number;\n    private String model;\n    private String color;\n    private int weight;\n\n    // constructor\n\n    // getters, setters\n\n    @Override\n    public int compareTo(Car otherCar) {\n        return Integer.valueOf(getNumber()).compareTo(otherCar.getNumber());\n    }\n\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.20",
+      "parentId": "topic.1495.body.15",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在如果我们运行我们的新代码，就会得到正确的结果。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.21",
+      "parentId": "topic.1495",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Implementing the compareTo method"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.22",
+      "parentId": "topic.1495.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们谈谈 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`compareTo()`"
+        },
+        {
+          "kind": "text",
+          "value": " method。它将当前 object 与作为 parameter 传入的 object 进行 compare。为了正确地 implement 它，我们需要确保该 method 返回："
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.23",
+      "parentId": "topic.1495.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个正整数（例如 1），如果当前 object 更大；"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.24",
+      "parentId": "topic.1495.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个负整数（例如 -1），如果当前 object 更小；"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.25",
+      "parentId": "topic.1495.body.22",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "零，如果它们相等。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.26",
+      "parentId": "topic.1495.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面你可以看到一个示例，展示 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`compareTo()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Integer`"
+        },
+        {
+          "kind": "text",
+          "value": " class 中是如何 implement 的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.27",
+      "parentId": "topic.1495.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "@Override\npublic int compareTo(Integer anotherInteger) {\n    return compare(this.value, anotherInteger.value);\n}\n\npublic static int compare (int x, int y) {\n    return (x < y) ? -1 : ((x == y) ? 0 : 1);\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.28",
+      "parentId": "topic.1495.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "对于实现 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`compareTo()`"
+        },
+        {
+          "kind": "text",
+          "value": " method，还有一些其他规则。为了演示它们，设想我们有一个名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Coin:`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 class"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.29",
+      "parentId": "topic.1495.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Coin implements Comparable<Coin> {\n    private final int nominalValue;    // nominal value\n    private final int mintYear;        // the year the coin was minted\n\n    Coin(int nominalValue, int mintYear) {\n        this.nominalValue = nominalValue;\n        this.mintYear = mintYear;\n    }\n\n    @Override\n    public int compareTo(Coin other) {\n        // This method we have to implement\n    }\n\n    // We consider two coins equal if they have the same nominal value\n    @Override\n    public boolean equals(Object that) {\n        if (this == that) return true;\n        if (that == null || getClass() != that.getClass()) return false;\n        Coin coin = (Coin) that;\n        return nominalValue == coin.nominalValue;\n    }\n\n    // getters, setters, hashCode and toString\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.30",
+      "parentId": "topic.1495.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们创建一些 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Coin`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 objects。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.31",
+      "parentId": "topic.1495.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public static void main(String[] args) {\n\n    Coin big = new Coin(25, 2006);\n    Coin medium1 = new Coin(10, 2016);\n    Coin medium2 = new Coin(10, 2001);\n    Coin small = new Coin(2, 2000);\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.32",
+      "parentId": "topic.1495.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "其中一条规则是让 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`compareTo()`"
+        },
+        {
+          "kind": "text",
+          "value": " implementation 与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 的 implementation 保持一致。例如："
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.33",
+      "parentId": "topic.1495.body.32",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`medium1.compareTo(medium2) == 0`"
+        },
+        {
+          "kind": "text",
+          "value": " 应当具有与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`medium2.equals(medium1)`"
+        },
+        {
+          "kind": "text",
+          "value": " 相同的 boolean value"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.34",
+      "parentId": "topic.1495.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果我们 compare 我们的 coins，并且 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`big`"
+        },
+        {
+          "kind": "text",
+          "value": " is bigger than "
+        },
+        {
+          "kind": "markdown",
+          "value": "`medium1`"
+        },
+        {
+          "kind": "text",
+          "value": " 且 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`medium1`"
+        },
+        {
+          "kind": "text",
+          "value": " is bigger than "
+        },
+        {
+          "kind": "markdown",
+          "value": "`small`"
+        },
+        {
+          "kind": "text",
+          "value": "，那么 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`big`"
+        },
+        {
+          "kind": "text",
+          "value": " is bigger than "
+        },
+        {
+          "kind": "markdown",
+          "value": "`small`"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.35",
+      "parentId": "topic.1495.body.34",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`(big.compareTo(medium1) > 0 && medium1.compareTo(small) > 0)`"
+        },
+        {
+          "kind": "text",
+          "value": " implies "
+        },
+        {
+          "kind": "markdown",
+          "value": "`big.compareTo(small) > 0`"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.36",
+      "parentId": "topic.1495.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`big`"
+        },
+        {
+          "kind": "text",
+          "value": " is bigger than "
+        },
+        {
+          "kind": "markdown",
+          "value": "`small`"
+        },
+        {
+          "kind": "text",
+          "value": "，因此 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`small`"
+        },
+        {
+          "kind": "text",
+          "value": " is smaller than "
+        },
+        {
+          "kind": "markdown",
+          "value": "`big`"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.37",
+      "parentId": "topic.1495.body.36",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`big.compareTo(small) > 0`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`small.compareTo(big) < 0`"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.38",
+      "parentId": "topic.1495.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`medium1`"
+        },
+        {
+          "kind": "text",
+          "value": " is equal to "
+        },
+        {
+          "kind": "markdown",
+          "value": "`medium2`"
+        },
+        {
+          "kind": "text",
+          "value": "，它们都必须分别 bigger or smaller than "
+        },
+        {
+          "kind": "markdown",
+          "value": "`small`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`big`"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.39",
+      "parentId": "topic.1495.body.38",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`medium1.compareTo(medium2) == 0`"
+        },
+        {
+          "kind": "text",
+          "value": " implies that "
+        },
+        {
+          "kind": "markdown",
+          "value": "`big.compareTo(medium1) > 0`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`big.compareTo(medium2) > 0`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`small.compareTo(medium1) < 0`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`small.compareTo(medium2) < 0`"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.40",
+      "parentId": "topic.1495.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这将确保我们可以在 sorted sets 和 sorted maps 中安全地使用这样的 objects。"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.41",
+      "parentId": "topic.1495.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这种情况下，如果我们按 nominal value 来 compare 我们的 coins，就能满足所有这些 requirements："
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.42",
+      "parentId": "topic.1495.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Coin implements Comparable<Coin> {\n\n    // fields, constructor, equals, hashCode, getters and setters\n\n    @Override\n    public int compareTo(Coin other) {\n        if (nominalValue == other.nominalValue) {\n            return 0;\n        } else if (nominalValue < other.nominalValue) {\n            return -1;\n        } else {\n            return 1;\n        }\n    }\n\n    @Override\n    public String toString() {\n        return \"Coin{nominal=\" + nominalValue + \", year=\" + mintYear + \"}\";\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.43",
+      "parentId": "topic.1495.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在我们可以把这些 coins 添加到一个 list 中并对它们进行 sort："
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.44",
+      "parentId": "topic.1495.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "List<Coin> coins = new ArrayList<>();\n\ncoins.add(big);\ncoins.add(medium1);\ncoins.add(medium2);\ncoins.add(small);\n\nCollections.sort(coins);\ncoins.forEach(System.out::println);"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.45",
+      "parentId": "topic.1495.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 output 中，我们可以看到这些 coins 已被成功 sorted："
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.46",
+      "parentId": "topic.1495.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Coin{nominal=2, year=2000}\nCoin{nominal=10, year=2016}\nCoin{nominal=10, year=2001}\nCoin{nominal=25, year=2006}"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.47",
+      "parentId": "topic.1495",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.1495.body.48",
+      "parentId": "topic.1495.body.47",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在本主题中，我们探讨了如何在自定义 classes 中使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Comparable`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 来定义 natural ordering algorithms。我们还学习了如何正确实现 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`compareTo`"
+        },
+        {
+          "kind": "text",
+          "value": " method。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/14456",
+    "upstreamTopicId": 1495,
+    "originalContentSha256": "5543512bdadf50be310ce5985079a6e2f2d7bdb1844ab336c606a719acce03ad"
+  }
+}

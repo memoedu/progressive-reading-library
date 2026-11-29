@@ -1,0 +1,94 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/3636",
+  "knowledge_graph": {
+    "current_topic_id": 173,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      174,
+      173
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / File processing / Reading files",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 174,
+        "parent_id": 1215,
+        "title": "File processing",
+        "url": "https://hyperskill.org/knowledge-map/174"
+      }
+    ]
+  },
+  "topic": {
+    "id": 173,
+    "title": "Reading files",
+    "theory": 3636,
+    "parent_id": 174,
+    "depth": 5,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      65,
+      172
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 3636,
+    "title": "Reading files",
+    "topic": 173,
+    "topic_theory": 3636,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:38:14.305000Z",
+    "content_updated_at": "2025-02-13T11:09:46.347000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>The standard Java class library provides several ways to read data from files. Some of them are quite old, others have appeared recently. In this topic, we will consider only two basic methods, which is quite enough for now. You can choose the one that is most suitable for you.</p><h5 id=\"reading-data-using-scanner\">Reading data using Scanner</h5><p>It is possible to use <code class=\"language-java\">java.util.Scanner</code> to read data from files. This class is a high-level approach to reading input data. It allows reading primitive types or strings by using <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3636\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, a regular expression (regex) is a sequence of characters that specifies a set of strings and is used to search, edit, and manipulate text. | Java has built-in support for regular expressions, with the String class having a special method called matches() that takes a regular expression pattern as an argument and checks whether the string matches this pattern. Regular expressions are a powerful tool for processing strings in Java, as they allow you to define common patterns using regular characters and special characters, and then check whether strings match these patterns.\">regular expressions</a>.</p><p>First of all, we need to create an instance of <code class=\"language-java\">java.io.File</code> and then an instance of <code class=\"language-java\">Scanner</code> passing the file object. After that, we can get data from the file by using the scanner in the same way as we read from the standard input.</p><p>Suppose you have a string called <code class=\"language-java\">pathToFile</code>. It keeps the path to a file that contains a sequence of numbers separated by spaces.</p><p>Let's create a file object and then a scanner to read data from the file.</p><pre><code class=\"language-java\">File file = new File(pathToFile);\nScanner scanner = new Scanner(file); // it throws FileNotFoundException (checked)</code></pre><p>When you create an instance of <code class=\"language-java\">Scanner</code> passing a file, you must handle the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3636\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, checked exceptions are a type of exception that must be handled or declared in the method where they can be thrown. | They are represented by the `Exception` class, excluding the `RuntimeException` subclass. The compiler checks if the programmer has explicitly handled or declared the occurrence of such exceptions in a program. If a method throws a checked exception, it must be declared using the `throws` keyword in the method's declaration. If not, the program will not compile. A common example of a checked exception is the `FileNotFoundException`, which is a subclass of `IOException`.\">checked exception</a> <code class=\"language-java\">FileNotFoundException</code>. You can also declare the method as throwing this exception.</p><p>Now, we can use methods of <code class=\"language-java\">Scanner</code> to read data as strings, integers and so on.</p><p>Let's read a line from the file</p><pre><code class=\"language-java\">while (scanner.hasNext()) {\n    System.out.print(scanner.nextLine());\n}</code></pre><p>This code reads each line from the file and outputs it to the standard output.</p><p>After using a scanner, we should close the object to avoid <a href=\"https://en.wikipedia.org/wiki/Resource_leak\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">leaks</a>. A convenient way to close scanners and handle exceptions is to use the <strong>try-with-resources</strong> statement as below.</p><p>The full example of <code class=\"language-java\">Scanner</code> usage is presented below:</p><pre><code class=\"language-java\">File file = new File(pathToFile);\n \ntry (Scanner scanner = new Scanner(file)) {\n    while (scanner.hasNext()) {\n        System.out.print(scanner.nextLine() + \" \");\n    }\n} catch (FileNotFoundException e) {\n    System.out.println(\"No file found: \" + pathToFile);\n}</code></pre><p>Then, for a file containing:</p><pre><code class=\"language-java\">first line\nsecond line\nthird line</code></pre><p>The program outputs to the console the following result:</p><pre><code class=\"language-java\">first line second line third line</code></pre><p>The scanner also allows you to read integers, boolean, doubles, and other types. The corresponding methods have names like <code class=\"language-java\">nextInt</code>, <code class=\"language-java\">nextBoolean</code> and etc. In case no new data is available the <code class=\"language-java\">next</code> methods throw <code class=\"language-java\">java.util.NoSuchElementException</code>.</p><p>Instead of displaying the read data in the standard output, you can store it in an array or a string.</p><h5 id=\"reading-all-text-from-a-file-as-a-single-string\">Reading all text from a file as a single string</h5><p>Within this topic, we will confine ourselves to learning how to read an entire text file. Note that this method should be used only for<em> small text files</em>. By small we mean that their size is smaller than the RAM available to the JVM. That's more than enough for learning and performing small tasks.</p><p>First of all, make the following imports:</p><pre><code class=\"language-java\">import java.nio.file.Files;\nimport java.nio.file.Paths;</code></pre><p>The <code class=\"language-java\">Files</code> class consists of methods that operate on files, the <code class=\"language-java\">Paths</code> class contains a set of methods that return a special object to represent the path to a file.</p><p>The following method returns all text from a specified file:</p><pre><code class=\"language-java\">public static String readFileAsString(String fileName) throws IOException {\n    return new String(Files.readAllBytes(Paths.get(fileName)));\n}</code></pre><p>Let's try to use the method <code class=\"language-java\">readFileAsString</code> to read the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3636\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, a source code is the human-readable text version of a program written in the Java programming language. | It is typically stored in a file with a .java extension and can be edited using a text editor or an Integrated Development Environment (IDE). The source code is compiled by the Java compiler into bytecode, which is a low-level, platform-independent representation of the program. This bytecode can then be executed by the Java Virtual Machine (JVM) on any platform that has a JVM installed. The source code can also be decompiled back into readable Java code using a decompiler.\">source code</a> from the file <code class=\"language-java\">HelloWorld.java</code> and print it to the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/3636\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, a standard output is a receiver to which a program can send information in the form of text. | It is supported by all common operating systems and Java provides a special object, `System.out`, to work with the standard output. This object is often used to print data, with the `println()` method displaying the passed string followed by a new line on the screen. Standard output is a way for a program to write data to a destination, which can be a console, a file, or even a web socket. It is important to note that there are two types of streams: byte and character.\">standard output</a>. <code class=\"language-java\">HelloWorld.java</code> contains a traditional basic program mentioned in one of the earliest topics \"The first program\".</p><pre><code class=\"language-java\">import java.io.IOException;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class ReadingFileDemo {\n    public static String readFileAsString(String fileName) throws IOException {\n        return new String(Files.readAllBytes(Paths.get(fileName)));\n    }\n\n    public static void main(String[] args) {\n        String pathToHelloWorldJava = \"/home/username/Projects/hello-world/HelloWorld.java\";\n        try {\n            System.out.println(readFileAsString(pathToHelloWorldJava));\n        } catch (IOException e) {\n            System.out.println(\"Cannot read file: \" + e.getMessage());\n        }\n    }\n}</code></pre><p>It prints the source code:</p><pre><code class=\"language-java\">package org.hyperskill;\n\npublic class HelloWorld {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, world!\");\n    }\n}</code></pre><p><strong>Note </strong>that it is not difficult to modify the code above so that it would read the path to the target file from the standard input instead of hardcoding it.</p><h5 id=\"conclusion\">Conclusion</h5><p>The method using <code class=\"language-java\">java.util.Scanner</code> is convenient for reading various data types from a file. When reading using <code class=\"language-java\">Scanner</code>, you need to handle the <code class=\"language-java\">FileNotFoundException</code> exception or declare it. It is recommended to close the Scanner after use with <strong>try-with-resources</strong>. The method using the <code class=\"language-java\">Files </code>and <code class=\"language-java\">Paths </code>classes provides the ability to read the entire text from a file as a single string. Reading the entire text from a file as a single string is suitable for small files.These methods provide convenient tools for working with files in Java.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "reading-data-using-scanner",
+          "title": "Reading data using Scanner"
+        },
+        {
+          "id": "reading-all-text-from-a-file-as-a-single-string",
+          "title": "Reading all text from a file as a single string"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

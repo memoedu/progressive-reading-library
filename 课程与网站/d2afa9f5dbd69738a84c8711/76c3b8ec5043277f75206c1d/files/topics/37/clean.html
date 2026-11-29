@@ -1,0 +1,100 @@
+<p><strong>Method overloading</strong> 是一个 programming concept，它允许你设计众多 methods，这些 methods 共享同一个 name 但具有不同的 arguments。当一个 method 被调用时，语言根据所给 arguments 的 number、types 和 order 来决定运行哪个版本的 method。借助 method overloading，你可以声明同一个 name 的不同版本的 method，从而创建更简洁、更易理解的 code，同时仍能处理各种 inputs。</p>
+<p>Overloading 允许你改变一个 method 的 signature：parameters 的 number、它们的 type，或两者。如果 methods 具有相同的 name，但 parameters 的 number 或 type 不同，那么它们就是 <strong>overloaded</strong>。这意味着你可以通过传递不同的 arguments 来以同一个 name 调用不同的 methods。</p>
+<h5 id="what-is-a-method-signature">什么是 method signature？</h5>
+<p>一个 <a class="theory-lookup not-relevant" href="/learn/step/3525" target="_blank" title="In Java, a method signature is a unique identifier for a method that comprises the method's name and its argument type. | It specifies the number, type, and order of parameters that a method expects as input. Method signatures are used to distinguish between methods with the same name that take various kinds or quantities of parameters and may be overloaded. When a method is called, the compiler compares its signature to the method signatures of the method specifications to identify which method was called.">method signature</a> 是一个 method 的唯一标识符，它由该 method 的 name 和它的 argument types 组成。它指定了一个 method 作为 arguments 所期望的 parameters 的 number、type 和 order，以确定它的 input。</p>
+<pre><code class="language-java">public int sum(int a, int b)
+</code></pre>
+<p>这里，method name 是 "sum"，它接受两个名为 "a" 和 "b" 的 integer parameters。这个 signature 表明 "sum" function 接受两个 integer inputs。Method signatures 用于区分具有相同 name 但接受不同种类或数量 parameters 的 methods，并因此可能被 overloaded。当一个 method 被调用时，<a class="theory-lookup not-relevant" href="/learn/step/3525" target="_blank" title="In Java, a compiler is a program that takes Java source code and converts it into bytecode, which is an intermediate representation of the program. | This bytecode is stored in a .class file and can be executed by the Java Virtual Machine (JVM). The compiler is responsible for catching and reporting any compile-time errors in the source code, such as syntax errors or mismatched method declarations. Additionally, modern IDEs often include static code analyzers that work with the compiler to identify potential errors and provide suggestions for improving the code before the compilation process even begins.">compiler</a> 将它的 signature 与 method specification 的 method signature 进行比较，以识别哪个 method 被调用。</p>
+<h5 id="how-to-overload-methods">如何 overload methods</h5>
+<p>作为例子，让我们考虑来自标准 class <code class="language-java">Math</code> 的一些 overloaded methods：</p>
+<pre><code class="language-java">public static int abs(int a) { return (a &lt; 0) ? -a : a; }
+
+public static float abs(float a) { return (a &lt;= 0.0F) ? 0.0F - a : a; }</code></pre>
+<p>由于这些 methods 中一个具有 integer parameter，另一个具有 float parameter，但它们具有相同的 name，所以它们使用了 method overloading。</p>
+<p>不可能声明多个具有相同 signature（method name 以及 parameters 的 number、types 和 order）的 methods。下面的 code snippet 会导致 compilation error <code class="language-java">abs(int) is already defined</code>。尽管这些 methods 具有不同的 return types，它们的 signatures 却是相同的：</p>
+<pre><code class="language-java">public static int abs(int a) { return (a &lt; 0) ? -a : a; } // abs(int) is already defined
+
+public static float abs(int a) { return (a &lt; 0.0F) ? 0.0F - a : a; } // abs(int) is already defined</code></pre>
+<p>这里有四个用于打印不同 values 的 methods <code class="language-java">print</code>。</p>
+<pre><code class="language-java">public static void print(String stringToPrint) {
+    System.out.println(stringToPrint);
+}
+
+public static void print(String stringToPrint, int times) {
+    for (int i = 0; i &lt; times; i++) {
+        System.out.println(stringToPrint);
+    }
+}
+
+public static void print(int times, String stringToPrint) {
+    for (int i = 0; i &lt; times; i++) {
+        System.out.println(stringToPrint);
+    }
+}
+
+public static void print(int val) {
+    System.out.println(val);
+}</code></pre>
+<p>第一个 method 打印一个 input string，第二个和第三个打印一个 input string 给定次数，最后一个打印一个 integer value。这些 methods 是 overloaded。</p>
+<p>让我们调用这些 methods：</p>
+<pre><code class="language-java">print("some string");
+print("another string", 2);
+print(2, "another string again");
+print(5);</code></pre>
+<p>如你所见，可以通过同一个 name 传递合适的 arguments 来调用这些 methods 中的任意一个。该 code 输出：</p>
+<pre><code class="language-no-highlight">some string
+another string
+another string
+another string again
+another string again
+5</code></pre>
+<p>注意，在 methods 具有相同 types of parameters 的情况下，改变这些 parameters 的 order 是 overloading 的一种有效情形，正如你在上面例子的第二个和第三个 methods 中所见。</p>
+<p>overloading mechanism 允许我们不必为执行类似 operations 的 methods 编写不同的 names。</p>
+<h5 id="overloading-and-casting">Overloading 与 casting</h5>
+<p>为了理解 overloading 如何处理<strong> <a class="theory-lookup not-relevant" href="/learn/step/3525" target="_blank" title="In Java, type casting is the process of converting a value from one data type to another. | This can be done explicitly, which means the programmer manually specifies the conversion using parentheses, or implicitly, where the conversion is automatically done by the compiler. Explicit casting is used when converting to a narrower type, which can result in loss of information or precision. Implicit casting, on the other hand, occurs when the target type is wider than the source type, such as converting a smaller integer type to a larger integer type.">type casting</a></strong>，让我们考虑一个 overloaded methods 的例子，这些 methods 仅在单个 argument 的 type 上不同，并看看它们各自何时会被调用以及为什么。</p>
+<pre><code class="language-java">public class OverloadingExample {
+
+    public static void print(short a) {
+        System.out.println("short arg: " + a);
+    }
+
+    public static void print(int a) {
+        System.out.println("int arg: " + a);
+    }
+
+    public static void print(long a) {
+        System.out.println("long arg: " + a);
+    }
+
+    public static void print(double a) {
+        System.out.println("double arg: " + a);
+    }
+
+    public static void main(String[] args) {
+        print(100);
+    }
+}</code></pre>
+<p>现在，如果我们调用 <code class="language-java">print(100)</code>，程序输出：</p>
+<pre><code class="language-no-highlight">int arg: 100</code></pre>
+<p>我们在这里看到的是，100 被当作 <code class="language-java">int</code> 处理，并且相应的 method 被调用。</p>
+<p>在 method parameter type 与所传递 argument 的 type 不完全相同的情况下，compiler 会按照 <a class="theory-lookup not-relevant" href="/learn/step/3525" target="_blank" title="In Java, implicit casting, also known as automatic casting, is a process where the compiler automatically converts a value of one type to another type without requiring any explicit instruction from the programmer. | This occurs when the target type is wider than the source type, meaning that the target type can accommodate all possible values of the source type. An example of implicit casting includes converting a smaller integer type to a larger integer type. Implicit casting works absolutely transparently, but it's important to note that it does not work when the target type is narrower than the source type.">implicit casting</a> 的顺序选择具有最接近 argument type 的 method。</p>
+<p>由于所有 integer literals 默认都被当作 <code class="language-java">int</code>，所以 <code class="language-java">int</code> 将是 starting point。然后最接近的那个将是 <code class="language-java">long</code>。</p>
+<p>让我们 remove 或 comment out 方法 <code class="language-java">public static void print(int a)</code>，然后重新 compile 并再次 run 这个 program。结果如预期：</p>
+<pre><code class="language-no-highlight">long arg: 100</code></pre>
+<p>好，现在我们也 remove <code class="language-java">public static void print(long a)</code>。由于我们没有带 <code class="language-java">float</code> argument 的方法，按 implicit type casting 顺序的下一个 type 将是 <code class="language-java">double</code>。重新 compile 后，这个 program 输出：</p>
+<pre><code class="language-no-highlight">double arg: 100.0</code></pre>
+<p>如果我们 remove 方法 <code class="language-java">public static void print(double a)</code>，剩下的唯一方法就是带 <code class="language-java">short</code> type of argument 的那个。如果我们像之前那样只 call <code class="language-java">print(100)</code>，这个 program 将无法 compile。</p>
+<p>原因如下：当我们向这个方法 pass 某个 value 时，compiler 不会 <a class="theory-lookup not-relevant" href="/learn/step/3525" target="_blank" title="In Java, evaluate refers to the process of determining the value of an expression or a variable. | This is particularly useful in the context of debugging, where you can use the debugger's evaluate expression tool to adjust variable values and re-run sections of code. Additionally, Java uses a concept called short-circuit evaluation in which the JVM will not evaluate certain expressions if the outcome can be determined by evaluating only a subset of it. This can help save time and resources, especially in cases where evaluating one of the expressions has a side effect or is computationally expensive.">evaluate</a> 它。已知的只是它是一个 <a class="theory-lookup not-relevant" href="/learn/step/3525" target="_blank" title="In Java, an integer literal is a type of numeric literal that represents a whole number. | There are two types of integer literals in Java: int and long. The default type is int. Integer literals can be represented in different formats, including decimal, hexadecimal, octal, and binary. To indicate a long integer literal, you can add the suffix 'L' or 'l' to the end of the literal. It is recommended to use 'L' to avoid confusion with the digit '1'. It is important to note that you cannot assign a literal to a variable in Java.">integer literal</a>，所以它具有 integer type。</p>
+<p>在我们的情况下，100 默认被当作一个 <code class="language-java">int</code>，而 JVM 不知道所 pass 的 value 是否能安全地 cast 到 <code class="language-java">short</code>。所以，pass <code class="language-java">short</code> argument 的唯一方式是显式地 cast 这个 value：</p>
+<pre><code class="language-java"> public class OverloadingExample {
+
+    public static void print(short a) {
+        System.out.println("short arg: " + a);
+    }
+
+    public static void main(String[] args) {
+        print((short) 100);  // explicit casting 
+    }
+}</code></pre>
+<h5 id="conclusion">Conclusion</h5>
+<p>Method overloading 是 <a class="theory-lookup not-relevant" href="/learn/step/3525" target="_blank" title="In Java, object-oriented programming (OOP) is a programming paradigm that revolves around the concept of objects, which can represent real-world entities or abstract concepts. | Each object has its own state, which is stored in fields, and behavior, which is defined by methods. Objects are instances of classes, which serve as blueprints that define the properties and methods of their corresponding objects. OOP emphasizes encapsulation, inheritance, and polymorphism, making software design more reusable and maintainable. It is a good practice to use interface-oriented design, which means relying on interfaces instead of concrete implementations. Interfaces define a contract that classes must adhere to, allowing for greater flexibility and modularity in programming. Java is primarily an object-oriented programming language, but it also supports other programming paradigms, such as functional programming. OOP provides a way to create well-structured and readable programs by allowing developers to define the behavior of objects and classes using methods.">object-oriented</a> programming 中的一个 essential concept，它使代码更简洁、更易读和 maintain，并使其可 reuse。通过理解 method signature 以及 compiler 在将 method calls 与 method definitions 匹配时的行为，开发者可以利用 method overloading 的灵活性，创建更通用、更可 reuse 的代码。</p>

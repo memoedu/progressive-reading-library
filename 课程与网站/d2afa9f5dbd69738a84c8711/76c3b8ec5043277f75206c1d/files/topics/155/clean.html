@@ -1,0 +1,48 @@
+<p>如你所知，<strong><a class="theory-lookup not-relevant" href="/learn/step/3539" target="_blank" title="In Java, method overriding is a mechanism that allows a subclass to provide a specific implementation of a method that is already provided by its superclass. | The name and parameter of the overriding method in the subclass must be exactly the same as the method in the superclass. However, the return type can be the same as the superclass method or a subtype of it, which is known as the covariant return type. Method overriding enables subclasses to modify the behavior inherited from their superclass, giving it their own unique flair, similar to adding a special twist to a classic recipe.">method overriding</a></strong> 是一种在 subclass method 中为 superclass method 提供新行为的机制。</p>
+<p>Method overriding 遵循一组特定规则。当你 override 一个 superclass method 时，subclass method 的 name 和 parameters 必须与 superclass method 的完全一致。然而，return type 的情况略有不同。subclass method 可以返回与 superclass method 相同的 type，或该 return type 的 subtype。这一特性被称为 <strong>covariant return type</strong>。</p>
+<h5 id="how-it-works" style="text-align: center;">它如何工作</h5>
+<p>Covariant return type 允许你 narrow（而不是 widen）overridden method 的 return type，也就是使它更 specific。</p>
+<p>下图展示了关于 type B 的 covariance。如果 superclass method 返回 B，那么 overriding subclass method 可以返回 B、D 或 E，但不能返回 A、C 或 F。</p>
+<p style="text-align: center;"><picture><img alt="Covariance with respect to the type B" height="222" src="https://ucarecdn.com/34698a03-108f-4cb1-a527-05677f509415/" width="446"/></picture></p>
+<p style="text-align: center;"><strong>关于 type B 的 Covariance </strong></p>
+<p>让我们考虑以下代码：</p>
+<pre><code class="language-java">class SuperType { }
+
+class SubType extends SuperType { }
+
+class A {
+    
+    public SuperType getType() {
+        return new SuperType();
+    }
+}
+
+class B extends A {
+    
+    @Override
+    public SubType getType() {
+        return new SubType();
+    }
+}</code></pre>
+<p>在这个例子中，class <code class="language-java">SubType</code> 继承自 <code class="language-java">SuperType</code>。<code class="language-java">A</code> 的 method <code class="language-java">getType</code> 返回 <code class="language-java">SuperType</code> 的一个 instance，但 class <code class="language-java">B</code>（它 extends A）的 overridden method <code class="language-java">getType</code> 返回 <code class="language-java">SubType</code> 的一个 instance。没有 compile-time errors，这个 overriding 工作完美。</p>
+<p>然而，下一个例子无法 compile：</p>
+<pre><code class="language-java">class A {
+    
+    public SubType getType() {
+        return new SubType();
+    }
+}
+
+class B extends A {
+    
+    @Override
+    public SuperType getType() {
+        return new SuperType();
+    }
+}</code></pre>
+<p>这里，class <code class="language-java">A</code> 的 method <code class="language-java">getType</code> 返回 <code class="language-java">SubType</code> 的一个 instance，而 class <code class="language-java">B</code> 的 overridden method <code class="language-java">getType</code> 返回 <code class="language-java">SuperType</code> 的一个 instance。它不是 covariant return type，所以这段代码无法 compile。</p>
+<h5 id="summary" style="text-align: center;">总结</h5>
+<p>记住，当 overriding 时，subclass method 的 return type 可以是 superclass method 的 return type 的相同 type 或 subclass。Covariance 总是沿着 hierarchy 向下变化。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary">It is also important to note that the covariant return types are possible only for non-primitive return types.</div>

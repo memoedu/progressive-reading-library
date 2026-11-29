@@ -1,0 +1,123 @@
+<h5 id="sharing-data-between-threads">在 threads 之间 Sharing data</h5>
+<p>属于同一个 process 的 Threads share 这个 common memory（它被称为 <strong>Heap</strong>）。它们可以通过使用 <a class="theory-lookup not-relevant" href="/learn/step/3610" target="_blank" title="In Java, shared data refers to the data that is accessible and can be modified by multiple threads within the same application. | This common memory space, called the heap, allows threads to communicate and share data through object references. However, accessing shared data from multiple threads can lead to visibility and atomicity issues. For instance, a thread may not see changes made to shared data by another thread, or it may see an intermediate value during a non-atomic operation. These problems can result in incorrect results, as demonstrated by the example where two threads increment a static field, but the final value is not as expected.">shared data</a> 在 memory 中进行 communicate。为了能够从多个 threads access 同一份 data，每个 thread 必须有一个指向这份 data 的 reference（通过一个 object）。下面的图片展示了这个想法。</p>
+<p style="text-align: center;"> </p>
+<p style="text-align: center;"><strong><picture><img alt="Multiple threads" height="285" src="https://ucarecdn.com/b2ad2d24-f178-40de-94df-2d65f09f4215/" width="260"/></picture></strong></p>
+<p style="text-align: center;"><strong>单个 process 的 Multiple threads 拥有指向 Heap 中 objects 的 references</strong></p>
+<p>让我们考虑一个例子。这里有一个名为 <code class="language-java">Counter</code> 的 class。</p>
+<pre><code class="language-java">class Counter {
+
+    private int value = 0;
+
+    public void increment() {
+        value++;
+    }
+
+    public int getValue() {
+        return value;
+    }
+}</code></pre>
+<p>这个 class 有两个 methods：<code class="language-java">increment</code><strong> </strong>和 <code class="language-java">getValue</code>。每次调用 <code class="language-java">increment</code> 都会向 field <code class="language-java">value</code> 中 add 1，而调用 <code class="language-java">getValue</code> 则 returns 这个 field 的当前 value。</p>
+<p>这里有一个 extends <code class="language-java">Thread</code> 的 class：</p>
+<pre><code class="language-java">class MyThread extends Thread {
+
+    private final Counter counter;
+
+    public MyThread(Counter counter) {
+        this.counter = counter;
+    }
+
+    @Override
+    public void run() {
+        counter.increment();
+    }
+}</code></pre>
+<p><code class="language-java">MyThread</code> 的 constructor 接收一个 <code class="language-java">Counter</code> 的 instance 并将其存储到这个 field 中。method <code class="language-java">run</code> invokes 这个 <code class="language-java">counter</code> object 的 method <code class="language-java">increment</code>。</p>
+<p>现在让我们创建一个 <code class="language-java">Counter</code> 的 instance 和两个 <code class="language-java">MyThread</code> 的 instances。两个 <code class="language-java">MyThread</code> 的 instances 都拥有对同一个 <code class="language-java">counter</code> object 的相同 reference。</p>
+<pre><code class="language-java">Counter counter = new Counter();
+
+MyThread thread1 = new MyThread(counter);
+MyThread thread2 = new MyThread(counter);</code></pre>
+<p>现在让我们看看当我们逐个启动两个 threads 并打印出 <code class="language-java">counter.getValue().</code> 的 result 时会发生什么</p>
+<pre><code class="language-java">thread1.start(); // start the first thread
+thread1.join();  // wait for the first thread
+
+thread2.start(); // start the second thread
+thread2.join();  // wait for the second thread
+
+System.out.println(counter.getValue()); // it prints 2</code></pre>
+<p>正如你自己尝试后所看到的，result 是 2，因为两个 threads 通过使用一个 reference 来 work with 同一份 data。</p>
+<p>在这个例子中，我们启动了第一个 thread 并等待它完成它的 work（到这时发生了一次 increment），然后我们启动了第二个 thread 并等待它也完成它的 work（increment 又发生了一次）。result 完全如我们所预期的那样。</p>
+<p>当你在不同的 threads 中编写 work with 同一份 data concurrently 的 code 时，理解以下几点很重要：</p>
+<ul><li><p>有些 operations 是 non-atomic；</p></li><li><p>由一个 thread 执行的 variable 的 changes 可能对其他 threads 是 invisible 的；</p></li><li><p>如果 changes 是 visible 的，它们的 order 可能不是（reordering）。</p></li></ul>
+<p>现在让我们进一步了解这些。</p>
+<p> </p>
+<h5 id="thread-interference">Thread interference</h5>
+<p>一个 <a class="theory-lookup not-relevant" href="/learn/step/3610" target="_blank" title="In Java, a non-atomic operation is an operation that consists of multiple steps. | This means that a non-atomic operation is not indivisible and can be broken down into smaller parts. Because of this, a thread may operate on an intermediate value of a non-atomic operation performed by another thread, leading to a problem called thread interference. This occurs when the sequence of steps of a non-atomic operation performed by several threads may overlap. For example, increment is a non-atomic operation, and even the reading and writing of a 64-bit value may not be atomic on some platforms. To make these operations atomic, fields should be declared using the volatile keyword in Java.">non-atomic operation</a> 是一个由多个 steps 组成的 operation。一个 thread 可能 operate 在由另一个 thread 执行的 non-atomic operation 的 intermediate value 上。这导致了一个被称为 <strong><a class="theory-lookup not-relevant" href="/learn/step/3610" target="_blank" title="In Java, thread interference refers to a situation where two or more threads access shared data concurrently and one thread's execution interferes with another, leading to unexpected results. | This can occur due to visibility and atomicity problems when working with shared data. For instance, if multiple threads increment a value, they may see an intermediate value of the non-atomic operation. To manage concurrent access to shared data, Java uses a mechanism called a monitor. Each object in Java has an associated implicit monitor that controls concurrent access to the object. When a thread acquires a monitor, other threads cannot acquire it simultaneously. They must wait until the owner (the thread that acquired the monitor) releases it. This mechanism ensures that only one thread can access the shared data at a time, preventing thread interference. In summary, thread interference in Java is a situation where shared data is accessed concurrently by multiple threads, leading to unexpected results.">thread interference</a>：</strong>由多个 threads 执行的 non-atomic operations 的 steps 序列可能 overlap。</p>
+<p>让我们先解释为什么 <strong>increment</strong> 是一个 non-atomic operation 以及它究竟如何工作。作为一个例子，再次考虑 class<strong> </strong><code class="language-java">Counter</code><strong> </strong>。</p>
+<pre><code class="language-java">class Counter {
+
+    private int value = 0;
+
+    public void increment() {
+        value++; // the same thing as value = value + 1   
+    }
+
+    public int getValue() {
+        return value;
+    }
+}</code></pre>
+<p> </p>
+<p>注意：在前面的例子中，两个 threads 并没有同时 work with 这份 data。在第二个 thread 启动之前，第一个已经 terminated。</p>
+<p> </p>
+<p>这个 operation <code class="language-java">value++</code> 可以被 decomposed 成三个 steps：</p>
+<ol><li><p>read 当前的 value；</p></li><li><p>将这个 value increment 1；</p></li><li><p>将 incremented 的 value write back 到 field 中；</p></li></ol>
+<p>由于这个 increment operation 是 non-atomic 的，并且需要 3 个 steps 才能 work，当两个 threads 调用同一个 <code class="language-java">Counter</code> instance 的 method <code class="language-java">increment</code> 时，可能会发生<strong> thread interference</strong>。</p>
+<p> </p>
+<p>同样地，这个 operation <code class="language-java">value--</code> 也可以被 decomposed 成三个 steps。</p>
+<p> </p>
+<p>假设我们有一个 <code class="language-java">Counter</code> class 的 instance：</p>
+<pre><code class="language-java">Counter counter = new Counter();</code></pre>
+<p>这个 field 的 initial value 是 0。</p>
+<p>现在，如果 <code class="language-java">Thread A</code> invokes 这个 instance 的 method <code class="language-java">increment</code>，并且 <code class="language-java">Thread B</code> 也在同一时间 invokes 这个 method，那么会发生以下情况：</p>
+<ol><li><p><strong>Thread A:</strong> 从 variable 中 read value。</p></li><li><p><strong>Thread A:</strong> 将 read 的 value increment 1。</p></li><li><p><strong>Thread B:</strong> 从 variable 中 read value（它 read 到一个 intermediate value 0）。</p></li><li><p><strong>Thread A: </strong>将 result write 到 variable 中（现在，这个 field 的 current value 是 1）。</p></li><li><p><strong>Thread B:</strong> 将 read 的 value increment 1。</p></li><li><p><strong>Thread B:</strong> 将 result write 到 variable 中（现在，这个 field 的 current value 是 1）。</p></li></ol>
+<p>在这种情况下，从两个 threads 调用 method <code class="language-java">increment</code> 之后，我们可能会得到 unexpected result（1 而不是 2）。这意味着 <code class="language-java">Thread A</code> 的 result 丢失了，被 <code class="language-java">Thread B</code> overwritten。尽管有时 result 可能是正确的，但这种特定的 interleaving 是可能的。</p>
+<p>我们刚刚看到了 increment 和 decrement 是如何成为 non-atomic operations 的。在本 topic 中，我们不会讨论这个问题可能如何被 solved，现在只需记住它。</p>
+<p>让我们考虑另一种情况：对 64-bit values 的 assignment。这可能令人惊讶，但即使在有些平台上，对 <code class="language-java">double</code> 和<strong> </strong><code class="language-java">long</code> types（64-bits）的 fields 的 reading 和 writing 也可能不是 atomic 的。</p>
+<pre><code class="language-java">class MyClass {
+
+    long longVal; // reading and writing may be not atomic
+
+    double doubleVal; // reading and writing may be not atomic
+}</code></pre>
+<p>这意味着当一个 thread 向一个 <a class="theory-lookup not-relevant" href="/learn/step/3610" target="_blank" title="In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.">variable</a> write 一个 value 时，另一个 thread 可以 access 一个 intermediate result（例如，只 write 了 32 个 bits）。要使这些 operations 成为 atomic 的，fields 应该使用 <code class="language-java">volatile</code><strong> </strong>keyword 来 declared。</p>
+<pre><code class="language-java">class MyClass {
+
+    volatile long longVal; // reading and writing are atomic now
+
+    volatile double doubleVal; // reading and writing are atomic now
+}
+</code></pre>
+<p>对其他 <a class="theory-lookup not-relevant" href="/learn/step/3610" target="_blank" title="In Java, a primitive type is one of eight built-in data types provided by the language. | They are represented by keywords and are not objects, unlike reference types. Primitive types are divided into groups based on their meaning, and each group operates similarly but has different sizes and ranges of value. The most commonly used primitive type is `int`, which represents an integer number. Java also provides several types for integer and fractional numbers, which are often used in arithmetic expressions. Primitive types store their value directly, unlike reference types that store a reference to an object located elsewhere.">primitive types</a>（boolean, byte, short, int, char, float）的 fields 的 reading 和 writing 被保证是 <strong>atomic</strong> 的。</p>
+<p>在大型 applications 中，<strong>thread interference</strong> bugs 可能难以 detect。</p>
+<h5 id="visibility-between-threads">threads 之间的 Visibility</h5>
+<p>有时，当一个 thread changes shared data 时，另一个 thread 可能不会 notice 这些 changes，或者以不同的顺序 obtain 它们。这意味着不同的 threads 可能对同一份 data 持有 inconsistent views。</p>
+<p>原因各不相同，包括为 threads caching values、compiler optimization 等等。幸运的是，大多数 programmers 不需要详细理解这些原因。所需要的只是一种从一开始就避免它们的策略。</p>
+<p><strong>Example.</strong> 这里有一个 <code class="language-java">int</code> field，已定义并初始化：</p>
+<pre><code class="language-java">int number = 0;</code></pre>
+<p>这个 field 在两个 threads 之间共享：<code class="language-java">Thread A</code> 和 <code class="language-java">Thread B</code>。</p>
+<p><code class="language-java">Thread A</code> increments 这个 <code class="language-java">number</code> by 5。</p>
+<pre><code class="language-java">number += 5;</code></pre>
+<p>紧接着，<code class="language-java">Thread B</code> 在 standard output 中 prints <code class="language-java">number</code>：</p>
+<pre><code class="language-java">System.out.println(number);</code></pre>
+<p>输出可能是 0 或 5，因为无法保证 <code class="language-java">Thread A</code> 所做的 change 对 <code class="language-java">Thread B</code> 是 visible<strong>。</strong></p>
+<p>正如我们已经提到的，keyword <code class="language-java">volatile</code> 用于 <strong>visibility</strong>。要使一个 thread 对某个 value 所做的 changes 对其他 threads 可见，我们应该用 keyword <code class="language-java">volatile</code> 来 declare 这个 field。</p>
+<pre><code class="language-java">volatile int number = 0;</code></pre>
+<p>当这个 field 被声明为 <strong>volatile </strong>时，一个 thread 对这个 field 所做的所有 changes 都保证在另一个 thread 从该 field 读取 value 时对它 visible。</p>
+<p><code class="language-java">volatile</code> keyword 可以写在 instance 和 <a class="theory-lookup not-relevant" href="/learn/step/3610" target="_blank" title="In Java, a static field is a field declared with the `static` keyword that is shared by all objects of a class, rather than belonging to an individual instance. | It can hold any primitive or reference type, and all instances of the class share the same value for a static field. Static fields are useful for storing global variables that all instances of a class should share, as they help save memory by not creating separate copies for each instance. However, it's typically not recommended to declare non-final public static fields, as they can be accessed and modified by any code that has access to the class. Additionally, it's important to note that static fields cannot access instance fields or methods, as there is no instance context.">static fields</a> <a class="theory-lookup not-relevant" href="/learn/step/3610" target="_blank" title="In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifiers, return type (for methods), and initial values (for variables). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. Java 10 introduced type inference, which allows developers to use the var keyword instead of a specific type, and the type is automatically inferred based on the assigned value.">declaration</a> 中。</p>
+<h5 id="other-cases-of-visibility">visibility 的其他情况</h5>
+<p>有时我们不需要写 <code class="language-java">volatile</code> keyword。以下 procedures 也会保证 visibility：</p>
+<ul><li><p>一个 thread 在 <strong>before starting</strong> 一个新 thread 之前所做的 variables 的 changes，总是对新 thread visible；</p></li><li><p>一个 thread 内部的 variables 的 changes，在它成功从该 thread 上的一个<strong> </strong><code class="language-java">join</code> 返回之后，总是对任何其他 threads visible（我们在本主题开头用过这一条）。</p></li></ul>
+<p>我们现在不会考虑所有现有的保证 visibility 的方式。它们通过一种名为 <strong>"Happens-before"</strong> 的特殊 relationship 被 formalized。目前，请记住 <code class="language-java">volatile</code> 的用法以及上面两种情况。</p>
+<h5 id="more-on-volatile-keyword">关于 volatile keyword 的更多内容</h5>
+<p>再次说明，<code class="language-java">volatile</code> keyword 让我们能使一个 thread 对某个 field 所做的 changes 对其他 threads visible。这个 keyword 还使对 <code class="language-java">double</code> 和 <code class="language-java">long</code> fields 的 writing 成为 atomic。但这个 keyword 并不会使 increment/decrement 及类似 operations 成为 atomic。</p>
+<p>事实上，关于 <code class="language-java">volatile</code> 还有更抽象、更复杂的内容，但我们暂时跳过这些信息。</p>

@@ -1,0 +1,89 @@
+<p>在某些情况下，你可能想改变一个 loop 的 standard behavior。Java programming language 为此提供了 <strong><a class="theory-lookup not-relevant" href="/learn/step/3507" target="_blank" title="In Java, a branching statement is a control flow mechanism that allows for a departure from the standard sequence of statement execution. | It enables the program to alter the flow of a loop or conditional statement based on a specific condition. The two main branching statements in Java are 'break' and 'continue'. The 'break' statement terminates the current loop or switch case, while the 'continue' statement skips the current iteration of a loop. Proper use of branching statements can add complexity and decision-making capabilities to a Java program.">branching statements</a></strong>，它们可以 terminate 一个 loop 或 skip 它的某些 iterations。正确使用这些 statements 对于编写清晰、有条理且高效的 code 是必不可少的。</p>
+<h5 id="the-break-statement">break statement</h5>
+<p><strong>break</strong> statement 有两种用途：</p>
+<ul><li><p>它 terminates 任何类型的当前 loop（<strong>for</strong>、<strong>while</strong>、<strong>do-while</strong>）；</p></li><li><p>它 terminates <strong>switch</strong> statement 中的一个 case；</p></li></ul>
+<p>在本主题中，我们将学习如何使用它来 terminate loops。</p>
+<p>下面的示例演示了一个包含一个 <code class="language-java">break</code> 的 loop。</p>
+<pre><code class="language-java">int i = 10;
+while (true) { // the condition to continue the loop
+    if (i == 0) { // the condition to perform the break that stops this loop 
+        break;
+    }
+    i--;
+}</code></pre>
+<p>在上面的 code 中，continue 这个 loop 的条件始终是 <code class="language-java">true</code>，但当变量 <code class="language-java">i</code> 通过条件 statement 内部使用 <code class="language-java">break</code> 而变成 <code class="language-java">0</code> 时，它将被成功 stopped。</p>
+<p><strong>break</strong> statement 只 terminates 它当前所在的 loop。如果这个 loop 在另一个 loop 内部执行，outer loop 不会被 stopped。</p>
+<p>下面的 code 打印一个数字阶梯。</p>
+<pre><code class="language-java">for (int i = 0; i &lt; 10; i++) {
+    for (int j = 0; j &lt; 10; j++) {
+        System.out.print(j + " ");
+        if (i == j) {
+            break;
+        }
+    }
+    System.out.println();
+}</code></pre>
+<p>break statement 无法 stop outer loop（变量为 <code class="language-java">i</code>），并且 code 打印：</p>
+<pre><code class="language-java">0 
+0 1 
+0 1 2 
+0 1 2 3 
+0 1 2 3 4 
+0 1 2 3 4 5 
+0 1 2 3 4 5 6 
+0 1 2 3 4 5 6 7 
+0 1 2 3 4 5 6 7 8 
+0 1 2 3 4 5 6 7 8 9 </code></pre>
+<p>要 stop outer loop，我们可以声明一个 Boolean 变量 <code class="language-java">stopped</code> 并将其用作特殊的 Boolean flag。</p>
+<pre><code class="language-java">boolean stopped = false;
+for (int i = 0; i &lt; 10 &amp;&amp; !stopped; i++) {
+    for (int j = 0; j &lt; 10; j++) {
+        System.out.print(j + " ");
+        if (i == j) {
+            stopped = true;
+            break;
+        }
+     }
+    System.out.println();
+}</code></pre>
+<p>现在，程序的 output 不一样了：</p>
+<pre><code class="language-java">0</code></pre>
+<p>还有另一种 stop outer loop 的方法：labeled break operator。然而，使用它并不是好做法。如果你真的感兴趣，可以 Google 一下。</p>
+<p> 下面是一个演示将 <code class="language-java">break</code> 与 label 一起使用的示例：</p>
+<pre><code class="language-java">outerLoop:
+for (int i = 0; i &lt; 10; i++) {
+    for (int j = 0; j &lt; 10; j++) {
+        System.out.print(j + " ");
+        if (i == j) {
+            break outerLoop; // Break out of both loops.
+        }
+    }
+    System.out.println();
+}</code></pre>
+<p> </p>
+<h5 id="the-continue-statement">continue statement</h5>
+<p>它使一个 loop skip 当前 iteration 并转到下一个。</p>
+<p>这个 statement 可以在任何类型的 loop 内部使用。</p>
+<ul><li><p>在 <strong>for-loop</strong> 内部，continue statement 使 control 立即移动到 increment/decrement statement；</p></li><li><p>在 <strong>while</strong> 或<strong> <a class="theory-lookup not-relevant" href="/learn/step/3507" target="_blank" title="In Java, a do-while loop is a type of control structure that executes a block of code at least once before checking the condition. | It is also known as a post-test loop or an exit-condition loop. The do-while loop consists of three parts: the keyword do, a body, and a condition. The body of the loop is always executed at least once, and then the condition is evaluated. If the condition is true, the loop repeats; if it is false, the loop terminates. A good example of using a do-while loop is a program that reads data from the standard input until a user enters a certain number or string.">do-while loop</a></strong> 内部，control 立即移动到 condition。</p></li></ul>
+<p>在下面的 example 中，会 output 一串 numbers。Odd numbers 会被 skipped。</p>
+<pre><code class="language-java">int n = 10;
+for (int i = 0; i &lt; n; i++) {
+    if (i % 2 != 0) {
+        continue;
+    }
+    System.out.print(i + " ");
+}</code></pre>
+<p>这个 output：</p>
+<pre><code class="language-java">0 2 4 6 8</code></pre>
+<p><strong>continue </strong>statement 和 <strong>break </strong>statement 只影响它们所在的 loop。这个 <strong>continue </strong>statement 不能 skip 外层 loop 的当前 iteration。</p>
+<p>通常，我们可以不使用 continue statement 来 rewrite 我们的 loop。这里有一个 example：</p>
+<pre><code class="language-java">int n = 10;
+for (int i = 0; i &lt; n; i++) { 
+    if (i % 2 == 0) {
+        System.out.print(i + " ");
+    } 
+}</code></pre>
+<p>结果与上面相同，但代码变得更短、更 readable。</p>
+<p>重要的是要注意，branching statements 的广泛使用会导致 poorly-structured code，因为你的 loops 中的 conditions 实际上并不是你需要做的事情。所以，要明智地使用它们——只有当它有助于让代码更短、更容易让人类理解时。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>这个 <strong>break </strong>statement 允许基于某些 conditions 来 termination loops 或 switch cases。当你需要提前 exit loops 时，它可以成为控制程序 flow 的有价值工具。另一方面，continue statement 用于 skip 一个 loop 的当前 iteration 并 proceed 到下一个。它适用于你希望基于某些 conditions 来 skip 特定 iterations 的情况。然而，在使用这些 statements 时务必谨慎。过度使用 branching statements 会导致代码难以阅读和维护。因此，建议少量使用它们，主要是在它能增强代码清晰度和简洁性时。</p>

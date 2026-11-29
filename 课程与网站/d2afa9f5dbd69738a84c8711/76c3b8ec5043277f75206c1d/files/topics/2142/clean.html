@@ -1,0 +1,66 @@
+<p>在本主题中，我们将讨论<strong>sealed</strong> <strong>classes and interfaces</strong>。这个 feature 允许我们决定哪些 classes 或 interfaces 可以从 base one 派生。</p><h5 id="the-main-idea">主要思想</h5><p><strong>Inheritance</strong> 是 OOP programming languages 的支柱之一。它使一个 class 或 interface 能够从另一个 class 或 interface 派生。在此次更新之前，限制仅由 access modifier 设定。任何对 base one 有访问权限的 class 或 interface，只要它没有被设为 <strong>final</strong>（在 classes 的情况下），就可以从它继承。得益于这次更新，现在我们可以确定哪些特定的 classes 或 interfaces 可以这样做。它是通过 <code class="language-java">permits</code> keyword 来设定的。</p><p>并不总是必须显式提及 permitted classes 或 interfaces。如果所有 derived classes 和 interfaces 都与 sealed class 或 interface 位于同一个 source file 中，你可以跳过这一步。但如果你这样做，你必须声明 permitted list 中的所有 classes 和 interfaces，否则你将面临 compilation issue。</p><p><br/>让我们分别看看它在 classes 和 interfaces 中如何工作。这里是一个 sealed class 的示例：</p><p></p><pre><code class="language-java">public sealed class Shape
+        permits Triangle, Square { }
+
+
+final class Triangle extends Shape { }
+
+final class Square extends Shape { }
+</code></pre><p>我们将这个 class 标记为 sealed，并提及允许 extend 它的那个/那些 class/classes。</p><p>在 named modules 的情况下，如果 derived classes 和 interfaces 位于不同的 packages 中，你应该在 <code class="language-java">permits</code> clause 中显式显示 package path。</p><p><br/>同样的方法也适用于 interfaces：</p><p></p><pre><code class="language-java">sealed interface ShapeInterface
+        permits Triangle, TriangleInterface { }
+
+sealed class Shape
+        permits Triangle { }
+
+
+final class Triangle extends Shape implements ShapeInterface { }
+
+non-sealed interface TriangleInterface extends ShapeInterface { }</code></pre><p>如你所见，这个 mechanism 不仅在 class implements 一个 interface 时有效，在 interface extends 这个 sealed interface 时也有效。</p><p>如果一个 class 或 interface 被标记为 <code class="language-java">sealed</code>，它应该至少有一个 subtype，否则应用程序将无法 compile。我们将在下一节中探讨 <code class="language-java">non-sealed</code> modifier。</p><p></p><h5 id="restrictions">限制</h5><p>这个 feature 为 permitted classes 或 interfaces 支持三种 <a class="theory-lookup not-relevant" href="/learn/step/19707" rel="noopener noreferrer nofollow" target="_blank" title="In Java, access modifiers are special keywords that specify who is allowed to use your code or a part of it. | They can be placed in front of any field, method, or class. There are four different access modifiers in Java: private, package-private (also known as default), protected, and public. The private access modifier is only accessible within the class itself. The package-private access modifier is accessible to classes from the same package. The protected access modifier is accessible to classes from the same package and any extending class. The public access modifier can be accessed from anywhere.">access modifiers</a>。它们全部都应该只被标记为这些 modifiers 中的一个。</p><ul><li><p><strong>Final</strong>，它只能与 classes 一起使用。</p></li><li><p><strong>Sealed</strong>：一个被标记为 sealed 的 permitted class 或 interface 也应该有它的 subtype。</p></li><li><p><strong>Non-sealed</strong>：带有这个 modifier 的 class 可以被另一个 class extend。同样的规则也适用于 interfaces：它们可以成为其他 classes 和 interfaces 的 base。这个 modifier 的目的是在 sealed hierarchy 中为 extension 开放特殊点，而其他部分则受到限制。</p></li></ul><p>这些 modifiers 不能组合：<code class="language-java">final sealed</code>、<code class="language-java">final non-sealed,</code> 或 <code class="language-java">sealed non-sealed</code> 将导致 compilation issue。<br/>注意，如果你 extend 这个 permitted class，你仍然会留在最高 base class 的 hierarchy 中。针对它的 type checking 将返回 true。</p><pre><code class="language-java">public class SealedDemo {
+    public static void main(String[] args) {
+        RightTriangle triangle = new RightTriangle();
+        boolean isInstance = triangle instanceof Shape;
+
+        System.out.println(isInstance); // true
+    }
+}
+
+sealed class Shape permits Triangle { }
+
+sealed class Triangle extends Shape permits RightTriangle { }
+
+non-sealed class RightTriangle extends Triangle { }</code></pre><p>同样的逻辑也适用于 interfaces。</p><h5 id="sealed-and-records">Sealed 与 records</h5><p>Records 也可以与 <code class="language-java">sealed</code> modifier 一起使用。然而，它们不能从一个 class inherit，因为所有 records 已经隐式 extend <code class="language-java">java.lang.Record</code>，而且 Java 不支持 <a class="theory-lookup not-relevant" href="/learn/step/19707" rel="noopener noreferrer nofollow" target="_blank" title="In Java, multiple inheritance refers to the ability of a class to inherit properties and methods from multiple interfaces. | A class can implement multiple interfaces by using the implements keyword, allowing it to adopt the methods and constants declared in those interfaces. This is useful when a class needs to exhibit behaviors from multiple sources, such as an amphibian animal that can live both in water and on land. However, Java does not support multiple inheritance from classes due to the single inheritance feature, where a class can only have one direct parent class.">multiple inheritance</a>。因此，records 只能 implement 一个 sealed interface。</p><pre><code class="language-java">sealed interface ShapeInterface permits Circle { }
+
+record Circle (double radius) implements ShapeInterface { }</code></pre><p>由于 records 默认是 final，你在这里不能使用 <code class="language-java">sealed</code> 或 <code class="language-java">non-sealed</code> modifiers。</p><h5 id="exhaustive-compile-time-checking">Exhaustive compile-time checking</h5><p>这个 sealed feature 也给我们带来了 exhaustive compile-time checking。考虑下面的代码：</p><pre><code class="language-java">public class SealedDemo {
+    public static void main(String[] args) {
+        Triangle triangle = new Triangle();
+        System.out.println(printType(triangle));
+    }
+
+    public static String printType(Shape shape) {
+        if (shape instanceof Triangle) return "The shape is a triangle";
+        else if (shape instanceof Square) return "The shape is a square";
+        else throw new IncompatibleClassChangeError();
+    }
+}
+
+sealed class Shape
+        permits Triangle, Square { }
+
+final class Square extends Shape { }
+final class Triangle extends Shape { }</code></pre><p>这个 compiler 不知道如何检查是否所有 subtypes 都包含在 <code class="language-java">if</code> block 中，但 switch 的新 pattern matching feature 更聪明，并且如果执行了对所有 subtypes 的检查，就不需要 <code class="language-java">default</code> case label。此外，如果你没有覆盖任何 subtype，它可以 warn <a class="theory-lookup not-relevant" href="/learn/step/19707" rel="noopener noreferrer nofollow" target="_blank" title="In Java, type checking is the process of verifying the compatibility of data types during assignment, operation, or casting. | It can occur at compile-time or runtime. A common example of runtime type checking in Java is the use of the instanceof keyword, which checks if an object is an instance of a specific class or interface. Type checking is crucial in Java to ensure type safety and avoid runtime errors. Java's strong typing system performs type checking at compile-time, which helps catch potential type-related errors before the code is executed. However, in some cases, type checking may also occur at runtime using reflection or pattern matching for instanceof. Type bounds are a way to limit the types that can be used with a generic class or method. By specifying a type bound, you can restrict the type parameter to be a specific class or an extension/implementation of a certain class/interface.">type checking</a>。</p><p>Sealed 和 non-sealed classes 可以是 abstract，并且 permit abstract subclasses。</p><p></p><pre><code class="language-java">public abstract sealed class Shape permits Triangle, Square {
+    public static void main(String[] args) {
+        Triangle triangle = new Triangle();
+
+        System.out.println(printShapeType(triangle)); // The shape is a triangle
+    }
+
+    public static String printShapeType(Shape shape) {
+        return switch (shape) {
+            case Triangle t -&gt; "The shape is a triangle";
+            case Square s -&gt; "The shape is a square";
+        };
+    }
+}
+
+final class Triangle extends Shape { }
+
+final class Square extends Shape { }</code></pre><p>上面的代码将 compile 并 print <code class="language-java">The shape is a triangle</code>，没有任何问题。</p><h5 id="conclusion">Conclusion</h5><p>这个 topic 向你介绍了一个 Java feature，它帮助我们设计更精确的 code hierarchy。多亏了它，你将对你的 code 有更多 control，并提高它的 security level。起初使用这个 feature 构建 applications 可能看起来不寻常，但随着时间的推移和一些适当的练习，你一定会学会如何利用它为你所用。</p>

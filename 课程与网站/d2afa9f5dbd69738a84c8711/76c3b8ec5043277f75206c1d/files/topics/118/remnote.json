@@ -1,0 +1,1946 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-118",
+  "title": "hashCode() and equals()",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.251",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Object-oriented programming"
+        }
+      ]
+    },
+    {
+      "id": "category.195",
+      "parentId": "category.251",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Class hierarchies"
+        }
+      ]
+    },
+    {
+      "id": "category.1266",
+      "parentId": "category.195",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "The base class"
+        }
+      ]
+    },
+    {
+      "id": "topic.118",
+      "parentId": "category.1266",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "hashCode() and equals()"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.1",
+      "parentId": "topic.118",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "hashCode() 和 equals() 方法的 behavior"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.2",
+      "parentId": "topic.118.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有时，你需要将自定义类的 objects 相互 compare。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.lang.Object`"
+        },
+        {
+          "kind": "text",
+          "value": " 类，它是任何类的 superclass，为此提供了两个 methods："
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals(Object obj)`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode()`"
+        },
+        {
+          "kind": "text",
+          "value": "。它们的 default behavior 如下："
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.3",
+      "parentId": "topic.118.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`boolean equals(Object obj)`"
+        },
+        {
+          "kind": "text",
+          "value": " checks 这个 object 和另一个是否 stored 在同一个 memory address 中；"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.4",
+      "parentId": "topic.118.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`int hashCode()`"
+        },
+        {
+          "kind": "text",
+          "value": " returns 一个整数 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[hash code](https://hyperskill.org/learn/step/3586)"
+        },
+        {
+          "kind": "text",
+          "value": "，它对每个 object 是 unique 的（object's identity）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.5",
+      "parentId": "topic.118.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们看看它们如何 behave。这里有一个简单的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Person`"
+        },
+        {
+          "kind": "text",
+          "value": " 类，带有三个 fields："
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.6",
+      "parentId": "topic.118.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Person {\n\n    private String firstName;\n    private String lastName;\n    private int age;\n\n    // constructor, getters and setters\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.7",
+      "parentId": "topic.118.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有两个 objects 基本上代表同一个人（即这些 objects 是 logically equivalent 的）："
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.8",
+      "parentId": "topic.118.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Person p1 = new Person(\"John\", \"Smith\", 31);\nPerson p2 = new Person(\"John\", \"Smith\", 31);"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.9",
+      "parentId": "topic.118.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "然而，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals`"
+        },
+        {
+          "kind": "text",
+          "value": " 方法认为它们是不同的，因为它 compares references 而不是它们的 fields 的 values："
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.10",
+      "parentId": "topic.118.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "System.out.println(p1.equals(p2)); // false"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.11",
+      "parentId": "topic.118.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`hashCode`"
+        },
+        {
+          "kind": "text",
+          "value": " 方法也没有说明它们的 equality："
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.12",
+      "parentId": "topic.118.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "System.out.println(p1.hashCode()); // 242131142\nSystem.out.println(p2.hashCode()); // 1782113663"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.13",
+      "parentId": "topic.118.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "注意，你可能会看到不同于 242131142 和 1782113663 的 values！"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.14",
+      "parentId": "topic.118.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "所以，methods "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals(Object obj)`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode()`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 default behavior 不足以按自定义类的 fields 的 values 来 compare objects。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.15",
+      "parentId": "topic.118.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有趣的是这些 methods 与标准类一起时的 behave，例如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`String`"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.16",
+      "parentId": "topic.118.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "String person1 = new String(\"John Smith\");\nString person2 = new String(\"John Smith\");\n\nSystem.out.println(person1.equals(person2)); // true\n\nSystem.out.println(person1.hashCode()); // 2314539\nSystem.out.println(person2.hashCode()); // 2314539"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.17",
+      "parentId": "topic.118.body.1",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果我们想在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Person`"
+        },
+        {
+          "kind": "text",
+          "value": " 类中为 equality testing 定义类似的 logic，我们应该 override "
+        },
+        {
+          "kind": "markdown",
+          "value": "**both**"
+        },
+        {
+          "kind": "text",
+          "value": " 所描述的方法。只 override 其中一个是不够的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.18",
+      "parentId": "topic.118",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Overriding equals()"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.19",
+      "parentId": "topic.118.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了 test objects 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**logical equality**"
+        },
+        {
+          "kind": "text",
+          "value": "，我们应该 override 我们类的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals`"
+        },
+        {
+          "kind": "text",
+          "value": " 方法。它并不像听起来那么 trivial。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.20",
+      "parentId": "topic.118.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有一些 math restrictions 施加在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 behavior 上，它们列在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Object`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 documentation 中。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.21",
+      "parentId": "topic.118.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Reflexivity\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 对于任何 non-null reference value "
+        },
+        {
+          "kind": "markdown",
+          "value": "`x`"
+        },
+        {
+          "kind": "text",
+          "value": "，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`x.equals(x)`"
+        },
+        {
+          "kind": "text",
+          "value": " 应该 return "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.22",
+      "parentId": "topic.118.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Symmetry\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 对于任何 non-null reference values "
+        },
+        {
+          "kind": "markdown",
+          "value": "`x`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`y`"
+        },
+        {
+          "kind": "text",
+          "value": "，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`x.equals(y)`"
+        },
+        {
+          "kind": "text",
+          "value": " 应该 return "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": " 当且仅当 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`y.equals(x)`"
+        },
+        {
+          "kind": "text",
+          "value": " returns "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.23",
+      "parentId": "topic.118.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Transitivity\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 对于任何 non-null reference values "
+        },
+        {
+          "kind": "markdown",
+          "value": "`x`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`y`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`z`"
+        },
+        {
+          "kind": "text",
+          "value": "，如果 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`x.equals(y)`"
+        },
+        {
+          "kind": "text",
+          "value": " returns "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": " 且 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`y.equals(z)`"
+        },
+        {
+          "kind": "text",
+          "value": " returns "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "，那么 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`x.equals(z)`"
+        },
+        {
+          "kind": "text",
+          "value": " 应该 return "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.24",
+      "parentId": "topic.118.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Consistency\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 对于任何 non-null reference values "
+        },
+        {
+          "kind": "markdown",
+          "value": "`x`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`y`"
+        },
+        {
+          "kind": "text",
+          "value": "，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`x.equals(y)`"
+        },
+        {
+          "kind": "text",
+          "value": " 的多次 invocations 一致地 return "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": " 或一致地 return "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "，前提是 objects 上 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals`"
+        },
+        {
+          "kind": "text",
+          "value": " comparisons 中使用的任何 information 未被 modified。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.25",
+      "parentId": "topic.118.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Non-nullity\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 对于任何 non-null reference value "
+        },
+        {
+          "kind": "markdown",
+          "value": "`x`"
+        },
+        {
+          "kind": "text",
+          "value": "，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`x.equals(null)`"
+        },
+        {
+          "kind": "text",
+          "value": " 应该 return "
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.26",
+      "parentId": "topic.118.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了创建一个满足所列 restrictions 的 method，首先，你需要选择你想要 compare 的 field。然后你应该在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals`"
+        },
+        {
+          "kind": "text",
+          "value": " method 内执行三个 tests："
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.27",
+      "parentId": "topic.118.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 this 和 other object 具有相同的 reference，"
+        },
+        {
+          "kind": "markdown",
+          "value": "**the objects are equal**"
+        },
+        {
+          "kind": "text",
+          "value": "，否则——转到 step 2；"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.28",
+      "parentId": "topic.118.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 other object 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": " 或具有不合适的 type，"
+        },
+        {
+          "kind": "markdown",
+          "value": "**the objects are not equal**"
+        },
+        {
+          "kind": "text",
+          "value": "，否则——转到 step 3；"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.29",
+      "parentId": "topic.118.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果所有选定的 fields 都 equal，"
+        },
+        {
+          "kind": "markdown",
+          "value": "**the objects are equal**"
+        },
+        {
+          "kind": "text",
+          "value": "，否则，它们是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**not equal**"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.30",
+      "parentId": "topic.118.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你不执行所有这些 tests，在某些情况下，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals`"
+        },
+        {
+          "kind": "text",
+          "value": " method 将无法正常工作。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.31",
+      "parentId": "topic.118.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里是一个修改过的 class "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Person`"
+        },
+        {
+          "kind": "text",
+          "value": "，它 overrides 了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals`"
+        },
+        {
+          "kind": "text",
+          "value": " method。它在 comparison 中使用了所有三个 fields。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.32",
+      "parentId": "topic.118.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Person {\n\n    private String firstName;\n    private String lastName;\n    private int age;\n\n    // constructor, getters and setters\n\n    @Override\n    public boolean equals(Object other) {\n        /* Check this and other refer to the same object */\n        if (this == other) {\n            return true;\n        }\n\n        /* Check other is Person and not null */\n        if (!(other instanceof Person)) {\n            return false;\n        }\n\n        Person person = (Person) other;\n\n        /* Compare all required fields */\n        return age == person.age && \n                Objects.equals(firstName, person.firstName) &&\n                Objects.equals(lastName, person.lastName);\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.33",
+      "parentId": "topic.118.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在上面的例子中，我们使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.util.Objects.equals(obj1, obj2)`"
+        },
+        {
+          "kind": "text",
+          "value": " 来检查 string fields 是否 equal。这种方法使我们能够避免 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`NullPointerException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.34",
+      "parentId": "topic.118.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面是一个例子，我们测试三个 objects 的 equality。其中两个 objects 代表同一个人。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.35",
+      "parentId": "topic.118.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Person p1 = new Person(\"John\", \"Smith\", 31); // a person\nPerson p2 = new Person(\"John\", \"Smith\", 31); // the same person\nPerson p3 = new Person(\"Marry\", \"Smith\", 30); // another person\n\nSystem.out.println(p1.equals(p2)); // true\nSystem.out.println(p2.equals(p3)); // false\nSystem.out.println(p3.equals(p3)); // true (reflexivity)"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.36",
+      "parentId": "topic.118.body.18",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，现在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals`"
+        },
+        {
+          "kind": "text",
+          "value": " method 比较两个 objects，如果它们的 fields 都 equal，则返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "，否则——"
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.37",
+      "parentId": "topic.118",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Overriding hashCode()"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.38",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你 override "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals`"
+        },
+        {
+          "kind": "text",
+          "value": "，一个好的做法是也 override "
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode()`"
+        },
+        {
+          "kind": "text",
+          "value": "。否则，你的 class 无法在任何应用 hashing mechanism 的 collection 中正确使用（例如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashMap`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashSet`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`HashTable`"
+        },
+        {
+          "kind": "text",
+          "value": "）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.39",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 的三个 requirements（取自 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[documentation](https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html)"
+        },
+        {
+          "kind": "text",
+          "value": "）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.40",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "1) 每当在 Java application 的一次 execution 期间对同一个 object 多次 invoked 时，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode`"
+        },
+        {
+          "kind": "text",
+          "value": " method 必须一致地返回相同的 integer，前提是 object 上用于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals`"
+        },
+        {
+          "kind": "text",
+          "value": " comparisons 的任何信息未被 modified。这个 integer 不必在 application 的一次 execution 到另一次之间保持不变。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.41",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "person1.hashCode(); // 400000 - ok\nperson1.hashCode(); // 400000 - ok\nperson1.hashCode(); // 500000 - not ok\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.42",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "2) 如果两个 objects 根据 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals(Object)`"
+        },
+        {
+          "kind": "text",
+          "value": " method 是 equal，那么对这两个 objects 中的每一个调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode`"
+        },
+        {
+          "kind": "text",
+          "value": " method 必须产生相同的 integer result。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.43",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "person1.equals(person2); // true\nperson1.hashCode() == person2.hashCode(); // false - not ok, it must be true\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.44",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "3) 不要求 unequal objects 产生 distinct hash codes。然而，程序员应该意识到，为 unequal objects 产生 distinct integer results 可能会提高 hash tables 的 performance。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.45",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "person1.equals(person3); // false\nperson1.hashCode() == person3.hashCode(); // true - will work"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.46",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`hashCode()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 的最简单 implementation 可能如下所示："
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.47",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "@Override\npublic int hashCode() {\n    return 42;\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.48",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它总是返回相同的 value，并满足两个 required conditions 1 和 2，但不满足 optional condition 3。不幸的是，这个 method 对于 industrial programming 来说非常 inefficient，因为它完全 degrades 了 hash-based collections 的 power。一个好的 hash function 倾向于为 unequal objects 生成不同的 hash codes。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.49",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "为了开发一个 valid 且 effective 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode`"
+        },
+        {
+          "kind": "text",
+          "value": " method，我们推荐 Joshua Bloch 在他的书 \""
+        },
+        {
+          "kind": "markdown",
+          "value": "**Effective Java\"**"
+        },
+        {
+          "kind": "text",
+          "value": " 中提出的 algorithm。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.50",
+      "parentId": "topic.118.body.49",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "创建一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`int result`"
+        },
+        {
+          "kind": "text",
+          "value": " 并赋一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**non-zero**"
+        },
+        {
+          "kind": "text",
+          "value": " value（即 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`17`"
+        },
+        {
+          "kind": "text",
+          "value": "）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.51",
+      "parentId": "topic.118.body.49",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "对于在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 中 tested 的"
+        },
+        {
+          "kind": "markdown",
+          "value": "*每个 field*"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "`f`"
+        },
+        {
+          "kind": "text",
+          "value": "，计算一个 hash code "
+        },
+        {
+          "kind": "markdown",
+          "value": "`code`"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.52",
+      "parentId": "topic.118.body.51",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "计算 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`f`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 integer hash code："
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.53",
+      "parentId": "topic.118.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 field "
+        },
+        {
+          "kind": "markdown",
+          "value": "`f`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`boolean`"
+        },
+        {
+          "kind": "text",
+          "value": "：calculate "
+        },
+        {
+          "kind": "markdown",
+          "value": "`(f ? 0 : 1)`"
+        },
+        {
+          "kind": "text",
+          "value": "；"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.54",
+      "parentId": "topic.118.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 field "
+        },
+        {
+          "kind": "markdown",
+          "value": "`f`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`byte`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`char`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`short`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`int`"
+        },
+        {
+          "kind": "text",
+          "value": "：calculate "
+        },
+        {
+          "kind": "markdown",
+          "value": "`(int) f`"
+        },
+        {
+          "kind": "text",
+          "value": "；"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.55",
+      "parentId": "topic.118.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 field "
+        },
+        {
+          "kind": "markdown",
+          "value": "`f`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`long`"
+        },
+        {
+          "kind": "text",
+          "value": "：calculate "
+        },
+        {
+          "kind": "markdown",
+          "value": "`(int)(f ^ (f >>> 32))`"
+        },
+        {
+          "kind": "text",
+          "value": "；"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.56",
+      "parentId": "topic.118.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 field "
+        },
+        {
+          "kind": "markdown",
+          "value": "`f`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`float`"
+        },
+        {
+          "kind": "text",
+          "value": "：calculate "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Float.floatToIntBits(f)`"
+        },
+        {
+          "kind": "text",
+          "value": "；"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.57",
+      "parentId": "topic.118.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 field "
+        },
+        {
+          "kind": "markdown",
+          "value": "`f`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`double`"
+        },
+        {
+          "kind": "text",
+          "value": "：calculate "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Double.doubleToLongBits(f)`"
+        },
+        {
+          "kind": "text",
+          "value": "，并像处理每个 long value 那样处理 return value；"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.58",
+      "parentId": "topic.118.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 field "
+        },
+        {
+          "kind": "markdown",
+          "value": "`f`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*object*"
+        },
+        {
+          "kind": "text",
+          "value": "：使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode()`"
+        },
+        {
+          "kind": "text",
+          "value": " method 的结果，或者如果 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`f == null`"
+        },
+        {
+          "kind": "text",
+          "value": " 则使用 0；"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.59",
+      "parentId": "topic.118.body.52",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果 field "
+        },
+        {
+          "kind": "markdown",
+          "value": "`f`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*array*"
+        },
+        {
+          "kind": "text",
+          "value": "：将每个 field 视为一个单独 element，并以 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*recursive fashion*"
+        },
+        {
+          "kind": "text",
+          "value": " 计算 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[hash value](https://hyperskill.org/learn/step/3586)"
+        },
+        {
+          "kind": "text",
+          "value": "。然后，按所述方式 combine 这些 values。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.60",
+      "parentId": "topic.118.body.51",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "按如下方式将 hash value "
+        },
+        {
+          "kind": "markdown",
+          "value": "`code`"
+        },
+        {
+          "kind": "text",
+          "value": " 与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`result`"
+        },
+        {
+          "kind": "text",
+          "value": " combine："
+        },
+        {
+          "kind": "markdown",
+          "value": "`result = 31 * result + code;`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.61",
+      "parentId": "topic.118.body.49",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "返回 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`result`"
+        },
+        {
+          "kind": "text",
+          "value": " 作为该 object 的 hash code。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.62",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "重要的是，"
+        },
+        {
+          "kind": "markdown",
+          "value": "**NOT include**"
+        },
+        {
+          "kind": "text",
+          "value": " 未在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals`"
+        },
+        {
+          "kind": "text",
+          "value": " 中使用的 fields 到 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**this algorithm**"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.63",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这里我们将所述 algorithm 应用于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Person`"
+        },
+        {
+          "kind": "text",
+          "value": " class。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.64",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Person {\n\n    private String firstName;\n    private String lastName;\n    private int age;\n\n    // constructor, getters and setters\n\n    // overridden equals method\n\n    @Override\n    public int hashCode() {\n        int result = 17;\n        result = 31 * result + (firstName == null ? 0 : firstName.hashCode());\n        result = 31 * result + (lastName == null ? 0 : lastName.hashCode());\n        result = 31 * result + age;\n        return result;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.65",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "下面你可以看到为三个 objects 调用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode()`"
+        },
+        {
+          "kind": "text",
+          "value": " 的示例。其中两个 objects 表示同一个人。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.66",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Person p1 = new Person(\"John\", \"Smith\", 31);  // a person\nPerson p2 = new Person(\"John\", \"Smith\", 31);  // the same person\nPerson p3 = new Person(\"Marry\", \"Smith\", 30); // another person\n\nSystem.out.println(p1.hashCode()); // 409937238\nSystem.out.println(p2.hashCode()); // 409937238\nSystem.out.println(p3.hashCode()); // 689793455"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.67",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，对于 equal objects，我们得到相同的 hash code。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.68",
+      "parentId": "topic.118.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "注意，自 Java 7 起，我们有一个用于 hashing "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Objects.hash(firstName, secondName, age)`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.util.Objects.hash(Object... values)`"
+        },
+        {
+          "kind": "text",
+          "value": " utility method。它隐藏了所有 magic constants 和 null-checks。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.69",
+      "parentId": "topic.118",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Summary"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.70",
+      "parentId": "topic.118.body.69",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "由 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.lang.Object`"
+        },
+        {
+          "kind": "text",
+          "value": " class 提供的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals`"
+        },
+        {
+          "kind": "text",
+          "value": " method 的默认行为检查 objects references 是否相等。如果你想按 objects 的 fields 值来比较 objects，这还不够。在这种情况下，你应该在你的 class 中 override "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals`"
+        },
+        {
+          "kind": "text",
+          "value": " method。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.71",
+      "parentId": "topic.118.body.69",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "正确的 implementation 应满足以下条件："
+        },
+        {
+          "kind": "markdown",
+          "value": "**reflexivity**"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "**symmetry, transitivity, consistency,**"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**non-nullity**"
+        },
+        {
+          "kind": "text",
+          "value": "。你还应 override "
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode`"
+        },
+        {
+          "kind": "text",
+          "value": " method，同时考虑到："
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.72",
+      "parentId": "topic.118.body.71",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果两个 objects 是 equal，它们 MUST 也具有相同的 hash code；"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.73",
+      "parentId": "topic.118.body.71",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果两个 objects 具有相同的 hash code，它们不必也 equal。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.74",
+      "parentId": "topic.118.body.69",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "虽然理解 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals()`"
+        },
+        {
+          "kind": "text",
+          "value": " methods 是好的，但我们不推荐在 industrial programming 中手动 implement 它们。现代 IDEs 如 IntelliJ IDEA 或 Eclipse 可以自动为这两个 methods 生成正确的 implementations。这种方法将帮助你避免 bugs，因为 overriding 这些 methods 相当 error-prone。"
+        }
+      ]
+    },
+    {
+      "id": "topic.118.body.75",
+      "parentId": "topic.118.body.69",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你想了解更多，请阅读 Joshua Bloch 的《Effective Java》一书。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3586",
+    "upstreamTopicId": 118,
+    "originalContentSha256": "f62a3a7d46247f26b8e6b6445ccdd2d6ef9a8e6b0af594bdff8770626d6c5167"
+  }
+}

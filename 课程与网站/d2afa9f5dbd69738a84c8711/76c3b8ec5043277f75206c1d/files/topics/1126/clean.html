@@ -1,0 +1,183 @@
+<p>如你所知，有你在 <a class="theory-lookup not-relevant" href="/learn/step/11845" target="_blank" title="In Java, an inner class is a class that is defined within another class or interface. | They are non-static nested classes, which means they have access to the members (variables and methods) of the outer class, including private ones. This increases encapsulation as the inner class can hide some code from other classes. Inner classes can be of two types: local and member. Local inner classes are defined within a block and have a scope restricted to that block. They are used when you need a class for a specific task within a method. Member inner classes are defined within a class but outside any method.">inner classes</a> 内部创建的 <a class="theory-lookup not-relevant" href="/learn/step/11845" target="_blank" title="In Java, an outer class is a top-level class that contains one or more nested classes. | It provides a logical grouping of classes and increases encapsulation of the code. A nested class is a member of an outer class and can be either a non-static nested class (also known as an inner class) or a static nested class. An outer class can have fields, methods, and constructors like any other class. Nested classes have access to the members of the outer class, including private members, making them useful for encapsulating related functionality and data.">outer classes</a>。但你是否想过，是否还有其他方式在另一个类内部创建新类？今天你将认识两种不同的 <a class="theory-lookup not-relevant" href="/learn/step/11845" target="_blank" title="In Java, a nested class is a class that is declared inside another class, also known as the outer class. | Nested classes can help organize code logically and increase encapsulation. They are commonly referred to as inner classes and can be further divided into two types: static nested classes and local inner classes. Static nested classes have a static scope and can be accessed without creating an instance of the outer class. On the other hand, local inner classes are defined within a method or a code block and have a limited scope, only existing within the method or code block they are defined in.">nested classes</a>。我们可爱的英雄们被称为 <strong>static nested class </strong>和 <strong>local inner class。</strong> 此外，完成本主题后，你将全面了解 nested classes 的 hierarchy。</p>
+<h5 id="types-of-nested-classes" style="text-align: center;">nested classes 的类型</h5>
+<p>如你所记得，当一个 class 在另一个 class 内部被声明时，它被称为 <strong>nested</strong>。让我们来看看 nested classes 的类型。nested classes 有四种类型。</p>
+<p>你可以在图中找到 hierarchy，其中蓝色的就是这些类型。</p>
+<p><picture><img alt="Types of nested classes" height="363" src="https://ucarecdn.com/ca82ed31-d283-48c2-992a-0b3fb28adee2/" width="550"/></picture></p>
+<p>首先，所有 nested classes 被分为 static 和 non-static 两类。如你所见，只有一种类型带有 <code class="language-java">static</code> keyword。</p>
+<p>在 Java documentation 中，你可能还会看到，non-static 组包括 local inner classes 和 anonymous inner classes，以及你所了解的 inner classes。</p>
+<p>现在让我们更仔细地看看 <strong>static nested classes</strong> 和 <strong>local inner classes</strong>。</p>
+<h5 id="static-nested-class" style="text-align: center;">Static nested class</h5>
+<p>想象有一天你醒来，决定画画。显然，你会借助一些 Java code 来完成。你的最终目标是画一幅画。但如何创作一幅杰作呢？这需要先画一些草图。</p>
+<p>你会如何组织你的 code？在这里使用 nested class 是个好主意。但如果你选择使用 inner class，那么只有先前实例化了 <code class="language-java">Painting</code>，<code class="language-java">Sketch</code> 才会存在。所以，我们更倾向于不同的做法。而 <strong>static nested class</strong> 将帮助我们。</p>
+<p>它允许我们先创建一个 <code class="language-java">Sketch</code>，然后，只有当你准备好成为杰作的作者时，你才可以创建一个 <code class="language-java">Painting</code>。</p>
+<pre><code class="language-java">public class Painting {
+
+    private String name;
+
+    public static class Sketch {
+        
+        private int id; 
+
+        public Sketch(int id) {
+            this.id = id;
+        }
+
+        public void drawSketch() {
+            drawForest();
+            drawBear();
+        }
+
+        private void drawForest() {
+             System.out.println("Forest was drawn in a sketch!");
+            }
+        }
+
+        private void drawBear() {
+            System.out.println("Bear was drawn in a sketch!");
+        }
+    }
+}
+</code></pre>
+<p>让我们试试：</p>
+<pre><code class="language-java">public class Main {
+    public static void main(String[] args) {
+
+        Painting.Sketch sketch = new Painting.Sketch(0);
+
+        sketch.drawSketch();
+    }
+}</code></pre>
+<p>向我们在森林里的熊致敬！</p>
+<pre><code class="language-java">Forest was drawn in a sketch!
+Bear was drawn in a sketch!</code></pre>
+<h5 id="scope-of-a-static-nested-class" style="text-align: center;">static nested class 的 Scope</h5>
+<p>让我们用 <code class="language-java">Sketch</code> 和 <code class="language-java">Painting</code> 稍微修改一下我们的例子，并谈谈它们的 scope。</p>
+<pre><code class="language-java">public class Painting {
+
+    private String name;
+
+    private static double length;
+    private static double width;
+
+    public static void setLength(double length) {
+        Painting.length = length;
+    }
+
+    public static void setWidth(double width) {
+        Painting.width = width;
+    }
+
+    public static class Sketch {
+
+        private int id;
+
+        public Sketch(int id) {
+            this.id = id;
+        }
+
+        public void drawSketch() {
+            drawForest();
+            drawBear();
+        }
+
+        private void drawForest() {
+            if (Painting.length &gt; 5 &amp;&amp; Painting.width &gt; 3) {
+                System.out.println("Big forest was drawn in a sketch!");
+            } else {
+                System.out.println("Small forest was drawn in a sketch!");
+            }
+        }
+
+        private void drawBear() {
+            System.out.println("Bear was drawn in a sketch!");
+        }
+    }
+}
+</code></pre>
+<p>我们向 <code class="language-java">Painting</code> class 添加了两个 <code class="language-java">static</code> fields，即 <code class="language-java">length</code> 和 <code class="language-java">width</code>。我们还向 class <code class="language-java">Sketch</code> 的 method <code class="language-java">drawForest</code> 添加了一个 condition。</p>
+<p>通过 setters，我们决定我们的 <code class="language-java">Painting</code> 将是什么尺寸，然后在 method <code class="language-java">drawForest</code> 内部使用该信息。</p>
+<pre><code class="language-java">public class Main {
+
+    public static void main(String[] args) {
+
+        Painting.setLength(10);
+        Painting.setWidth(7);
+
+        Painting.Sketch sketch = new Painting.Sketch(1);
+        sketch.drawSketch();
+    }
+}
+</code></pre>
+<p>这里是一个有熊的大森林：</p>
+<pre><code class="language-java">Big forest was drawn in a sketch!
+Bear was drawn in a sketch!</code></pre>
+<p>所以，我们可以从 static nested class 访问 <strong> </strong><code class="language-java">private static</code> fields！</p>
+<p>那么，有什么是我们 <em>can't </em>看到的吗？是的，outer class 的 instance <a class="theory-lookup not-relevant" href="/learn/step/11845" target="_blank" title="In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.">variables</a> 和 methods，包括我们例子中的 field <code class="language-java">name</code>。</p>
+<p>从外部来看，一切<strong> </strong>都照常工作：我们创建一个 static nested class 的 instance，祝你好运！只需注意 syntax：</p>
+<pre><code class="language-java">OuterClass.NestedClass nested = new OuterClass.NestedClass();</code></pre>
+<p>记住<strong> </strong><em>access modifiers</em><strong>：</strong>如果你把一个 static nested class 设为 <code class="language-java">private</code>，那么它只能在 outer class 内部被访问。fields 和 methods 也是如此。</p>
+<h5 id="local-inner-class" style="text-align: center;">Local inner class</h5>
+<p>在现实生活中，你不会经常遇到 local inner classes，但如果你想成为一名合格的 programmer，就值得了解如何使用它们。</p>
+<p>你可以在<em>任何 block 内部</em>定义一个 local inner class。但通常，local inner classes 是在 method body 内部定义的。<br/>
+现在让我们看一个例子：</p>
+<pre><code class="language-java">public class Outer {
+
+    private int number = 10;
+
+    void someMethod() {
+
+        class LocalInner {
+
+            private void print() {
+                System.out.println("number = " + Outer.this.number);
+            }
+        }
+
+        LocalInner inner = new LocalInner();
+        inner.print();
+    }
+
+    public static void main(String[] args) {
+        Outer outer = new Outer();
+        outer.someMethod();
+    }
+}</code></pre>
+<p>这里我们有一个 outer class <code class="language-java">Outer</code>，其中有一个 method <code class="language-java">someMethod</code>。我们在 <code class="language-java">someMethod</code> 内部定义 local inner class，并且也在那里创建 <code class="language-java">LocalInner</code> 的一个 instance。</p>
+<p>你注意到我们的 class <code class="language-java">LocalInner</code> <em>没有</em> <a class="theory-lookup not-relevant" href="/learn/step/11845" target="_blank" title="In Java, access modifiers are special keywords that specify who is allowed to use your code or a part of it. | They can be placed in front of any field, method, or class. There are four different access modifiers in Java: private, package-private (also known as default), protected, and public. The private access modifier is only accessible within the class itself. The package-private access modifier is accessible to classes from the same package. The protected access modifier is accessible to classes from the same package and any extending class. The public access modifier can be accessed from anywhere.">access modifier</a> 吗？它确实不能有！</p>
+<p>还有其他 restrictions<strong>。</strong>在 local inner class 内部，你<em>不能</em><strong> </strong>定义任何 <a class="theory-lookup not-relevant" href="/learn/step/11845" target="_blank" title="In Java, a static member is a class-level variable or method declared with the static keyword. | It is shared among all instances of the class, rather than being tied to individual objects, and can be accessed directly using the class name. Static members are useful for storing common values or utility methods applicable to the entire project. However, they cannot directly access non-static object fields because there is no instance context. Declaring non-final public static fields is generally not recommended as it can lead to issues with data consistency and visibility.">static members</a>、enums 或 interfaces。</p>
+<h5 id="scope-of-a-local-inner-class" style="text-align: center;">Local Inner class 的 Scope</h5>
+<p>local inner class 的 scope 被限制在包含它的 block 内，在我们的例子中就是 <code class="language-java">someMethod</code>。</p>
+<pre><code class="language-java">public class Outer {
+
+    private int number = 10;
+
+    void someMethod() {
+        final int x = 5;
+
+        class Inner {
+            private void print() {
+                System.out.println("x = " + x);
+                System.out.println("number = " + Outer.this.number);
+            }
+        }
+
+        Inner inner = new Inner();
+        inner.print();
+    }
+
+    public static void main(String[] args) {
+        Outer outer = new Outer();
+        outer.someMethod();
+    }
+}</code></pre>
+<p>在 local inner class 内部我们能<em> </em>看到什么？outer class 的 members，包括 field <code class="language-java">number</code>。以及 enclosing block 的 local variables，例如 void <code class="language-java">someMethod</code>。local variables 必须声明为 <code class="language-java">final</code> 或者是 effectively final，后者意味着它们的值在 initialization 之后从不改变，并且不需要关键字 <code class="language-java">final</code>。<br/>
+<br/>
+记住，local inner class 只能在定义该 inner class 的<em>block 内部</em>被 instantiate。<br/>
+所以代码的其他部分<em>不知道</em>它的存在。</p>
+<h5 id="summary" style="text-align: center;">Summary</h5>
+<p>如果你想要接近 nested class 的东西，但又不想 instantiate 一个 outer class——static nested class 始终为你存在！<br/>
+static nested classes 为 outer class 增加 functionality，并可用于不同目的：通常作为一个与 outer class 相连的特殊结构。</p>
+<ul>
+</ul>
+<p>你听说过 block 中的 class 吗？是的，你是个好学生，你知道它被称为 local inner class，并且它的 scope 被限制在一个 block 内。</p>
+<p>最后，nested classes <strong>organize </strong>code，帮助你的 package 更合理，增加 <strong>encapsulation</strong>，因为你可以把一些代码隐藏在 nested class 中，最后一点是小的 classes 可能提供更 <strong>readable</strong> 的 code。</p>

@@ -1,0 +1,70 @@
+<h5 id="wrapper-classes">Wrapper classes</h5>
+<p>每个 <a class="theory-lookup not-relevant" href="/learn/step/3595" target="_blank" title="In Java, a primitive type is one of eight built-in data types provided by the language. | They are represented by keywords and are not objects, unlike reference types. Primitive types are divided into groups based on their meaning, and each group operates similarly but has different sizes and ranges of value. The most commonly used primitive type is `int`, which represents an integer number. Java also provides several types for integer and fractional numbers, which are often used in arithmetic expressions. Primitive types store their value directly, unlike reference types that store a reference to an object located elsewhere.">primitive type</a> 都有一个专属于它的 class。这些 classes 被称为 <strong>wrappers</strong>，并且它们是 <strong>immutable</strong> 的（就像 strings 一样）。<a class="theory-lookup not-relevant" href="/learn/step/3595" target="_blank" title="In Java, a wrapper class is a class that encapsulates a primitive type in an object. | There are eight wrapper classes in Java, one for each primitive type: Integer for int, Double for double, Character for char, and so on. Wrapper classes are immutable and can be used in situations where objects are required instead of primitive types. Boxing is the process of converting a primitive type to an object of the corresponding wrapper class, while unboxing is the reverse process. Autoboxing and auto-unboxing are automatic conversions performed by the Java compiler between primitive types and wrapper classes.">Wrapper classes</a> 可以用于不同的情况：</p>
+<ul>
+<li>当一个 variable 可以是 <code class="language-java">null</code>（absence of a value）时；</li>
+<li>当你需要将 values 存储在 generic collections 中时（将在接下来的 topics 中考虑）；</li>
+<li>当你想使用这些 classes 的特殊 methods 时。</li>
+</ul>
+<p>下表列出了所有 primitive types 以及对应的 wrapper classes。</p>
+<p style="text-align: center;"><strong><picture><img alt="The table with primitive types and the corresponding wrappers" height="298" src="https://ucarecdn.com/547298e4-3df8-4e70-9577-41663f4c6c0f/" width="563"/></picture></strong></p>
+<p style="text-align: center;"><strong>包含 primitive types 及对应 wrappers 的表格</strong></p>
+<p>如你所见，Java 提供了八个 wrapper classes：每个 primitive type 对应一个。第三列显示了创建对应 wrapper class 的 object 所需的 argument 类型。</p>
+<h5 id="boxing-and-unboxing">Boxing 和 unboxing</h5>
+<p><strong>Boxing</strong> 是将 primitive types 转换为对应 wrapper classes 的 objects 的 conversion。<strong> <a class="theory-lookup not-relevant" href="/learn/step/3595" target="_blank" title="In Java, unboxing is the process of converting an object of a wrapper class (which contains a primitive value) back into its corresponding primitive type. | This conversion can occur automatically through a process called auto-unboxing, which is performed by the Java compiler. Unboxing is the reverse process of autoboxing, which converts a primitive type to an object of the corresponding wrapper class. Unboxing can result in a NullPointerException (NPE) if the wrapper object being unboxed is null.">Unboxing</a></strong> 是相反的过程。以下代码说明了这两个过程：</p>
+<pre><code class="language-java">int primitive = 100;
+Integer reference = Integer.valueOf(primitive); // boxing
+int anotherPrimitive = reference.intValue();    // unboxing</code></pre>
+<p><strong>Autoboxing </strong>和<strong> auto-unboxing</strong> 是由 Java compiler 执行的自动 conversions。</p>
+<pre><code class="language-java">double primitiveDouble = 10.8;
+Double wrapperDouble = primitiveDouble; // autoboxing
+double anotherPrimitiveDouble = wrapperDouble; // auto-unboxing</code></pre>
+<p>你可以在程序中混合使用自动和手动的 boxing/unboxing 过程。</p>
+<p> </p>
+<p>Autoboxing 仅在 assignment 的左侧和右侧具有相同 type 时才有效。在其他情况下，你会得到一个 compilation error。</p>
+<p> </p>
+<pre><code class="language-java">Long n1 = 10L; // OK, assigning long to Long
+Integer n2 = 10; // OK, assigning int to Integer 
+
+Long n3 = 10; // WRONG, assigning int to Long
+Integer n4 = 10L; // WRONG, assigning long to Integer</code></pre>
+<h5 id="constructing-wrappers-based-on-other-types">基于其他 types 构造 wrappers</h5>
+<p>Wrapper classes 具有用于从其他 types 创建 objects 的 constructors。例如，可以从一个 string 创建 wrapper class 的 object（<code class="language-java">Character</code> class 除外）。</p>
+<pre><code class="language-java">Integer number = new Integer("10012"); // an Integer from "10012"
+Float f = new Float("0.01");           // a Float from "0.01"
+Long longNumber = new Long("100000000"); // a Long from "100000000"
+Boolean boolVal = new Boolean("true");   // a Boolean from "true"</code></pre>
+<p>你也可以使用特殊 methods 创建 wrapper objects：</p>
+<pre><code class="language-java">Long longVal = Long.parseLong("1000");      // a Long from "1000"
+Long anotherLongVal = Long.valueOf("2000"); // a Long from "2000"</code></pre>
+<p>如果输入 string 具有无效的 argument（例如 <code class="language-java">"1d0o3"</code>），这两个 methods 都会抛出 <code class="language-java">NumberFormatException</code>。</p>
+<p> </p>
+<p>注意，自 Java 9 起，这些 constructors 已被 deprecated。你应该使用可用的特殊 methods 来创建 wrapper classes 的 objects。</p>
+<p> </p>
+<ul>
+</ul>
+<h5 id="comparing-wrappers">比较 wrappers</h5>
+<p>就像对任何 reference type 一样，operator <code class="language-java">==</code> 检查两个 wrapper objects 是否实际上相等，即它们是否引用内存中的同一个 object。另一方面，method <code class="language-java">equals</code> 检查两个 wrapper objects 是否在意义上相等，例如，它检查两个 wrappers 或 strings 是否具有相同的 value。</p>
+<pre><code class="language-java">Long i1 = Long.valueOf("2000");
+Long i2 = Long.valueOf("2000");
+System.out.println(i1 == i2);      // false
+System.out.println(i1.equals(i2)); // true</code></pre>
+<p>在 working with wrappers 时，不要忘记这个 feature。即使它们 correspond to primitive types，wrapper objects 也是 reference types！</p>
+<h5 id="npe-when-unboxing">unboxing 时的 NPE</h5>
+<p>unboxing 时有一个可能的问题。如果这个 wrapper object 是 <code class="language-java">null</code>，那么 unboxing 会 throws 一个<strong> </strong><code class="language-java">NullPointerException</code><strong>。</strong></p>
+<pre><code class="language-java">Long longVal = null;
+long primitiveLong = longVal; // It throws an NPE</code></pre>
+<p>要 fix 它，我们可以添加一个 conditional statement，它 produces 一个<a class="theory-lookup not-relevant" href="/learn/step/3595" target="_blank" title="In Java, a default value is a value that is automatically assigned to a variable, field, or array element if no explicit initial value is provided. | For example, an array of a primitive type is initialized with default values. Variables of type boolean are initialized to false, while numeric types are initialized to zero. For object reference types, the default value is null. When creating an object of a class, if no constructor is defined, the compiler automatically provides a default no-argument constructor that initializes all fields with their default values. However, if a specific constructor is defined, the default constructor will not be created.">default value</a>：</p>
+<pre><code class="language-java">long unboxed = val != null ? val : 0; // No NPE here</code></pre>
+<p>这段代码不会 throws 一个 exception。</p>
+<p>另一个例子是对 <code class="language-java">Integer</code>、<code class="language-java">Long</code>、<code class="language-java">Double</code> 以及其他 numeric wrapper types 进行 <a class="theory-lookup not-relevant" href="/learn/step/3595" target="_blank" title="In Java, arithmetic operations are mathematical calculations that can be performed using arithmetic operators. | These operators include addition (+), subtraction (-), multiplication (\*), division (/), and modulus or remainder (%) operators. Arithmetic operations take two values or operands, with the exception of unary operators such as unary plus (+) and unary minus (-), which take a single value. The order of operation follows the standard arithmetic rules, with multiplication and division having a higher priority level than addition and subtraction. Parentheses can be used to specify the order of execution and for clarity. The unary plus operator indicates a positive value, while the unary minus operator negates a value or an expression.">arithmetic operations</a>。它们可能 cause 一个 <strong>NPE</strong>，因为涉及 auto-unboxing。</p>
+<pre><code class="language-java">Integer n1 = 50;
+Integer n2 = null;
+Integer result = n1 / n2; // It throws an NPE</code></pre>
+<h5 id="primitive-types-vs-wrapper-classes">Primitive types 与 wrapper classes 对比</h5>
+<p>在这个 topic 中，我们看了一下 primitive <a class="theory-lookup not-relevant" href="/learn/step/3595" target="_blank" title="In Java, a data type is a category that determines the type of data a variable can hold and the operations that can be performed on it. | Java has two groups of data types: primitive and reference types. Primitive data types are built-in and include eight types, such as int (integer number), float and double (fractional numbers), and boolean (true or false values). Reference types, on the other hand, are used to represent objects, and they are created using the keyword new. When a reference type is created, memory is allocated for the object, and it is called instantiation. Floating-point types, such as float and double, represent numbers that contain an integer part, a fractional part, and their separator, commonly used in fields such as science, statistics, and engineering.">data types</a> 的 wrapper classes。Wrapper classes 允许我们把 primitive types 表示为 objects，而它们是 reference data types。</p>
+<p>以下是一些需要记住的 important points：</p>
+<ul>
+<li>processing values of primitive types 比 processing wrapper objects 更快；</li>
+<li>当你需要把 <code class="language-java">null</code> 作为 no-value indicator 时，可以使用 wrappers；</li>
+<li>primitive types 不能用于 standard collections（如 lists、sets 或其他），但 wrappers 可以。</li>
+</ul>

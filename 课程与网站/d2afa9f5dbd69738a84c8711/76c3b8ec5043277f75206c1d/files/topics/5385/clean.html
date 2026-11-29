@@ -1,0 +1,111 @@
+<p>想象你正在建造一个巨大的仓库。如果你的唯一目标是把进来的物品扔进存储中，并用一个唯一的 barcode 立即取回它们，那么像 Java 的 <code class="language-java">HashMap</code> 这样的 hash table 可能非常有用。它使用数学 hash codes 把物品扔进随机的 buckets，让你能在零点几毫秒内取回任何特定物品。但如果你走进那个仓库并问：<em>"给我所有价格在 $10 和 $20 之间的物品，"</em> 或者 <em>"给我看这个之后的下一个最贵的物品"</em>，会发生什么？使用 hash table 时，你唯一的选择是打开并检查整栋建筑里的每一个盒子，这可能是一个非常低效的过程。</p><p>在 Java Collections Framework 中，maps 把唯一的 keys 与 values 关联起来。虽然 <code class="language-java">HashMap</code> 是最常见的 implementation，为基础操作提供平均情况下的 constant-time complexity <span class="math-tex">\(O(1)\)</span>，但它不保证任何 iteration order。如果你的应用要求 entries 始终有序，Java 提供了 <code class="language-java">TreeMap</code> 类。</p><h5 id="java-treemap">Java TreeMap</h5><p>一个 <code class="language-java">TreeMap</code> 是 <code class="language-java">Map</code> interface 的一个 sorted、tree-based implementation。与 hash tables 不同，它不使用 hashing。相反，它把它的 keys 维护在一个严格的、sorted 的顺序中。这种 sorting 可以遵循 keys 的 natural ordering，或者遵循在 map construction 时提供的 <code class="language-java">Comparator</code> 所定义的自定义 ordering。这种结构性保证伴随着一个轻微的性能权衡：诸如 insertion、retrieval 和 deletion 这样的操作以 <span class="math-tex">\(O(log n)\)</span> 的 logarithmic time complexity 运行。</p><p>为了理解 <code class="language-java">TreeMap</code> 的能力，我们可以分析它在 Java hierarchy 中的位置：</p><p style="text-align: center"><picture><source media="(max-width: 480px)" srcset="https://ucarecdn.com/0376c2a9-6d45-48c6-b81f-8d51da3c9492/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/0376c2a9-6d45-48c6-b81f-8d51da3c9492/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/0376c2a9-6d45-48c6-b81f-8d51da3c9492/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/0376c2a9-6d45-48c6-b81f-8d51da3c9492/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/0376c2a9-6d45-48c6-b81f-8d51da3c9492/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/0376c2a9-6d45-48c6-b81f-8d51da3c9492/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/0376c2a9-6d45-48c6-b81f-8d51da3c9492/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/0376c2a9-6d45-48c6-b81f-8d51da3c9492/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/0376c2a9-6d45-48c6-b81f-8d51da3c9492/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><img alt="Pasted illustration" height="178" src="https://ucarecdn.com/0376c2a9-6d45-48c6-b81f-8d51da3c9492/" width="789"/></picture></p><p><code class="language-java">TreeMap</code> 实现了 <code class="language-java">NavigableMap</code> interface，后者又 extends <code class="language-java">SortedMap</code> interface。<code class="language-java">SortedMap</code> 本身 extends <code class="language-java">SequencedMap</code> interface，后者最终 extends <code class="language-java">Map</code> interface。<code class="language-java">TreeMap</code> 还 extends 抽象类 <code class="language-java">AbstractMap</code>，后者又 implements <code class="language-java">Map</code>。</p><ul><li><p><strong>Map</strong>：定义了 key-value pairs 的基本概念。</p></li><li><p><strong>SortedMap</strong>：extends <code class="language-java">Map</code> 以保证 keys 被维护在一个 total ordering 中。它引入了 range-view methods（<code class="language-java">subMap()</code>、<code class="language-java">headMap()</code>、<code class="language-java">tailMap()</code>）和 endpoint queries——但请注意，在这个层级上，那些 endpoint queries 仅限于 <code class="language-java">firstKey()</code> 和 <code class="language-java">lastKey()</code>，它们只返回 key。</p></li><li><p><strong>NavigableMap</strong>：extends <code class="language-java">SortedMap</code> 以添加 navigation methods。这些方法帮助我们在相对于一个 search target 的情况下找到最接近匹配的 keys：<code class="language-java">floorKey()</code>、<code class="language-java">ceilingKey()</code>、<code class="language-java">lowerKey()</code> 和 <code class="language-java">higherKey()</code>，以及它们返回 entry 的对应方法 <code class="language-java">floorEntry()</code>、<code class="language-java">ceilingEntry()</code>、<code class="language-java">lowerEntry()</code> 和 <code class="language-java">higherEntry()</code>。<code class="language-java">NavigableMap</code> 还引入了 <code class="language-java">firstEntry()</code> 和 <code class="language-java">lastEntry()</code>，它们返回完整的 <code class="language-java">Map.Entry</code> 而不只是 key。这些方法一起把这个 map 从一个简单的 sorted container 转变为一个可搜索的 index。</p></li></ul><p>值得注意的是，<code class="language-java">SequencedMap</code> 是这个 hierarchy 中相对较新的添加——它在 Java 21 中被引入，以给具有已定义 encounter order 的 collections（如 <code class="language-java">TreeMap</code> 和 <code class="language-java">LinkedHashMap</code>）提供一组用于处理该 order 的通用方法。</p><h5 id="internal-working-mechanism">内部工作机制</h5><p>在一个 binary search tree（BST）中，每个 node 遵循一个简单的 ordering 规则：left child 总是比它的 parent 小，而 right child 总是更大。这个 property 首先使 ordered traversal 和快速 lookups 成为可能。一个标准 BST 提供 <span class="math-tex">\(O(log n)\)</span> 的平均情况 search complexity。然而，如果你按 sorted 顺序插入 elements（例如 1、2、3、4、5），一个标准 BST 会退化为一个类似 linked list 的线性结构。在这个 worst-case scenario 中，性能下降到 <span class="math-tex">\(O(n)\)</span>。</p><p>为了保证无论 insertion order 如何都具有 logarithmic 性能，<code class="language-java">TreeMap</code> 使用一个 <strong>Red-Black Tree</strong> 作为它的 backing structure。一个 Red-Black Tree 是一个 self-balancing binary search tree，它在 search 性能和维持 balance 的成本之间提供良好的平衡。树中的每个 node 存储一个 key-value pair，并包含一个内部 color bit，被指定为 red 或 black。该结构强制执行五条 invariant 规则以维持 balance：</p><ol><li><p>每个 node 被着色为 red 或 black。</p></li><li><p>树的 root node 总是 black。</p></li><li><p>所有终端 <code class="language-java">NIL</code> leaves（空 leaf placeholders）被视为 black。</p></li><li><p>没有 Red-Red conflicts：一个 red node 不能有 red children（任何 path 上都不能有两个 red nodes 相邻）。</p></li><li><p>Black-height consistency：从一个 node 到它的任何后代 <code class="language-java">NIL</code> leaves 的每条 path 必须包含完全相同数量的 black nodes。</p></li></ol><p>这些 properties 保证从 root 到任何 leaf 的最长 path 至多是最短 path 的两倍长。</p><p>在内部，该结构用一个私有静态 <code class="language-java">Entry</code> 类表示每个 node，该类持有 key、value、对它的 left child、right child 和 parent 的 references，以及 color bit：</p><pre><code class="language-java">static final class Entry&lt;K,V&gt; implements Map.Entry&lt;K,V&gt; {
+    K key;
+    V value;
+    Entry&lt;K,V&gt; left;
+    Entry&lt;K,V&gt; right;
+    Entry&lt;K,V&gt; parent;
+    boolean color = BLACK;
+}</code></pre><p>下面的图片直观地展示了 red-black tree 的样子——顶部的 black root，red nodes 从不彼此相邻，并且向下到 leaf 的每条 path 都经过相同数量的 black nodes。</p><p style="text-align: center"><picture><img alt="A Red-Black tree: the black root at the top, with red nodes never sitting adjacent to one another, and every path down to a leaf passing through the same number of black nodes." height="400" src="https://ucarecdn.com/9385a428-5a37-431f-b1b9-9145c0dc6d31/" width="680"/></picture></p><h5 id="structural-rebalancing">Structural rebalancing</h5><p>创建 <code class="language-java">TreeMap</code> 时最重要的两个方法是 <code class="language-java">put()</code> 和 <code class="language-java">remove()</code> 方法。当你通过 <code class="language-java">put()</code> 或 <code class="language-java">remove()</code> 修改 <code class="language-java">TreeMap</code> 时，这棵树可能违反这些 properties。这棵树会自动执行两种恢复机制：</p><ul><li><p><strong>Recoloring</strong>：翻转 nodes 的 color bit 以恢复 color balance rules。</p></li><li><p><strong>Rotations</strong>：移动 parent-child pointer relationships 以在物理上 restructure 并 rebalance 这棵树。<strong>Left Rotation</strong> 提升一个 node 的 right child，而 <strong>Right Rotation</strong> 提升一个 node 的 left child。</p></li></ul><p>在 insertion 期间，这棵树最多需要两次 rotations 来 restore balance。在 deletion 期间，它最多需要三次。这为 search、insertion 和 deletion 维持了 <span class="math-tex">\(O(log n)\)</span> 的 guaranteed performance limit。</p><h5 id="natural-vs-custom-ordering">Natural vs. custom ordering</h5><p>由于 <code class="language-java">TreeMap</code> 依赖 comparisons 来放置 nodes，所有 keys 必须要么实现 <code class="language-java">Comparable</code>，要么通过所提供的 <code class="language-java">Comparator</code> 可比较。你可以用两种方式建立这种 ordering：</p><ol><li><p>如果你使用 default constructor 构造一个 <code class="language-java">TreeMap</code>，这些 keys 会按照它们的 <strong>natural ordering</strong> 排序。为此，key class 必须实现 <code class="language-java">Comparable</code> interface，并且 keys 必须相互可比较（例如，你不能将一个 <code class="language-java">String</code> 与一个 <code class="language-java">Integer</code> 比较）。否则，会抛出一个 <code class="language-java">ClassCastException</code>：</p><pre><code class="language-java">import java.util.TreeMap;
+
+public class NaturalOrderingDemo {
+    public static void main(String[] args) {
+        TreeMap&lt;String, Integer&gt; studentGrades = new TreeMap&lt;&gt;();
+        studentGrades.put("Charlie", 88);
+        studentGrades.put("Alice", 95);
+        studentGrades.put("Bob", 91);
+
+        // Iteration follows alphabetical (natural) order
+        System.out.println(studentGrades);
+        // Output: {Alice=95, Bob=91, Charlie=88}
+    }
+}</code></pre></li><li><p>如果你想以非标准顺序对 elements 排序，你可以向 <code class="language-java">TreeMap</code> constructor 传入一个自定义的 <code class="language-java">Comparator</code>：</p><pre><code class="language-java">import java.util.Comparator;
+import java.util.TreeMap;
+
+public class CustomOrderingDemo {
+    public static void main(String[] args) {
+        // Sort strings in reverse alphabetical order
+        TreeMap&lt;String, Integer&gt; reverseGrades = new TreeMap&lt;&gt;(Comparator.reverseOrder());
+        reverseGrades.put("Charlie", 88);
+        reverseGrades.put("Alice", 95);
+        reverseGrades.put("Bob", 91);
+
+        System.out.println(reverseGrades);
+        // Output: {Charlie=88, Bob=91, Alice=95}
+    }
+}</code></pre></li></ol><h5 id="navigational-methods-and-range-queries">Navigational methods and range queries</h5><p><code class="language-java">NavigableMap</code> 的实现为 relative key lookups 和 range operations 提供了功能强大的方法。<code class="language-java">TreeMap</code> 让你即使 map 中不存在确切的目标 key，也能定位相邻的 keys 或 entries：</p><ul><li><p><code class="language-java">floorKey(K key)</code>：返回小于或等于 target 的最大 key。</p></li><li><p><code class="language-java">ceilingKey(K key)</code>：返回大于或等于 target 的最小 key。</p></li><li><p><code class="language-java">lowerKey(K key)</code>：返回严格小于 target 的最大 key。</p></li><li><p><code class="language-java">higherKey(K key)</code>：返回严格大于 target 的最小 key。</p></li><li><p><code class="language-java">floorEntry(K key)</code>：返回 key 小于或等于 target 的最大 key 所对应的 entry（key 和 value）。</p></li><li><p><code class="language-java">ceilingEntry(K key)</code>：返回 key 大于或等于 target 的最小 key 所对应的 entry。</p></li><li><p><code class="language-java">lowerEntry(K key)</code>：返回 key 严格小于 target 的最大 key 所对应的 entry。</p></li><li><p><code class="language-java">higherEntry(K key)</code>：返回 key 严格大于 target 的最小 key 所对应的 entry。</p></li></ul><p>如果你在管理 scheduled times，你可以判断一个 requested slot 是否与 existing entries 冲突，或者找出最近的 open slots：</p><pre><code class="language-java">import java.util.TreeMap;
+
+public class Scheduler {
+    public static void main(String[] args) {
+        TreeMap&lt;Integer, String&gt; appointments = new TreeMap&lt;&gt;();
+        appointments.put(900, "Breakfast Meeting");
+        appointments.put(1030, "Code Review");
+        appointments.put(1300, "Client Call");
+
+        int requestedTime = 1100;
+
+        // Find closest bookings around 11:00 AM
+        Integer previousBooking = appointments.floorKey(requestedTime); // 1030
+        Integer nextBooking = appointments.ceilingKey(requestedTime);   // 1300
+
+        System.out.println("Slot before 11:00: " + previousBooking);
+        System.out.println("Slot after 11:00: " + nextBooking);
+    }
+}</code></pre><p>除此之外，你可以使用 view methods 提取一个 map 的特定 regions：</p><ul><li><p><code class="language-java">subMap(fromKey, toKey)</code>：位于 <code class="language-java">fromKey</code>（inclusive）与 <code class="language-java">toKey</code>（exclusive）之间的 Entries。</p></li><li><p><code class="language-java">headMap(toKey)</code>：keys strictly less than <code class="language-java">toKey</code> 的 Entries。</p></li><li><p><code class="language-java">tailMap(fromKey)</code>：keys greater than or equal to <code class="language-java">fromKey</code> 的 Entries。</p></li></ul><pre><code class="language-java">import java.util.SortedMap;
+import java.util.TreeMap;
+
+public class ViewMethodsDemo {
+    public static void main(String[] args) {
+        TreeMap&lt;Integer, String&gt; appointments = new TreeMap&lt;&gt;();
+        appointments.put(900, "Breakfast Meeting");
+        appointments.put(1030, "Code Review");
+        appointments.put(1300, "Client Call");
+        appointments.put(1500, "Team Sync");
+
+        // Entries between 09:00 (inclusive) and 13:00 (exclusive)
+        SortedMap&lt;Integer, String&gt; morningSlots = appointments.subMap(900, 1300);
+        System.out.println("Morning slots: " + morningSlots);
+        // Output: Morning slots: {900=Breakfast Meeting, 1030=Code Review}
+
+        // Entries strictly before 13:00
+        SortedMap&lt;Integer, String&gt; beforeLunch = appointments.headMap(1300);
+        System.out.println("Before lunch: " + beforeLunch);
+        // Output: Before lunch: {900=Breakfast Meeting, 1030=Code Review}
+
+        // Entries from 13:00 onward
+        SortedMap&lt;Integer, String&gt; fromLunch = appointments.tailMap(1300);
+        System.out.println("From lunch onward: " + fromLunch);
+        // Output: From lunch onward: {1300=Client Call, 1500=Team Sync}
+    }
+}</code></pre><p>这些 methods 返回的是 <strong>backed views</strong>，而不是 copies（它们不会 allocate 一个新的 map）。原始的 <code class="language-java">TreeMap</code> 会立即反映 submap view 中的任何 structural changes，而在 submap view 内所做的 modifications 会 propagate back 到原始的 <code class="language-java">TreeMap</code>。</p><p>请记住，如果你试图向一个 submap view 中 insert 一个位于该 submap 创建时所定义的 range boundaries 之外的 key，这个 map 会 throw 一个 <code class="language-java">IllegalArgumentException</code>。</p><h5 id="key-constraints-and-pitfalls">Key constraints 与 pitfalls</h5><p>在使用一个 <code class="language-java">TreeMap</code> 时，有几条关键的行为规则和结构约束需要记住。</p><ol><li><p><strong>Null keys are prohibited</strong>：与 <code class="language-java">HashMap</code> 不同——它允许一个 <code class="language-java">null</code> key——<code class="language-java">TreeMap</code> 禁止 <code class="language-java">null</code> keys。试图 insert <code class="language-java">null</code> 会 throw 一个 <code class="language-java">NullPointerException</code>，因为内部的 comparison methods（<code class="language-java">compareTo()</code> 或 <code class="language-java">compare()</code>）无法对现有的 keys 评估一个 <code class="language-java">null</code> reference。</p></li><li><p><strong>Comparison overrides equality</strong>：一个标准的 <code class="language-java">HashMap</code> 使用 <code class="language-java">equals()</code> 和 <code class="language-java">hashCode()</code> methods 来确定 key identity。<code class="language-java">TreeMap</code> 在 lookup 和 insertion 时完全忽略 <code class="language-java">equals()</code>。它认为两个 keys 相同，当且仅当它们的 comparison 评估为 <code class="language-java">0</code>。</p><p>如果你的 key 的 <code class="language-java">compareTo()</code> method 与其 <code class="language-java">equals()</code> method 不一致，这个 class 会违反 <code class="language-java">Map</code> interface 的标准 contract。</p><pre><code class="language-java">import java.math.BigDecimal;
+import java.util.HashMap;
+import java.util.TreeMap;
+
+public class EqualityMismatchDemo {
+    public static void main(String[] args) {
+        BigDecimal val1 = new BigDecimal("1.0");
+        BigDecimal val2 = new BigDecimal("1.00");
+
+        // BigDecimal equals() checks precision, so they are not equal
+        System.out.println("equals() result: " + val1.equals(val2)); // false
+
+        // BigDecimal compareTo() evaluates numerical value, so they match
+        System.out.println("compareTo() result: " + val1.compareTo(val2)); // 0
+
+        HashMap&lt;BigDecimal, String&gt; hash = new HashMap&lt;&gt;();
+        hash.put(val1, "One");
+        hash.put(val2, "Two");
+        System.out.println("HashMap size: " + hash.size()); // Size: 2
+
+        TreeMap&lt;BigDecimal, String&gt; tree = new TreeMap&lt;&gt;();
+        tree.put(val1, "One");
+        tree.put(val2, "Two");
+        System.out.println("TreeMap size: " + tree.size()); // Size: 1 (val2 overwrote val1)
+    }
+}</code></pre></li><li><p><strong>Iteration efficiency</strong>：许多开发者通过遍历 keys 并取出 values 来 iterate 一个 map：</p><pre><code class="language-java">// Performance warning: O(n log n) operation
+for (String key : sortedMap.keySet()) {
+    Integer value = sortedMap.get(key); 
+}</code></pre><p>在一个 <code class="language-java">HashMap</code> 中，这是可以接受的，因为 <code class="language-java">.get(key)</code> 以 <span class="math-tex">\(O(1)\)</span> time 运行。然而在一个 <code class="language-java">TreeMap</code> 中，<code class="language-java">.get(key)</code> 需要 traverse 这棵树，每次 lookup 花费 <span class="math-tex">\(O(log n)\)</span> operations。这使整体的 iteration complexity 上升到 <span class="math-tex">\(O(nlog n)\)</span>。</p><p>为了以 <span class="math-tex">\(O(n)\)</span> time 高效地 iterate，请使用 <code class="language-java">entrySet()</code> 同时取出 keys 和 values，而无需重复的 lookups：</p><pre><code class="language-java">// Efficient iteration: O(n) operation
+for (Map.Entry&lt;String, Integer&gt; entry : sortedMap.entrySet()) {
+    String key = entry.getKey();
+    Integer value = entry.getValue();
+}</code></pre></li></ol><h5 id="conclusion">结论</h5><p>Java 的 <code class="language-java">TreeMap</code> 是一个极其有用的工具。通过将 Red-Black tree 的复杂逻辑隐藏在一个简洁的 interface 之后，它为你提供了一种简单的方式来保持数据有序且可搜索。如果你知道如何使用它的 navigation methods、避开基本的 comparison pitfalls，并写出高效的 loops，那么你就扎实掌握了如何在 Java 中管理 data structures。</p><p>当你需要最快的 key-based lookups 而不关心顺序时，选择 <code class="language-java">HashMap</code>。当你需要 keys 保持有序、执行 range queries，或频繁搜索相邻的 keys 时，选择 <code class="language-java">TreeMap</code>。</p>

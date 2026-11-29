@@ -1,0 +1,796 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-82",
+  "title": "Reification",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.76",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generic programming"
+        }
+      ]
+    },
+    {
+      "id": "category.1273",
+      "parentId": "category.76",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generics internals"
+        }
+      ]
+    },
+    {
+      "id": "topic.82",
+      "parentId": "category.1273",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Reification"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.1",
+      "parentId": "topic.82",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Generics 以其 type safety 著称，这显然是件好事。然而，它也有另一面。正如我们已经讨论过的，"
+        },
+        {
+          "kind": "markdown",
+          "value": "[type erasure](https://hyperskill.org/learn/step/10087)"
+        },
+        {
+          "kind": "text",
+          "value": " —— 那个 preserves type safety 的 compiler process —— 会使 program logic 复杂化。现在是时候讨论另一个与 generics 相关的概念了：reification。"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.2",
+      "parentId": "topic.82",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "什么是 reification"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.3",
+      "parentId": "topic.82.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Type erasure 只影响某些 data types —— 其他 types 不受影响，并在 byte code 中保留它们的 type data。在 type erasure 期间保存自身信息的 types 被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*reifiable*"
+        },
+        {
+          "kind": "text",
+          "value": "，而信息被擦除的 types 被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*non-reifiable*"
+        },
+        {
+          "kind": "text",
+          "value": "。术语 reification 指的是使某些 type parameters 在 runtime 以及 compile-time 都可用的过程。"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.4",
+      "parentId": "topic.82",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这两组"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.5",
+      "parentId": "topic.82.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们回顾一下哪些 types 在 type erasure 期间被替换、可以被称为 non-reifiable。Non-reifiable types 包括："
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.6",
+      "parentId": "topic.82.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`<T>`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[parameterized types](https://hyperskill.org/learn/step/10087)"
+        },
+        {
+          "kind": "text",
+          "value": "，它们被替换为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Object`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.7",
+      "parentId": "topic.82.body.5",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "bounded generics 或 wildcards。例如，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`<T extends Number>`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`<? extends Number>`"
+        },
+        {
+          "kind": "text",
+          "value": " 被替换为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Number`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.8",
+      "parentId": "topic.82.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Reifiable types 范围更广。它们包括："
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.9",
+      "parentId": "topic.82.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`int`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`double`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[primitive types](https://hyperskill.org/learn/step/10087)"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.10",
+      "parentId": "topic.82.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`String`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Number`"
+        },
+        {
+          "kind": "text",
+          "value": " 以及其他非 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[generic classes](https://hyperskill.org/learn/step/10087)"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 non-parameterized types。"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.11",
+      "parentId": "topic.82.body.8",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "更复杂的 reifiable types，它们在技术上等价于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Object`"
+        },
+        {
+          "kind": "text",
+          "value": "。第一种是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "*raw*"
+        },
+        {
+          "kind": "text",
+          "value": " type。它是那种可以被 parameterized 但并未如此的 type。例如，如果 class "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Box<T>`"
+        },
+        {
+          "kind": "text",
+          "value": " 被声明为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Box box = new Box()`"
+        },
+        {
+          "kind": "text",
+          "value": "，那么它就是 raw type。第二种是 unbounded "
+        },
+        {
+          "kind": "markdown",
+          "value": "[wildcard type](https://hyperskill.org/learn/step/10087)"
+        },
+        {
+          "kind": "text",
+          "value": "，例如 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Box<?>`"
+        },
+        {
+          "kind": "text",
+          "value": "。它也包括其 component type 为 reifiable 的 arrays。"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.12",
+      "parentId": "topic.82",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Non-reifiable 的限制"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.13",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Non-reifiable types 在 runtime 不存在这一事实导致了一些限制："
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.14",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "1）禁止创建 non-reifiable type 的 instance。"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.15",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "假设你需要在 parameterized class 内部创建 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": " type 的 class 的 instance。调用 generic constructor 看起来没问题，然而，它会导致 compilation error"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.16",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Box<T> {\n    private T instance;\n\n    public void init() {\n        instance = new T(); // compile-time error: Type parameter T cannot be instantiated directly\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.17",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个限制是合理的，因为我们无法保证 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`T`"
+        },
+        {
+          "kind": "text",
+          "value": " 会实现任何特定的 constructor。"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.18",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "2）non-reifiable type 的另一个限制包括使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`instanceof`"
+        },
+        {
+          "kind": "text",
+          "value": " operator。"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.19",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class Box<T> {\n    ...\n    public boolean isIntegerSuperType() {\n        return Integer.valueOf(0) instanceof T; // compile-time error: Illegal generic type for instanceof\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.20",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个操作被禁止，因为 run-time bytecode 不包含关于 non-reifiable types 的信息，使得无法验证某个 object 是否是这种 type 的 instance。"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.21",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "3）只有 reifiable types 才能 extend "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.lang.Throwable`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.22",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "假设有一个 generic class extend "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Throwable`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.23",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class MyException<T> extends Exception {}"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.24",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "给定这段 code，这个 compiler 会抛出消息 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Generic class may not extend java.lang.Throwable`"
+        },
+        {
+          "kind": "text",
+          "value": "。为了说明这个问题，假设这个 compiler 忽略了 this error 并运行了以下 code："
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.25",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "try {\n    ...\n} catch (MyException<String> e) {\n    System.out.println(\"String\");\n} catch (MyException<Long> e) {\n    System.out.println(\"Long\");\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.26",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 type erasure 之后，两个 caught types 都会被转换为单个无参数的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`MyException`"
+        },
+        {
+          "kind": "text",
+          "value": " type。结果，我们在如何处理 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`MyException`"
+        },
+        {
+          "kind": "text",
+          "value": " 上陷入两难——程序将不知道要打印哪条 exception message。因此，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`Throwable`"
+        },
+        {
+          "kind": "text",
+          "value": " 的任何 generic extensions 都是被禁止的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.27",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "4）创建一个 array 的 instance 需要一个 reifiable type。这个限制也与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Varargs`"
+        },
+        {
+          "kind": "text",
+          "value": " 有关，它把 parameters 转换为一个 array。"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.28",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们看看 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Collection`"
+        },
+        {
+          "kind": "text",
+          "value": " class 中 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`<T> T[] toArray(T[] a)`"
+        },
+        {
+          "kind": "text",
+          "value": " method 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[signature](https://hyperskill.org/learn/step/10087)"
+        },
+        {
+          "kind": "text",
+          "value": "。作为 argument 传入的 array 的主要任务是在 runtime 提供 type information。"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.29",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "记住，由于 type erasure，这段 code"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.30",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Collection<Integer> col = new ArrayList<Integer>();\nInteger[] array = col.toArray(new Integer[0]);"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.31",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "等价于："
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.32",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Collection col = new ArrayList();\n\n// col has no type parameter information at runtime. \n// Which array type should we create inside toArray() method without a parameter?\nInteger[] array = (Integer[]) col.toArray();"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.33",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "由于 type erasure 处理了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[type casting](https://hyperskill.org/learn/step/10087)"
+        },
+        {
+          "kind": "text",
+          "value": "，以下面这种方式调用这个 method 是完全可以的："
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.34",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Collection<Integer> col = ... initializing of this Collection\n\n// toArray will create array of appropriate size \nInteger[] array = col.toArray(new Integer[0]);\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.35",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以这种方式，使用像 Integer 这样的 reifiable type 会在 runtime 保留 type information。"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.36",
+      "parentId": "topic.82.body.12",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "5）Casting 到 non-reifiable types 通常会产生一个 warning，通知程序员这种做法可能导致 exceptions。"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.37",
+      "parentId": "topic.82",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结论"
+        }
+      ]
+    },
+    {
+      "id": "topic.82.body.38",
+      "parentId": "topic.82.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "认识到 non-reifiable 与 reifiable types 之间的区别，可以帮助你在实现 generics 和 wildcards 时避免 errors。Non-reifiable types 有限制，禁止某些涉及创建 instances 和 arrays、使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`instanceof`"
+        },
+        {
+          "kind": "text",
+          "value": " operator 以及创建 parameterized successors 的 operations。此外，casting 到 non-reifiable types 可能导致 type safety 的损失。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/10087",
+    "upstreamTopicId": 82,
+    "originalContentSha256": "bb8008b8e21cf0dc640109ed79605443275535e54305fe4d8820feed57173fa0"
+  }
+}

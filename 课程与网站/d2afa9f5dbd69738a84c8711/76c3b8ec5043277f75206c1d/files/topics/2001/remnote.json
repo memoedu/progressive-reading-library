@@ -1,0 +1,749 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-2001",
+  "title": "Records",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1258",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Code organization"
+        }
+      ]
+    },
+    {
+      "id": "category.251",
+      "parentId": "category.1258",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Object-oriented programming"
+        }
+      ]
+    },
+    {
+      "id": "category.13",
+      "parentId": "category.251",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Classes and objects"
+        }
+      ]
+    },
+    {
+      "id": "category.1262",
+      "parentId": "category.13",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Classes and members"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001",
+      "parentId": "category.1262",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Records"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.1",
+      "parentId": "topic.2001",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有时你会在项目中遇到专门用于存储数据的类。对于这些类，布局总是相同的：你有你的 variables、"
+        },
+        {
+          "kind": "markdown",
+          "value": "[getters](https://hyperskill.org/learn/step/18329)"
+        },
+        {
+          "kind": "text",
+          "value": "，以及一个接收创建对象所需全部信息的 constructor，而且在大多数情况下，你还会想要 override "
+        },
+        {
+          "kind": "markdown",
+          "value": "`toString()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode()`"
+        },
+        {
+          "kind": "text",
+          "value": " 方法。这正是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**Records**"
+        },
+        {
+          "kind": "text",
+          "value": " 来拯救你的地方。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.2",
+      "parentId": "topic.2001",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Records"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.3",
+      "parentId": "topic.2001.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**record**"
+        },
+        {
+          "kind": "text",
+          "value": " 和类一样，是在 Java 中 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[declare](https://hyperskill.org/learn/step/18329)"
+        },
+        {
+          "kind": "text",
+          "value": " 一个新类型的方式。现在你可能会想，既然我们已经有类来做同样的工作，为什么还需要 records。答案是 boilerplate code，或者更准确地说，是 boilerplate reduction。与 Lombok 之类的东西最大的区别在于，Records 有语言级别的支持，这意味着你不需要任何第三方依赖，因此它们用起来更有吸引力。它们基本上开箱即用就是 value objects，因为它们是 immutable 的：一旦创建，它们的状态就无法被修改。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.4",
+      "parentId": "topic.2001",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "定义 records"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.5",
+      "parentId": "topic.2001.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个新的 Java Record 用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`record`"
+        },
+        {
+          "kind": "text",
+          "value": " 关键字声明，后面跟着 record 的名称，并以括号结尾。现在让我们创建一个名为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`User`"
+        },
+        {
+          "kind": "text",
+          "value": " 的空 record。它看起来会是这样："
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.6",
+      "parentId": "topic.2001.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "record User() {\n    // empty body\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.7",
+      "parentId": "topic.2001.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "好，现在我们创建了第一个 record，但它目前还不是特别有用。让我们给 User 一个 username 和一个 password。我们通过在括号内写 variables 来实现这一点："
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.8",
+      "parentId": "topic.2001.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "record User(String username, String password) {\n    // empty body\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.9",
+      "parentId": "topic.2001.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在我们的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`User`"
+        },
+        {
+          "kind": "text",
+          "value": " record 有了一个 username 和一个 password variable，但 getters 和 constructor 在哪里呢？它们由 Java Compiler 自动生成。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.10",
+      "parentId": "topic.2001.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在让我们看看这段代码的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`class`"
+        },
+        {
+          "kind": "text",
+          "value": " 实现："
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.11",
+      "parentId": "topic.2001.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public final class User {\n\n    private final String username;\n    private final String password;\n\n    public User(String username, String password) {\n        this.username = username;\n        this.password = password;\n    }\n\n    public String username() {\n        return username;\n    }\n\n    public String password() {\n        return password;\n    }\n\n    @Override\n    public boolean equals(Object obj) {\n        if (obj == this)\n            return true;\n        if (obj == null || obj.getClass() != this.getClass())\n            return false;\n        var that = (User) obj;\n        return Objects.equals(this.username, that.username) &&\n                Objects.equals(this.password, that.password);\n    }\n\n    @Override\n    public int hashCode() {\n        return Objects.hash(username, password);\n    }\n\n    @Override\n    public String toString() {\n        return \"User[\" +\n                \"username=\" + username + \", \" +\n                \"password=\" + password + ']';\n    }\n\n\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.12",
+      "parentId": "topic.2001.body.4",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在这里我们可以看到 records 的优势：它们大大减少了编写 boilerplate code 的需要。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.13",
+      "parentId": "topic.2001",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "自定义 constructors"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.14",
+      "parentId": "topic.2001.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "虽然 constructor 是自动为我们生成的，但我们仍然可以自定义它的实现："
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.15",
+      "parentId": "topic.2001.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public record User(String username, String password) {\n    public User {\n        if (username == null || password == null) {\n            throw new IllegalArgumentException(\"Username and password must not be null\");\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.16",
+      "parentId": "topic.2001.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "注意 constructor 的写法。与类 constructor 不同，record constructor 没有 formal parameter list：相反，它只是 access modifier，后面跟着 record 的名称，并以花括号结尾。这种 constructor 类型被称为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**compact constructor。**"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.17",
+      "parentId": "topic.2001",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "自定义 getters"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.18",
+      "parentId": "topic.2001.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "records 中的 getters 以它们返回的 variable 命名。在上面的例子中，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`username`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 getter 名称会是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`username()`"
+        },
+        {
+          "kind": "text",
+          "value": "。现在我们可以通过简单地重复相同的方法签名并在花括号中插入我们的代码来自定义这些 getters："
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.19",
+      "parentId": "topic.2001.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public record User(String username, String password) {\n\n  public String username() {\n    return username.toUpperCase(Locale.ENGLISH);\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.20",
+      "parentId": "topic.2001",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Record Patterns"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.21",
+      "parentId": "topic.2001.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java 21 引入了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**Record Patterns**"
+        },
+        {
+          "kind": "text",
+          "value": "，这是一个强大的增强功能，允许你在 pattern matching 中直接 deconstruct record values。Record patterns 可以用类似 destructuring 的语法从 record 中 extract values。它与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`instanceof`"
+        },
+        {
+          "kind": "text",
+          "value": " 无缝配合："
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.22",
+      "parentId": "topic.2001.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "Object obj = new User(\"alice\", \"secret\");\n\nif (obj instanceof User(String username, String password)) {\n    System.out.println(\"Username: \" + username);\n    System.out.println(\"Password: \" + password);\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.23",
+      "parentId": "topic.2001.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Records 也与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`switch`"
+        },
+        {
+          "kind": "text",
+          "value": " 无缝配合："
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.24",
+      "parentId": "topic.2001.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "static void printUser(Object obj) {\n    switch (obj) {\n        case User(String username, String password) -> \n            System.out.println(\"User: \" + username);\n        default -> \n            System.out.println(\"Not a User\");\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.25",
+      "parentId": "topic.2001.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这种无缝集成允许在单一步骤中同时进行 type checking 和 data extraction。除此之外，record patterns 还支持 nesting，允许你在单行中 deconstruct 深度结构化的数据。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.26",
+      "parentId": "topic.2001.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "record Name(String first, String last) {}\nrecord User(Name name, String password) {}\n\nObject obj = new User(new Name(\"Alice\", \"Smith\"), \"secret\");\n\nif (obj instanceof User(Name(String first, String last), String password)) {\n    System.out.println(\"First name: \" + first);\n    System.out.println(\"Last name: \" + last);\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.27",
+      "parentId": "topic.2001.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这在解析 JSON、处理 ASTs 或浏览 domain models 等应用中特别有用，因为这些场景中你经常要处理 nested data。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.28",
+      "parentId": "topic.2001",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "特性与限制"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.29",
+      "parentId": "topic.2001.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "那么 records 的 limitations 是什么？首先，它们不能 extend 一个 class。不过，你仍然可以在另一个 class 内部 declare 它们。它们也是 implicitly final，这意味着它们不能是 abstract，也不能被任何其他 class extended，但你仍然可以用它们 implement interfaces。下一个 restriction 是，除了 record signature 中的那些之外，你不能 declare instance fields，而这些也是 immutable，所以一旦它们被创建，你就不能 change 一个 record 的 values。它们仍然可以是 generic，并且拥有 static components（methods、fields 和 initializers）以及 constructors 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[instance methods](https://hyperskill.org/learn/step/18329)"
+        },
+        {
+          "kind": "text",
+          "value": "。它们也与 annotations 兼容。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.30",
+      "parentId": "topic.2001.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们再总结一下。Records "
+        },
+        {
+          "kind": "markdown",
+          "value": "**cannot**"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.31",
+      "parentId": "topic.2001.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "be abstract；"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.32",
+      "parentId": "topic.2001.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "extend classes；"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.33",
+      "parentId": "topic.2001.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "declare "
+        },
+        {
+          "kind": "markdown",
+          "value": "[instance fields](https://hyperskill.org/learn/step/18329)"
+        },
+        {
+          "kind": "text",
+          "value": "；"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.34",
+      "parentId": "topic.2001.body.30",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "be extended by classes。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.35",
+      "parentId": "topic.2001.body.28",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "另一方面，records "
+        },
+        {
+          "kind": "markdown",
+          "value": "**can**"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.36",
+      "parentId": "topic.2001.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "be declared inside a class；"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.37",
+      "parentId": "topic.2001.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "implement interfaces；"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.38",
+      "parentId": "topic.2001.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "be generic；"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.39",
+      "parentId": "topic.2001.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "be compatible with annotations；"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.40",
+      "parentId": "topic.2001.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "have static components；"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.41",
+      "parentId": "topic.2001.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "have constructors；"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.42",
+      "parentId": "topic.2001.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "have instance methods。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.43",
+      "parentId": "topic.2001",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.2001.body.44",
+      "parentId": "topic.2001.body.43",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Records 是在 Java 中 declare 一个 type 的新方式，类似于 classes。使用 records，我们可以减少 immutable data classes 的 boilerplate code，因为大部分代码由 compiler 生成。它们在语言层面受到支持，因此不需要任何 third-party dependencies 就能工作。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/18329",
+    "upstreamTopicId": 2001,
+    "originalContentSha256": "8731148fc9cda4151757b8a3ab016318028ec9f77fc5522cfb786535715e1b00"
+  }
+}

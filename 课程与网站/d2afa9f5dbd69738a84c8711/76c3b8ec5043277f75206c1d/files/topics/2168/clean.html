@@ -1,0 +1,203 @@
+<p><strong><a class="theory-lookup not-relevant" href="/learn/step/19999" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a flyweight is a structural design pattern that helps reduce memory consumption by sharing immutable state among multiple objects, called flyweights. | This is particularly useful in situations where you have many similar objects that take up a lot of memory. For example, in a city map application, icons like cafes and bus stops can be considered flyweights, as they have an intrinsic state (such as the image) that can be shared among multiple instances, and an extrinsic state (such as coordinates) that can vary. The flyweight pattern involves creating a flyweight factory to manage the creation and sharing of flyweight objects, and a client to use these objects. The pattern can be implemented either lazily or eagerly, depending on the specific requirements of the application.">Flyweight</a></strong> 是一个 structural design pattern，它帮助 reduce memory consumption。当你的 application 使用大量 similar objects，而这些 objects 的共享 <a class="theory-lookup not-relevant" href="/learn/step/19999" rel="noopener noreferrer nofollow" target="_blank" title="In Java, immutability is a concept that refers to an object's ability to always store the same value. | Once created, an immutable object cannot be changed. If we need to modify the value of an immutable object, we should create a new object instead. A common example of an immutable object is the String class, where all string operations produce a new string. This is because strings in Java are immutable, meaning they cannot be changed once created. Immutable objects provide several benefits, including thread safety, prevention of unintended modification, and the ability to cache frequently used instances. To create an immutable object, all fields of the class should be final, and any method that appears to modify the object should actually create and return a new instance with the desired change.">immutable</a> state 可以被 moved 到一个 separate object 时，它会很有用。</p>
+<h5 id="city-map-application">City map application</h5>
+<p>让我们想象一下，我们正在编写一个程序，它显示一张 city map，上面有不同 icons，比如 cafes、bus stops 等等。我们将使用 <a href="https://docs.oracle.com/javase/tutorial/uiswing/TOC.html" rel="noopener noreferrer nofollow" target="_blank">Swing GUI framework</a>，但你不需要了解 Swing 就能跟上这个主题，因为所有代码都会是 self-explanatory 的。让我们创建一个表示这样一个 icon 的 class：</p>
+<pre><code class="language-java">import javax.swing.*;
+import java.awt.*;
+
+class MapIcon {
+    private int xPos;
+    private int yPos;
+    private final ImageIcon icon;
+
+    public MapIcon(int xPos, int yPos, String src) {
+        this.xPos = xPos;
+        this.yPos = yPos;
+        this.icon = new ImageIcon(src);
+    }
+
+    public void draw(Component c, Graphics g) {
+        icon.paintIcon(c, g, xPos, yPos);
+    }
+}</code></pre>
+<p>它存储 coordinates 和一个 <code class="language-java">ImageIcon</code>，并有一个绘制自身的方法。之后，让我们创建一个简单的 class，用来显示 city map 的一个片段，上面随机散布着一堆 cafe icons：</p>
+<pre><code class="language-java">import javax.swing.*;
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+class MapFrame extends JFrame {
+    private final String bgSrc = "src/main/resources/map.png";
+    private final String cafeSrc = "src/main/resources/cafe.png";
+
+    private final List&lt;MapIcon&gt; mapIcons = new ArrayList&lt;&gt;();
+    private ImageIcon background;
+
+    public MapFrame() {
+        super("City map");
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setSize(800, 800);
+        setLocationRelativeTo(null);
+        setLayout(null);
+
+        initMap();
+        setVisible(true);
+    }
+
+    @Override
+    public void paint(Graphics g) {
+        background.paintIcon(this, g, 0, 0);
+        for (MapIcon mapIcon : mapIcons) {
+            mapIcon.draw(this, g);
+        }
+    }
+    
+    private void initMap() {
+        background = new ImageIcon(bgSrc);
+        loadIcons(50, cafeSrc);
+    }
+
+    private void loadIcons(int number, String src) {
+        Random random = new Random();
+        for (int i = 0; i &lt; number; i++) {
+            int xPos = random.nextInt(getWidth());
+            int yPos = random.nextInt(getHeight());
+            MapIcon mapIcon = new MapIcon(xPos, yPos, src);
+            mapIcons.add(mapIcon);
+        }
+    }
+}</code></pre>
+<p>现在让我们运行这个 app。</p>
+<pre><code class="language-java">public class Main {
+    public static void main(String[] args) {
+        new MapFrame();
+    }
+}</code></pre>
+<p>这就是我们将看到的：</p>
+<p style="text-align: center;"><source media="(max-width: 480px)" srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 480px)" srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 480px)" srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 480px)" srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 480px)" srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 480px)" srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 480px)" srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><picture><source media="(max-width: 480px)" srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><img alt="City map" height="501" name="map-1.png" src="https://ucarecdn.com/88598d78-b19e-484f-881d-7de8e88e1baa/" width="502"/></picture></p>
+<p>我们的 app 正在运行，但仍有一些我们可能想修复的问题。</p>
+<h5 id="memory-footprint">Memory footprint</h5>
+<p>它不是最好看的 navigation app，但它很好地说明了我们的任务。你可能已经注意到这段代码中的一个问题。每次我们创建一个 icon 时，都会为 images 分配内存，尽管 image file 在所有 icon 中都是相同的。如果 map 更大，并且我们有很多 icons 要加载，application 会消耗大量内存。如果我们能找到一种避免它的方法，那就理想了。</p>
+<p>在我们开始任何 memory usage optimization 之前，让我们看看这个 class，弄清楚 <code class="language-java">MapIcon</code> object 的内部状态中哪些部分是 immutable 的、可以在所有这样的 objects 之间共享，以及哪些部分的状态是每个单独 object 特有的。</p>
+<p>Screen coordinates 是每个 <code class="language-java">MapIcon</code> 特有的，并且可能会改变，例如，如果我们给 application 添加 zoom feature。icon image 及其 size 是相同的，可以在所有 similar objects 之间共享。object state 中这样 immutable 的部分被称为该 object 的 <strong>intrinsic state</strong>。object state 中其他可以从外部改变的部分被称为它的 <strong>extrinsic state</strong>。</p>
+<p>这意味着我们可以通过将 intrinsic state 移到一个 separate object 中来 reduce memory consumption。它会被 cached，并在需要时在其他 objects 之间共享。这可以通过使用 Flyweight design pattern 来实现。让我们详细看看它是如何工作的。</p>
+<h5 id="pattern-diagram">Pattern diagram</h5>
+<p style="text-align: center;"><picture><img alt="Pattern diagram" height="434" name="1.svg" src="https://ucarecdn.com/dfbc70ca-aecc-45d0-ba14-55e9f46006b2/" width="700"/></picture></p>
+<p>正如你在上面的 diagram 中看到的，Flyweight pattern 包含以下 components：</p>
+<ul>
+<li><strong>Flyweight</strong> interface，它可以有方法将 extrinsic state 传递给 Flyweight objects。</li>
+<li><strong>ConcreteFlyweight</strong> object，它实现 Flyweight interface，并且可以有一个 intrinsic state，该 state 是 immutable 的，且不依赖于 external context。</li>
+<li><strong>FlyweightFactory</strong>，它创建并管理 Flyweight objects。当 <strong>Client</strong> 请求一个 Flyweight object 时，FlyweightFactory 要么提供一个现有的 object，要么按需创建它。</li>
+<li><strong>Client</strong> 存储对一个 Flyweight object 及其 extrinsic state 的引用。</li>
+</ul>
+<p>它完美地遵循 SOLID principles。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"> This diagram suggests that Flyweight objects are created <strong>lazily</strong> (on demand). This allows for saving more memory because only requested objects are created but results in higher latency. However, you can trade some memory for less latency by creating all the Flyweight objects <strong>eagerly</strong> during the initizlization of the factory. </div>
+<p> </p>
+<h5 id="pattern-implementation">Pattern implementation</h5>
+<p>我们已经定义了 <code class="language-java">MapIcon</code> 的 extrinsic 和 intrinsic states。现在我们将使用 Flyweight pattern 重构我们的 application。首先，我们定义 <code class="language-java">MapIconImage</code> interface，其中有一个方法用于将 extrinsic state 传递给 Flyweight objects：</p>
+<pre><code class="language-java">interface MapIconImage {
+    void draw(Component c, Graphics g, int xPos, int yPos);
+}</code></pre>
+<p>接下来，我们创建几个将实现 <code class="language-java">MapIconImage</code> interface 的 classes：</p>
+<pre><code class="language-java">// a simple icon
+class MapIconImageSimple implements MapIconImage {
+    private final ImageIcon icon;
+
+    public MapIconImageSimple(String src) {
+        this.icon = new ImageIcon(src);
+    }
+
+    @Override
+    public void draw(Component c, Graphics g, int xPos, int yPos) {
+        icon.paintIcon(c, g, xPos, yPos);
+    }
+}
+
+// a bigger icon with a border around its edge
+class MapIconImageHighlighted implements MapIconImage {
+    private final int size = 64;
+    private final ImageIcon icon;
+
+    public MapIconImageHighlighted(String src) {
+        ImageIcon original = new ImageIcon(src);
+        Image scaled = original.getImage()
+                .getScaledInstance(size, size, Image.SCALE_SMOOTH);
+        this.icon = new ImageIcon(scaled);
+    }
+
+    @Override
+    public void draw(Component c, Graphics g, int xPos, int yPos) {
+        g.setColor(Color.CYAN);
+        g.fillOval(xPos, yPos, size, size);
+        icon.paintIcon(c, g, xPos, yPos);
+    }
+}</code></pre>
+<p>接下来，我们修改 <code class="language-java">MapIcon</code> class 以反映我们目前所做的更改：</p>
+<pre><code class="language-java">class MapIcon {
+    private int xPos;
+    private int yPos;
+    private final MapIconImage mapIconImage;
+
+    public MapIcon(int xPos, int yPos, MapIconImage mapIconImage) {
+        this.xPos = xPos;
+        this.yPos = yPos;
+        this.mapIconImage = mapIconImage;
+    }
+
+    public void draw(Component c, Graphics g) {
+        mapIconImage.draw(c, g, xPos, yPos);
+    }
+}</code></pre>
+<p>最后一个 component 将是 <code class="language-java">MapIconImageFactory</code>：</p>
+<pre><code class="language-java">import java.util.HashMap;
+import java.util.Map;
+
+enum MapIconType { SIMPLE, HIGHLIGHTED }
+
+class MapIconImageFactory {
+    private final Map&lt;MapIconType, MapIconImage&gt; mapIconImages = new HashMap&lt;&gt;();
+
+    public MapIconImage getMapIconImage(MapIconType type, String src) {
+        MapIconImage mapIconImage = mapIconImages.get(type);
+        if (mapIconImage == null) {
+            mapIconImage = switch (type) {
+                case SIMPLE -&gt; new MapIconImageSimple(src);
+                case HIGHLIGHTED -&gt; new MapIconImageHighlighted(src);
+            };
+            mapIconImages.put(type, mapIconImage);
+        }
+        return mapIconImage;
+    }
+}</code></pre>
+<p>最后，我们通过添加 <code class="language-java">MapIconImageFactory</code> field 并相应地更改 <code class="language-java">initMap()</code> 和 <code class="language-java">loadIcons()</code> methods 来更新我们的 <code class="language-java">MapFrame</code> class：</p>
+<pre><code class="language-java">class MapFrame extends JFrame {
+    // other fields
+
+    private final MapIconImageFactory factory = new MapIconImageFactory();
+
+    // constructor and paint method
+    
+    private void initMap() {
+        background = new ImageIcon(bgSrc);
+        loadIcons(50, MapIconType.SIMPLE);
+        loadIcons(25, MapIconType.HIGHLIGHTED);
+    }
+
+    private void loadIcons(int number, MapIconType type) {
+        Random random = new Random();
+        for (int i = 0; i &lt; number; i++) {
+            int xPos = random.nextInt(getWidth());
+            int yPos = random.nextInt(getHeight());
+            MapIconImage mapIconImage = factory.getMapIconImage(type, cafeSrc);
+            MapIcon mapIcon = new MapIcon(xPos, yPos, mapIconImage);
+            mapIcons.add(mapIcon);
+        }
+    }
+}</code></pre>
+<p>如果我们再次运行这个 application，就会得到这样的结果：</p>
+<p style="text-align: center;"><source media="(max-width: 480px)" srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 480px)" srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 480px)" srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 480px)" srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 480px)" srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 480px)" srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 480px)" srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><picture><source media="(max-width: 480px)" srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><img alt="City map application" height="494" name="map-2.png" src="https://ucarecdn.com/a5edd2ac-8eda-4b56-8533-0122d04fc6b1/" width="495"/></picture></p>
+<p>这个 application 运行正常，而且，尽管我们添加了更多 icons，它具有更小的 <a class="theory-lookup not-relevant" href="/learn/step/19999" rel="noopener noreferrer nofollow" target="_blank" title="In Java, memory footprint refers to the amount of memory used by a Java application or object at a given time. | It can be measured by using memory sampling tools, such as command-line utilities, which provide detailed information about the heap memory, including the size of each object. By understanding the size of each object, you can identify those that consume more memory than necessary and determine the reason for their large size. This information is useful for optimizing the memory usage of your application, for example, by removing unnecessary objects or modifying the application's bytecode to collect statistics about its execution. A large memory footprint can lead to issues such as stack overflow, which can cause the execution to stop.">memory footprint</a>。使用这个 pattern 我们能节省多少 memory？这取决于 icon image 的大小和 icons 的数量。icon image 越大，map 上的 icons 越多，节省就越高。请记住，只有 profiling 才能给出可靠的答案。鉴于这个 pattern 引入了新的 classes 并使代码更复杂，如果潜在的内存节省很低，它可能无效。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>Flyweight 是一种 structural pattern，其主要目标是通过 caching 和 sharing 一些数据来优化 memory usage。当 application 操作大量具有 big memory footprint 的 objects，并且此类 objects 的 state 的主要部分可以移动到一个单独的 class 并共享时，这个 pattern 很有用。然而，这个 pattern 使代码更复杂，因此并非每个 application 都会从中受益。</p>

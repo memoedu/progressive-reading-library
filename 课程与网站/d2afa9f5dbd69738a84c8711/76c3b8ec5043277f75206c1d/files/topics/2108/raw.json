@@ -1,0 +1,101 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/19365",
+  "knowledge_graph": {
+    "current_topic_id": 2108,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      187,
+      2108
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Arrays / java.util.Arrays",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 187,
+        "parent_id": 1215,
+        "title": "Arrays",
+        "url": "https://hyperskill.org/knowledge-map/187"
+      }
+    ]
+  },
+  "topic": {
+    "id": 2108,
+    "title": "java.util.Arrays",
+    "theory": 19365,
+    "parent_id": 187,
+    "depth": 5,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      4
+    ],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 19365,
+    "title": "java.util.Arrays",
+    "topic": 2108,
+    "topic_theory": 19365,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T23:22:40.207000Z",
+    "content_updated_at": "2025-02-13T11:12:51.571000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>This topic will cover a useful utility class you can use for array operations. The class is called <code class=\"language-java\">Arrays</code>. It belongs to the <code class=\"language-java\">java.util</code> package and provides us with a group of <a class=\"theory-lookup not-relevant\" href=\"/learn/step/19365\" target=\"_blank\" title=\"In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.\">static methods</a> that have various overloads to accept different types. We will look at most of its methods and learn how they work with practical examples.</p>\n<p> </p>\n<p>You may not have studied some topics mentioned here. Don't worry, the topic is completely optional. Moreover paragraphs are independent from each other. If you find some paragraphs tricky, just skip them or return after sometime.</p>\n<p> </p>\n<h5 id=\"simple-array-operations\">Simple array operations</h5>\n<p>Let's start our journey with the most basic methods. They are:</p>\n<ul><li><p><code class=\"language-java\">Arrays.toString()</code></p></li><li><p><code class=\"language-java\">Arrays.equals()</code></p></li><li><p><code class=\"language-java\">Arrays.compare()</code></p></li></ul>\n<p> The first method is fairly self-explanatory. It is used to convert an array to a String and print the result.</p>\n<pre><code class=\"language-java\">    byte[] arr = { 0, 1, 2, 4, 8, 16, 32, 64 };\n    String arrayAsString = Arrays.toString(arr); // [0, 1, 2, 4, 8, 16, 32, 64]\n\n    System.out.println(arrayAsString);</code></pre>\n<p>The next two have a similar role, but there are some significant differences between them. The first one checks arrays for equality:</p>\n<pre><code class=\"language-java\">    byte[] arr1 = {1, 2, 3};\n    byte[] arr2 = {1, 2, 3};\n    byte[] arr3 = {2, 1, 3};\n\n    System.out.println(Arrays.equals(arr1, arr2)); // true\n    System.out.println(Arrays.equals(arr2, arr3)); // false</code></pre>\n<p>Note that their elements must be in the same order. If your arrays have the same exact elements in a different order, the arrays are not equal.<br/>The third method also performs a check for equality. The difference is that it compares arrays <strong>lexicographically</strong>.</p>\n<p>Lexicographic order is the same as the dictionary order of items.</p>\n<p> </p>\n<pre><code class=\"language-java\">    byte[] arr1 = {0, 1, 2};\n    byte[] arr2 = {1, 2, 3};\n    byte[] arr3 = {1, 2, 3};\n    byte[] arr4 = {0, 1, 2};\n\n    System.out.println(Arrays.compare(arr1, arr2)); // -1\n    System.out.println(Arrays.compare(arr2, arr3)); // 0\n    System.out.println(Arrays.compare(arr3, arr4)); // 1</code></pre>\n<p> It shows whether the first array passed as an argument is smaller, equal, or greater than the second one. If it is smaller or greater, the output is <code class=\"language-java\">-1</code> or <code class=\"language-java\">1</code> accordingly. When the arrays are equal the output is <code class=\"language-java\">0</code>.</p>\n<h5 id=\"copying-arrays\">Copying arrays</h5>\n<p>This class represents two methods for <a class=\"theory-lookup not-relevant\" href=\"/learn/step/19365\" target=\"_blank\" title=\"In Java, a copying array refers to creating a new array and copying the elements from the original array to the new one. | This is useful when you want to modify a copy of an array without affecting the original array. When you pass an array to a method, a copy of the reference is created, but the value is the same. This means that if you change the actual value (element of an array) in the body of a method, you will see these changes outside the method. However, if you create a copy of the array and modify it, the original array will remain unchanged.\">copying array</a> elements into a new array:</p>\n<ul><li><p><code class=\"language-java\">Arrays.copyOf()</code></p></li><li><p><code class=\"language-java\">Arrays.copyOfRange()</code></p></li></ul>\n<p><code class=\"language-java\">Arrays.copyOf()</code> takes two arguments: the copied array starting from the first element and the length of the new array. If the value of the second argument is larger than the original array, the missing elements will be filled with zeros.</p>\n<pre><code class=\"language-java\">    byte[] arr1 = {1, 2, 3};\n    byte[] arr2 = Arrays.copyOf(arr1, 3);\n    byte[] arr3 = Arrays.copyOf(arr1, 4);\n\n    System.out.println(Arrays.toString(arr2)); // [1, 2, 3]\n    System.out.println(Arrays.toString(arr3)); // [1, 2, 3, 0]</code></pre>\n<p><code class=\"language-java\">Arrays.copyOfRange()</code> works in the same way, but here you can specify the element index to copy the array from. This method also fills the array with zeros if the length of the new array is specified as greater than the one being copied:</p>\n<pre><code class=\"language-java\">    byte[] arr1 = {1, 2, 3};\n    byte[] arr2 = Arrays.copyOfRange(arr1, 1, 3);\n    byte[] arr3 = Arrays.copyOfRange(arr1, 1, 4);\n\n    System.out.println(Arrays.toString(arr2)); // [2, 3]\n    System.out.println(Arrays.toString(arr3)); // [2, 3, 0]</code></pre>\n<p>In this method, you specify the first element index inclusively and the last element index exclusively.</p>\n<h5 id=\"sorting-arrays-and-searching\">Sorting arrays and searching</h5>\n<p>The next pair of important methods are designed for sorting an array and searching for an element. Those methods are:</p>\n<ul><li><p><code class=\"language-java\">Arrays.sort()</code> </p></li><li><p><code class=\"language-java\">Arrays.binarySearch()</code></p></li></ul>\n<p>We're presenting them together in this section since <code class=\"language-java\">binarySearch()</code> requires the array to be sorted, otherwise, the result is undefined. So let's start with the sorting method itself.</p>\n<pre><code class=\"language-java\">    byte[] arr = {3, 1, 2};\n    Arrays.sort(arr);\n\n    System.out.println(Arrays.toString(arr)); // [1, 2, 3]</code></pre>\n<p>With the regular base types, everything is pretty simple, as you can see how in the example above.</p>\n<p>When using the <code class=\"language-java\">sort()</code> method, you can specify the range of elements to be sorted. If you are curious about how it works you are welcome to discover this feature yourself and share the code in the comment!</p>\n<p><br/>Now, ask yourself a question: what if we pass not base types but our user-defined classes? By default, the method doesn't know how to sort custom types. In this matter, we must use the <code class=\"language-java\">Comparator</code> interface. </p>\n<p> </p>\n<pre><code class=\"language-java\">public class ComparatorDemo {\n    public static void main(String[] args) {\n        Person[] persons = {new Person(40), new Person(30), new Person(20)};\n        Arrays.sort(persons, new PersonComparator());\n\n        System.out.println(Arrays.toString(persons));\n    }\n}\n\nclass Person {\n    private int age;\n\n    public Person(int age) {\n        this.age = age;\n    }\n\n    public int getAge() {\n        return age;\n    }\n\n    public void setAge(int age) {\n        this.age = age;\n    }\n\n    @Override\n    public String toString() {\n        return \"Person{\" +\n                \"age=\" + age +\n                '}';\n    }\n}\n\nclass PersonComparator implements Comparator&lt;Person&gt; {\n    @Override\n    public int compare(Person p1, Person p2) {\n        return Integer.compare(p1.getAge(), p2.getAge());\n    }\n}</code></pre>\n<p>What you need to do is just implement the <code class=\"language-java\">compare()</code> method from the <code class=\"language-java\">Comparator</code> interface and pass an instance of the required class as a second argument to <code class=\"language-java\">Arrays.sort()</code> as shown in the code sample above. <br/>Now that you know how to sort an array, we will practice with the <code class=\"language-java\">binarySearch()</code> method.</p>\n<p>The binary search is an algorithm with <strong>O(log n)</strong> complexity that works quite efficiently due to the fact that with each step the number of elements in the search interval is reduced by half.</p>\n<p> </p>\n<pre><code class=\"language-java\">    byte[] arr = {3, 1, 2};\n    byte key = 3;\n    Arrays.sort(arr);\n\n    System.out.println(\"The index is: \" + Arrays.binarySearch(arr, key)); // 2</code></pre>\n<p>You will need two arguments: the first is the array itself and the second is the value to search for. In return, you will get the index of the specified element. Remember that this algorithm doesn't work correctly with duplicate elements. In such cases, there is no guarantee which element will be found.</p>\n<h5 id=\"converting-arrays\">Converting arrays</h5>\n<p>The <code class=\"language-java\">Arrays</code> class also provides us with two methods for <a class=\"theory-lookup not-relevant\" href=\"/learn/step/19365\" target=\"_blank\" title=\"In Java, a converting array refers to the ability of the utility class called Arrays (which belongs to the java.util package) to convert an array into a different data structure or format. | The Arrays class provides two methods for converting an array: the first method converts an array into a List, and the second method converts an array into a stream. The latter method opens up the opportunity to use the power of stream to perform various operations such as finding minimum and maximum values, sum of all elements, filtering operations, and more.\">converting arrays</a>. They are:</p>\n<ul><li><p><code class=\"language-java\">Arrays.asList()</code></p></li><li><p><code class=\"language-java\">Arrays.stream()</code> </p></li></ul>\n<p>The first method, <code class=\"language-java\">Arrays.asList()</code>, converts an array into a List:</p>\n<pre><code class=\"language-java\">    Byte[] arr = {2, 3, 4};\n    List&lt;Byte&gt; list = Arrays.asList(arr);</code></pre>\n<p>As you may have noticed, we declared the array using the <code class=\"language-java\">Byte</code> class. The reason for it is that this method doesn't accept <a class=\"theory-lookup not-relevant\" href=\"/learn/step/19365\" target=\"_blank\" title=\"In Java, a primitive type is one of eight built-in data types provided by the language. | They are represented by keywords and are not objects, unlike reference types. Primitive types are divided into groups based on their meaning, and each group operates similarly but has different sizes and ranges of value. The most commonly used primitive type is `int`, which represents an integer number. Java also provides several types for integer and fractional numbers, which are often used in arithmetic expressions. Primitive types store their value directly, unlike reference types that store a reference to an object located elsewhere.\">primitive type</a> arrays. You should use their wrapper classes instead. <br/><code class=\"language-java\">Arrays.stream()</code>, the last and probably one of the most useful methods this class gives us, converts an array into a stream.</p>\n<pre><code class=\"language-java\">    int[] arr = {2, 3, 4};\n    int max = Arrays.stream(arr).max().getAsInt();</code></pre>\n<p>This method opens up the opportunities to use the power of streams to perform operations such as finding <strong>minimum</strong> and <strong>maximum</strong> <strong>values</strong>, the <strong>sum</strong> of all elements, performing <strong>filtering</strong> operations, and so on.</p>\n<p>Read more on this topic in <a href=\"https://hyperskill.org/blog/post/multidimensional-arrays-in-java\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Multidimensional arrays in Java</a> on Hyperskill Blog.</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>This topic is an overview of <code class=\"language-java\">java.util.Arrays</code>, an important utility class providing us with useful methods to operate on arrays. Knowing the extent of its functionality will help us not to waste time on the implementation of redundant methods. Study them all and don't forget to take full advantage of them!</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "simple-array-operations",
+          "title": "Simple array operations"
+        },
+        {
+          "id": "copying-arrays",
+          "title": "Copying arrays"
+        },
+        {
+          "id": "sorting-arrays-and-searching",
+          "title": "Sorting arrays and searching"
+        },
+        {
+          "id": "converting-arrays",
+          "title": "Converting arrays"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

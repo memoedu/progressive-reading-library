@@ -1,0 +1,161 @@
+<p>本主题介绍 <code class="language-java">HashSet</code>，即 <code class="language-java">Set</code> interface 最常用的 implementation。这个 class 体现了一个 mathematical set，并且被设计用于 storing unique elements。我们将涵盖它的 features、frequently used methods、constructors 以及 limitations。</p>
+<h5 id="hashset-behavior">HashSet behavior</h5>
+<p><code class="language-java">HashSet</code> 是一个 collection，被设计用于 storing unique objects，同时提供 high-performance access。它不适合 storing duplicate elements。下面的 example 说明了基本的 <code class="language-java">HashSet</code> functionality。</p>
+<pre><code class="language-java">import java.util.HashSet;
+import java.util.Set;
+
+public class HashSetDemo {
+    public static void main(String[] args) {
+
+        Set&lt;String&gt; set = new HashSet&lt;&gt;();
+        set.add("J. Gosling");
+        set.add("J. Bloch");
+        set.add("J. Gosling");
+        set.add("B. Kernighan");
+        set.add("J. Bloch");
+        set.add("J. Gosling");
+
+        System.out.println(set); // output: [J. Gosling, B. Kernighan, J. Bloch]
+    }
+}</code></pre>
+<p>让我们讨论 <code class="language-java">HashSet</code> 的一些 practical 且 essential 的 characteristics。<code class="language-java">HashSet</code> 中的 elements 是根据它们的 content hash code 被 inserted 的，这意味着 <code class="language-java">HashSet</code> 不 maintain the insertion order。虽然 searching through the data 很快，但这个 class 不提供 sorting method。它为 add、remove、contains 和 size 等 basic operations 提供 constant-time performance。<code class="language-java">HashSet</code> 包含 unique elements，其中可能包括一个单独的 null value。值得注意的是，<code class="language-java">HashSet</code> 不是 synchronized，因此不是 <a class="theory-lookup not-relevant" href="/learn/step/34572" target="_blank" title="In Java, thread-safety refers to the ability of a program to function correctly when accessed by multiple threads concurrently. | When shared data is accessed by multiple threads, there can be issues related to visibility and atomicity. To address these issues, Java provides the concept of a monitor, which is a special mechanism that controls concurrent access to an object. Each object in Java has an associated implicit monitor, and a thread can acquire a monitor, preventing other threads from acquiring it until the owner releases it. When it comes to collections, classic collections like ArrayList, HashMap, and HashSet are not thread-safe, which means that they do not provide thread-safety guarantees. As a result, when multiple threads access and modify these collections concurrently, it can lead to problems such as data inconsistency or runtime exceptions. To address this, Java provides synchronized collections like Vector, Hashtable, and Collections.synchronizedList, which are thread-safe but have lower performance.">thread-safe</a>。虽然可以让 <code class="language-java">HashSet</code> thread-safe，但那个 topic 超出了本讨论的范围。如需更多细节，强烈建议查阅官方 <a href="https://docs.oracle.com/en/java/javase/17/docs/api//java.base/java/util/HashSet.html" rel="noopener noreferrer nofollow" target="_blank">documentation</a>。总结一下，以下是关于 <code class="language-java">HashSet</code> 的 essential facts 列表：</p>
+<ul><li><p><code class="language-java">HashSet</code> 只包含 unique elements —— 不允许 duplicates。</p></li><li><p>一个 set 可以包含一个单独的 null value。</p></li><li><p>Elements 是基于 hashing 被 stored 的。</p></li><li><p>insertion order 不被 maintained —— unordered。</p></li><li><p>没有 sort method —— unsorted。</p></li><li><p>Search operations 很快。</p></li><li><p>不是 synchronized —— 因此不是 thread-safe。</p></li></ul>
+<h5 id="constructors">Constructors</h5>
+<p><code class="language-java">HashSet</code> 的两个 fundamental constructors 如下：</p>
+<ul><li><p><code class="language-java">public HashSet()</code></p></li><li><p><code class="language-java">public HashSet(Collection&lt;? extends E&gt; c)</code></p></li></ul>
+<p>对于第一个 constructor，你可以创建一个 empty set。最初，由于还没有添加任何 elements，output 将显示一个 empty set，表示为 <code class="language-java">[]</code>。要 populate 这个 set，你可以使用 <code class="language-java">add</code> 或 <code class="language-java">addAll</code> methods。</p>
+<pre><code class="language-java">Set&lt;String&gt; set = new HashSet&lt;&gt;();
+System.out.println(set); // output: []
+</code></pre>
+<p>对于第二个 constructor，它可以被描述为 copy 或 conversion constructor，会创建一个新的 set，其中包含来自指定 collection 的 elements。在下面的 example 中，这个 collection 是一个 <code class="language-java">list</code>。由于一个 set 不能包含 duplicate elements，添加已经存在的 items 将没有效果。</p>
+<pre><code class="language-java">List&lt;String&gt; list = List.of("Mars","Earth", "Jupiter", "Mars");
+Set&lt;String&gt; set = new HashSet&lt;&gt;(list);
+System.out.println(set); // output: [Earth, Mars, Jupiter]</code></pre>
+<p>或者，你可以通过额外一步来达到与上面 example 相同的 outcome：首先创建一个 empty set，然后使用 <code class="language-java">addAll</code> method。不过，通常更可取的是使用 parametrized constructor，如前所示。较长的版本如下所示，供你参考。</p>
+<pre><code class="language-java">List&lt;String&gt; list = List.of("Mars","Earth", "Jupiter", "Mars");
+Set&lt;String&gt; set = new HashSet&lt;&gt;();
+set.addAll(list);
+System.out.println(set); // output: [Earth, Mars, Jupiter]</code></pre>
+<h5 id="methods">Methods</h5>
+<p>现在让我们深入探讨你可以在应用中使用的 primary <code class="language-java">HashSet</code> methods。首先要讨论的是 <code class="language-java">add()</code> method。通过 searching for elements 来运作的 methods，包括这一个，通常具有 O(1) time complexity。我们将回顾的 methods 如下：</p>
+<ul><li><p><code class="language-java">add(E e)</code> —— 如果该 element 尚未存在则 Adds 它，并返回 <code class="language-java">true</code>。</p></li><li><p><code class="language-java">contains(Object o)</code> —— 如果这个 set contains 指定的 element，则返回 <code class="language-java">true</code>。</p></li><li><p><code class="language-java">remove(Object o)</code> — 如果这个 element 存在，则 Removes the element from the set 并返回 <code class="language-java">true</code>。</p></li><li><p><code class="language-java">isEmpty()</code> — 如果这个 set 没有 elements，则返回 <code class="language-java">true</code>。</p></li><li><p><code class="language-java">size()</code> — 返回这个 set 中 elements 的 number。</p></li><li><p><code class="language-java">toArray()</code> — 将这个 set 中所有 elements 作为一个 array 返回。</p></li><li><p><code class="language-java">clear()</code> — 从这个 set 中 Removes all elements。</p></li><li><p><code class="language-java">iterator()</code> — 为这个 set 中的 elements 返回一个 iterator。</p></li></ul>
+<p>要使用 <code class="language-java">add()</code> method，先创建一个 set。然后你可以向这个新 set 添加 unique elements。尝试添加一个 duplicate element 会导致 <code class="language-java">false</code> return value。</p>
+<pre><code class="language-java">Set&lt;String&gt; set = new HashSet&lt;&gt;();
+set.add("Mars"); // true
+set.add("Earth"); // true 
+set.add("Jupiter"); // true
+set.add("Mars"); // false
+
+// set contains [Mars, Earth, Jupiter]</code></pre>
+<p>除了使用 <code class="language-java">String</code>，你还可以将 <code class="language-java">HashSet</code> 与各种 wrapper classes 一起使用：</p>
+<pre><code class="language-java">Set&lt;String&gt; set1 = new HashSet&lt;&gt;();
+set1.add("Venus");
+
+Set&lt;Boolean&gt; set2 = new HashSet&lt;&gt;();
+set2.add(true);
+
+Set&lt;Character&gt; set3 = new HashSet&lt;&gt;();
+set3.add('G');
+
+Set&lt;Byte&gt; set4 = new HashSet&lt;&gt;();
+set4.add((byte) 7);
+
+Set&lt;Short&gt; set5 = new HashSet&lt;&gt;();
+set5.add((short) 5);
+
+Set&lt;Integer&gt; set6 = new HashSet&lt;&gt;();
+set6.add(9123);
+
+Set&lt;Long&gt; set7 = new HashSet&lt;&gt;();
+set7.add(34000L);
+
+Set&lt;Float&gt; set8 = new HashSet&lt;&gt;();
+set8.add(4.5F);
+
+Set&lt;Double&gt; set9 = new HashSet&lt;&gt;();
+set9.add(345678923D);</code></pre>
+<p><code class="language-java">add()</code> method 并不是填充一个 <code class="language-java">HashSet</code> 的唯一方式。从 Java 9 开始，你可以使用 <code class="language-java">Set</code> interface 中的 static method <code class="language-java">of()</code> 来创建一个 immutable set。向这样的 set 添加任何 elements 都会抛出一个 <code class="language-java">UnsupportedOperationException</code>：</p>
+<pre><code class="language-java">Set&lt;String&gt; set = Set.of("Mars","Earth", "Jupiter");
+set.add("Venus"); // UnsupportedOperationException</code></pre>
+<p>使用 <code class="language-java">of()</code> 时的 duplicate elements 会导致一个 <code class="language-java">IllegalArgumentException</code>。</p>
+<pre><code class="language-java">Set&lt;String&gt; set = Set.of("Mars","Earth", "Jupiter", "Mars"); // IllegalArgumentException</code></pre>
+<p><code class="language-java">HashSet</code> 不提供获取 element 的 method。相反，有一个检查 element 是否存在的 method。我们使用 <code class="language-java">contains()</code> method，如下所示。这个示例使用 <code class="language-java">Set.of()</code> 来构建 <code class="language-java">HashSet</code>。</p>
+<pre><code class="language-java">Set&lt;String&gt; set = new HashSet&lt;&gt;(Set.of("J. Gosling"));
+set.contains("J. Gosling") // output: true</code></pre>
+<p>由于其优化的 internal structure，<code class="language-java">HashSet</code> 中的 <code class="language-java">contains()</code> method 的运行速度可以显著快于 <code class="language-java">List</code> interface 中的对应 method。例如，<code class="language-java">ArrayList</code> 中的 <code class="language-java">contains()</code> method 会扫描每个 element 以查找匹配项，导致 O(n) 的 time complexity。然而，<code class="language-java">HashSet</code> 中的 <code class="language-java">contains()</code> method 能够高效地定位正确的 element——通常是在 constant time，即 O(1)。同样的性能优势也延伸到 <code class="language-java">HashSet</code> 中的 <code class="language-java">remove()</code> method。</p>
+<p>接下来，让我们讨论 <code class="language-java">HashSet</code> 如何管理 elements 的 removal。与实现 <code class="language-java">List</code> interface 的 collections 不同，HashSet 不提供用于检索 elements 的 <code class="language-java">get()</code> method。不过，它提供了两个方便的 element removal methods。第一个是 <code class="language-java">remove()</code>，如果某个特定 element 存在于这个 set 中，则 removes 它。第二个 method <code class="language-java">clear()</code> 用于从 set 中 purging all elements。说明这两个 methods 以及 <code class="language-java">size()</code> 和 <code class="language-java">isEmpty()</code> methods 用法的示例将在后续章节中提供。</p>
+<p>我们始终可以用 <code class="language-java">size()</code> method 检查一个 set 的当前 size，它返回一个 integer value 作为 size。此外，用 <code class="language-java">isEmpty()</code> method 检查 empty set 同样简单，当这个 set 为空时它返回 true。</p>
+<pre><code class="language-java">Set&lt;String&gt; set = new HashSet&lt;&gt;();
+set.add("J. Gosling");
+set.add("J. Bloch");
+set.add("B. Eckel");
+
+set.remove("J. Gosling"); // output: true
+
+set.size(); // output: 2
+
+set.clear(); // removes all elements
+
+set.isEmpty() // output: true</code></pre>
+<p>我们接下来要检查的 method 是 <code class="language-java">toArray()</code>，它用于将一个 set 转换为一个 array。这个 method 有两种形式：第一个版本不需要任何 arguments，并返回一个 <code class="language-java">Object</code> types 的 array。另一方面，第二个版本接受一个 argument——指明你希望返回的 array 的 type——并提供一个该指定 type 的 array。下面的示例代码演示了这两种不同用法。第一个只返回 <code class="language-java">Object</code> type。第二个返回所提供的 runtime type——<code class="language-java">String[]</code>。根据应用的不同，你可以使用任何 wrapper type。</p>
+<pre><code class="language-java">import java.util.HashSet;
+import java.util.Set;
+
+class Set2Array {
+    public static void main(String[] args) {
+        Set&lt;String&gt; set = new HashSet&lt;&gt;();
+        set.add("J. Gosling");
+        set.add("J. Bloch");
+        set.add("B. Eckel");
+
+        Object[] object = set.toArray();
+        System.out.println("Array type: Object");
+        for (Object name : object) {
+            System.out.println(name);
+        }
+
+        String[] specified = set.toArray(new String[0]);
+        System.out.println("\nArray type &lt;T&gt; T[]: String ");
+        for (String name : specified) {
+            System.out.println(name);
+        }
+    }
+}</code></pre>
+<p>这里我们展示这个程序的 output，说明 <code class="language-java">toArray</code> method 的两种 types。</p>
+<pre><code class="language-java">Array type: Object
+J. Gosling
+B. Eckel
+J. Bloch
+
+Array type &lt;T&gt; T[]: String 
+J. Gosling
+B. Eckel
+J. Bloch
+</code></pre>
+<p><code class="language-java">iterator()</code> method 返回一个针对 set 中 elements 的 iterator。注意，这些 elements 以不特定的顺序返回。此外，这个 iterator 是 "fail-fast" 的，意味着如果 collection 在 iteration 期间被修改，它会抛出一个 <code class="language-java">ConcurrentModificationException</code>。抛出这个 exception 是为了表明不应在 iterating 期间更改这个 collection，除非通过 iterator 自己的 <code class="language-java">remove()</code> method。下面的示例程序演示了这一行为：在只是打印 output 时它按预期运行，但将 <code class="language-java">HashSet</code> 的 <code class="language-java">remove()</code> method 与其 <code class="language-java">iterator()</code> method 结合使用会导致一个 <code class="language-java">ConcurrentModificationException</code>。</p>
+<pre><code class="language-java">import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+
+class hashSetIterator {
+    public static void main(String[] args) {
+        Set&lt;Integer&gt; integers = new HashSet&lt;&gt;();
+        integers.add(1);
+        integers.add(2);
+        integers.add(3);
+
+        Iterator&lt;Integer&gt; iterator = integers.iterator();
+        while (iterator.hasNext()) {
+            Integer number = iterator.next();
+            System.out.print(number + " "); // output: 1 2 3
+            //integers.remove(number); // ConcurrentModificationException
+        }
+    }
+}</code></pre>
+<p></p>
+<div class="alert alert-warning"><p>来自 JavaDoc：<em>这个类的 </em><code class="language-java">iterator</code> method 返回的 iterators 是 fail-fast 的。具体来说，如果这个 set 在 iterator 创建之后的任何时刻被修改——除非通过 iterator 自己的 <code class="language-java">remove</code> method——这个 Iterator 会抛出一个 <code class="language-java">ConcurrentModificationException</code>。这确保在发生 concurrent modification 时，这个 iterator 既快速又干净地失败，而不是在未来某个未确定的时刻冒不可预测、非确定性行为之险。</p></div>
+<p></p>
+<h5 id="limitations">Limitations</h5>
+<p>到目前为止，我们一直将 <code class="language-java">HashSet</code> 与预定义 classes（如 <code class="language-java">String</code> 和 <code class="language-java">Integer</code>）专门一起使用。然而，许多 use cases 需要基于 user-defined classes 存储 objects。我们尚未讨论这个话题，部分原因是它增加了复杂性。只有在妥善管理的情况下，存储这样的 objects 才是安全的。在使用 user-defined classes 时，需要精确的 checks 和 comparisons 来确定 object equality。Thread safety 是另一个问题；如果多个 threads 需要访问 <code class="language-java">HashSet</code>，你必须实现 synchronization mechanisms。最后，<code class="language-java">HashSet</code> 依赖内部 hash functions。如果这些设计得不好，可能会导致 performance problems。具体来说，elements 的 hash codes 分布不佳可能导致性能下降。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>我们已经探讨了 <code class="language-java">HashSet</code> class 的 nature，并总结了有效利用这个 collection 所需的 essential information。我们既涵盖了它的 advantages，也涵盖了它的 disadvantages。<code class="language-java">HashSet</code> 是 <code class="language-java">Set</code> interface 最常用的 implementation，它的 primary benefit 是它 prevents 添加 duplicate values。虽然 <code class="language-java">HashSet</code> 具有超出本讨论范围的 internal mechanisms，但你可以有效地使用它，而无需深入那些 complexities。本 topic 中描述的 constructors 和 methods 为你提供了将 <code class="language-java">HashSet</code> 纳入你的工作所需的 tools。</p>

@@ -1,0 +1,94 @@
+<h5 id="resizable-arrays">可调整大小的 arrays</h5>
+<p>Java Class Library 中使用最广泛的 classes 之一是一个名为 <code class="language-java">ArrayList</code> 的 class，它表示一个由指定类型的 objects 组成的 <a class="theory-lookup not-relevant" href="/learn/step/3567" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a resizable array is represented by the ArrayList class in the Java class library. | Unlike a standard array, it can dynamically grow or shrink after the addition or removal of elements. This behavior is useful when the size of the array is not known in advance or if it needs to change size over the course of a program. The ArrayList class is built on top of a standard Java array, extending it with convenient operations while still allowing for getting the current number of elements (its size) and accessing elements by their index.">resizable array</a>。与表示为 <code class="language-java">[]</code> 的 standard array 不同，它可以在 addition 之后动态 grow，并在其 elements 的 removal 之后 shrink。如果你事先不知道 array 的 size，或者需要一个能在 program 的 lifetime 内改变 size 的 array，这种行为非常有用。</p>
+<p>事实上，这个 class 构建在一个 standard Java array 之上，用一组便捷的 operations 对其进行了扩展。像 standard array 一样，它允许获取当前的 elements 数量（它的 size），也允许通过它们的 indexes 访问其 elements。</p>
+<p>对 <code class="language-java">ArrayList</code> 只有一个限制：作为一个 <a class="theory-lookup not-relevant" href="/learn/step/3567" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a generic class is a class that is parameterized over a type, allowing it to handle different data types in a uniform manner. | The type parameter is specified within angle brackets following the class name, and it can be used within the class body for fields, method arguments, return values, and local variables. The concrete type is determined when an object of the class is created or a method is invoked. Only reference types, such as arrays, standard classes, or custom classes, can be used as concrete types for generic classes. This approach enables the writing of more abstract and reusable code, as the same class or method can process multiple types in the same way.">generic class</a>，它不能存储 <a class="theory-lookup not-relevant" href="/learn/step/3567" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a primitive type is one of eight built-in data types provided by the language. | They are represented by keywords and are not objects, unlike reference types. Primitive types are divided into groups based on their meaning, and each group operates similarly but has different sizes and ranges of value. The most commonly used primitive type is `int`, which represents an integer number. Java also provides several types for integer and fractional numbers, which are often used in arithmetic expressions. Primitive types store their value directly, unlike reference types that store a reference to an object located elsewhere.">primitive types</a>。然而，它可以存储任何 <a class="theory-lookup not-relevant" href="/learn/step/3567" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a reference type is a type of variable that stores a reference to an object located elsewhere in memory, rather than storing the object's value directly. | When an object is created using the new operator, it returns a reference to the location of the object in memory, allowing access to its fields and methods. Reference types can be assigned to variables, passed as arguments to methods, and returned as values from methods. They are important for creating complex, object-oriented programs in Java. Unlike primitive types, which store their values directly, reference types store a reference to an object. When comparing reference types using the == operator, it compares the references (memory addresses) rather than the actual values. Additionally, assigning one value of a reference variable to another creates a copy of the reference, rather than the value itself. Reference types can also refer to a special value that represents the fact that it is not initialized yet or does not have a value. It is important to note that in Java, the heap is the region of memory where objects are stored and allocated dynamically during runtime.">reference type</a>，包括 <code class="language-java">String</code>s、<a class="theory-lookup not-relevant" href="/learn/step/3567" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a wrapper class is a class that encapsulates a primitive type in an object. | There are eight wrapper classes in Java, one for each primitive type: Integer for int, Double for double, Character for char, and so on. Wrapper classes are immutable and can be used in situations where objects are required instead of primitive types. Boxing is the process of converting a primitive type to an object of the corresponding wrapper class, while unboxing is the reverse process. Autoboxing and auto-unboxing are automatic conversions performed by the Java compiler between primitive types and wrapper classes.">wrapper classes</a>（如 <code class="language-java">Integer</code>s）、其他 <code class="language-java">ArrayList</code>s 以及 custom classes。</p>
+<h5 id="creating-an-instance-of-arraylist">创建 ArrayList 的一个 instance</h5>
+<p>要开始通过它的 short name 使用这个 class，请进行以下 import：</p>
+<pre><code class="language-java">import java.util.ArrayList;</code></pre>
+<p>让我们考虑创建这个 class 的 instances 的几种方式。</p>
+<p>1）最简单的方式是使用一个 no-argument constructor：</p>
+<pre><code class="language-java">ArrayList&lt;String&gt; list = new ArrayList&lt;&gt;();</code></pre>
+<p>创建的 list 是空的，但它的 initial capacity 是 10（默认情况下）。</p>
+<p>2）我们也可以指定它的 initial capacity：</p>
+<pre><code class="language-java">ArrayList&lt;String&gt; list = new ArrayList&lt;&gt;(50);</code></pre>
+<p>这个 list 是空的，但它的 initial capacity 被设置为 50。</p>
+<p>3）或者你可以构造一个由另一个 list 的 elements 组成的 <code class="language-java">ArrayList</code>：</p>
+<pre><code class="language-java">ArrayList&lt;String&gt; list = new ArrayList&lt;&gt;(anotherList);</code></pre>
+<p>无论你如何创建 <code class="language-java">ArrayList</code> 的一个 instance，它的 size 都会动态改变。在本课中，我们将像第一个示例那样创建一个具有 default capacity 的 list。</p>
+<p> </p>
+<p></p>
+<div class="alert alert-primary"><p>如果你是高级用户，你知道最好通过它的 <code class="language-java">List</code> interface 来创建和使用一个 <code class="language-java">ArrayList</code>。我们将在学习了 <strong>inheritance</strong> 之后的后续课程中这样做。我们认为目前的方法已经足够，因为开始使用 dynamic collections 所需的知识更少。</p></div>
+<p></p>
+<p> </p>
+<h5 id="basic-methods">基本 methods</h5>
+<p>这个 collection 有一组便捷的 methods，它们模拟并扩展了 standard arrays 的功能。让我们讨论它们是什么。首先，让我们初始化一些 collections：</p>
+<pre><code class="language-java">ArrayList&lt;String&gt; names = new ArrayList&lt;&gt;(); // empty collection of strings</code></pre>
+<p>首先，有一个用于确定 collection 的 size 的 method <code class="language-java">size</code>，它返回 list 的 elements 数量。让我们试着了解我们的 size：</p>
+<pre><code class="language-java">System.out.println(names.size()); // 0</code></pre>
+<p>正如预期的那样，它是空的，结果是零。我们可能还想了解一个 object 的指定位置的 value。为此，collections 有一个 <code class="language-java">get(int index)</code> method，它返回 list 中存在于指定 index 处的 object。</p>
+<p>接下来，有一堆用于添加 elements 和设置 collection 的 values 的 methods：</p>
+<ul><li><p><code class="language-java">add(Object o)</code> 将一个传入的 element 添加到 collection 的最后一个位置；</p></li><li><p><code class="language-java">add(int index, Object o)</code> 将传入的 element 添加到 collection 的指定 position；</p></li><li><p><code class="language-java">set(int index, Object o)</code> 用这个 object 替换指定 index 处存在的 element；</p></li></ul>
+<p>让我们向 collection 中添加一些 names：</p>
+<pre><code class="language-java">names.add("Justin");      // [Justin]
+names.add("Helen");       // [Justin, Helen]
+names.add(1, "Joshua");   // [Justin, Joshua, Helen]
+names.add(0, "Laura");    // [Laura, Justin, Joshua, Helen]</code></pre>
+<p>并用另一个 name 替换一个 name：</p>
+<pre><code class="language-java">names.set(3, "Marie"); // now: [Laura, Justin, Joshua, Marie]</code></pre>
+<p>我们可以检查一切是否都符合预期：</p>
+<pre><code class="language-java">System.out.println(names);        // [Laura, Justin, Joshua, Marie]
+System.out.println(names.size()); // 4
+System.out.println(names.get(0)); // the first element is "Laura"
+System.out.println(names.get(3)); // the last element is "Marie"</code></pre>
+<p>最后，还有一些用于从 collection 中 removing elements 的 methods：</p>
+<ul><li><p><code class="language-java">remove(Object o)</code> 从 this list 中 removes 指定 element 的 <strong>the first occurrence</strong>，如果它存在的话；</p></li><li><p><code class="language-java">remove(int index)</code> removes this list 中指定 position 处的 element；</p></li><li><p><code class="language-java">clear()</code> 从 collection 中 removes 所有 elements。</p></li></ul>
+<p>让我们尝试按 value 和 index removing elements：</p>
+<pre><code class="language-java">names.remove("Justin"); // [Laura, Joshua, Marie]
+names.remove(1);        // [Laura, Marie]
+names.clear();          // []</code></pre>
+<p> </p>
+<p></p>
+<div class="alert alert-warning"><p>重要：elements 的 indexes 从 0 开始，就像 standard arrays 一样</p></div>
+<p></p>
+<p> </p>
+<p>试着自己玩一玩这段代码，享受 <code class="language-java">ArrayList</code> 的 power。</p>
+<h5 id="more-arraylist-methods">更多 ArrayList methods</h5>
+<p>我们已经展示了 Java 中用于 collections 的 basic methods 应用于一个 <code class="language-java">ArrayList</code> object 的可能性。但这个 class 还有一些它自己的 methods。首先，让我们创建另一个 <code class="language-java">ArrayList</code>：</p>
+<pre><code class="language-java">/* an ArrayList of Integers, not ints */
+ArrayList&lt;Integer&gt; numbers = new ArrayList&lt;&gt;();
+
+numbers.add(1);
+numbers.add(2);
+numbers.add(3);
+numbers.add(1);</code></pre>
+<p>还有一个 <code class="language-java">addAll(Collection c)</code> method 用于将一个完整的 collection 添加到一个 <code class="language-java">ArrayList</code>。它把所提供 collection 的 elements 追加到 list 的末尾：</p>
+<pre><code class="language-java">ArrayList&lt;Integer&gt; numbers2 = new ArrayList&lt;&gt;();    // creating another list of Integers
+numbers2.add(100);
+numbers2.addAll(numbers); // [100, 1, 2, 3, 1]</code></pre>
+<p>这个 class 还有一个名为 <code class="language-java">contains</code> 的 method，它检查一个 list 是否 contains 某个 value，以及两个 methods <code class="language-java">indexOf </code>和<code class="language-java">lastIndexOf</code>，它们分别 find 一个 element 的 first 和 last occurrences 的 index。如果没有这样的 element，它们返回 <code class="language-java">-1</code>。</p>
+<p>让我们看看：</p>
+<pre><code class="language-java">System.out.println(numbers2.contains(2));    // true
+System.out.println(numbers2.contains(4));    // false
+System.out.println(numbers2.indexOf(1));     // 1
+System.out.println(numbers2.lastIndexOf(1)); // 4
+System.out.println(numbers2.lastIndexOf(4)); // -1</code></pre>
+<p>如你所见，这个 class 提供了一套丰富的 methods 来处理 elements。你不必像对 standard arrays 那样自己编写它们。</p>
+<h5 id="iterating-over-arraylist">Iterating over ArrayList</h5>
+<p>可以 iterate over 这个 class 的一个 instance 的 elements。其方式与 iterating over 一个 array 相同。在下面的例子中，我们使用 <em>for </em>和 <em>for-each</em> loops 将十的前五个 powers 添加到一个 list 中，然后将这些 numbers 打印到 standard output。</p>
+<pre><code class="language-java">ArrayList&lt;Long&gt; powersOfTen = new ArrayList&lt;&gt;();
+
+int count = 5;
+for (int i = 0; i &lt; count; i++) {
+    long power = (long) Math.pow(10, i);
+    powersOfTen.add(power);
+}
+
+for (Long value : powersOfTen) {
+    System.out.print(value + " ");
+}</code></pre>
+<p>这段 code prints 以下内容：</p>
+<pre><code class="language-java">1 10 100 1000 10000 
+</code></pre>
+<p>它并不比使用一个 standard array 更难。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>我们已经考虑了来自 <code class="language-java">java.util</code> package 的 <code class="language-java">ArrayList</code> class。这个 class 与 standard Java arrays 类似，但具有动态改变其 size 的可能性。它有用于获取 size、add、remove 以及按 indexes 访问 elements 的 methods。此外，<code class="language-java">ArrayList</code> 提供了一组有用的 methods，用于检查某个 element 是否存在于这个 array 中并找到它。一个 regular array 没有内置这样的 methods。</p>

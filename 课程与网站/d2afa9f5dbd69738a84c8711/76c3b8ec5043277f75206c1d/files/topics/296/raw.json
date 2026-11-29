@@ -1,0 +1,96 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/4881",
+  "knowledge_graph": {
+    "current_topic_id": 296,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      79,
+      1279,
+      296
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Multithreading / Task processing / Interruptions",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 79,
+        "parent_id": 1215,
+        "title": "Multithreading",
+        "url": "https://hyperskill.org/knowledge-map/79"
+      },
+      {
+        "id": 1279,
+        "parent_id": 79,
+        "title": "Task processing",
+        "url": "https://hyperskill.org/knowledge-map/1279"
+      }
+    ]
+  },
+  "topic": {
+    "id": 296,
+    "title": "Interruptions",
+    "theory": 4881,
+    "parent_id": 1279,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      297
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 4881,
+    "title": "Interruptions",
+    "topic": 296,
+    "topic_theory": 4881,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T20:46:10.802000Z",
+    "content_updated_at": "2025-02-13T11:11:42.461000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>A thread terminates when its <code class=\"language-java\">run</code> method stops. Sometimes you may have to terminate a task that is being executed, for example when shutting down an application with multiple threads. Java provides a mechanism called <strong>interruptions</strong> for requesting a thread to stop or to do something else. Interruption does not force a thread to react immediately but notifies it about such demand.</p>\n<h5 id=\"interrupt-and-isinterrupted\">interrupt() and isInterrupted()</h5>\n<p>Invoking the <code class=\"language-java\">interrupt()</code> method on an instance of the <code class=\"language-java\">Thread</code> class sets its interrupted flag as <code class=\"language-java\">true</code>.</p>\n<pre><code class=\"language-java\">Thread thread = ...\nthread.interrupt(); // interrupt this thread\n</code></pre>\n<p>The reaction to this event is determined by the interrupted thread itself. One common case for that is to stop the execution, although a thread may simply ignore it.</p>\n<p>Depending on the current state of a thread, interruptions are handled differently. Invoking <code class=\"language-java\">thread.interrupt()</code> will cause an<code class=\"language-java\">InterruptedException</code> if the thread is sleeping or joining another thread. Otherwise, the only thing that will happen is that the interrupted flag will be set to <code class=\"language-java\">true</code>.</p>\n<p>Here is an example of how a thread may handle an interruption:</p>\n<pre><code class=\"language-java\">public class CustomThread extends Thread {\n\n    @Override\n    public void run() {\n        while (!isInterrupted()) {\n            try {\n                doAction();\n                Thread.sleep(1000); // it may throw InterruptedException\n            } catch (InterruptedException e) {\n                System.out.println(\"sleeping was interrupted\");\n                break; // stop the loop\n            }\n        }\n        System.out.printf(\"%s finished\", getName());\n    }\n\n    private void doAction() {\n        // something useful\n    }\n}</code></pre>\n<p><br/>When this thread is running, an interruption may occur on any statement inside the run method, including checking the loop's condition, performing <code class=\"language-java\">doAction</code> and during sleep. If the thread is sleeping, <code class=\"language-java\">Thread.sleep(1000)</code> throws an <code class=\"language-java\">InterruptedException</code> that is handled. In other cases, the loop is stopped according to the condition on the next iteration.</p>\n<p>If you prefer implementing <code class=\"language-java\">Runnable</code> rather than extending <code class=\"language-java\">Thread</code> directly, you may use the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/4881\" target=\"_blank\" title=\"In Java, a static method is a method that is associated with a class rather than an instance of a class. | It can be accessed directly using the class name and does not require the creation of a class instance. A static method can only access static fields and other static methods within the same class, and cannot refer to the `this` keyword because there is no instance context. Static methods are often used as utility methods that provide common functionality for the entire project. They can be called from instance methods, but not the other way around.\">static method</a> <code class=\"language-java\">Thread.interrupted()</code> inside the run method. The main difference between this and the previous method is that the static method resets the interruption status to <code class=\"language-java\">false</code>.</p>\n<h5 id=\"an-example-counting-with-interruption\">An example: counting with interruption</h5>\n<p>As an example, we will consider a task that counts numbers while the thread is not interrupted.</p>\n<pre><code class=\"language-java\">class CountingTask implements Runnable {\n\n    @Override\n    public void run() {\n        System.out.println(\"Start counting\");\n        int i = 1; // the first number to print\n\n        try {\n            while (!Thread.interrupted()) {\n                System.out.println(i);\n                i++;\n                Thread.sleep(1000); \n            }\n        } catch (InterruptedException e) {\n            System.out.println(\"Sleeping was interrupted\");\n        }\n        System.out.println(\"Finishing\");\n    }\n}</code></pre>\n<p>In this implementation, the <code class=\"language-java\">sleep</code> takes almost all the time and interruption will often occur during sleeping. If the program does not print the string <strong>\"Sleeping was interrupted\"</strong> it means that the thread was interrupted during work, not sleep.</p>\n<p>In the <code class=\"language-java\">main</code> method, we create a thread to perform the task and then interrupt the thread.</p>\n<pre><code class=\"language-java\">public class InterruptionDemo {\n\n    public static void main(String[] args) throws InterruptedException {\n        Thread counter = new Thread(new CountingTask());\n        counter.start();\n        Thread.sleep(5000L);\n        counter.interrupt();\n        counter.join();\n    }\n}\n</code></pre>\n<p><strong>Note </strong>that in the <code class=\"language-java\">main</code> method, both the sleep and join methods may throw an<code class=\"language-java\">InterruptedException</code>upon being interrupted. Handling this was omitted here only for brevity.</p>\n<p>The program output is:</p>\n<pre><code class=\"language-java\">Start counting\n1\n2\n3\n4\nSleeping was interrupted\nFinishing</code></pre>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "interrupt-and-isinterrupted",
+          "title": "interrupt() and isInterrupted()"
+        },
+        {
+          "id": "an-example-counting-with-interruption",
+          "title": "An example: counting with interruption"
+        }
+      ]
+    }
+  }
+}

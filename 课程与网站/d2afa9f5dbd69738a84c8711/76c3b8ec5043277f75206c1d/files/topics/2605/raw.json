@@ -1,0 +1,104 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/25127",
+  "knowledge_graph": {
+    "current_topic_id": 2605,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1215,
+      79,
+      1280,
+      2605
+    ],
+    "path_text": "Computer science / Programming languages / Java / Working with data / Multithreading / Synchronization / Semaphores",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1215,
+        "parent_id": 73,
+        "title": "Working with data",
+        "url": "https://hyperskill.org/knowledge-map/1215"
+      },
+      {
+        "id": 79,
+        "parent_id": 1215,
+        "title": "Multithreading",
+        "url": "https://hyperskill.org/knowledge-map/79"
+      },
+      {
+        "id": 1280,
+        "parent_id": 79,
+        "title": "Synchronization",
+        "url": "https://hyperskill.org/knowledge-map/1280"
+      }
+    ]
+  },
+  "topic": {
+    "id": 2605,
+    "title": "Semaphores",
+    "theory": 25127,
+    "parent_id": 1280,
+    "depth": 6,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      86
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 25127,
+    "title": "Semaphores",
+    "topic": 2605,
+    "topic_theory": 25127,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-23T00:18:36.533000Z",
+    "content_updated_at": "2025-02-06T11:15:31.447000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>In many aspects of life, we find ourselves in situations where there is a great deal of demand for something, but only so much is available. Take the example of a mall parking lot. During Black Friday, the parking lot is fully packed before you can blink twice, and now you are wandering around without a place to park in sight. Working with concurrent processes is no different from this, but instead of cars, we have threads. </p>\n<p>In this topic, we will look at the <code class=\"language-java\">Semaphore</code> class, which was designed to aid us in effectively controlling shared resources.</p>\n<h5 id=\"initializing\">Initializing</h5>\n<p>A <code class=\"language-java\">Semaphore</code> object can best be described as a lock with a counter. We can create a <code class=\"language-java\">Semaphore</code> by passing the number of <strong>permits </strong>as an argument. A permit<strong> </strong>is required whenever a thread wants to access a resource guarded by the <code class=\"language-java\">Semaphore</code>. So, this counter determines the maximum number of threads that can gain entry simultaneously.</p>\n<pre><code class=\"language-java\">// Create a Semaphore with two permits to issue.\nSemaphore semaphore = new Semaphore(2);\n</code></pre>\n<p>The Java API also allows us to define a semaphore's <strong>fairness</strong> by setting the <strong>fair flag </strong>of the constructor. The newly initialized <code class=\"language-java\">Semaphore</code> will then work on a <strong>FIFO </strong>(first in, first out)<strong> </strong>basis. The following access will be granted to the thread in the queue that has been blocked for the longest time.</p>\n<pre><code class=\"language-java\">Semaphore fairSemaphore = new Semaphore(2, true);\n</code></pre>\n<p></p>\n<div class=\"alert alert-primary\"><p>Note: if you don't explicitly set the fair flag in the constructor, it will be <code class=\"language-java\">false</code> by default.</p></div>\n<p></p>\n<p>In the next section, we will look at possible causes of a waiting queue so you will see why the idea of fairness can become important.</p>\n<h5 id=\"some-important-methods\">Some important methods</h5>\n<p>Now we have our customized <code class=\"language-java\">Semaphore</code>, but how can we get permits from it?</p>\n<ul><li><p>The <code class=\"language-java\">public void acquire()</code> method will obtain a permit and reduce the number of available permits by one. If there are no permits left, the calling thread will be blocked.</p></li><li><p>If a permit is available, the <code class=\"language-java\">public boolean tryAcquire()</code> method acquires a permit and decrements the counter similar to <code class=\"language-java\">acquire()</code>. Then, it returns <code class=\"language-java\">true</code>. Otherwise,  no permit is obtained, and <code class=\"language-java\">false</code> is returned.</p></li></ul>\n<p>The return value is not the only thing that differentiates these two functions. The astute reader might have already noticed that we haven't said anything about what happens to the current thread if <code class=\"language-java\">tryAcquire()</code> returns <code class=\"language-java\">false</code>. Well, this is because <code class=\"language-java\">tryAcquire()</code> returns immediately, regardless of the result of the call. Consequently, the calling thread will not try to access the resource again, even if a permit can be acquired. On the other hand, if a thread is blocked, it will remain blocked until a permit is available again.</p>\n<pre><code class=\"language-java\">semaphore.acquire();\nSystem.out.println(semaphore.availablePermits()); // = 1\nsemaphore.acquire();\nSystem.out.println(semaphore.availablePermits()); // = 0\nSystem.out.println(semaphore.tryAcquire()); // false\nsemaphore.acquire(); //blocked</code></pre>\n<p>How can a permit become available again, you might ask?</p>\n<p>The <code class=\"language-java\">release()</code> method will give us the answer. A thread calling the <code class=\"language-java\">release()</code> function willingly gives up its access to the <a class=\"theory-lookup not-relevant\" href=\"/learn/step/25127\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, a shared resource refers to a resource, such as a variable, file, input/output port, database, or other type of resource, that is accessed by multiple threads concurrently. | For example, if a class has a static field that is incremented by two threads, it is possible for one thread to see an intermediate value of the non-atomic operation, resulting in visibility and atomicity problems. This is because each thread may have its own local cache of variable values, and updates to shared variables may not be immediately visible to other threads. To avoid these issues, Java provides synchronization mechanisms, such as the `synchronized` keyword, which ensures that only one thread can access a critical section of code at a time.\">shared resource</a> while incrementing the counter of the <code class=\"language-java\">Semaphore</code> by one. As we said, if a thread happens to be waiting when a permit is released, it will be unblocked and gain access.</p>\n<pre><code class=\"language-java\">semaphore.release();\n// A blocked thread will get access after this point</code></pre>\n<p>Who decides which thread will gain access next? The <code class=\"language-java\">Semaphore</code>? The programmer? The truth lies somewhere in the middle. This is where our <strong>fair flag</strong> comes into play. By default, if multiple threads are waiting, it is hard to predict which thread gains access next. But if you have the fair flag set, the threads will unblock in the order they started waiting. This is a simple way to prevent <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/25127\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, thread starvation refers to a situation where a thread is unable to gain access to shared resources it requires to execute, causing it to wait indefinitely. | This can occur in scenarios where there are multiple threads competing for a limited number of resources, resulting in some threads being perpetually blocked. In the context of the provided explanation, thread starvation can happen if there are many threads trying to acquire permits from a limited number of available permits, causing some threads to continuously wait for their turn.\">thread starvation</a></strong>, in which a thread is always waiting for other threads because of randomness.</p>\n<h5 id=\"the-parking-lot\">The parking lot</h5>\n<p>Let's conclude our acquaintance with <code class=\"language-java\">Semaphores</code> by elaborating on our previous analogy! Imagine that many shoppers are flooding the mall's parking lot (it's Black Friday, after all). They are all trying to park, but only two spots are left. This little demo program illustrates the situation using the <code class=\"language-java\">Semaphore</code> class.</p>\n<pre><code class=\"language-java\">public class ParkingLot {\n    public static void main(String[] args) {\n        Semaphore sem = new Semaphore(2);\n        for (int i = 0; i &lt; 50; ++i) {\n            Car car = new Car(\"Car #\" + i, sem, 3000L);\n            car.goShopping();\n        }\n    }\n}\nclass Car extends Thread {\n    private final Semaphore semaphore;\n    private final long timeout; // ms\n\n    public Car(String name, Semaphore semaphore, long timeout) {\n        super(name);\n        this.semaphore = semaphore;\n        this.timeout = timeout;\n    }\n\n    public void goShopping() {\n        start();\n    }\n\n    @Override\n    public void run() {\n        try {\n            if (!semaphore.tryAcquire()) {\n                System.out.println(Thread.currentThread().getName() + \" waits for parking\");\n                semaphore.acquire();\n            }\n            System.out.println(Thread.currentThread().getName() + \" parked\");\n            Thread.sleep(timeout); // shopping\n        } catch (InterruptedException e) {\n            System.out.println(Thread.currentThread().getName() + \": shopping was interrupted\");\n            e.printStackTrace();\n        } finally {\n            System.out.println(Thread.currentThread().getName() + \" left\");\n            semaphore.release();\n        }\n    }\n}</code></pre>\n<p>As you can see from the standard output, all the running threads are trying to acquire a permit (parking space) from the <code class=\"language-java\">Semaphore</code>, but only two will be allowed at a time.</p>\n<pre><code class=\"language-no-highlight\">...\nCar #1 parked\nCar #5 parked\nCar #2 waits for parking\nCar #4 waits for parking\nCar #3 waits for parking\nCar #6 waits for parking\nCar #1 left\nCar #5 left\nCar #2 parked\nCar #3 parked\nCar #3 left\nCar #2 left\nCar #4 parked\nCar #6 parked\n...</code></pre>\n<p></p>\n<div class=\"alert alert-primary\"><p>The <code class=\"language-java\">sleep()</code> method is not an essential part of this code — its only purpose is to \"slow down\" the threads, so we can more easily follow what's happening. You can try it by running the code without the <code class=\"language-java\">sleep()</code> call — the program's behavior will not change.</p></div>\n<p></p>\n<p>If this code initially looks a little confusing, that's perfectly okay. For now, you should only concentrate on the contents of the <code class=\"language-java\">run()</code> method, as it contains the code we discussed in this topic. We kept the code of the surrounding program, so you can run it and experiment. Don't worry if you don't understand it. We will take a more detailed look at it in other topics!</p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>In this topic, we have shed some light on semaphores and how we can take advantage of them in multithreading applications. Feel free to use them in your future projects. Here's what we discussed:</p>\n<ul><li><p>What semaphores are and how you can initialize them.</p></li><li><p>How a thread can acquire and release permits from a semaphore.</p></li></ul>\n<p>Programming in a multithreading environment is never easy, but now that you are equipped with the power of the <code class=\"language-java\">Semaphore</code> class, you stand a much better chance at taming your threads!</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "initializing",
+          "title": "Initializing"
+        },
+        {
+          "id": "some-important-methods",
+          "title": "Some important methods"
+        },
+        {
+          "id": "the-parking-lot",
+          "title": "The parking lot"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

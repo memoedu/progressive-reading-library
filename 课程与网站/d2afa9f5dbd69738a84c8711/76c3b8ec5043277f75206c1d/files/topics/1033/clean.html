@@ -1,0 +1,73 @@
+<p>你可能记得，一个 method 是一个由 <a class="theory-lookup not-relevant" href="/learn/step/10973" target="_blank" title="In Java, a statement is a unit of code that performs a specific action. | It can be a standalone instruction or a part of a larger block of code. A statement can take various forms, such as assignment statements, object creation statements, method invocation statements, or control flow statements. Control flow statements, such as if-else statements or switch statements, allow for decision-making and conditional execution of code based on certain conditions. A statement's execution order is determined by the program's control flow, which can be affected by blocks, loops, and other control structures.">statements</a> 组成的 sequence，可以通过它的 name 来 invoked 或 referred to。没什么特别的，对吧？但如果我们告诉你，你可以在程序中任何需要的时候、任何想要的地方，只需用一行代码 invoking 它就能使用它呢？希望我们现在已经引起了你的注意！</p>
+<p>开始之前，我们将 call 任意一个 method：</p>
+<pre><code class="language-java">getVolume(a, b, h);</code></pre>
+<p>这里，<code class="language-java">getVolume</code> 是 method 的 name，例如它 calculates 某个 geometric shape 的 volume，而变量 <code class="language-java">a</code>、<code class="language-java">b</code> 和 <code class="language-java">h</code> 是它的 parameters。从技术上讲，method 的 parameter 是 method 内部使用的某个 value。name 与 method parameters 在 <a class="theory-lookup not-relevant" href="/learn/step/10973" target="_blank" title="They can be used in method declarations and definitions to define the method's parameter list. | Parentheses are also used in expressions to specify the order of operations. The order of operations in Java follows the standard arithmetic rules, where multiplication and division have a higher priority level than addition and subtraction. However, parentheses can be used to override this priority and specify the order in which operations are performed. For example, in the expression (5 + 10) * 3, the addition is performed first due to the parentheses, and then the result is multiplied by 3. Parentheses can be nested, meaning that they can contain other parentheses, which can be useful for specifying complex expressions.">parentheses</a> 中的组合，就是我们 call 或 invoke 这个 method 的方式。让我们更详细地关注它。</p>
+<h5 id="what-is-calling-a-method">什么是 calling 一个 method</h5>
+<p>假设存在一个 method，它 calculates 一个 box 的 volume：</p>
+<pre><code class="language-java">static void calculateVolume(int length, int width, int height) {
+    int volume = length * width * height;
+    System.out.println(volume);
+}</code></pre>
+<p>别担心，目前你不需要完全理解整个代码。那被称为 <a class="theory-lookup not-relevant" href="/learn/step/10973" target="_blank" title="In Java, a method declaration is the way to define a method, which is a set of instructions that performs a specific task. | It includes the method's name, return type, access modifier, non-access modifier (such as static), parameter list, and the method body. The method name and parameter list in parentheses form the method signature, which is used to invoke the method. The method parameter is a value that the method uses internally, and it is declared in the method signature. The method body contains a set of instructions that are executed when the method is invoked. A method declaration must follow specific rules, such as the use of keywords like void, public, and static, and it must correctly declare the method's parameter.">method declaration</a>，将在后续主题中讨论。不过，为了更详细地理解，让我们来分解它：</p>
+<ul><li><p>这个 method 被 called <code class="language-java">calculateVolume</code>，当我们之后想要 <strong>call</strong> 它时，就会使用这个 name。</p></li><li><p>括号中的部分是我们 <a class="theory-lookup not-relevant" href="/learn/step/10973" target="_blank" title="In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifier, return type (for method), and initial value (for variable). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. In the context of variables, a declaration specifies the type, name, and initial value of a variable. The type of a variable determines what possible operations can be performed on the variable and which value can be stored in it. Every variable has a name (also known as an identifier) to distinguish it from others. Before using a variable, it must be declared. The general form of a variable declaration is: `type identifier = value;`
+
+It's important to note that a declaration is not the same as an assignment.">declare</a> 一些 <a class="theory-lookup not-relevant" href="/learn/step/10973" target="_blank" title="In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.">variables</a>，method 将在其代码中使用这些 variables，当我们 <strong>call</strong> 一个 method 时，我们为这些 variables 设置 values。在上面的例子中有三个：box 的 length、width 和 height。</p></li><li><p>花括号内的代码是一个 statements 的 sequence，当我们 <strong>call</strong> 这个 method 时将被执行。在例子中，它只是 multiplies 作为 parameters 传入的三个 values 并 prints 结果。</p></li></ul>
+<p>如果你想在程序中 call（或 invoke）一个 method，你应该写出它的 name 并在 parentheses 中传入它的 parameters 的 values。下面是做法：</p>
+<pre><code class="language-java">public class Main {
+    public static void main(String[] args) {
+        calculateVolume(3, 7, 2);
+    }
+
+    static void calculateVolume(int length, int width, int height) {
+        int volume = length * width * height;
+        System.out.println("The volume of a box is equal to " + volume);
+    }
+}</code></pre>
+<p>这里我们 call 一个 <code class="language-java">calculateVolume</code> method，带有三个 parameters：<strong>3</strong>、<strong>7</strong> 和 <strong>2。</strong>这基本上意味着 <code class="language-java">length</code>、<code class="language-java">width</code> 和 <code class="language-java">height</code> 这些 variables 分别被设置为这些 values。接下来，花括号内的代码被执行，calculating volume 并 printing 结果。因此，整个程序的 execution 产生以下 output：</p>
+<pre><code class="language-java">The volume of a box is equal to 42</code></pre>
+<p>也就是说，call 一个 method 意味着指示程序执行该 method 内的一组特定代码。它涉及使用 method 的 name 并提供必要的 arguments。</p>
+<h5 id="invoking-a-method-with-different-parameters">用不同的 parameters Invoking 一个 method</h5>
+<p>由于我们 calling（或 invoking）的 method 取决于传入的 parameters，如果我们向它传入其他 values，程序的结果也会改变：</p>
+<pre><code class="language-java">public class Main {
+    public static void main(String[] args) {
+        calculateVolume(3, 7, 2); // The volume of a box is equal to 42
+        calculateVolume(14, 6, 8); // The volume of a box is equal to 672
+        calculateVolume(2, 2, 2); // The volume of a box is equal to 8
+    }
+
+    static void calculateVolume(int length, int width, int height) {
+        int volume = length * width * height;
+        System.out.println("The volume of a box is equal to " + volume);
+    }
+}</code></pre>
+<p>然而，当 calling 一个 method 时，你应始终提供该 method 所期望的正确数量和类型的 arguments。也就是说，以下 calls 将产生 compile error：</p>
+<ul><li><p><code class="language-java">calculateVolume(1, 2);</code></p></li><li><p><code class="language-java">calculateVolume("Hello", true, 6);</code></p></li></ul>
+<p>假设有另一个 method，它 takes 一个 student 的 name 和 average score 作为 parameters 并 prints 它们：</p>
+<pre><code class="language-java">static void printStudent(String name, double averageScore) {
+    System.out.println("Name: " + name);
+    System.out.println("Average score: " + averageScore);
+}</code></pre>
+<p>在这种情况下，这个 method 期望我们传入两个不同类型的 values。因此，这个 method 的正确用法示例将是：</p>
+<pre><code class="language-java">printStudent("John", 3.14); 
+// Name: John
+// Average score: 3.14</code></pre>
+<p>并非所有 methods 都期望任何 parameters；有些被设计为在没有任何提供数据的情况下 operate。当 invoking 这样的 methods 时，你不需要提供任何 arguments，只需像下面这样让 parentheses 为空：<code class="language-java">doSomething()</code>。</p>
+<h5 id="different-ways">不同的方式</h5>
+<p>有些 methods 以略有不同的方式被 called。让我们看看其中一些。</p>
+<p>要从它所属的 class 外部 call 一个 method，你需要指明一个 class 作为 prefix。检查这些 methods：</p>
+<pre><code class="language-java">Math.round(79.378); // method with Math class name
+Character.isLetter('a'); // method with Character class name</code></pre>
+<p>让我们通过 invoking 一个 method 来尝试执行一个小任务：</p>
+<pre><code class="language-java">double weight = 63.85;
+weight = Math.round(weight); // now weight equals 64.0</code></pre>
+<p>对特定 instances 进行操作的 methods 被称为 <a class="theory-lookup not-relevant" href="/learn/step/10973" target="_blank" title="In Java, an instance method is a method that belongs to each object created of a particular class. | It can access fields of the specific object of the class. For example, if we have a class with two instance methods: method1() and method2(), and two objects: object1 and object2, the output of these methods will be different for each object because they have different values for the fields. To use an instance method, you must first create an object.">instance methods</a>。像这样的 methods 需要一个 object 才能被 invoked。看一看：</p>
+<pre><code class="language-java">String s = "HellO, WoRlD!";
+s = s.toLowerCase(); // hello, world!</code></pre>
+<p>在我们 called <code class="language-java">toLowerCase()</code> method 之前，我们创建了一个 <code class="language-java">String</code> type 的 object，名为 <code class="language-java">s</code>，因为所讨论的 method 处理 strings。现在我们可以为这个特定的 instance<em>，</em>call 这个 method，这会导致将我们 string 中的所有 letters decapitalizing。</p>
+<p>如你所见，这个 method 需要先创建一个 instance 才能被 called，这就是为什么它被称为 <strong>instance method</strong>。我们稍后会讨论这种 type 的 method。</p>
+<h5 id="built-in-methods">Built-in methods</h5>
+<p>为什么你需要重写已经写好的 algorithms？当然，我们不是在谈论像 educational tasks 这样的某些特殊情况。不过，使用始终对用户可用的 pre-defined methods 更高效。这就是为什么 Java 中有两种 types 的 methods：<strong>built-in</strong> 和 <strong>user-defined </strong>methods。</p>
+<p><a class="theory-lookup not-relevant" href="/learn/step/10973" target="_blank" title="In Java, built-in methods are pre-defined functions that are always available to the user, belonging to the standard Java library. | They are used to perform various operations such as converting or comparing values, rounding doubles, finding maximum or minimum values, and more. Built-in methods are part of the Java library, and there are many of them that can be found in the Oracle documentation. They are useful for managing routine tasks, but they are not a cure-all solution as it is impossible to provide a standard method for each specific task.">Built-in methods</a> 属于 Standard Java library。现在有很多 built-in methods 可以 convert 或 compare values、round doubles、find 最大值或最小值，并执行许多有用的 operations。我们已经处理过 <code class="language-java">round()</code> 和 <code class="language-java">isLetter()</code> methods，但 built-in methods 的数量巨大且不断增长。你可以在 Oracle documentation 中找到你需要的 method。例如，查看指向 <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html" rel="noopener noreferrer nofollow" target="_blank">Math library</a> 的链接。</p>
+<p>与 built-in methods 相比，user-defined methods 是由 programmer 创建的。为特定目的创建定制的 subprogram 是一种常见做法。稍后，我们将学习为什么使用 user-defined methods 是一种好做法，以及如何实际创建它们。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>一般来说，method 是追求整洁且可复用 code style 的 programmer 的必要工具。借助 methods，你可以执行你需要的任何特定 task。它们使 program 看起来更具可读性，而且你不需要一遍又一遍地重复 routine code lines。有些 tasks 被包装在特殊的 built-in methods 中，这些 methods 是 standard Java library 的一部分。此外，还有由 programmer 创建的 user-defined methods。我们将在其他 topics 中讨论这些 methods。</p>

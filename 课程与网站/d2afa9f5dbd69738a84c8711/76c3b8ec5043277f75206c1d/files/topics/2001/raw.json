@@ -1,0 +1,125 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/18329",
+  "knowledge_graph": {
+    "current_topic_id": 2001,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      251,
+      13,
+      1262,
+      2001
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Object-oriented programming / Classes and objects / Classes and members / Records",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      },
+      {
+        "id": 251,
+        "parent_id": 1258,
+        "title": "Object-oriented programming",
+        "url": "https://hyperskill.org/knowledge-map/251"
+      },
+      {
+        "id": 13,
+        "parent_id": 251,
+        "title": "Classes and objects",
+        "url": "https://hyperskill.org/knowledge-map/13"
+      },
+      {
+        "id": 1262,
+        "parent_id": 13,
+        "title": "Classes and members",
+        "url": "https://hyperskill.org/knowledge-map/1262"
+      }
+    ]
+  },
+  "topic": {
+    "id": 2001,
+    "title": "Records",
+    "theory": 18329,
+    "parent_id": 1262,
+    "depth": 7,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      116,
+      17,
+      38
+    ],
+    "programming_language": "java"
+  },
+  "step": {
+    "id": 18329,
+    "title": "Records",
+    "topic": 2001,
+    "topic_theory": 18329,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-22T23:10:51.763000Z",
+    "content_updated_at": "2025-02-13T11:12:34.399000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>Sometimes you will come across classes in your projects that are specifically meant for storing data. For these, the layout is always the same: you have your variables, <a class=\"theory-lookup not-relevant\" href=\"/learn/step/18329\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, getters are methods used to retrieve and return the value of a field in a class. | They are used to protect and hide the data by providing controlled access to the private fields within a class. Getters are important for data encapsulation, which is the practice of wrapping data and methods that manipulate that data within a single unit, typically a class. This allows for increased security and control over the data, a well-organized code structure, and reduced risk of data corruption. Getters usually contain minimal programming logic and may return non-stored values calculated at runtime.\">getters</a>, and a constructor that takes all the information to create the object, and, in most cases, you will also want to override the <code class=\"language-java\">toString()</code>, <code class=\"language-java\">equals()</code>, and <code class=\"language-java\">hashCode()</code> methods. This is where <strong>Records</strong> come to your rescue.</p><h5 id=\"records\">Records</h5><p>A <strong>record</strong>, like classes, is a way to <a class=\"theory-lookup not-relevant\" href=\"/learn/step/18329\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, a declaration is a statement that introduces a variable, method, or class into the program. | It specifies the type of the entity being declared, its name, and other relevant information such as access modifier, return type (for method), and initial value (for variable). For example, the declaration of a method may include its name, return type, access modifier, and parameter list. Declarations are essential for Java to understand the structure and behavior of the program. Incorrect declarations can lead to compilation errors. In the context of variables, a declaration specifies the type, name, and initial value of a variable. The type of a variable determines what possible operations can be performed on the variable and which value can be stored in it. Every variable has a name (also known as an identifier) to distinguish it from others. Before using a variable, it must be declared. The general form of a variable declaration is: `type identifier = value;`\n\nIt's important to note that a declaration is not the same as an assignment.\">declare</a> a new type in Java. Now you may wonder why we need records when we already have classes to do the same job. The answer is boilerplate code or, more precisely, boilerplate reduction. The biggest difference from something like Lombok is that Records have language-level support, which means you don't need any third-party dependencies, so they are more attractive to use. They basically are value objects out of the box as they are immutable: their state cannot be modified once created.</p><h5 id=\"defining-records\">Defining records</h5><p>A new Java Record is declared with the <code class=\"language-java\">record</code> keyword followed by the name of the record and ending with parentheses. Let's create an empty record named <code class=\"language-java\">User</code> for now. It would look like this:</p><pre><code class=\"language-java\">record User() {\n    // empty body\n}</code></pre><p>Ok, now we have created our first record, but it's not exactly useful just yet. Let's give the User a username and a password. We'll do that by writing the variables inside the parentheses:</p><pre><code class=\"language-java\">record User(String username, String password) {\n    // empty body\n}</code></pre><p>Now our <code class=\"language-java\">User</code> record has a username and a password variable, but where are the getters and the constructor? Those are automatically generated by the Java Compiler.</p><p>Now let's look at the <code class=\"language-java\">class</code> implementation of this code:</p><pre><code class=\"language-java\">public final class User {\n\n    private final String username;\n    private final String password;\n\n    public User(String username, String password) {\n        this.username = username;\n        this.password = password;\n    }\n\n    public String username() {\n        return username;\n    }\n\n    public String password() {\n        return password;\n    }\n\n    @Override\n    public boolean equals(Object obj) {\n        if (obj == this)\n            return true;\n        if (obj == null || obj.getClass() != this.getClass())\n            return false;\n        var that = (User) obj;\n        return Objects.equals(this.username, that.username) &amp;&amp;\n                Objects.equals(this.password, that.password);\n    }\n\n    @Override\n    public int hashCode() {\n        return Objects.hash(username, password);\n    }\n\n    @Override\n    public String toString() {\n        return \"User[\" +\n                \"username=\" + username + \", \" +\n                \"password=\" + password + ']';\n    }\n\n\n}</code></pre><p>Here we can see the advantages of records: they reduce the need to write boilerplate code by a lot.</p><h5 id=\"custom-constructors\">Custom constructors</h5><p>While a constructor is automatically generated for us, we can still customize its implementation:</p><pre><code class=\"language-java\">public record User(String username, String password) {\n    public User {\n        if (username == null || password == null) {\n            throw new IllegalArgumentException(\"Username and password must not be null\");\n        }\n    }\n}</code></pre><p>Notice the way the constructor is written. Unlike a class constructor, a record constructor doesn't have a formal parameter list: instead, it's just the access modifier followed by the name of the record and ending with curly brackets. This constructor type is called a <strong>compact constructor.</strong></p><h5 id=\"custom-getters\">Custom getters</h5><p>Getters in records are named after the variable they give back. In our example above, the getter name of <code class=\"language-java\">username</code> would be <code class=\"language-java\">username()</code>. Now we can customize these getters by simply repeating the same method signature and inserting our code in curly brackets:</p><pre><code class=\"language-java\">public record User(String username, String password) {\n\n  public String username() {\n    return username.toUpperCase(Locale.ENGLISH);\n  }\n}</code></pre><h5 id=\"record-patterns\">Record Patterns</h5><p>Java 21 introduced <strong>Record Patterns</strong>, a powerful enhancement that allows you to deconstruct record values directly in pattern matching. Record patterns can extract values from a record in a destructuring-like syntax. It works seamlessly with <code class=\"language-java\">instanceof</code>:</p><pre><code class=\"language-java\">Object obj = new User(\"alice\", \"secret\");\n\nif (obj instanceof User(String username, String password)) {\n    System.out.println(\"Username: \" + username);\n    System.out.println(\"Password: \" + password);\n}</code></pre><p>Records also work seamlessly with <code class=\"language-java\">switch</code>: </p><pre><code class=\"language-java\">static void printUser(Object obj) {\n    switch (obj) {\n        case User(String username, String password) -&gt; \n            System.out.println(\"User: \" + username);\n        default -&gt; \n            System.out.println(\"Not a User\");\n    }\n}</code></pre><p>This seamless integration allows both type checking and data extraction in a single step. On top of this, record patterns also support nesting, allowing you to deconstruct deeply structured data in a single line.</p><pre><code class=\"language-java\">record Name(String first, String last) {}\nrecord User(Name name, String password) {}\n\nObject obj = new User(new Name(\"Alice\", \"Smith\"), \"secret\");\n\nif (obj instanceof User(Name(String first, String last), String password)) {\n    System.out.println(\"First name: \" + first);\n    System.out.println(\"Last name: \" + last);\n}</code></pre><p>This is especially useful in applications like parsing JSON, handling ASTs, or navigating domain models, where you often deal with nested data.</p><h5 id=\"features-and-limitations\">Features and limitations</h5><p>So what are the limitations of records? First of all, they can't extend a class. However, you can still declare them inside another class. They are also implicitly final, which means they can't be abstract and also can't be extended by any other class, but you can still implement interfaces with them. The next restriction is that you can't declare instance fields except for the ones in the record signature, which are also immutable, so once they are created you can't change the values of a record. They can still be generic and have static components (methods, fields, and initializers) as well as constructors and <a class=\"theory-lookup not-relevant\" href=\"/learn/step/18329\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, an instance method is a method that belongs to each object created of a particular class. | It can access fields of the specific object of the class. For example, if we have a class with two instance methods: method1() and method2(), and two objects: object1 and object2, the output of these methods will be different for each object because they have different values for the fields. To use an instance method, you must first create an object.\">instance methods</a>. They are also compatible with annotations.</p><p>Let's sum this up again. Records <strong>cannot</strong>:</p><ul><li><p>be abstract;</p></li><li><p>extend classes;</p></li><li><p>declare <a class=\"theory-lookup not-relevant\" href=\"/learn/step/18329\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, an instance field is a field declared with the keyword instance variable that is associated with an object (instance) of a class, rather than the class itself. | It can hold any primitive or reference type, and each object of the class has its own unique instance field value, which can be different from other objects of the same class. Instance fields can be accessed within the class using the this keyword. They are often used to store and manipulate the state of an object, and provide more functionality compared to static fields.\">instance fields</a>;</p></li><li><p>be extended by classes.</p></li></ul><p>On the other hand, records <strong>can</strong>:</p><ul><li><p>be declared inside a class;</p></li><li><p>implement interfaces;</p></li><li><p>be generic;</p></li><li><p>be compatible with annotations;</p></li><li><p>have static components;</p></li><li><p>have constructors;</p></li><li><p>have instance methods.</p></li></ul><h5 id=\"conclusion\">Conclusion</h5><p>Records are a new way to declare a type in Java, similar to classes. Using records, we can reduce the boilerplate code of immutable data classes as most of the code is generated by the compiler. They are supported on the language level and therefore don't need any third-party dependencies to work.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "records",
+          "title": "Records"
+        },
+        {
+          "id": "defining-records",
+          "title": "Defining records"
+        },
+        {
+          "id": "custom-constructors",
+          "title": "Custom constructors"
+        },
+        {
+          "id": "custom-getters",
+          "title": "Custom getters"
+        },
+        {
+          "id": "record-patterns",
+          "title": "Record Patterns"
+        },
+        {
+          "id": "features-and-limitations",
+          "title": "Features and limitations"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+<p>当我们处理 array 的 elements 时，我们经常需要执行某种 algorithm。例如，我们可能需要 sort 它们、find 最大 element、只 print 正数、reverse 顺序、计算一系列数字的 arithmetic average，等等。</p><h5 id="processing-arrays-using-loops">使用 loops 处理 arrays</h5><p>通过用 loop 遍历 array 来处理它相当有用。array 的 <code class="language-java">length</code> property 可以帮助你避免 <code class="language-java">ArrayIndexOutOfBoundsException</code>。</p><p>你可以用其 element 的 index 的 square 来 fill 一个 array。下面的示例展示了如何做：</p><pre><code class="language-java">int n = 10; // the size of an array
+int[] squares = new int[n]; // creating an array with the specified size
+
+System.out.println(Arrays.toString(squares)); // [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+/* iterating over the array */
+for (int i = 0; i &lt; squares.length; i++) {
+    squares[i] = i * i; // set the value by the element index 
+}
+
+System.out.println(Arrays.toString(squares)); // [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]</code></pre><p>上面的代码创建了一个十元素的 array，初始时全为零。然后它将每个 element 的 value 设置为其 index 的 square。它将 array 转换为 string，在方括号内显示所有 elements，并在屏幕上 print 这个 string。</p><p>接下来，让我们看看如何使用 loop 来 check array 的 elements order。</p><p>下面的程序 verifies 所提供的 array 是否 sorted in ascending order。如果是，它 prints "OK"，如果不是，则 prints "BROKEN"。</p><pre><code class="language-java">int[] numbers = { 1, 2, 3, 4, 5, 10, 6 }; // the order is broken
+
+boolean broken = false; // suppose the array is well-ordered
+
+/* iterating over the array */
+for (int i = 1; i &lt; numbers.length; i++) {
+    
+    if (numbers[i] &lt; numbers[i - 1]) { // if the order is broken
+        broken = true; // write a result
+        break;         // terminate the loop
+    }
+}
+
+if (broken) {
+    System.out.println("BROKEN");
+} else {
+    System.out.println("OK");
+}</code></pre><p>在这个程序中，对于所提供的 array，output 是 <code class="language-java">"BROKEN"</code>。</p><p>你也可以使用 while 和 <a class="theory-lookup not-relevant" href="/learn/step/3602" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a do-while loop is a type of control structure that executes a block of code at least once before checking the condition. | It is also known as a post-test loop or an exit-condition loop. The do-while loop consists of three parts: the keyword do, a body, and a condition. The body of the loop is always executed at least once, and then the condition is evaluated. If the condition is true, the loop repeats; if it is false, the loop terminates. A good example of using a do-while loop is a program that reads data from the standard input until a user enters a certain number or string.">do-while loops</a> 来进行 array iterations，但这些通常不那么常用。</p><h5 id="reading-an-array-from-the-standard-input">从 standard input 读取 array</h5><p>你也可以使用 loop 从 standard input 读取 array 的所有 elements。</p><p>例如，以下 input 由两行组成。第一行是 array 的 length，第二行是它的所有 elements。</p><pre><code class="language-java">5
+101 102 504 302 881</code></pre><p>我们将使用 <code class="language-java">Scanner</code> 读取这些数字（也可以使用其他读取工具），然后 output 我们读取的所有数字。</p><pre><code class="language-java">Scanner scanner = new Scanner(System.in);
+        
+int len = scanner.nextInt(); // reading a length
+int[] array = new int[len];  // creating an array with the specified length
+        
+for (int i = 0; i &lt; len; i++) {
+    array[i] = scanner.nextInt(); // read the next number of the array
+}
+
+System.out.println(Arrays.toString(array)); // output the array
+
+</code></pre><p>程序 outputs：</p><pre><code class="language-java">[101, 102, 504, 302, 881]</code></pre><h5 id="using-the-for-each-loop">使用 for-each loop</h5><p>自从 Java 5 以来，就有一种特殊形式的 for-loop，称为 <strong>for-each</strong>。它用于 iterate 遍历 array、string 或 collection 的每个 element。有了它，你就不必处理 indices。</p><p>它看起来是这样的：</p><pre><code class="language-java">for (type var : array) { 
+    //statements using var
+}</code></pre><p>而读取方式是这样的：对于 array <code class="language-java">array</code> 中类型为 <code class="language-java">type</code> 的每个 element <code class="language-java">var</code>，执行 body 中的 <a class="theory-lookup not-relevant" href="/learn/step/3602" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a statement is a unit of code that performs a specific action. | It can be a standalone instruction or a part of a larger block of code. A statement can take various forms, such as assignment statements, object creation statements, method invocation statements, or control flow statements. Control flow statements, such as if-else statements or switch statements, allow for decision-making and conditional execution of code based on certain conditions. A statement's execution order is determined by the program's control flow, which can be affected by blocks, loops, and other control structures.">statements</a>。</p><p>让我们更仔细地看看这些 components。<code class="language-java">type</code> 指定了在每次 iteration 期间将存储一个 array element 的 variable type。通常，这个 type 与 array element 的 type 相匹配。<code class="language-java">var</code> <a class="theory-lookup not-relevant" href="/learn/step/3602" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a variable is a named storage location that is used to store a value of a specific type. | It is declared with a specific data type, which determines the kind of value that can be stored in it. Every variable has a unique name, also known as an identifier, which is used to access its value. Variables can be declared and initialized in a single statement, and their value can be accessed and modified using the name. It's important to note that variables can be changed, meaning you can assign a new value to a variable without having to declare it again.">variable</a> 在每次 iteration 中持有一个 array element。它的 value 随每次 iteration 变化，以存储下一个 element。</p><p>现在让我们使用 <a class="theory-lookup not-relevant" href="/learn/step/3602" rel="noopener noreferrer nofollow" target="_blank" title="In Java, a for-each loop is a type of for loop that provides a simple and unified way to process elements of a collection or array. | It is designed to iterate through each element of a collection or array without the need for explicit indexing, making the code more readable and less prone to error. The for-each loop works by automatically handling the iteration process, allowing developers to focus on the code within the loop body. This loop is particularly useful for iterating over arrays or collections where the order of elements is not crucial."><strong>for-each loop</strong></a> 来计算给定 character array 中 <code class="language-java">'a'</code> letters 的数量：</p><pre><code class="language-java">char[] characters = { 'a', 'b', 'c', 'a', 'b', 'c', 'a' };
+
+int counter = 0;
+for (char ch : characters) {
+    if (ch == 'a') {
+        counter++;
+    }
+}
+
+System.out.println(counter); // it outputs "3"
+</code></pre><p>我们可以用标准的 for-loop 达到同样的 result：</p><pre><code class="language-java">char[] characters = {'a', 'b', 'c', 'a', 'b', 'c', 'a'};
+
+int counter = 0;
+for (int i = 0; i &lt; characters.length; i++) {
+    if (characters[i] == 'a') {
+        counter++;
+    }
+}
+
+System.out.println(counter); // it outputs "3"</code></pre><p>for-each loop 确实有一些 limitations。你不能用它来 modify 一个 array，因为我们用于 iterations 的 variable 并不持有实际的 array element，只是一个 copy。你也不能通过 index 来 retrieve 一个 element，因为 index 没有被使用。最后，我们不能以每次 iteration 超过一步的方式 move through 一个 array：我们逐个 iterate through 每个 element。</p><p>缺少 indices 让代码更 readable。for-each loop 也帮助我们避免一个 <code class="language-java">ArrayIndexOutOfBoundsException</code>。这些 benefits 使它成为 array iteration 的 popular choice。</p><h5 id="conclusion">Conclusion</h5><p>使用 loops 是处理一个 array of elements 的 convenient way。Loops 让你 perform 各种 algorithms、go through 一个 array，并从 standard input 读取 inputs。for-each loop 是一种特定的 for-loop kind，经常被用来 go through 一个 array、string 或 collection 的每个 element，而不使用它们的 indices。尽管它有一些 limitations，它有助于 code readability 并防止 <code class="language-java">ArrayIndexOutOfBoundsException</code>。</p>

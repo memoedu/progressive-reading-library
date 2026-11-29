@@ -1,0 +1,834 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-177",
+  "title": "Writing files",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.174",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "File processing"
+        }
+      ]
+    },
+    {
+      "id": "topic.177",
+      "parentId": "category.174",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Writing files"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.1",
+      "parentId": "topic.177",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "既然我们已经学习了如何 create 和 manage files，接下来我们讨论如何 write text 到一个 file。Java 提供了不同的方式来实现，在本课中，我们将考虑两种最简单的方式：使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.io.FileWriter`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`java.io.PrintWriter`"
+        },
+        {
+          "kind": "text",
+          "value": " 类。"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.2",
+      "parentId": "topic.177",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "FileWriter 类"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.3",
+      "parentId": "topic.177.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "类 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`FileWriter`"
+        },
+        {
+          "kind": "text",
+          "value": " 有一组 constructors，用于将 characters 和 strings write 到指定的 file："
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.4",
+      "parentId": "topic.177.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`FileWriter(String fileName)`"
+        },
+        {
+          "kind": "text",
+          "value": ";"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.5",
+      "parentId": "topic.177.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`FileWriter(String fileName, boolean append)`"
+        },
+        {
+          "kind": "text",
+          "value": ";"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.6",
+      "parentId": "topic.177.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`FileWriter(File file)`"
+        },
+        {
+          "kind": "text",
+          "value": ";"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.7",
+      "parentId": "topic.177.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`FileWriter(File file, boolean append)`"
+        },
+        {
+          "kind": "text",
+          "value": ";"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.8",
+      "parentId": "topic.177.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "两个 constructors 接受一个额外的参数 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`append`"
+        },
+        {
+          "kind": "text",
+          "value": "，它指示是 append（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`true`"
+        },
+        {
+          "kind": "text",
+          "value": "）还是 overwrite（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`false`"
+        },
+        {
+          "kind": "text",
+          "value": "）一个已存在的 file。"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.9",
+      "parentId": "topic.177.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "所有这些 constructors 都可能因若干原因 throw 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`IOException`"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.10",
+      "parentId": "topic.177.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果指定的 file 存在但它是一个 directory；"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.11",
+      "parentId": "topic.177.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果一个 file 不存在且无法被 created；"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.12",
+      "parentId": "topic.177.body.9",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果一个 file 存在但无法被 opened。"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.13",
+      "parentId": "topic.177.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在本课中，有时我们会跳过 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[exception handling](https://hyperskill.org/learn/step/3652)"
+        },
+        {
+          "kind": "text",
+          "value": " 机制来简化我们的示例。"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.14",
+      "parentId": "topic.177.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们考虑以下代码："
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.15",
+      "parentId": "topic.177.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "File file = new File(\"/home/username/path/to/your/file.txt\");\nFileWriter writer = new FileWriter(file); // overwrites the file\n\nwriter.write(\"Hello\");\nwriter.write(\"Java\");\n\nwriter.close();"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.16",
+      "parentId": "topic.177.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果指定的 file 不存在，它将在执行这段代码后被 created。如果该 file 已经存在，这段代码会 overwrites 其中的数据。"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.17",
+      "parentId": "topic.177.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "该 file 将包含文本 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**HelloJava**"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.18",
+      "parentId": "topic.177.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你想 append 一些新数据，你应该将第二个参数指定为 true。"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.19",
+      "parentId": "topic.177.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "File file = new File(\"/home/username/path/to/your/file.txt\");\nFileWriter writer = new FileWriter(file, true); // appends text to the file\n\nwriter.write(\"Hello, World\\n\");\nwriter.close();"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.20",
+      "parentId": "topic.177.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这段代码向该 file append 一个新行。多次运行它看看会发生什么。注意，这里我们使用的是 Unix-like OS 的 line breaks。不同平台上的 line break characters 之间存在差异："
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.21",
+      "parentId": "topic.177.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`\\n`"
+        },
+        {
+          "kind": "text",
+          "value": " Unix-like OS"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.22",
+      "parentId": "topic.177.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`\\r\\n`"
+        },
+        {
+          "kind": "text",
+          "value": " Windows OS"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.23",
+      "parentId": "topic.177",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Closing 一个 FileWriter"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.24",
+      "parentId": "topic.177.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在使用完一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`FileWriter`"
+        },
+        {
+          "kind": "text",
+          "value": " 之后 close 它是很重要的，以避免 resource leak。这是通过调用 close 方法完成的："
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.25",
+      "parentId": "topic.177.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "writer.close();"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.26",
+      "parentId": "topic.177.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "自 Java 7 起，close 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`FileWriter`"
+        },
+        {
+          "kind": "text",
+          "value": " 对象的便捷方式是使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**try-with-resources**"
+        },
+        {
+          "kind": "text",
+          "value": " 语句。"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.27",
+      "parentId": "topic.177.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "File file = new File(\"/home/username/path/to/your/file.txt\");\n\ntry (FileWriter writer = new FileWriter(file)) {\n    writer.write(\"Hello, World\");\n} catch (IOException e) {\n    System.out.printf(\"An exception occurred %s\", e.getMessage());\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.28",
+      "parentId": "topic.177.body.23",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它会自动 close 这个 writer。"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.29",
+      "parentId": "topic.177",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 PrintWriter class"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.30",
+      "parentId": "topic.177.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`PrintWriter`"
+        },
+        {
+          "kind": "text",
+          "value": " class 允许你将 formatted data 写入一个文件。它可以输出 strings、primitive types，甚至一个 array of characters。这个 class 提供了几个 overloaded methods："
+        },
+        {
+          "kind": "markdown",
+          "value": "`print`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`println`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`printf`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.31",
+      "parentId": "topic.177.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "File file = new File(\"/home/art/Documents/file.txt\");\ntry (PrintWriter printWriter = new PrintWriter(file)) {\n    printWriter.print(\"Hello\"); // prints a string\n    printWriter.println(\"Java\"); // prints a string and then terminates the line\n    printWriter.println(123); // prints a number\n    printWriter.printf(\"You have %d %s\", 400, \"gold coins\"); // prints a formatted string\n} catch (IOException e) {\n    System.out.printf(\"An exception occurred %s\", e.getMessage());\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.32",
+      "parentId": "topic.177.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个例子首先创建一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`File`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 instance，其次在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "**try-with-resources**"
+        },
+        {
+          "kind": "text",
+          "value": " statement 中创建一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`PrintWriter`"
+        },
+        {
+          "kind": "text",
+          "value": " 以便正确地 close 它。它在同一行上 writes "
+        },
+        {
+          "kind": "markdown",
+          "value": "`\"Hello\"`"
+        },
+        {
+          "kind": "text",
+          "value": "和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`\"Java\"`"
+        },
+        {
+          "kind": "text",
+          "value": "，然后在新的一行上 writes "
+        },
+        {
+          "kind": "markdown",
+          "value": "`123`"
+        },
+        {
+          "kind": "text",
+          "value": "。这个例子还调用了高级的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`printf`"
+        },
+        {
+          "kind": "text",
+          "value": " method，它可以 format 一个 text 使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`%d`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`%s`"
+        },
+        {
+          "kind": "text",
+          "value": " 等等。最后，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`PrintWriter`"
+        },
+        {
+          "kind": "text",
+          "value": " 被 closed。"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.33",
+      "parentId": "topic.177.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 result 包含："
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.34",
+      "parentId": "topic.177.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "HelloJava\n123\nYou have 400 gold coins"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.35",
+      "parentId": "topic.177.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "这个 class 有几个 constructors。其中一些类似于 FileWriter 的 constructors："
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.36",
+      "parentId": "topic.177.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`PrintWriter(String fileName)`"
+        },
+        {
+          "kind": "text",
+          "value": ";"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.37",
+      "parentId": "topic.177.body.35",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`PrintWriter(File file)`"
+        },
+        {
+          "kind": "text",
+          "value": "."
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.38",
+      "parentId": "topic.177.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "其他的允许传入 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`FileWriter`"
+        },
+        {
+          "kind": "text",
+          "value": " 作为一个 class，它 extends 这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Writer`"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "[abstract class](https://hyperskill.org/learn/step/3652)"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.39",
+      "parentId": "topic.177.body.38",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`PrintWriter(Writer writer)`"
+        },
+        {
+          "kind": "text",
+          "value": "."
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.40",
+      "parentId": "topic.177",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.177.body.41",
+      "parentId": "topic.177.body.40",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`FileWriter`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`PrintWriter`"
+        },
+        {
+          "kind": "text",
+          "value": " 都 extends 这个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Writer`"
+        },
+        {
+          "kind": "text",
+          "value": " abstract class，并且有许多相似之处。然而，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`PrintWriter`"
+        },
+        {
+          "kind": "text",
+          "value": " 更是一个 high-level 的，并提供了几个有用的 methods。其中有 formatting methods 和 overloaded print methods，用于写入 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[primitive types](https://hyperskill.org/learn/step/3652)"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/3652",
+    "upstreamTopicId": 177,
+    "originalContentSha256": "33568ecdab38ea281150b6458d9afff125958aaa5024ebd3e513c9d87e467445"
+  }
+}

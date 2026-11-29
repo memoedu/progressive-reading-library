@@ -1,0 +1,150 @@
+<h5 id="the-design-problem">这个 design problem</h5>
+<p>想象一个 pleasant situation：你在一家 restaurant 里，正在 making an order。这家 restaurant 有所有这些 signature dishes，其中每一道都由一组 ingredients 组成。可能会出现 guest 想要修改自己的 dish 的情况：假设你不吃 onion，或者对 peanuts 或某个其他 specific ingredient 过敏。那么 chef 就不得不动态地 change 一道 dish 的 properties。在这样的 situation 中，<strong>Builder </strong>design pattern 真的 saves the day。让我们看看它是怎么做到的。</p>
+<p>想象你在开发某个 GUI library。作为 developer，你尽力让你的 library 对之后会使用它的 application developers 来说方便。这个 library 有一个 alert dialog element，它包含 title、text、apply 和 cancel buttons、footer 以及 picture。你决定创建一个描述它的 class：</p>
+<pre><code class="language-java">class AlertDialog {
+    private String title;
+    private String text;
+    private String applyButton;
+    private String cancelButton;
+    private String footer;
+    private String picture;
+
+    AlertDialog(String title, String text, String applyButton, String cancelButton, String footer, String picture) {
+        this.title = title;
+        this.text = text;
+        this.applyButton = applyButton;
+        this.cancelButton = cancelButton;
+        this.footer = footer;
+        this.picture = picture;
+    }
+}</code></pre>
+<p>要创建一个 instance，只需调用这个 constructor：</p>
+<pre><code class="language-java">AlertDialog alertDialog = new AlertDialog("title", "text", "applyButton", "cancelButton", "footer", "pathToPicture");</code></pre>
+<p>假设某个 application developer 只需要一个带有 title 和 apply button 的 element。在这种情况下，你的 constructor 看起来并不友好，而且影响 code readability：</p>
+<pre><code class="language-java">AlertDialog alertNotification = new AlertDialog("Completed successfully", null, "Ok", null, null, null);</code></pre>
+<p>为了避免 application code 中出现这样的 constructor calls，你创建对应的 constructor：</p>
+<pre><code class="language-java">class AlertDialog {
+    ...
+
+    AlertDialog(String title, String applyButton) {
+        this(title, null, applyButton, null, null, null);
+
+    ...
+}</code></pre>
+<p>这个问题似乎解决了，但只持续到某个 application developer 决定创建一个带有另一种 elements 组合的 element 为止。在这种情况下，你也需要创建一个新的 constructor。于是 constructors 的数量又增长了。这样的 situation 被称为 constructor pollution。</p>
+<p>另一种方式是添加一个 default constructor <code class="language-java">AlertDialog() {...}</code> 以及为每个 field 添加 setters：</p>
+<pre><code class="language-java">AlertDialog alertDialog = new AlertDialog();
+alertDialog.setTitle("Completed successfully");
+alertDialog.setApplyButton("Ok");</code></pre>
+<p>它解决了这个问题，但如果 AlertDialog instances 必须是 immutable，这个 solution 就不起作用。</p>
+<h5 id="the-builder-pattern">这个 Builder pattern</h5>
+<p><strong>Builder</strong> pattern 是一种 <strong>creational</strong> design pattern，用于将 complex object construction 与其 representation 分离。它可用于 step-by-step 地创建具有 specified structure 的 objects。主要好处是你可以避免所谓的 constructor pollution。</p>
+<p style="text-align: center;"><picture><img alt="The Builder pattern" height="547" src="https://ucarecdn.com/3cde3c0f-45f0-429d-9600-7157e3b40d94/" width="847"/></picture></p>
+<p>这个 <a class="theory-lookup not-relevant" href="/learn/step/5130" target="_blank" title="In Java, the builder pattern is a creational design pattern used to separate complex object construction from its representation. | It allows for the creation of objects with a specified structure step-by-step. The pattern consists of a builder interface that describes the steps of product construction, a builder class that serves to generate object instances, and a concrete builder that implements the builder to make the required representation of the product. This pattern is particularly useful for creating objects with a variable set of steps and can be used in combination with other patterns such as the composite pattern or factory pattern.">builder pattern</a> 具有以下 components：</p>
+<ul><li><p><strong>Builder</strong> interface 描述 product construction 的各个 steps。每个 complex object 都需要一个 <strong>Builder</strong> class 的服务来生成 object instances。</p></li></ul>
+<ul><li><p><strong>ConcreteBuilder</strong> 实现 <strong>Builder</strong>，以生成 product 所需的 representation。它将 construct 并 assemble final product 的各个 parts，并提供用于 retrieve 它的 interface。这是跟踪 product 的 specific representation 的主要 component。</p></li></ul>
+<ul><li><p><strong>Director</strong> 使用 <strong>Builder</strong> class 管理 object creation process，并且它不会直接 create 并 assemble final complex object。</p></li></ul>
+<ul><li><p><strong>Product</strong> 是使用 concrete builder class 构建的 complex object，它包含 final user-requested representation。</p></li></ul>
+<p>在我们的 example 中，我们将创建一个具有固定结构的简单 <em>AlertDialog</em>：<em>Title, Text, ApplyButton, </em>和 <em>CancelButton. </em>注意，Builder pattern 允许我们避免 fixed properties，但它不能允许扩展它们。你将在后面看到这一点。</p>
+<h5 id="example">Example</h5>
+<p>只有两个 steps，但要保持警惕，因为第一个 step 内容多且强大。<em>AlertDialog </em>的 implementation 包含它的 Builder：</p>
+<pre><code class="language-java">class AlertDialog {
+    private String title;
+    private String text;
+    private String applyButton;
+    private String cancelButton;
+
+    private AlertDialog(String title, String text, String applyButton, String cancelButton) {
+        this.title = title;
+        this.text = text;
+        this.applyButton = applyButton;
+        this.cancelButton = cancelButton;
+    }
+
+    @Override
+    public String toString() {
+        String str = "";
+        if (title != null) {
+            str += "The title is: \"" + title + "\"\n";
+        }
+        if (text != null) {
+            str += "The text is: \"" + text + "\"\n";
+        }
+        if (applyButton != null) {
+            str += "The applyButton is: \"" + applyButton + "\"\n";
+        }
+        if (cancelButton != null) {
+            str += "The cancelButton is: \"" + cancelButton + "\"\n";
+        }
+
+        return str;
+    }
+
+    static class Builder {
+        private String title;
+        private String text;
+        private String applyButton;
+        private String cancelButton;
+
+        Builder() {}
+
+        Builder setTitle(String title) {
+            this.title = title;
+            return this;
+        }
+
+        Builder setText(String text) {
+            this.text = text;
+            return this;
+        }
+
+        Builder setApplyButton(String applyButton) {
+            this.applyButton = applyButton;
+            return this;
+        }
+
+        Builder setCancelButton(String cancelButton) {
+            this.cancelButton = cancelButton;
+            return this;
+        }
+
+        AlertDialog build() {
+            return new AlertDialog(title, text, applyButton, cancelButton);
+        }
+    }
+}</code></pre>
+<p>为简单起见，这个 example 不包含 <strong>Builder</strong> 和 <strong>Director</strong>。这里的 <code class="language-java">Builder</code> 是一个 <strong>ConcreteBuilder</strong>。<code class="language-java">AlertDialog</code> 是一个 <strong>Product</strong>。注意，我们将 constructor 设为 <code class="language-java">private</code> 以防止直接使用。</p>
+<p>最后一步是 <em>TestDrive。</em>正如你在上面看到的，method <em>build()</em> returns 我们需要的 object。这是我们的 trigger，starting object creation，并作为 <strong>Director</strong> 工作。</p>
+<pre><code class="language-java">class TestDrive {
+    public static void main(String[] args) {
+
+        AlertDialog twoButtonsDialog = new AlertDialog.Builder()
+                .setTitle("Two buttons dialog")
+                .setText("You can use either `Okay` or `Cancel`")
+                .setApplyButton("Okay")
+                .setCancelButton("Cancel")
+                .build();
+
+        System.out.println(twoButtonsDialog);
+
+        AlertDialog oneButtonsDialog = new AlertDialog.Builder()
+                .setTitle("One button dialog")
+                .setText("You can use `Close` only")
+                .setCancelButton("Close")
+                .build();
+
+        System.out.println(oneButtonsDialog);
+    }
+}</code></pre>
+<p>就是这样。尽管这个 example pattern code structure 与 UML 中描述的 pattern structure 不同，这是一个常见的 builder implementation。这个 pattern 看起来小且易于 implement，但它与其他 patterns 结合时极其有用，例如 <em>Composite</em> <em>pattern、</em>任何<em> <a class="theory-lookup not-relevant" href="/learn/step/5130" target="_blank" title="In Java, the factory pattern is a creational design pattern that provides an interface for creating objects in a superclass, but allows subclasses to alter the type of objects that will be created. | It's like being the CEO of a factory where you have an engineer who can create any type of product based on the specifications provided. The factory method pattern defines an interface for creating an object, but lets subclasses decide which class to instantiate. The factory pattern allows a class to delegate instantiation to subclasses, which can encapsulate the code for creating objects of a hierarchy in a special place (the factory). This way, the client code is relieved from knowing the details of the object creation process and is protected from changes in the class hierarchy. The abstract factory pattern is a type of factory pattern that encapsulates the creation of related or dependent objects. It provides a way to encapsulate a group of individual factories that have a common theme without specifying their concrete classes.">Factory pattern</a>、</em>以及其他<em>。</em>最后，output 是：</p>
+<pre><code class="language-java">The title is: "Two buttons dialog"
+The text is: "You can use either `Okay` or `Cancel`"
+The applyButton is: "Okay"
+The cancelButton is: "Cancel"
+
+The title is: "One button dialog"
+The text is: "You can use `Close` only"
+The cancelButton is: "Close"
+</code></pre>
+<h5 id="conclusion">Conclusion</h5>
+<p>我们已经创建了一个 encapsulated step-by-step creational process。此外，这个 builder 提供了以 variable set of steps 创建 object 并因此 instantiated properties 的机会（不同于 "one-step" Factory Patterns）。</p>

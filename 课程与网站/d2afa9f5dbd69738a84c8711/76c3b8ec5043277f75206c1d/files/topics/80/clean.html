@@ -1,0 +1,131 @@
+<p><a class="theory-lookup not-relevant" href="/learn/step/10088" target="_blank" title="In Java, type erasure is the process of replacing generic type parameters with their bounds or Object if the type parameters are unbounded. | This means that information about the generic type is erased during the compilation process, resulting in bytecode that contains only ordinary non-generic classes and interfaces. For example, a generic class like `Box&lt;T&gt;` would be replaced by `Box` during type erasure. This is because `T` is an unbounded type. If `Box` were parameterized by a bounded type like `&lt;T extends Number&gt;`, then `T` would be replaced by `Number` during type erasure. This process can affect the accuracy of operations that depend on the generic type. Type parameters that are replaced during type erasure are called non-reifiable, while types that are available at runtime and compile-time are called reifiable.">Type erasure</a> 在 compile time 移除关于 <a class="theory-lookup not-relevant" href="/learn/step/10088" target="_blank" title="In Java, a generic class is a class that is parameterized over a type, allowing it to handle different data types in a uniform manner. | The type parameter is specified within angle brackets following the class name, and it can be used within the class body for fields, method arguments, return values, and local variables. The concrete type is determined when an object of the class is created or a method is invoked. Only reference types, such as arrays, standard classes, or custom classes, can be used as concrete types for generic classes. This approach enables the writing of more abstract and reusable code, as the same class or method can process multiple types in the same way.">generic classes</a> 的 parameter types 的信息。如果在 runtime 给你一个 generic class 的 object，通常不可能检查实际使用的是哪个 parameter。然而，如果你能访问一个 object 的 reference，reflection 特性可能提供关于该 object 的 parameters 的信息。</p>
+<p>Reflection 涉及一组描述一个 class 内部运作的 classes <code class="language-java">Class</code>、<code class="language-java">Method</code> 和 <code class="language-java">Field</code>。给定一个 object 的 reference，你可以访问这些 classes 来检索关于 generic <a class="theory-lookup not-relevant" href="/learn/step/10088" target="_blank" title="In Java, a type parameter is a placeholder for a specific type used in a class or method declaration. | It is defined within angle brackets following the class or method name. Once declared, a type parameter can be used within the class or method body as an ordinary type. The advantage of using type parameters is that they enable you to write more abstract code and develop reusable software libraries. At the time of creating an object of the class or invoking the method, a concrete type is determined for the type parameter.">type parameters</a> 的信息。 </p>
+<pre><code class="language-java">void testArgument(SomeClass object) throws Exception {
+    Class clazz = object.getClass();
+    Field field = clazz.getDeclaredField("fieldName");
+    Method method = clazz.getDeclaredMethod("methodName");
+}</code></pre>
+<h5 id="print-parameters">Print parameters</h5>
+<p>获得关于 parameters 的完整信息的最简单方式是通过 <code class="language-java">toGenericString</code> method，它常见于 <code class="language-java">Field</code>、<code class="language-java">Method</code> 和 <code class="language-java">Class</code>。考虑以下 class：</p>
+<pre><code class="language-java">class SomeClass&lt;T&gt; {
+    public Map&lt;String, Integer&gt; map;
+    public List&lt;? extends Number&gt; getList(T obj){
+        return List.of();
+    }
+}</code></pre>
+<p>以下 code snippet 展示了如何在 runtime 打印一个 class 的 details：</p>
+<pre><code class="language-java">System.out.println(SomeClass.class.toGenericString()); // class SomeClass&lt;T&gt;
+
+Field mapField = SomeClass.class.getDeclaredField("map");
+System.out.println(mapField.toGenericString()); // public java.util.Map&lt;java.lang.String, java.lang.Integer&gt; SomeClass.map
+
+Method method = SomeClass.class.getDeclaredMethod("getList", Object.class);
+System.out.println(method.toGenericString()); // public java.util.List&lt;? extends java.lang.Number&gt; SomeClass.getList(T)</code></pre>
+<h5 id="parameterized-type">Parameterized type</h5>
+<p><code class="language-java">toGenericString</code> method 相当有用，但有时你需要逐个获取 parameters，而不是得到一个 summary string。对于这种情况，reflection classes 有 <code class="language-java">ParameterizedType</code> interface。它描述 <a class="theory-lookup not-relevant" href="/learn/step/10088" target="_blank" title="In Java, a parameterized type is a type that is defined with a parameter enclosed in angle brackets, which is used to specify the type of data that the class or interface can handle. | This allows for the reuse of the same code while processing different concrete types. When a developer creates an object of the class or invokes the method, a concrete type is determined. This enables the writing of more abstract code and the development of reusable software libraries. A generic type is a generic class or interface that is parameterized over type.">parameterized types</a>，并通过 method <code class="language-java">getActualTypeArguments</code> 提供一个 parameter types 的 array。</p>
+<p>为了说明如何使用 <code class="language-java">ParameterizedType</code> interface，让我们考虑以下 class：</p>
+<pre><code class="language-java">public class DataHolder {
+    public Map&lt;String, Integer&gt; data;
+
+    public void setData(Map&lt;String, Integer&gt; data) {
+        this.data = data;
+    }
+
+    public Map&lt;String, Integer&gt; getData() {
+        return data;
+    }
+}</code></pre>
+<p>假设你想发现 data field 使用的是哪个 parameter。<code class="language-java">Field</code> class 的 <code class="language-java">getGenericType</code> method 产生一个包含此类信息的 <code class="language-java">ParameterizedType</code> object。</p>
+<pre><code class="language-java">Field field = DataHolder.class.getDeclaredField("data");
+ParameterizedType parameterizedType = (ParameterizedType) field.getGenericType();
+
+Type rawType = parameterizedType.getRawType(); // interface java.util.Map
+Type[] argumentTypes = parameterizedType.getActualTypeArguments(); // class java.lang.String, class java.lang.Integer
+
+// or you can get type name as a String
+String arg1TypeName = argumentTypes[0].getTypeName(); // java.lang.String
+String arg2TypeName = argumentTypes[1].getTypeName(); // java.lang.Integer</code></pre>
+<p>一个 method 可能有一个 parameterized argument 和 return type。对于这两种情况，<code class="language-java">Method</code> class 也提供 <code class="language-java">ParameterizedType</code>。例如，可以检查 <code class="language-java">getData</code> method 的 return type</p>
+<pre><code class="language-java">Method method = DataHolder.class.getMethod("getData");
+ParameterizedType parameterizedType = (ParameterizedType) method.getGenericReturnType();</code></pre>
+<p>或 <code class="language-java">setData</code> method 的 arguments。</p>
+<pre><code class="language-java">Method method = DataHolder.class.getMethod("setData", Map.class);
+Type[] parameterTypes = method.getGenericParameterTypes();
+ParameterizedType parameterizedType = (ParameterizedType) parameterTypes[0]; // method has a single parameter</code></pre>
+<h5 id="wildcard-type">Wildcard type</h5>
+<p><code class="language-java">ParameterizedType</code> 允许我们提取像 <code class="language-java">List&lt;String&gt;</code> 或 <code class="language-java">Map&lt;K, V&gt;</code> 这样的 types 的 parameters，但它没有用于提取 wildcard parameters 的 bounds 的 methods。 </p>
+<p>以下是一个包含 <a class="theory-lookup not-relevant" href="/learn/step/10088" target="_blank" title="In Java, a wildcard type is a feature that allows for compatibility between different generic objects. | It is represented by the ? symbol and is used to indicate that a class, method, or field can accept different type parameters. Wildcards are commonly used with type bounding, which allows for the implementation of inheritance for generic objects. There are three types of wildcards: unbounded wildcards, upper bounded wildcards, and lower bounded wildcards. Upper bounded wildcards are used when you want to set an upper bound for the wildcard, and it is set with the keyword `extends`. However, it is important to note that there is no method for extracting the bound of a wildcard parameter.">wildcard type</a> 的 field 的示例：<code class="language-java">List&lt;? extends Number&gt; wildcardField</code>。使用 <code class="language-java">ParameterizedType</code>，我们可以获得 <code class="language-java">? extends Number</code> parameter，但无法获得它的 upper 或 lower bounds：</p>
+<pre><code class="language-java">Field field = ...
+ParameterizedType parameterizedType = (ParameterizedType) field.getGenericType();
+Type type = parameterizedType.getActualTypeArguments()[0]; // ? extends Number</code></pre>
+<p>为了检查 wildcard types 的 bounds，reflection 提供 WildcardType interface：</p>
+<pre><code class="language-java">WildcardType wildcardType = (WildcardType) parameterizedType.getActualTypeArguments()[0]; // There is a single parameter
+System.out.println(wildcardType.getLowerBounds()); // empty
+System.out.println(wildcardType.getUpperBounds()); // Number</code></pre>
+<h5 id="type-variable">Type variable</h5>
+<p>我们已经介绍了如何分析 parameterized class <code class="language-java">DataHolder</code>。让我们看看它的 generic 版本：</p>
+<pre><code class="language-java">class GenericDataHolder&lt;K extends String, V extends Number&gt; {
+    public Map&lt;K, V&gt; data;
+
+    public void setData(Map&lt;K, V&gt; data) {
+        this.data = data;
+    }
+
+    public Map&lt;K, V&gt; getData() {
+        return data;
+    }
+}</code></pre>
+<p>对于包含 <a class="theory-lookup not-relevant" href="/learn/step/10088" target="_blank" title="In Java, a type variable is a type parameter that is declared in a class or method and is used to represent a concrete type that will be specified when an instance of the class or method is created. | Type variables are used for fields, method arguments, return values, and local variables within the class. They allow for flexibility and reusability by enabling the creation of classes and methods that can process different types in the same way. Only reference types, such as arrays, standard classes, or custom classes, can be used as concrete types for generic type variables.">type variables</a>（例如 <code class="language-java">&lt;K extends String, V extends Number&gt;</code>）的 classes，<code class="language-java">TypeVariable</code> class 允许我们检索关于 types 的详细信息。与 <code class="language-java">WildcardType</code> interface 类似，这个 class 提供一个用于检索 type bounds 信息的方法。我们可以通过从 <code class="language-java">Class</code> 或 <code class="language-java">Method</code> object 调用 <code class="language-java">getTypeParameters</code> method 来初始化一个 <code class="language-java">TypeVariable</code> objects 的 list。  </p>
+<pre><code class="language-java">TypeVariable&lt;Class&lt;GenericDataHolder&gt;&gt;[] typeVariables = GenericDataHolder.class.getTypeParameters();
+System.out.println("Type variables count " + typeVariables.length);
+
+System.out.println(typeVariables[0]); // K
+System.out.println("First type var upper bound " + typeVariables[0].getBounds()[0]); // java.lang.String
+
+System.out.println(typeVariables[1]); // V
+System.out.println("Second type var upper  bound " + typeVariables[1].getBounds()[0]); // java.lang.Number</code></pre>
+<h5 id="generic-array-type">Generic Array type</h5>
+<p><code class="language-java">GenericArrayType</code> interface 提供了一种分析 generic arrays 的方式。让我们应用它来检索一个 <code class="language-java">T[] genericArrayField</code> field 的 type：</p>
+<pre><code class="language-java">Field field = DataHolder.class.getDeclaredField("genericArrayField");
+GenericArrayType arrayType = (GenericArrayType) field.getGenericType();
+System.out.println(arrayType); // T[]
+System.out.println(arrayType.getGenericComponentType()); // T</code></pre>
+<h5 id="generic-ancestor-and-interfaces">Generic ancestor 和 interfaces</h5>
+<p>Reflection 也允许我们 obtain generic interfaces 的 types。让我们考虑这个 example：</p>
+<pre><code class="language-java">// Generic interface
+interface GenericInterface&lt;T&gt; {}
+
+// Class that implements generic interface with some type argument
+class SomeClass implements GenericInterface&lt;Boolean&gt; {}
+
+SomeClass.class.getGenericInterfaces(); // GenericInterface&lt;java.lang.Boolean&gt;</code></pre>
+<p>同样的 approach 适用于 fetching 一个 parent generic class 的 parameters。唯一的区别是我们会使用 <code class="language-java">getGenericSuperclass</code> method，而不是 <code class="language-java">getGenericInterfaces()</code> method。</p>
+<h5 id="bridge-method">Bridge method</h5>
+<p>让我们回顾这个 generic class：</p>
+<pre><code class="language-java">class Data&lt;T&gt; {
+    private T data;
+
+    public T get() {
+        return data;
+    }
+
+    public void set(T data) {
+        this.data = data;
+    }
+}</code></pre>
+<p>以及它的 successor：</p>
+<pre><code class="language-java">public class NumberData extends Data&lt;Number&gt; {
+    public void set(Number number) {
+        System.out.println("NumberData set");
+        super.set(number);
+    }
+}</code></pre>
+<p>正如在 <a href="https://hyperskill.org/learn/step/10086" rel="noopener noreferrer nofollow" target="_blank">Type Erasure</a> 中所解释的，compiler 为 <code class="language-java">get</code> 和 <code class="language-java">set</code> generates <a class="theory-lookup not-relevant" href="/learn/step/10088" target="_blank" title="In Java, a bridge method is a synthetic method created by the compiler as a part of the type erasure process. | It exists in byte code only and is not available for direct usage from Java code. Type erasure is a process where the Java Virtual Machine (JVM) replaces generic type parameters with their upper bound during the compilation of source code to byte code. It also inserts type casting and generates bridge methods to preserve type safety. Bridge methods are generated to solve problems that may arise due to type erasure, such as invoking a method from an instance of a class with arbitrary type.">bridge methods</a> 以 preserve type safety。我们可以通过 <code class="language-java">Method</code> class 中的 <code class="language-java">isBridge</code> method 检查一个 runtime method 是否为 bridge method：</p>
+<pre><code class="language-java">for (Method method : NumberData.class.getMethods()) {
+    if (method.isBridge()) {
+        System.out.println(method.getName());
+    }
+}</code></pre>
+<p>这个 code snippet 只 prints bridge methods 的 names。</p>
+<h5 id="conclusion">Conclusion</h5>
+<p>在 compilation 期间，type erasure removes 关于 parameters 的 information。一个 generic object 不包含关于它使用哪些 parameters 的 information。然而，对这样一个 object 的 reference 仍将持有这个 information。我们可以通过一个称为 reflection 的 feature retrieve type information。Reflection 由一组 classes 和 interfaces 组成，它们提供关于 parameters 的 details。Reflection 还可以 reveal compiler generated 的 methods，例如 bridge methods。</p>

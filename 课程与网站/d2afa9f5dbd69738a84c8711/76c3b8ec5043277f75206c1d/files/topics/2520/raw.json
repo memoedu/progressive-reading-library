@@ -1,0 +1,98 @@
+{
+  "source_url": "https://hyperskill.org/learn/step/24106",
+  "knowledge_graph": {
+    "current_topic_id": 2520,
+    "full_path_ids": [
+      1162,
+      1164,
+      73,
+      1258,
+      2520
+    ],
+    "path_text": "Computer science / Programming languages / Java / Code organization / Reactive programming concepts",
+    "path": [
+      {
+        "id": 1162,
+        "parent_id": null,
+        "title": "Computer science",
+        "url": "https://hyperskill.org/knowledge-map/1162"
+      },
+      {
+        "id": 1164,
+        "parent_id": 1162,
+        "title": "Programming languages",
+        "url": "https://hyperskill.org/knowledge-map/1164"
+      },
+      {
+        "id": 73,
+        "parent_id": 1164,
+        "title": "Java",
+        "url": "https://hyperskill.org/knowledge-map/73"
+      },
+      {
+        "id": 1258,
+        "parent_id": 73,
+        "title": "Code organization",
+        "url": "https://hyperskill.org/knowledge-map/1258"
+      }
+    ]
+  },
+  "topic": {
+    "id": 2520,
+    "title": "Reactive programming concepts",
+    "theory": 24106,
+    "parent_id": 1258,
+    "depth": 4,
+    "root_id": 1162,
+    "root_title": "Computer science",
+    "root_subgroup_title": "Programming languages",
+    "prerequisites": [
+      812
+    ],
+    "programming_language": ""
+  },
+  "step": {
+    "id": 24106,
+    "title": "Reactive programming concepts",
+    "topic": 2520,
+    "topic_theory": 24106,
+    "position": 1,
+    "type": "theory",
+    "content_created_at": "2023-05-23T00:08:48.909000Z",
+    "content_updated_at": "2024-05-09T12:02:28.546000Z",
+    "block": {
+      "name": "text",
+      "text": "<p>Modern applications are becoming more and more demanding in terms of performance and response rate. To respond to new requirements, unusual paradigms are becoming helpful. In this topic, we are going to talk about one of the most important paradigms: <strong><a class=\"theory-lookup not-relevant\" href=\"/learn/step/0\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, reactive programming is a programming paradigm that handles events or data streams in real time. | It allows observing data streams and reacting once a value is emitted from the stream. Components in a reactive programming system observe data streams and have logic to process events. When one component completes its part, it pushes the event to the data stream, and the other component is notified and finishes processing asynchronously. Libraries such as RxJava, Project Reactor, and the Java Standard API (introduced in Java 9) implement the reactive programming paradigm in Java and follow the Reactive Stream Initiative to standardize the implementation.\">reactive programming</a></strong>.</p>\n<h5 id=\"what-is-reactive-programming\">What is reactive programming</h5>\n<p>Reactive programming is a paradigm based on the idea of handling <a class=\"theory-lookup not-relevant\" href=\"/learn/step/0\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, an event is a concept used to handle user interactions or system occurrences in a program. | It is often represented as a class with fields, such as a date and a name for an event like a conference or concert. This class has getters and setters for each field. In the context of the provided text, events are stored in a list and can be filtered or processed using stream operations. Reactive programming is a technique that allows observing data streams and reacting to events once they are emitted.\">events</a>. By an event we mean something happening in the system in real time. It could be air temperature, bank account balance updates, email messages, notifications on mobile phones, a user clicking on a website, HTTP requests, and so on. A sequence of events forms a data stream. Reactive programming allows observing data streams and reacting once a value is emitted.</p>\n<p>To react to changes a programmer declares how to handle incoming events. The code will be executed later, once an event is emitted. Such code is also called <strong>asynchronous</strong>.</p>\n<p>Let's consider a couple of cases when reactive programming is useful.</p>\n<h5 id=\"the-traditional-approach\">The traditional approach</h5>\n<p style=\"background-color: #ffffff; color: #080808; font-size: 11.3pt;\">Let's consider a web application with 2 components communicating via HTTP protocol. The traditional approach to handling requests supposes reserving a thread per incoming request. For instance, the web server has a dedicated thread pool that handles HTTP requests. Once a request comes, an available thread from a thread pool is taken to handle the request and used until the request's completion.</p>\n<p style=\"background-color: #ffffff; color: #080808; font-size: 11.3pt;\">Imagine Component A gets a request from a user, handles it, and sends another request to Component B. The component's thread is blocked and waits for the completion of the request by Component B. Moreover, this thread can't be reused by other requests — it is merely useless during this wait time.</p>\n<p style=\"text-align: center;\"><picture><img alt=\"example of thread operation\" height=\"430\" name=\"1.svg\" src=\"https://ucarecdn.com/aa0b031b-c4c3-4041-a513-e35d285dd62a/\" width=\"700\"/></picture></p>\n<p style=\"background-color: #ffffff; color: #080808; font-size: 11.3pt;\">Requesting another component is not a single example of thread being <strong>idle</strong>. A thread could do a request to a database or just be blocked by I/O operations or heavy calculations. There is another limitation of the traditional approach. If the request rate is high, a significant number of threads is needed. Otherwise, the queue of incoming requests will only grow. It means the Java process will consume a lot of memory.</p>\n<h5 id=\"reactive-solution\">Reactive solution</h5>\n<p style=\"background-color: #ffffff; color: #080808; font-size: 11.3pt;\">There is a way to avoid overheads related to thread blocking: reactive programming. It relies on asynchronous logic that provides non-blocking interactions whenever possible. Non-blocking operations are also called <strong>asynchronous operations</strong>.</p>\n<p style=\"background-color: #ffffff; color: #080808; font-size: 11.3pt;\">Let's return to the previous example and show what it will look like in the case of the reactive programming approach. Component A sends an asynchronous request to Component B. It means Component B will respond immediately but won't return the operation's result. That means the thread of Component A will not be blocked and could be reused while Component B is processing the request. Once Component B completes the request, it sends the operation result back to Component A.</p>\n<p style=\"text-align: center;\"><picture><img alt=\"example of thread asynchronous operations\" height=\"430\" name=\"2 (1)-svg.svg\" src=\"https://ucarecdn.com/994e65e3-46f5-446f-8045-6443f48744c7/\" width=\"700\"/></picture></p>\n<p>In this case, a data stream has a single event in terms of reactive programming. Component A observes the data stream and has some logic to process the event. Once Component B completes its part, it pushes the event to the data stream. Finally, Component A is notified about the event and finishes processing asynchronously.</p>\n<h5 id=\"publisher-subscriber-pattern\">Publisher-subscriber pattern</h5>\n<p style=\"background-color: #ffffff; color: #080808; font-size: 11.3pt;\">Let's look at another case when reactive programming makes an application's architecture more clear and effective. Suppose there is a weather station that checks the air temperature every 5 minutes. The station exposes API to external clients to provide results of measurements to the public. It could be a website that shows the current weather. Such a website has a specific thread that requests API every 5 minutes. This is the traditional way:</p>\n<p style=\"text-align: center;\"><picture><img alt=\"request-response diagram\" height=\"206\" name=\"3.svg\" src=\"https://ucarecdn.com/54e1cb58-1069-4b70-9c9f-424eba200e11/\" width=\"700\"/></picture></p>\n<p style=\"background-color: #ffffff; color: #080808; font-size: 11.3pt;\"><br/>\nIn the reactive programming approach, each client subscribes to changes in air temperature. Once the value is changed, clients are notified of it. It helps to avoid disturbing the weather station every 5 minutes, even when the temperature is still the same. At the same time, clients are getting updated in case of changes in air temperature. Such a pattern is especially valuable in the case of many clients. The same subscriber could subscribe to many publishers as well.</p>\n<p style=\"text-align: center;\"><picture><img alt=\"reactive programming diagram\" height=\"206\" name=\"6.svg\" src=\"https://ucarecdn.com/f94ffef8-62d0-4803-928f-56100c2a49b9/\" width=\"700\"/></picture></p>\n<h5 id=\"reactive-streams-standardization\">Reactive streams standardization</h5>\n<p>There are several libraries in Java that implement the reactive programming paradigm. The most popular ones are <a href=\"https://github.com/ReactiveX/RxJava\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">RxJava</a>, <a href=\"https://github.com/reactor/reactor-core\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Project Reactor</a>, and Java standard API introduced in Java 9. Although these libraries were created by different authors, they have a lot in common. What is more, all of them follow the <a href=\"https://github.com/reactive-streams/reactive-streams-jvm\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">reactive streams initiative</a> that tries to standardize reactive programming paradigm implementation by introducing API.</p>\n<p>The reactive streams initiative declares 3 basic interfaces: <code class=\"java\">Publisher</code>, <code class=\"java\">Subscriber</code>, and <code class=\"java\">Subscription</code>. Let's look at them based on the weather station example. To stay tuned, <code class=\"java\">Subscriber</code> subscribes to <code class=\"java\">Publisher</code> by invoking its <code class=\"java\">subscribe</code> method. To manage data streams, <code class=\"java\">Subscriber</code> uses <code class=\"java\">Subscription</code>, which makes it possible to suspend or request data. Once data is no longer needed, the subscription could be canceled.</p>\n<p style=\"text-align: center;\"><picture><img alt=\"Reactive streams\" height=\"390\" name=\"4_new.svg\" src=\"https://ucarecdn.com/6adc4dbc-6b5e-462d-b950-d27f6bc30294/\" width=\"700\"/></picture></p>\n<p><code class=\"java\">Subscriber</code> has 4 methods. <code class=\"java\">onSubscribe</code> customizes a method invoked after the subscription to a publisher. Probably the most popular method is <code class=\"java\">onNext</code>. It is triggered on each incoming event and serves to handle it. In our example, a client takes an incoming value and updates the air temperature on its website. <code class=\"java\">onError</code> method is used to handle errors. If <code class=\"java\">Publisher</code>can't provide the correct value for some reason, it may cause an error. Once data stream handling is completed, <code class=\"java\">onComplete</code> method is invoked.</p>\n<p style=\"text-align: center;\"><picture><img alt=\"Subscriber methods\" height=\"390\" name=\"5.svg\" src=\"https://ucarecdn.com/93aac435-3ea9-420d-8731-fdc02e0fa6dd/\" width=\"700\"/></picture></p>\n<h5 id=\"conclusion\">Conclusion</h5>\n<p>Reactive programming is a paradigm based on data streams. It is becoming more popular with the growing requirements for modern <a class=\"theory-lookup not-relevant\" href=\"/learn/step/0\" rel=\"noopener noreferrer nofollow\" target=\"_blank\" title=\"In Java, a software application is a program or group of programs designed to perform specific tasks for users. | It can include a wide range of functionalities, such as providing a user interface, connecting to databases, implementing business logic, and offering web services. In the context of Java, applications can be developed and run on an application server, which is a server that provides a complete runtime environment for distributed computing, web services, and database operations in a transactional way. This is in contrast to a web server, which primarily serves static web content.\">software applications</a>. In many cases, it helps to save resources and makes the architecture clearer. There are many implementations of reactive programming in Java. The most popular are RxJava and Project Reactor. Both of them are based on API provided by Reactive streams — an initiative for implementation standardization. It has 3 basic interfaces: <code class=\"java\">Publisher</code>, <code class=\"java\">Subscriber</code>, and <code class=\"java\">Subscription</code>.</p>",
+      "video": null,
+      "options": {
+        "language": ""
+      },
+      "table_of_contents": [
+        {
+          "id": "what-is-reactive-programming",
+          "title": "What is reactive programming"
+        },
+        {
+          "id": "the-traditional-approach",
+          "title": "The traditional approach"
+        },
+        {
+          "id": "reactive-solution",
+          "title": "Reactive solution"
+        },
+        {
+          "id": "publisher-subscriber-pattern",
+          "title": "Publisher-subscriber pattern"
+        },
+        {
+          "id": "reactive-streams-standardization",
+          "title": "Reactive streams standardization"
+        },
+        {
+          "id": "conclusion",
+          "title": "Conclusion"
+        }
+      ]
+    }
+  }
+}

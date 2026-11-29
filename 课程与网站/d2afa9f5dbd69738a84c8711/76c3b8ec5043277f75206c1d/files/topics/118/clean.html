@@ -1,0 +1,143 @@
+<h5 id="the-behavior-of-hashcode-and-equals-methods">hashCode() 和 equals() 方法的 behavior</h5>
+<p>有时，你需要将自定义类的 objects 相互 compare。<code class="language-java">java.lang.Object</code> 类，它是任何类的 superclass，为此提供了两个 methods：<code class="language-java">equals(Object obj)</code> 和 <code class="language-java">hashCode()</code>。它们的 default behavior 如下：</p>
+<ul><li><p><code class="language-java">boolean equals(Object obj)</code> checks 这个 object 和另一个是否 stored 在同一个 memory address 中；</p></li><li><p><code class="language-java">int hashCode()</code> returns 一个整数 <a class="theory-lookup not-relevant" href="/learn/step/3586" target="_blank" title="In Java, a hash code is a numerical value that is returned by the `hashCode()` method for an object. | It is important to not include fields that are not used in the `equals()` method when calculating the hash code. The hash code should be overridden in your class if you want to compare objects based on the value of their fields, rather than just their object references. The default behavior of the `hashCode()` method only checks if object references are equal, which may not be sufficient for certain use cases.">hash code</a>，它对每个 object 是 unique 的（object's identity）。</p></li></ul>
+<p>让我们看看它们如何 behave。这里有一个简单的 <code class="language-java">Person</code> 类，带有三个 fields：</p>
+<pre><code class="language-java">class Person {
+
+    private String firstName;
+    private String lastName;
+    private int age;
+
+    // constructor, getters and setters
+}</code></pre>
+<p>有两个 objects 基本上代表同一个人（即这些 objects 是 logically equivalent 的）：</p>
+<pre><code class="language-java">Person p1 = new Person("John", "Smith", 31);
+Person p2 = new Person("John", "Smith", 31);</code></pre>
+<p>然而，<code class="language-java">equals</code> 方法认为它们是不同的，因为它 compares references 而不是它们的 fields 的 values：</p>
+<pre><code class="language-java">System.out.println(p1.equals(p2)); // false</code></pre>
+<p><code class="language-java">hashCode</code> 方法也没有说明它们的 equality：</p>
+<pre><code class="language-java">System.out.println(p1.hashCode()); // 242131142
+System.out.println(p2.hashCode()); // 1782113663</code></pre>
+<p></p>
+<div class="alert alert-primary"><p>注意，你可能会看到不同于 242131142 和 1782113663 的 values！</p></div>
+<p></p>
+<p>所以，methods <code class="language-java">equals(Object obj)</code> 和 <code class="language-java">hashCode()</code> 的 default behavior 不足以按自定义类的 fields 的 values 来 compare objects。</p>
+<p>有趣的是这些 methods 与标准类一起时的 behave，例如 <code class="language-java">String</code>：</p>
+<pre><code class="language-java">String person1 = new String("John Smith");
+String person2 = new String("John Smith");
+
+System.out.println(person1.equals(person2)); // true
+
+System.out.println(person1.hashCode()); // 2314539
+System.out.println(person2.hashCode()); // 2314539</code></pre>
+<p>如果我们想在 <code class="language-java">Person</code> 类中为 equality testing 定义类似的 logic，我们应该 override <strong>both</strong> 所描述的方法。只 override 其中一个是不够的。</p>
+<h5 id="overriding-equals">Overriding equals()</h5>
+<p>为了 test objects 的 <strong>logical equality</strong>，我们应该 override 我们类的 <code class="language-java">equals</code> 方法。它并不像听起来那么 trivial。</p>
+<p>有一些 math restrictions 施加在 <code class="language-java">equals</code> 的 behavior 上，它们列在 <code class="language-java">Object</code> 的 documentation 中。</p>
+<ul><li><p><strong>Reflexivity:</strong> 对于任何 non-null reference value <code class="language-java">x</code>，<code class="language-java">x.equals(x)</code> 应该 return <code class="language-java">true</code>。</p></li><li><p><strong>Symmetry: </strong>对于任何 non-null reference values <code class="language-java">x</code> 和 <code class="language-java">y</code>，<code class="language-java">x.equals(y)</code> 应该 return <code class="language-java">true</code> 当且仅当 <code class="language-java">y.equals(x)</code> returns <code class="language-java">true</code>。</p></li><li><p><strong>Transitivity:</strong> 对于任何 non-null reference values <code class="language-java">x</code>、<code class="language-java">y</code> 和 <code class="language-java">z</code>，如果 <code class="language-java">x.equals(y)</code> returns <code class="language-java">true</code> 且 <code class="language-java">y.equals(z)</code> returns <code class="language-java">true</code>，那么 <code class="language-java">x.equals(z)</code> 应该 return <code class="language-java">true</code>。</p></li><li><p><strong>Consistency:</strong> 对于任何 non-null reference values <code class="language-java">x</code> 和 <code class="language-java">y</code>，<code class="language-java">x.equals(y)</code> 的多次 invocations 一致地 return <code class="language-java">true</code> 或一致地 return <code class="language-java">false</code>，前提是 objects 上 <code class="language-java">equals</code> comparisons 中使用的任何 information 未被 modified。</p></li><li><p><strong>Non-nullity:</strong> 对于任何 non-null reference value <code class="language-java">x</code>，<code class="language-java">x.equals(null)</code> 应该 return <code class="language-java">false</code>。</p></li></ul>
+<p>为了创建一个满足所列 restrictions 的 method，首先，你需要选择你想要 compare 的 field。然后你应该在 <code class="language-java">equals</code> method 内执行三个 tests：</p>
+<ol><li><p>如果 this 和 other object 具有相同的 reference，<strong>the objects are equal</strong>，否则——转到 step 2；</p></li><li><p>如果 other object 是 <code class="language-java">null</code><strong> </strong>或具有不合适的 type，<strong>the objects are not equal</strong>，否则——转到 step 3；</p></li><li><p>如果所有选定的 fields 都 equal，<strong>the objects are equal</strong>，否则，它们是 <strong>not equal</strong>。</p></li></ol>
+<p>如果你不执行所有这些 tests，在某些情况下，<code class="language-java">equals</code> method 将无法正常工作。</p>
+<p>这里是一个修改过的 class <code class="language-java">Person</code>，它 overrides 了 <code class="language-java">equals</code> method。它在 comparison 中使用了所有三个 fields。</p>
+<pre><code class="language-java">class Person {
+
+    private String firstName;
+    private String lastName;
+    private int age;
+
+    // constructor, getters and setters
+
+    @Override
+    public boolean equals(Object other) {
+        /* Check this and other refer to the same object */
+        if (this == other) {
+            return true;
+        }
+
+        /* Check other is Person and not null */
+        if (!(other instanceof Person)) {
+            return false;
+        }
+
+        Person person = (Person) other;
+
+        /* Compare all required fields */
+        return age == person.age &amp;&amp; 
+                Objects.equals(firstName, person.firstName) &amp;&amp;
+                Objects.equals(lastName, person.lastName);
+    }
+}</code></pre>
+<p>在上面的例子中，我们使用 <code class="language-java">java.util.Objects.equals(obj1, obj2)</code> 来检查 string fields 是否 equal。这种方法使我们能够避免 <code class="language-java">NullPointerException</code>。</p>
+<p>下面是一个例子，我们测试三个 objects 的 equality。其中两个 objects 代表同一个人。</p>
+<pre><code class="language-java">Person p1 = new Person("John", "Smith", 31); // a person
+Person p2 = new Person("John", "Smith", 31); // the same person
+Person p3 = new Person("Marry", "Smith", 30); // another person
+
+System.out.println(p1.equals(p2)); // true
+System.out.println(p2.equals(p3)); // false
+System.out.println(p3.equals(p3)); // true (reflexivity)</code></pre>
+<p>如你所见，现在 <code class="language-java">equals</code> method 比较两个 objects，如果它们的 fields 都 equal，则返回 <code class="language-java">true</code>，否则——<code class="language-java">false</code>。</p>
+<h5 id="overriding-hashcode">Overriding hashCode()</h5>
+<p>如果你 override <code class="language-java">equals</code>，一个好的做法是也 override <code class="language-java">hashCode()</code>。否则，你的 class 无法在任何应用 hashing mechanism 的 collection 中正确使用（例如 <code class="language-java">HashMap</code>、<code class="language-java">HashSet</code> 或 <code class="language-java">HashTable</code>）。</p>
+<p>以下是 <code class="language-java">hashCode()</code> method 的三个 requirements（取自 <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html" rel="noopener noreferrer nofollow" target="_blank">documentation</a>）。</p>
+<p>1) 每当在 Java application 的一次 execution 期间对同一个 object 多次 invoked 时，<code class="language-java">hashCode</code> method 必须一致地返回相同的 integer，前提是 object 上用于 <code class="language-java">equals</code> comparisons 的任何信息未被 modified。这个 integer 不必在 application 的一次 execution 到另一次之间保持不变。</p>
+<pre><code class="language-java">person1.hashCode(); // 400000 - ok
+person1.hashCode(); // 400000 - ok
+person1.hashCode(); // 500000 - not ok
+</code></pre>
+<p>2) 如果两个 objects 根据 <code class="language-java">equals(Object)</code> method 是 equal，那么对这两个 objects 中的每一个调用 <code class="language-java">hashCode</code> method 必须产生相同的 integer result。</p>
+<pre><code class="language-java">person1.equals(person2); // true
+person1.hashCode() == person2.hashCode(); // false - not ok, it must be true
+</code></pre>
+<p>3) 不要求 unequal objects 产生 distinct hash codes。然而，程序员应该意识到，为 unequal objects 产生 distinct integer results 可能会提高 hash tables 的 performance。</p>
+<pre><code class="language-java">person1.equals(person3); // false
+person1.hashCode() == person3.hashCode(); // true - will work</code></pre>
+<p><code class="language-java">hashCode()</code> method 的最简单 implementation 可能如下所示：</p>
+<pre><code class="language-java">@Override
+public int hashCode() {
+    return 42;
+}</code></pre>
+<p>它总是返回相同的 value，并满足两个 required conditions 1 和 2，但不满足 optional condition 3。不幸的是，这个 method 对于 industrial programming 来说非常 inefficient，因为它完全 degrades 了 hash-based collections 的 power。一个好的 hash function 倾向于为 unequal objects 生成不同的 hash codes。</p>
+<p>为了开发一个 valid 且 effective 的 <code class="language-java">hashCode</code> method，我们推荐 Joshua Bloch 在他的书 "<strong>Effective Java"</strong> 中提出的 algorithm。</p>
+<ol><li><p>创建一个 <code class="language-java">int result</code> 并赋一个 <strong>non-zero</strong> value（即 <code class="language-java">17</code>）。</p></li><li><p>对于在 <code class="language-java">equals()</code> method 中 tested 的<em>每个 field</em> <code class="language-java">f</code>，计算一个 hash code <code class="language-java">code</code>：</p><ol><li><p>计算 <code class="language-java">f</code> 的 integer hash code：</p><ul><li><p>如果 field <code class="language-java">f</code> 是 <code class="language-java">boolean</code>：calculate <code class="language-java">(f ? 0 : 1)</code>；</p></li><li><p>如果 field <code class="language-java">f</code> 是 <code class="language-java">byte</code>、<code class="language-java">char</code>、<code class="language-java">short</code> 或 <code class="language-java">int</code>：calculate <code class="language-java">(int) f</code>；</p></li><li><p>如果 field <code class="language-java">f</code> 是 <code class="language-java">long</code>：calculate <code class="language-java">(int)(f ^ (f &gt;&gt;&gt; 32))</code>；</p></li><li><p>如果 field <code class="language-java">f</code> 是 <code class="language-java">float</code>：calculate <code class="language-java">Float.floatToIntBits(f)</code>；</p></li><li><p>如果 field <code class="language-java">f</code> 是 <code class="language-java">double</code>：calculate <code class="language-java">Double.doubleToLongBits(f)</code>，并像处理每个 long value 那样处理 return value；</p></li><li><p>如果 field <code class="language-java">f</code> 是 <em>object</em>：使用 <code class="language-java">hashCode()</code> method 的结果，或者如果 <code class="language-java">f == null</code> 则使用 0；</p></li><li><p>如果 field <code class="language-java">f</code> 是 <em>array</em>：将每个 field 视为一个单独 element，并以 <em>recursive fashion</em> 计算 <a class="theory-lookup not-relevant" href="/learn/step/3586" target="_blank" title="In Java, a hash value is a result of a mathematical algorithm applied to a plain-text message. | It is also referred to as a digest. The hash value is a fixed-length string that is generated from the input data, and it is a one-way function, meaning that you cannot revert a hash value to the original value. In Java, you can use the MessageDigest class to create a hash value from a plain-text message. This class contains the method for processing plain-text value into a secure digest message. Hashing is often employed as a part of an overall security strategy. For example, in a database system that stores user profile information, along with each username, the database saves a password hash value or digest, but not the actual user password. This way, even if an attacker gains access to the database, they will not be able to see the actual passwords, only the hash values. Upon login, the user provides their plain-text password, and the system calculates the hash value.">hash value</a>。然后，按所述方式 combine 这些 values。</p></li></ul></li><li><p>按如下方式将 hash value <code class="language-java">code</code> 与 <code class="language-java">result</code> combine：<code class="language-java">result = 31 * result + code;</code>。</p></li></ol></li><li><p>返回 <code class="language-java">result</code> 作为该 object 的 hash code。</p></li></ol>
+<p></p>
+<div class="alert alert-warning"><p>重要的是，<strong>NOT include</strong> 未在 <code class="language-java">equals</code> 中使用的 fields 到 <strong>this algorithm</strong>。</p></div>
+<p></p>
+<p>这里我们将所述 algorithm 应用于 <code class="language-java">Person</code> class。</p>
+<pre><code class="language-java">class Person {
+
+    private String firstName;
+    private String lastName;
+    private int age;
+
+    // constructor, getters and setters
+
+    // overridden equals method
+
+    @Override
+    public int hashCode() {
+        int result = 17;
+        result = 31 * result + (firstName == null ? 0 : firstName.hashCode());
+        result = 31 * result + (lastName == null ? 0 : lastName.hashCode());
+        result = 31 * result + age;
+        return result;
+    }
+}</code></pre>
+<p>下面你可以看到为三个 objects 调用 <code class="language-java">hashCode()</code> 的示例。其中两个 objects 表示同一个人。</p>
+<pre><code class="language-java">Person p1 = new Person("John", "Smith", 31);  // a person
+Person p2 = new Person("John", "Smith", 31);  // the same person
+Person p3 = new Person("Marry", "Smith", 30); // another person
+
+System.out.println(p1.hashCode()); // 409937238
+System.out.println(p2.hashCode()); // 409937238
+System.out.println(p3.hashCode()); // 689793455</code></pre>
+<p>如你所见，对于 equal objects，我们得到相同的 hash code。</p>
+<p></p>
+<div class="alert alert-primary"><p>注意，自 Java 7 起，我们有一个用于 hashing <code class="language-java">Objects.hash(firstName, secondName, age)</code> 的 <code class="language-java">java.util.Objects.hash(Object... values)</code> utility method。它隐藏了所有 magic constants 和 null-checks。</p></div>
+<p></p>
+<h5 id="summary">Summary</h5>
+<p>由 <code class="language-java">java.lang.Object</code> class 提供的 <code class="language-java">equals</code> method 的默认行为检查 objects references 是否相等。如果你想按 objects 的 fields 值来比较 objects，这还不够。在这种情况下，你应该在你的 class 中 override <code class="language-java">equals</code> method。</p>
+<p>正确的 implementation 应满足以下条件：<strong>reflexivity</strong>、<strong>symmetry, transitivity, consistency, </strong>和 <strong>non-nullity</strong>。你还应 override <code class="language-java">hashCode</code> method，同时考虑到：</p>
+<ul><li><p>如果两个 objects 是 equal，它们 MUST 也具有相同的 hash code；</p></li><li><p>如果两个 objects 具有相同的 hash code，它们不必也 equal。</p></li></ul>
+<p>虽然理解 <code class="language-java">hashCode()</code> 和 <code class="language-java">equals()</code> methods 是好的，但我们不推荐在 industrial programming 中手动 implement 它们。现代 IDEs 如 IntelliJ IDEA 或 Eclipse 可以自动为这两个 methods 生成正确的 implementations。这种方法将帮助你避免 bugs，因为 overriding 这些 methods 相当 error-prone。</p>
+<p>如果你想了解更多，请阅读 Joshua Bloch 的《Effective Java》一书。</p>

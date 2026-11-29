@@ -1,0 +1,760 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-2509",
+  "title": "ThreadLocal",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.79",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Multithreading"
+        }
+      ]
+    },
+    {
+      "id": "category.1280",
+      "parentId": "category.79",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Synchronization"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509",
+      "parentId": "category.1280",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "ThreadLocal"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.1",
+      "parentId": "topic.2509",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你学得越多，就越明白每一个 new step 都会打开更多 discovery 的空间。而 multithreading 也不例外。创建多个 threads 的可能性伴随着需要为每个 thread 提供 individual data 的问题。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`ThreadLocal`"
+        },
+        {
+          "kind": "text",
+          "value": " class 就是我们将在这个 topic 中考虑的、针对这个问题的 solution。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.2",
+      "parentId": "topic.2509",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "开始使用 ThreadLocal"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.3",
+      "parentId": "topic.2509.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你需要记住的第一件事是，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`ThreadLocal`"
+        },
+        {
+          "kind": "text",
+          "value": " 允许创建只会被某个 specific thread 访问的 variables。因此，每个 thread 都会拥有它自己的、独立初始化的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[variable](https://hyperskill.org/learn/step/23984)"
+        },
+        {
+          "kind": "text",
+          "value": " 的 copy。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.4",
+      "parentId": "topic.2509.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "ThreadLocal<Integer> threadLocalValue = new ThreadLocal<>();"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.5",
+      "parentId": "topic.2509.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "是的，如你所见，它是 generic 的。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.6",
+      "parentId": "topic.2509.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有两个主要 methods 定义了 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ThreadLocal`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 logic："
+        },
+        {
+          "kind": "markdown",
+          "value": "`get`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`set`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.7",
+      "parentId": "topic.2509.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "threadLocalValue.set(123); // every thread sets its value, isolated from other threads\nint result = threadLocalValue.get(); // every thread gets its value, isolated from other threads"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.8",
+      "parentId": "topic.2509.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在你 set 这个 value 之前，它等于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.9",
+      "parentId": "topic.2509.body.2",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如果你想知道这个 thread-association 是如何工作的，先想一想你会如何实现它。这个问题的答案并不太复杂：在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ThreadLocal`"
+        },
+        {
+          "kind": "text",
+          "value": " class 内部，有一个以 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`threadLocalHashCode`"
+        },
+        {
+          "kind": "text",
+          "value": " 为 key、以你 set 的 value 为 value 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ThreadLocalMap`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.10",
+      "parentId": "topic.2509",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "ThreadLocal 实战"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.11",
+      "parentId": "topic.2509.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在是时候看看 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ThreadLocal`"
+        },
+        {
+          "kind": "text",
+          "value": " 能做什么了！"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.12",
+      "parentId": "topic.2509.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "class MyRunnable implements Runnable {\n    private static final ThreadLocal<Integer> threadLocalCounter = new ThreadLocal<>();\n\n    public void run() {\n\n        if (threadLocalCounter.get() != null) {\n            threadLocalCounter.set(threadLocalCounter.get() + 1);\n        } else {\n            threadLocalCounter.set(0);\n        }\n\n        System.out.println(\"threadLocalCounter of \" + Thread.currentThread().getName() + \": \" + threadLocalCounter.get());\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.13",
+      "parentId": "topic.2509.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`ThreadLocal`"
+        },
+        {
+          "kind": "text",
+          "value": " instances are typically private static fields because it allows classes to associate their states with a thread."
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.14",
+      "parentId": "topic.2509.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们启动我们的 threads："
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.15",
+      "parentId": "topic.2509.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "MyRunnable commonRunnable = new MyRunnable();\n\nThread t1 = new Thread(commonRunnable, \"first thread\");\nThread t2 = new Thread(commonRunnable, \"second thread\");\nThread t3 = new Thread(commonRunnable, \"third thread\");\n\n// start all threads\nt1.start();\nt2.start();\nt3.start();\n\n// wait for threads to end\nt1.join();\nt2.join();\nt3.join();"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.16",
+      "parentId": "topic.2509.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "输出将会是这样的："
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.17",
+      "parentId": "topic.2509.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "threadLocalCounter of second thread: 0\nthreadLocalCounter of third thread: 0\nthreadLocalCounter of first thread: 0"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.18",
+      "parentId": "topic.2509.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在每个 thread 中，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`threadLocalCounter`"
+        },
+        {
+          "kind": "text",
+          "value": " 都等于 zero，因为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ThreadLocal`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 value 只能被某个 specific thread 访问，所以 incrementing by one 永远不会发生。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.19",
+      "parentId": "topic.2509.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": " As you already know we can't predict the order of the output. "
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.20",
+      "parentId": "topic.2509",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "更多细节"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.21",
+      "parentId": "topic.2509.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "你可以把 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ThreadLocal`"
+        },
+        {
+          "kind": "text",
+          "value": " class 想象成一位 grandpa——它是在 Java 2 中创建的。但是，由于时间会留下痕迹，Java 8 中 functional programming 的出现给我们的 class 带来了些许变化：新增了 new method "
+        },
+        {
+          "kind": "markdown",
+          "value": "`withInitial`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.22",
+      "parentId": "topic.2509.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它创建一个新的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ThreadLocal`"
+        },
+        {
+          "kind": "text",
+          "value": " instance，并通过把 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Supplier`"
+        },
+        {
+          "kind": "text",
+          "value": " 作为 parameter 来 set 它的 initial value："
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.23",
+      "parentId": "topic.2509.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "ThreadLocal<Integer> threadLocalA = ThreadLocal.withInitial(() -> 1);\nThreadLocal<List<String>> threadLocalB = ThreadLocal.withInitial(ArrayList::new);\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.24",
+      "parentId": "topic.2509.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "另一个常用的 method 是一个简单的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`remove`"
+        },
+        {
+          "kind": "text",
+          "value": "："
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.25",
+      "parentId": "topic.2509.body.20",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "threadLocalValue.remove(); // removes value of ThreadLocal for the current thread\n"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.26",
+      "parentId": "topic.2509",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "用……还是不用？"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.27",
+      "parentId": "topic.2509.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "还有最后一件事我们需要讨论：你什么时候使用这个 class？有两个主要情况："
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.28",
+      "parentId": "topic.2509.body.27",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "存储 thread-specific data（类似 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`UserInfo`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`TransactionInfo`"
+        },
+        {
+          "kind": "text",
+          "value": "）"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.29",
+      "parentId": "topic.2509.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "想象你有一个 web server，它接收 requests 并且有许多 threads。每个 thread 都会向 database 发起 transactions（听起来像是一个常见的情况，你不觉得吗？）。把 transaction data 存储在 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ThreadLocal`"
+        },
+        {
+          "kind": "text",
+          "value": " 中会很方便。每个 thread 都会拥有它自己的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ThreadLocal`"
+        },
+        {
+          "kind": "text",
+          "value": " copy，其中包含从 request 接收到的 transaction data。在处理 request 的过程中，thread 会获取 transaction data，或者在必要时修改它。Transaction data 会被存储，直到你的 thread 接收到一个新的 request 并更新它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.30",
+      "parentId": "topic.2509.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 non-thread-safe classes（为每个 thread 创建该类的一个 instance）"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.31",
+      "parentId": "topic.2509.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们考虑第二个 clause 的一个 example。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`SimpleDateFormat`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个用于 formatting 和 parsing dates 的 class："
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.32",
+      "parentId": "topic.2509.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "public class MyRunnable implements Runnable {\n\n    // SimpleDateFormat is not thread-safe, so we have separate format instance for each thread\n    ThreadLocal<SimpleDateFormat> threadLocal = ThreadLocal.withInitial(() -> new SimpleDateFormat(\"yyyy/MM/dd HH:mm\"));\n\n    @Override\n    public void run() {\n        System.out.println(Thread.currentThread().getName() + \" default format = \" + threadLocal.get().toPattern());\n\n        // change for specific thread\n        threadLocal.set(new SimpleDateFormat());\n\n        System.out.println(Thread.currentThread().getName() + \" format = \" + threadLocal.get().toPattern());\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.33",
+      "parentId": "topic.2509.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "现在，让我们运行它："
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.34",
+      "parentId": "topic.2509.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "MyRunnable commonRunnable = new MyRunnable();\n\nThread t1 = new Thread(commonRunnable, \"first thread\");\nThread t2 = new Thread(commonRunnable, \"second thread\");\nThread t3 = new Thread(commonRunnable, \"third thread\");\n\n// start all threads\n\n// wait for threads to end"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.35",
+      "parentId": "topic.2509.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "我们的 output 将会是："
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.36",
+      "parentId": "topic.2509.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "second thread default format = yyyy/MM/dd HH:mm\nthird thread default format = yyyy/MM/dd HH:mm\nfirst thread default format = yyyy/MM/dd HH:mm\nfirst thread format = M/d/yy, h:mm a\nthird thread format = M/d/yy, h:mm a\nsecond thread format = M/d/yy, h:mm a"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.37",
+      "parentId": "topic.2509.body.26",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "如你所见，每个 thread 的 format 都将其 value 从 default 改成了 standard 的那个。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.38",
+      "parentId": "topic.2509",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "结论"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.39",
+      "parentId": "topic.2509.body.38",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "有传言说，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`ThreadLocal`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 interviews 中关于 multithreading 的热门讨论话题。那么，让我们为此做好准备："
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.40",
+      "parentId": "topic.2509.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`ThreadLocal`"
+        },
+        {
+          "kind": "text",
+          "value": " value 只能由特定的 thread 访问。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.41",
+      "parentId": "topic.2509.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "通常，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`ThreadLocal`"
+        },
+        {
+          "kind": "text",
+          "value": " instances 是 private static fields（该 class 将其 state 与一个 thread 关联）。"
+        }
+      ]
+    },
+    {
+      "id": "topic.2509.body.42",
+      "parentId": "topic.2509.body.39",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "用它来存储 thread-specific data，并处理 non-thread-safe classes。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/23984",
+    "upstreamTopicId": 2509,
+    "originalContentSha256": "0a7c22a3984f7032eda35325a341680f5141b2878bd3a0620c453b2622f6302b"
+  }
+}

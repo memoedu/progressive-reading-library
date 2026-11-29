@@ -1,0 +1,1613 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hyperskill-archive-4747",
+  "title": "The SequencedMap interface",
+  "nodes": [
+    {
+      "id": "category.1162",
+      "parentId": null,
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Computer science"
+        }
+      ]
+    },
+    {
+      "id": "category.1164",
+      "parentId": "category.1162",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Programming languages"
+        }
+      ]
+    },
+    {
+      "id": "category.73",
+      "parentId": "category.1164",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Java"
+        }
+      ]
+    },
+    {
+      "id": "category.1215",
+      "parentId": "category.73",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Working with data"
+        }
+      ]
+    },
+    {
+      "id": "category.47",
+      "parentId": "category.1215",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collections"
+        }
+      ]
+    },
+    {
+      "id": "category.1257",
+      "parentId": "category.47",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Collection implementations"
+        }
+      ]
+    },
+    {
+      "id": "category.5392",
+      "parentId": "category.1257",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Sequenced collections"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747",
+      "parentId": "category.5392",
+      "document": true,
+      "text": [
+        {
+          "kind": "text",
+          "value": "The SequencedMap interface"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.1",
+      "parentId": "topic.4747",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedMap<K, V>`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个 map，它记住其 entries 的 exact order。与不保证任何 specific order 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 不同，一个 sequenced map 将 standard key-value storage 与 double-ended queue 的特性结合起来。我们可以用它从 sequence 的 beginning 或 end 插入、访问或删除 entries。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.2",
+      "parentId": "topic.4747",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Note\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 是在 Java 21 中引入的，作为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "[JEP 431](https://openjdk.org/jeps/431)"
+        },
+        {
+          "kind": "text",
+          "value": " 的一部分。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.3",
+      "parentId": "topic.4747",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Motivation & use cases"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.4",
+      "parentId": "topic.4747.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 Java 21 之前，map ordering 仅限于用于 insertion order 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 和用于 sorted order 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": "。两者都没有提供用于 front-or-back operations 的 built-in methods。开发者常常不得不编写复杂的 workarounds 来创建诸如 Least Recently Used (LRU) caches、event logs 或 history buffers 之类的东西。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.5",
+      "parentId": "topic.4747.body.3",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`SequencedMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 解决了这个问题。它引入了 sequence-sensitive operations，因此你获得 predictable iteration 和 double-ended access，而不会破坏 Java maps 的 standard rules。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.6",
+      "parentId": "topic.4747",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "SequencedMap<K,V> interface"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.7",
+      "parentId": "topic.4747.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "在 Java collection hierarchy 中，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedMap<K, V>`"
+        },
+        {
+          "kind": "text",
+          "value": " 是 standard "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map<K, V>`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 的直接 subinterface。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.8",
+      "parentId": "topic.4747.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "它充当更具体的 map types 的 parent interface，包括 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SortedMap`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`NavigableMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ConcurrentNavigableMap`"
+        },
+        {
+          "kind": "text",
+          "value": "。你会遇到的一些常见 implementations 是 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashMap`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`ConcurrentSkipListMap`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.9",
+      "parentId": "topic.4747.body.6",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "因为它 extends "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": "，一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 遵循 standard "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": " contract。例如，它确保每个 key 都是 unique，并且像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`equals()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`hashCode()`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 methods 行为一致。"
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 为这些规则增加了一个主要特性：predictable iteration sequence。像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`forEach()`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`replaceAll()`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 inherited methods 以严格的、明确定义的 order 处理 entries。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.10",
+      "parentId": "topic.4747",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Key API methods"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.11",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`SequencedMap`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 在 standard "
+        },
+        {
+          "kind": "markdown",
+          "value": "`Map`"
+        },
+        {
+          "kind": "text",
+          "value": " API 之上增加了 double-ended capabilities。这些包括："
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.12",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "interface SequencedMap<K, V> extends Map<K, V> {\n    // new methods\n    // Positional insertion\n    V putFirst(K k, V v);\n    V putLast(K k, V v);\n    // Sequenced views\n    SequencedMap<K, V> reversed();\n    SequencedSet<K> sequencedKeySet();\n    SequencedCollection<V> sequencedValues();\n    SequencedSet<Map.Entry<K, V>> sequencedEntrySet();\n\n    // methods promoted from NavigableMap\n    // Positional access and removal\n    Map.Entry<K, V> firstEntry();\n    Map.Entry<K, V> lastEntry();\n    Map.Entry<K, V> pollFirstEntry();\n    Map.Entry<K, V> pollLastEntry();\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.13",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "以下是关于如何使用这些新 methods 中每一个的详细分解："
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.14",
+      "parentId": "topic.4747.body.13",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`putFirst(K key, V value)`"
+        },
+        {
+          "kind": "text",
+          "value": "：这个 method 在 map 的 front 插入一个新的 key-value mapping。如果 key 已经存在，map 会更新 value 并将整个 entry 移动到 sequence 的 front："
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.15",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SequencedMap<String, Integer> map = new LinkedHashMap<>();\nmap.put(\"a\", 1);\nmap.put(\"b\", 2);\n\n// Output: {a=1, b=2}\nSystem.out.println(map);\n\nmap.putFirst(\"b\", 3);\n\n// Output: {b=3, a=1}\nSystem.out.println(map);"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.16",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Implementation requirements\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 默认情况下，这个 method 抛出一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`UnsupportedOperationException`"
+        },
+        {
+          "kind": "text",
+          "value": "。这是因为并非所有 map implementations 都支持 positional insertion。例如，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 根据 keys 自动 sorts entries，使得无法强制一个 entry 成为 \"first\"。然而，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 显式 overrides 这个 method 以支持它。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.17",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Returns\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 与该 key 关联的 previous value，如果没有则为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.18",
+      "parentId": "topic.4747.body.17",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`putLast(K key, V value)`"
+        },
+        {
+          "kind": "text",
+          "value": "：这个 method 在 map 的 end 插入一个新的 key-value mapping。如果 key 已经存在，map 会更新 value 并将 entry 移动到 sequence 的 end："
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.19",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SequencedMap<String, Integer> map = new LinkedHashMap<>();\nmap.putFirst(\"first\", 1);\nmap.putLast(\"last\", 2);\n\n// Output: {first=1, last=2}\nSystem.out.println(map);\n\nmap.putLast(\"first\", 10);\n\n// Output: {last=2, first=10}\nSystem.out.println(map);"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.20",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Implementation requirements\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`putFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": " 一样，default implementation 抛出一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`UnsupportedOperationException`"
+        },
+        {
+          "kind": "text",
+          "value": "，除非某个 class 显式支持 positional insertion。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.21",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Returns\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 与该 key 关联的 previous value，或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.22",
+      "parentId": "topic.4747.body.21",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`firstEntry()`"
+        },
+        {
+          "kind": "text",
+          "value": "：这个 method 根据其 encounter order 返回 map 中的第一个 key-value pair："
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.23",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SequencedMap<String, Integer> map = new LinkedHashMap<>();\nmap.putLast(\"first\", 1);\nmap.putLast(\"second\", 2);\n\nMap.Entry<String, Integer> first = map.firstEntry();\n\n// Output: first: 1\nSystem.out.println(first.getKey() + \": \" + first.getValue());"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.24",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Implementation requirements\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " default implementation 从 map 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`entrySet()`"
+        },
+        {
+          "kind": "text",
+          "value": " 获取一个 iterator。它返回该 entry 的一个 unmodifiable snapshot。这确保你不能通过返回的对象意外地直接改变 map 的 state。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.25",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Returns\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 第一个 mapping，或者如果这个 map 是 empty，则为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.26",
+      "parentId": "topic.4747.body.25",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`lastEntry()`"
+        },
+        {
+          "kind": "text",
+          "value": ": 这个方法 returns 这个 map 中的最后一个 key-value pair："
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.27",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SequencedMap<String, Integer> map = new LinkedHashMap<>();\nmap.putLast(\"first\", 1);\nmap.putLast(\"second\", 2);\n\nMap.Entry<String, Integer> last = map.lastEntry();\n\n// Output: second: 2\nSystem.out.println(last.getKey() + \": \" + last.getValue());"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.28",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Implementation requirements\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 它从这个 map 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`entrySet()`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 reversed view 中 obtains 一个 iterator，并 returns 它所找到的第一个 element 的 unmodifiable snapshot。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.29",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Returns\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 最后一个 mapping，或者如果 empty，则为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.30",
+      "parentId": "topic.4747.body.29",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`pollFirstEntry()`"
+        },
+        {
+          "kind": "text",
+          "value": ": 这个方法 removes 并 returns 这个 map 中的第一个 key-value pair。与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`firstEntry()`"
+        },
+        {
+          "kind": "text",
+          "value": " 不同，后者只 inspects 这个 element，而这个方法实际上 modifies 这个 map："
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.31",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SequencedMap<String, Integer> map = new LinkedHashMap<>();\nmap.putLast(\"first\", 1);\nmap.putLast(\"second\", 2);\n\nMap.Entry<String, Integer> removedFirst = map.pollFirstEntry();\n\n// Output: Removed: first=1\nSystem.out.println(\"Removed: \" + removedFirst);\n\n// Output: Remaining: {second=2}\nSystem.out.println(\"Remaining: \" + map);"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.32",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Implementation requirements\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 它从这个 map 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`entrySet()`"
+        },
+        {
+          "kind": "text",
+          "value": " 中 retrieves 一个 iterator，从 underlying map 中 removes 第一个 element，并 returns 它的 unmodifiable snapshot。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.33",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Returns\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 被 removed 的第一个 entry，或者如果 empty，则为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.34",
+      "parentId": "topic.4747.body.33",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`pollLastEntry()`"
+        },
+        {
+          "kind": "text",
+          "value": ": 这个方法 removes 并 returns 这个 map 中的最后一个 key-value pair："
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.35",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SequencedMap<String, Integer> map = new LinkedHashMap<>();\nmap.putLast(\"first\", 1);\nmap.putLast(\"last\", 2);\n\nMap.Entry<String, Integer> removedLast = map.pollLastEntry();\n\n// Output: Removed: last=2\nSystem.out.println(\"Removed: \" + removedLast);\n\n// Output: Remaining: {first=1}\nSystem.out.println(\"Remaining: \" + map);"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.36",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Implementation requirements\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 它从这个 map 的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`entrySet()`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 reversed view 中 retrieves 一个 iterator，removes 这个 element，并 returns 一个 unmodifiable snapshot。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.37",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Returns\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 被 removed 的最后一个 entry，或者如果 empty，则为 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`null`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.38",
+      "parentId": "topic.4747.body.37",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`sequencedKeySet(), sequencedValues(), sequencedEntrySet()`"
+        },
+        {
+          "kind": "text",
+          "value": ": 这三个方法 returns 这个 map 的 keys（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedSet<K>`"
+        },
+        {
+          "kind": "text",
+          "value": "）、values（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedCollection<V>`"
+        },
+        {
+          "kind": "text",
+          "value": "）和 entries（"
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedSet<Map.Entry<K,V>>`"
+        },
+        {
+          "kind": "text",
+          "value": "）的 sequenced views："
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.39",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SequencedMap<String, Integer> map = new LinkedHashMap<>();\nmap.putLast(\"first\", 1);\nmap.putLast(\"second\", 2);\n\n// Output: Keys: first, second\nSystem.out.print(\"Keys: \");\nfor (String key : map.sequencedKeySet()) {\n    System.out.print(key + \", \");\n}\n\n// Output: Values: 1, 2\nSystem.out.print(\"\\nValues: \");\nfor (Integer val : map.sequencedValues()) {\n    System.out.print(val + \", \");\n}\n\n// Output: Entries: first=1, second=2\nSystem.out.print(\"\\nEntries: \");\nfor (var entry : map.sequencedEntrySet()) {\n    System.out.print(entry.getKey() + \"=\" + entry.getValue() + \", \");\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.40",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Implementation requirements\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 这些 views 是 partially immutable 的。如果你在它们上面 call "
+        },
+        {
+          "kind": "markdown",
+          "value": "`add()`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`addAll()`"
+        },
+        {
+          "kind": "text",
+          "value": "，它们会 throw 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`UnsupportedOperationException`"
+        },
+        {
+          "kind": "text",
+          "value": "。这阻止你直接通过这个 view 添加 elements。但是，你可以 remove elements，而这些 changes 会直接 reflect 在 underlying map 上。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.41",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Returns\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 一个与这个 map 的 encounter order 一致的 sequenced view。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.42",
+      "parentId": "topic.4747.body.41",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`reversed()`"
+        },
+        {
+          "kind": "text",
+          "value": ": 这个方法 returns 这个 map 的一个 reverse-ordered view。encounter order 与原始 map 完全相反："
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.43",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SequencedMap<String, Integer> map = new LinkedHashMap<>();\nmap.putLast(\"first\", 1);\nmap.putLast(\"second\", 2);\n\nSequencedMap<String, Integer> reverseMap = map.reversed();\n\n// Output: second=2, first=1\nfor (var entry : reverseMap.sequencedEntrySet()) {\n    System.out.print(entry.getKey() + \"=\" + entry.getValue() + \", \");\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.44",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Implementation requirements\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 这个方法 returns 一个 live view，而不是一个 copy。如果 implementation 允许通过 reversed view 进行 modifications，那些 changes 会直接 apply 到 underlying map。同样，对原始 map 的 updates 会立即在 reversed view 中 visible。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.45",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Returns\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 这个 map 的一个 reverse-ordered view。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.46",
+      "parentId": "topic.4747.body.45",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`Collections.unmodifiableSequencedMap(SequencedMap<K,V> map)`"
+        },
+        {
+          "kind": "text",
+          "value": ": 这个 utility method returns 一个特定 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 的 unmodifiable view："
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.47",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "SequencedMap<String, Integer> map = new LinkedHashMap<>();\nmap.putLast(\"A\", 1);\nmap.putLast(\"B\", 2);\n\nSequencedMap<String, Integer> readOnlyMap = Collections.unmodifiableSequencedMap(map);\n\n// Reading works perfectly\n// Output: A=1\nSystem.out.println(readOnlyMap.firstEntry());\n\n// This will throw an UnsupportedOperationException\nreadOnlyMap.putLast(\"C\", 3);"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.48",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Implementation requirements\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 它把提供的 map 包装在一个 view 中，该 view blocks 任何 structural modifications。如果你 call 像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`put()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`remove()`"
+        },
+        {
+          "kind": "text",
+          "value": " 或 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`pollFirstEntry()`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 mutating methods，程序会 throw 一个 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`UnsupportedOperationException`"
+        },
+        {
+          "kind": "text",
+          "value": "。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.49",
+      "parentId": "topic.4747.body.10",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Returns\\:**"
+        },
+        {
+          "kind": "text",
+          "value": " 一个 read-only sequenced map view。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.50",
+      "parentId": "topic.4747",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Iteration 与 traversal"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.51",
+      "parentId": "topic.4747.body.50",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "按 forward 和 reverse 顺序遍历 elements 是 straightforward 的。你不需要使用 backwards loops 或把 map 转换成 array。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.52",
+      "parentId": "topic.4747.body.50",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "通过利用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`sequencedEntrySet()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`sequencedKeySet()`"
+        },
+        {
+          "kind": "text",
+          "value": " 以及 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`reversed()`"
+        },
+        {
+          "kind": "text",
+          "value": " view，你可以使用标准的 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`for-each`"
+        },
+        {
+          "kind": "text",
+          "value": " loops 来 iterate over 你的数据："
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.53",
+      "parentId": "topic.4747.body.50",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.SequencedMap;\nimport java.util.LinkedHashMap;\n\npublic class IterationDemo {\n    public static void main(String[] args) {\n        SequencedMap<String, Integer> map = new LinkedHashMap<>();\n        map.putLast(\"A\", 1);\n        map.putLast(\"B\", 2);\n        map.putLast(\"C\", 3);\n\n        // Output: Forward order: A=1 B=2 C=3 \n        System.out.print(\"Forward order: \");\n        for (var entry : map.sequencedEntrySet()) {\n            System.out.print(entry.getKey() + \"=\" + entry.getValue() + \" \");\n        }\n\n        // Output: Reverse order: C=3 B=2 A=1 \n        System.out.print(\"\\nReverse order: \");\n        for (var entry : map.reversed().sequencedEntrySet()) {\n            System.out.print(entry.getKey() + \"=\" + entry.getValue() + \" \");\n        }\n\n        // Output: Keys in reverse: C B A \n        System.out.print(\"\\nKeys in reverse: \");\n        for (var key : map.reversed().sequencedKeySet()) {\n            System.out.print(key + \" \");\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.54",
+      "parentId": "topic.4747",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Practical code example"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.55",
+      "parentId": "topic.4747.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "让我们看看如何用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 来管理一个动态任务列表。我们希望根据 urgency 来处理 items。这个 workflow 的运行方式如下："
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.56",
+      "parentId": "topic.4747.body.55",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`putLast()`"
+        },
+        {
+          "kind": "text",
+          "value": " 把新的 standard tasks 添加到 map 的 back。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.57",
+      "parentId": "topic.4747.body.55",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`putFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": " 把 highly urgent tasks 直接添加到 map 的 front。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.58",
+      "parentId": "topic.4747.body.55",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`firstEntry()`"
+        },
+        {
+          "kind": "text",
+          "value": " 检查当前 highest-priority task。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.59",
+      "parentId": "topic.4747.body.55",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`pollFirstEntry()`"
+        },
+        {
+          "kind": "text",
+          "value": " 从 front 完成并移除该 task。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.60",
+      "parentId": "topic.4747.body.54",
+      "document": false,
+      "text": [
+        {
+          "kind": "code",
+          "value": "import java.util.SequencedMap;\nimport java.util.LinkedHashMap;\n\npublic class TaskPriorityExample {\n    public static void main(String[] args) {\n        SequencedMap<String, String> tasks = new LinkedHashMap<>();\n\n        // 1. Add standard tasks to the back\n        tasks.putLast(\"TASK-1\", \"Write documentation\");\n        tasks.putLast(\"TASK-2\", \"Implement new feature\");\n        \n        // 2. Add an urgent task to the front\n        tasks.putFirst(\"BUG-99\", \"Fix critical production issue\");\n\n        System.out.println(\"Current tasks:\");\n        for (var entry : tasks.sequencedEntrySet()) {\n            System.out.println(\"- \" + entry.getKey() + \": \" + entry.getValue());\n        }\n\n        // 3. Inspect the highest priority task\n        var currentTask = tasks.firstEntry();\n        System.out.println(\"\\nNext to process: \" + currentTask.getKey());\n\n        // 4. Complete and remove the task\n        tasks.pollFirstEntry();\n        System.out.println(\"Completed: \" + currentTask.getKey());\n\n        System.out.println(\"\\nRemaining tasks:\");\n        for (var key : tasks.sequencedKeySet()) {\n            System.out.println(\"- \" + key);\n        }\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.61",
+      "parentId": "topic.4747",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Performance characteristics"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.62",
+      "parentId": "topic.4747.body.61",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "由于 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 是一个 interface，它的 performance 完全取决于 backing implementation。它继承其 underlying class 的 time 和 space complexity。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.63",
+      "parentId": "topic.4747.body.61",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Time complexity**"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.64",
+      "parentId": "topic.4747.body.61",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "当使用像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 linked-entry implementation 时，像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`putFirst()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`putLast()`"
+        },
+        {
+          "kind": "text",
+          "value": "、"
+        },
+        {
+          "kind": "markdown",
+          "value": "`firstEntry()`"
+        },
+        {
+          "kind": "text",
+          "value": " 和 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`pollFirstEntry()`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 methods 通常以 constant time "
+        },
+        {
+          "kind": "latex",
+          "value": "O(1)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": " 运行。这些 entries 在内部按顺序链接，从而可以立即访问 head 或 tail。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.65",
+      "parentId": "topic.4747.body.61",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "然而，在像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 tree-based implementations 中，positional operations 需要遍历 tree structure。由于 search 和 re-balancing operations，这导致 logarithmic time complexity "
+        },
+        {
+          "kind": "latex",
+          "value": "O(\\log n)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": "。创建 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`reversed()`"
+        },
+        {
+          "kind": "text",
+          "value": " view 在所有 implementations 中都是 "
+        },
+        {
+          "kind": "latex",
+          "value": "O(1)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": " operation，不过遍历该 view 仍然需要 "
+        },
+        {
+          "kind": "latex",
+          "value": "O(n)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": " time。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.66",
+      "parentId": "topic.4747.body.61",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "**Space overhead**"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.67",
+      "parentId": "topic.4747.body.61",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "像 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 这样的 classes 中的 space overhead 来自内部维护的额外 pointers，用于跟踪 forward 和 backward encounter order。这通常为每个 entry 增加 "
+        },
+        {
+          "kind": "latex",
+          "value": "O(1)",
+          "block": false
+        },
+        {
+          "kind": "text",
+          "value": " memory overhead。这种设计与 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 在 Java 21 之前的工作方式相同，因此使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedMap`"
+        },
+        {
+          "kind": "text",
+          "value": " interface 不会引入意外的 memory overhead。"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.68",
+      "parentId": "topic.4747",
+      "document": false,
+      "text": [
+        {
+          "kind": "text",
+          "value": "Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "topic.4747.body.69",
+      "parentId": "topic.4747.body.68",
+      "document": false,
+      "text": [
+        {
+          "kind": "markdown",
+          "value": "`SequencedMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 为 Java maps 带来了实用的、order-sensitive 的 features。通过提供用于 double-ended insertion、retrieval 和 reverse traversal 的 standard methods，它简化了 ordered collections。无论你使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`LinkedHashMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 进行快速的 positional updates，还是使用 "
+        },
+        {
+          "kind": "markdown",
+          "value": "`TreeMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 进行 sorted navigation，"
+        },
+        {
+          "kind": "markdown",
+          "value": "`SequencedMap`"
+        },
+        {
+          "kind": "text",
+          "value": " 都能帮助你编写更简洁、更可读的代码，而无需依赖复杂的 workarounds。"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "provenance": {
+    "source": "https://hyperskill.org/learn/step/52889",
+    "upstreamTopicId": 4747,
+    "originalContentSha256": "e9171a18fa61deb1277beb2ebac77ecdac7b4cdb18b67149bbfb17b154215e2f"
+  }
+}

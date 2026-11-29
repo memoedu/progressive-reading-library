@@ -1,7 +1,7 @@
 """Build portable reading lists from the article records written by the shared library."""
 import json
 import os
-from collections import defaultdict
+from collections import Counter, defaultdict
 from functools import cache
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote, urlsplit
@@ -58,6 +58,41 @@ def editions(record):
     return list(dict.fromkeys((kind, row['path']) for kind, row in rows))
 
 
+def build_collections():
+    folder = CATALOG / '课程与网站'
+    folder.mkdir(parents=True, exist_ok=True)
+    records = [json.loads(p.read_text(encoding='utf-8')) for p in (ROOT/'index/collections').glob('*.json')]
+    rows = ['# 完整课程与网站', '', '从课程目录可以逐章打开原稿、加工稿以及随课的文件。', '']
+    for kind, heading in [('course', '课程讲义'), ('website', '整站资料')]:
+        rows.extend(['## '+heading, ''])
+        for record in sorted((r for r in records if r['kind'] == kind), key=lambda r: r['title'].casefold()):
+            editions = record['editions']
+            current = next((e for e in reversed(editions) if e['stage'] == 'complete'), editions[-1])
+            manifest = json.loads(checked(current['index']).read_text(encoding='utf-8'))
+            provider = manifest.get('provider')
+            title = f"{provider} · {record['title']}" if provider and provider != record['title'] else record['title']
+            rows.append('- '+link(title, current['path'], folder)+f" · {current['lessons']} 个章节或页面，{current['files']:,} 个文件")
+            counts = Counter(f['role'] for f in manifest['files'])
+            media = [f'{counts[role]} 项{role}' for role in ('附件','视频','播放版','字幕','讲义插图','附件加工稿','配套资料') if counts[role]]
+            if media:
+                rows.append('  - '+'、'.join(media))
+            gaps = manifest['gaps']
+            if gaps:
+                missing = sum(g['reason'] == 'missing_file' for g in gaps)
+                if missing:
+                    rows.append(f'  - 有 {missing} 项已登记文件待补')
+                if len(gaps) > missing:
+                    rows.append(f'  - 原始资料中有 {len(gaps)-missing} 项引用未收录原件，详见目录')
+            for earlier in reversed(editions):
+                if earlier['id'] != current['id']:
+                    rows.append('  - '+link('其他版本 · '+('原稿' if earlier['stage']=='source' else '加工稿')+
+                        f"（{earlier['files']:,} 个文件）", earlier['path'], folder))
+        rows.append('')
+    target = folder/'README.md'
+    target.write_text('\n'.join(rows).rstrip()+'\n', encoding='utf-8', newline='\n')
+    return len(records), target
+
+
 def build():
     groups = defaultdict(list)
     articles = 0
@@ -72,6 +107,8 @@ def build():
             groups['按稿件', edition].append((domain,title,[(kind,p) for kind,p in versions if kind == edition],index))
         articles += 1
     summary = ['# 阅读资料分类', '', f'按来源或稿件类型查找 {articles:,} 条来源记录。同一文章的不同版本列在一起。', '']
+    collection_count, collection_page = build_collections()
+    summary.extend([link('完整课程与网站',collection_page,CATALOG)+f'（{collection_count} 套，含附件）', ''])
     for axis in ('按来源','按稿件'):
         summary.extend(['## '+axis,''])
         for (group,category), records in sorted(groups.items()):

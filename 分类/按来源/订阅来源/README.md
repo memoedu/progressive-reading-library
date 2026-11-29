@@ -1,6 +1,6 @@
 # 订阅来源
 
-第 1 / 17 页，共 1,626 条来源记录。
+第 1 / 17 页，共 1,629 条来源记录。
 
 [下一页](2.md)
 
@@ -10,8 +10,10 @@
 - AI is Leverage for Expertise · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/Justin%20Math/fbb6d773ff7686a207808975.md)
 - Don’t Look Back At The Reference Too Often · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/Justin%20Math/Don%E2%80%99t%20Look%20Back%20At%20The%20Reference%20Too%20Often.md)
 - From Families to Schools - Math Academy Podcast #9 · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/Justin%20Math/From%20Families%20to%20Schools%20-%20Math%20Academy%20Podcast%20%239.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/59d14e9a0a4f099b02dd7451/reading-cac03729acffbb16ffa5d690763797fe864e843ed5a67cf1ce93a55bba1caf08.md)
+- Keep Building Your Value Function · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/Justin%20Math/d8bdb30e9f37e068bdb69e9d.md)
 - Math Academy Success Stories · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/Justin%20Math/Math%20Academy%20Success%20Stories.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a053c810dcd187c143b2f86e/reading-1c7a04fec08db6d777f43d5bbaa41cba6eaa3c478289f6c9907e783209e57cc0.md)
 - MTS Interview Riemann Hypothesis · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/Justin%20Math/MTS%20Interview%20Riemann%20Hypothesis.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/cc3a30f82e5364e92a6586c1/reading-3af24a6e6049b7c0958e1977b8a94cbb5929a3ba050e40186b560d80c99b2e28.md)
+- Solving Problems Is Not a Sustainable Stress Reduction Strategy · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/Justin%20Math/988d7966144e1d99e133a569.md)
 - The Learning Revolution Was Never Waiting for LLMs · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/Justin%20Math/The%20Learning%20Revolution%20Was%20Never%20Waiting%20for%20LLMs.md)
 - What Comes After the Riemann Hypothesis? · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/Justin%20Math/838d3b3eed4edd84877b153d.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/838d3b3eed4edd84877b153d/translation-f87a6a1e90174420e4558af6baf900b5aae21841b3fe88746a28a814f657fc0c.md)
 
@@ -111,5 +113,3 @@
 - 26. THE RIGHT TO DRIVE · [原稿](../../../%E8%AE%A2%E9%98%85/GitHub%E4%BB%93%E5%BA%93/Thoughts%20Memo%20%E7%BF%BB%E8%AF%91%E5%90%88%E9%9B%86/holt/26.%20THE%20RIGHT%20TO%20DRIVE--%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8A%A0%E5%B7%A5--d2f257cf39.md)
 - 26. 分段睡眠 · [原稿](../../../%E8%AE%A2%E9%98%85/GitHub%E4%BB%93%E5%BA%93/Thoughts%20Memo%20%E7%BF%BB%E8%AF%91%E5%90%88%E9%9B%86/woz/prose/science-of-sleep/26.%20%E5%88%86%E6%AE%B5%E7%9D%A1%E7%9C%A0--%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8A%A0%E5%B7%A5--4634a0e993.md)
 - 27. 法律、年轻人与性 · [原稿](../../../%E8%AE%A2%E9%98%85/GitHub%E4%BB%93%E5%BA%93/Thoughts%20Memo%20%E7%BF%BB%E8%AF%91%E5%90%88%E9%9B%86/holt/27.%20%E6%B3%95%E5%BE%8B%E3%80%81%E5%B9%B4%E8%BD%BB%E4%BA%BA%E4%B8%8E%E6%80%A7--%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8A%A0%E5%B7%A5--9c5b42019b.md)
-- 27. 睡眠的功能 · [原稿](../../../%E8%AE%A2%E9%98%85/GitHub%E4%BB%93%E5%BA%93/Thoughts%20Memo%20%E7%BF%BB%E8%AF%91%E5%90%88%E9%9B%86/woz/prose/science-of-sleep/27.%20%E7%9D%A1%E7%9C%A0%E7%9A%84%E5%8A%9F%E8%83%BD--%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8A%A0%E5%B7%A5--df9cf67041.md)
-- 28. 我们可以做些什么 · [原稿](../../../%E8%AE%A2%E9%98%85/GitHub%E4%BB%93%E5%BA%93/Thoughts%20Memo%20%E7%BF%BB%E8%AF%91%E5%90%88%E9%9B%86/holt/28.%20%E6%88%91%E4%BB%AC%E5%8F%AF%E4%BB%A5%E5%81%9A%E4%BA%9B%E4%BB%80%E4%B9%88--%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8A%A0%E5%B7%A5--d60d353891.md)

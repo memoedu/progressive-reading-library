@@ -2,7 +2,7 @@
 
 [原站](<https://michaelnotebook.com/tag/quantum.html>)
 
--   [Working notes on the Dirac equation](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/410a49a21d91fe28b230c9b2/reading-c7266d5c9253e68ae9b4b249dc837d0a736173815292b4f71dd563ae3934dc99.md>) 2021-11-19
+-   [狄拉克方程研究笔记｜Working notes on the Dirac equation](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/410a49a21d91fe28b230c9b2/reading-c7266d5c9253e68ae9b4b249dc837d0a736173815292b4f71dd563ae3934dc99.md>) 2021-11-19
 -   [Discovery fiction for quantum teleportation](<https://twitter.com/michael_nielsen/status/1132063254849527808>) 2019-05-24
 -   **[Quantum Country](<https://quantum.country/>)** (Andy Matuschak and Michael Nielsen) 2019-03-19
 -   [What does the quantum state mean?](<https://cognitivemedium.com/qm-interpretation>) 2018-12-13

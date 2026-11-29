@@ -3,19 +3,19 @@
 [原站](<https://michaelnotebook.com/tag/display.html>)
 
 -   [Projects timeline](<https://michaelnotebook.com/projects_timeline/>) 2026-08-05
--   [The Unimagined Good](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0dae77ef6ab134c98b8c745d/reading-ea9c2aaf23f12636fa510d838828e9d64b283d7b7b9be500daa8c8114f27c2b2.md>) (Michael Nielsen) 2026-07-31
--   [Notes on Tanya M. Luhrmann's book 'How God Becomes Real'](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/16e5266afbc673163abe141c/reading-d5e8f60d2630e37ba2738c80ec54bade5f845d84f656b373a352e6ce06586e4c.md>) (Michael Nielsen) 2026-05-07
--   [Developing creative identity](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c5a472ba340251d69e60e200/reading-554edef00c3ebfab8a10ecb081b9171261f17e6b48cb5b62f3704ed0f9457c9f.md>) (Michael Nielsen) 2026-03-25
--   [Which Future?](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a6f1b1f843264918ac15d3b2/reading-bcc7ffe2b6bf43ba9e521e57679cb7a801416d76e81e64f71be2bb570d4715b2.md>) (Michael Nielsen) 2026-02-17
+-   [未曾想象的善｜The Unimagined Good](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0dae77ef6ab134c98b8c745d/reading-ea9c2aaf23f12636fa510d838828e9d64b283d7b7b9be500daa8c8114f27c2b2.md>) (Michael Nielsen) 2026-07-31
+-   [关于 Tanya M. Luhrmann 著作《上帝如何成为真实》的笔记｜Notes on Tanya M. Luhrmann’s book ‘How God Becomes Real’](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/16e5266afbc673163abe141c/reading-d5e8f60d2630e37ba2738c80ec54bade5f845d84f656b373a352e6ce06586e4c.md>) (Michael Nielsen) 2026-05-07
+-   [培养创造者身份认同｜Developing creative identity](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c5a472ba340251d69e60e200/reading-554edef00c3ebfab8a10ecb081b9171261f17e6b48cb5b62f3704ed0f9457c9f.md>) (Michael Nielsen) 2026-03-25
+-   [哪一种未来？｜Which Future](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a6f1b1f843264918ac15d3b2/reading-bcc7ffe2b6bf43ba9e521e57679cb7a801416d76e81e64f71be2bb570d4715b2.md>) (Michael Nielsen) 2026-02-17
 -   [Personal Library](<https://michaelnotebook.com/michaelhome/library/gallery/>) 2025-09-01
--   [The Sacrifices We Choose to Make](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/70b75373e35d41b9a5cd0dc9/reading-537f1b123ef03cfa0dcec0825ec248794871ffa3b1ade269d5e2e34fb6cda149.md>) (Michael Nielsen) 2025-07-13
--   [Notes on deep atheism](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/38304ca20f7f32d8c49698f9/reading-24d688decbca7594e854fed505e6c49516c146e57894f195c3daa0b1fba17b67.md>) (Michael Nielsen) 2025-05-19
--   [ASI existential risk: reconsidering alignment as a goal](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fe397464a2cc107bf9e71549/reading-87bd8abaff3d2b93a28e0e94b32981edf66cfe0a704d99b3c18fa75a004b60d5.md>) (Michael Nielsen) 2025-04-18
--   [How to be a wise optimist about science and technology?](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/acc8de3da388e9dd37959ce1/reading-47eede86da83f390bd3b2b1c415f4bf04319e541095f728099ed7f86acb73d21.md>) 2024-12-01
--   [Notes on Existential Risk from Artificial Superintelligence](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ed1dd4f90c742ecd93acc5a7/reading-fad09a940271ba3855c56bdf5fdb0dcaf33d651f0ff9c2c6a07379837d5bbdeb.md>) 2023-09-18
+-   [我们选择作出的牺牲｜The Sacrifices We Choose to Make](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/70b75373e35d41b9a5cd0dc9/reading-537f1b123ef03cfa0dcec0825ec248794871ffa3b1ade269d5e2e34fb6cda149.md>) (Michael Nielsen) 2025-07-13
+-   [关于深层无神论的笔记｜Notes on deep atheism](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/38304ca20f7f32d8c49698f9/reading-24d688decbca7594e854fed505e6c49516c146e57894f195c3daa0b1fba17b67.md>) (Michael Nielsen) 2025-05-19
+-   [人工超级智能（ASI）的生存风险：重新审视以对齐为目标｜ASI existential risk reconsidering alignment as a goal](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fe397464a2cc107bf9e71549/reading-87bd8abaff3d2b93a28e0e94b32981edf66cfe0a704d99b3c18fa75a004b60d5.md>) (Michael Nielsen) 2025-04-18
+-   [如何理智地对科学与技术保持乐观？｜How to be a wise optimist about science and technology](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/acc8de3da388e9dd37959ce1/reading-47eede86da83f390bd3b2b1c415f4bf04319e541095f728099ed7f86acb73d21.md>) 2024-12-01
+-   [关于人工超级智能所带来的生存风险的笔记｜Notes on Existential Risk from Artificial Superintelligence](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ed1dd4f90c742ecd93acc5a7/reading-fad09a940271ba3855c56bdf5fdb0dcaf33d651f0ff9c2c6a07379837d5bbdeb.md>) 2023-09-18
 -   [A Vision of Metascience: An Engine of Improvement for the Social Processes of Science](<https://scienceplusplus.org/metascience/index.html>) (Michael Nielsen and Kanjun Qiu) 2022-10-18
--   [Notes on Effective Altruism](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/76e5dc70f67c3040914c8191/reading-59ae62a2a9b691f98618f5edafb571cd1a31cfdc3f1cbad9f2a6c2b35f64c688.md>) 2022-06-02
--   [Cosmos: working notes, 1](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e82720f0caa376736ccb2e2b/reading-dfeecd6091b31c780969a408e2a1114f9cab96225f5cd42fad855fa77ec3f594.md>) 2022-02-16
+-   [关于有效利他主义的笔记｜Notes on Effective Altruism](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/76e5dc70f67c3040914c8191/reading-59ae62a2a9b691f98618f5edafb571cd1a31cfdc3f1cbad9f2a6c2b35f64c688.md>) 2022-06-02
+-   [宇宙：工作笔记第1篇｜Cosmos working notes, 1](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e82720f0caa376736ccb2e2b/reading-dfeecd6091b31c780969a408e2a1114f9cab96225f5cd42fad855fa77ec3f594.md>) 2022-02-16
 -   [The trouble in comparing different approaches to science funding](<https://scienceplusplus.org/trouble_with_rcts/index.html>) (Michael Nielsen and Kanjun Qiu) 2022-02-09
 -   [Maps of Matter](<https://futureofmatter.com/maps_of_matter.html>) 2021-02-01
 -   [How can we develop transformative tools for thought?](<https://numinous.productions/ttft/>) (Andy Matuschak and Michael Nielsen) 2019-10-03

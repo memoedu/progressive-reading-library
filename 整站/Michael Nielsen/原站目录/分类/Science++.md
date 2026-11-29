@@ -8,11 +8,11 @@
 -   [Interview with David Zierler for the Caltech Heritage Project](<https://heritageproject.caltech.edu/interviews-updates/michael-nielsen>) (Michael Nielsen and David Zierler) 2022-11-25
 -   [Michael Nielsen: Metascience, How To Improve Science, Open Science (Benjamin Yeoh's podcast)](<https://www.thendobetter.com/arts/2022/11/15/michael-nielsen-metascience-how-to-improve-science-open-science-podcast>) (Michael Nielsen and Benjamin Yeoh) 2022-11-16
 -   **[A Vision of Metascience: An Engine of Improvement for the Social Processes of Science](<https://scienceplusplus.org/metascience/index.html>)** (Michael Nielsen and Kanjun Qiu) 2022-10-18
--   [Email thoughts on metascience](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/de01b18071b549bdeb1a2d16/reading-786d97d193e766f1df23ca79a0b6e98506e78007cc8ed089b63622d473c54ca7.md>) 2022-07-18
+-   [邮件中关于元科学的思考｜Email thoughts on metascience](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/de01b18071b549bdeb1a2d16/reading-786d97d193e766f1df23ca79a0b6e98506e78007cc8ed089b63622d473c54ca7.md>) 2022-07-18
 -   [Working notes on the role of vision papers in basic science](<https://scienceplusplus.org/visions/index.html>) 2022-05-28
 -   **[The trouble in comparing different approaches to science funding](<https://scienceplusplus.org/trouble_with_rcts/index.html>)** (Michael Nielsen and Kanjun Qiu) 2022-02-09
 -   [In what sense is the science of science a science?](<https://scienceplusplus.org/what_is_sos/index.html>) 2022-01-13
--   [Surprising things believed by extraordinary scientists](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/689fd5e5822d39801aafcf9e/reading-259bcb9f908c85c4d765e25ad99edf2902819282839d7a581d18bc263d649b71.md>) 2022-01-01
+-   [杰出科学家所相信的那些令人惊讶的事｜Surprising things believed by extraordinary scientists](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/689fd5e5822d39801aafcf9e/reading-259bcb9f908c85c4d765e25ad99edf2902819282839d7a581d18bc263d649b71.md>) 2022-01-01
 -   [Spencer Greenberg: Scientific Progress and Political Feedback Loops with Michael Nielsen](<https://clearerthinkingpodcast.com/episode/016>) 2020-11-25
 -   **[Science is getting less bang for its buck](<https://www.theatlantic.com/science/archive/2018/11/diminishing-returns-science/575665/>)** (Patrick Collison and Michael Nielsen) 2018-11-15
 -   [Open science now!](<https://www.ted.com/talks/michael_nielsen_open_science_now>) 2011-11-01

@@ -2,13 +2,13 @@
 
 [原站](<https://michaelnotebook.com/tag/tft.html>)
 
--   **[Developing creative identity](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c5a472ba340251d69e60e200/reading-554edef00c3ebfab8a10ecb081b9171261f17e6b48cb5b62f3704ed0f9457c9f.md>)** (Michael Nielsen) 2026-03-25
--   [Using memory systems to memorize text passages](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e547bf341f16b81565201700/reading-c05ecaf63a08ddbd998a79fb8b377de8fe5924fc0f261f08db95ac59cad83d50.md>) 2023-12-05
--   [How I use memory systems](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/4b0b52a8754f790138094df3/reading-e2044e11b67869e4c3ed9471ad62245f7def9d5b5801b3df419969e1044a8738.md>) 2023-07-20
--   [How to make memory systems widespread?](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/effba4d13c158e8e3d340086/reading-f270eee650ca8090e44998a82dbdae3790cc960346ec75d3601d54e0a9160d50.md>) 2023-02-13
--   [Discovery fiction](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7095b7d88db3aca3469628f5/reading-5c8926cc1aac4867a86e8ba073f4d4d3615acb448ed66aa43058e644cf502dbc.md>) 2023-01-03
--   [Building a better memory system](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/bae4682790433f87635423da/reading-0fbedbb2c2c15915aa0142effc7a305df14658f10e5b62527d96169edbf5bbeb.md>) 2022-11-22
--   [How to use a personal website to enhance your ability to think and create?](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b3e34ca29fb25198a7dd89f0/reading-83f45afa6059e07ffbaa1a1ae4b9278aa53be8e83955e854ea2e6b9c2130a5e3.md>) 2021-10-11
+-   **[培养创造者身份认同｜Developing creative identity](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c5a472ba340251d69e60e200/reading-554edef00c3ebfab8a10ecb081b9171261f17e6b48cb5b62f3704ed0f9457c9f.md>)** (Michael Nielsen) 2026-03-25
+-   [利用记忆系统记忆文本段落｜Using memory systems to memorize text passages](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e547bf341f16b81565201700/reading-c05ecaf63a08ddbd998a79fb8b377de8fe5924fc0f261f08db95ac59cad83d50.md>) 2023-12-05
+-   [我如何使用记忆系统｜How I use memory systems](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/4b0b52a8754f790138094df3/reading-e2044e11b67869e4c3ed9471ad62245f7def9d5b5801b3df419969e1044a8738.md>) 2023-07-20
+-   [如何让记忆系统得到广泛应用？｜How to make memory systems widespread](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/effba4d13c158e8e3d340086/reading-f270eee650ca8090e44998a82dbdae3790cc960346ec75d3601d54e0a9160d50.md>) 2023-02-13
+-   [发现小说｜Discovery fiction](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7095b7d88db3aca3469628f5/reading-5c8926cc1aac4867a86e8ba073f4d4d3615acb448ed66aa43058e644cf502dbc.md>) 2023-01-03
+-   [构建更好的记忆系统｜Building a better memory system](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/bae4682790433f87635423da/reading-0fbedbb2c2c15915aa0142effc7a305df14658f10e5b62527d96169edbf5bbeb.md>) 2022-11-22
+-   [如何利用个人网站提升思考与创造能力？｜How to use a personal website to enhance your ability to think and create](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b3e34ca29fb25198a7dd89f0/reading-83f45afa6059e07ffbaa1a1ae4b9278aa53be8e83955e854ea2e6b9c2130a5e3.md>) 2021-10-11
 -   **[How can we develop transformative tools for thought?](<https://numinous.productions/ttft/>)** (Andy Matuschak and Michael Nielsen) 2019-10-03
 -   [Discovery fiction for Hindu-Arabic numerals](<https://twitter.com/michael_nielsen/status/1174420006907473920>) 2019-09-18
 -   **[Quantum Country](<https://quantum.country/>)** (Andy Matuschak and Michael Nielsen) 2019-03-19

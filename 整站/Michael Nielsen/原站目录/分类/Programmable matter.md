@@ -2,7 +2,7 @@
 
 [原站](<https://michaelnotebook.com/tag/fom.html>)
 
--   [How is AI impacting science?](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/59d2e640b6848af628218351/reading-152854ed981ad1bcf9211ce59b0ce60f42eef17579c7a1c027d59b5da3b38e3c.md>) 2023-05-14
+-   [AI 正在如何影响科学？｜How is AI impacting science](<../../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/59d2e640b6848af628218351/reading-152854ed981ad1bcf9211ce59b0ce60f42eef17579c7a1c027d59b5da3b38e3c.md>) 2023-05-14
 -   [On the role of design in science (Twitter thread)](<https://twitter.com/michael_nielsen/status/1530577220992872448>) 2022-05-28
 -   [What's more fundamental than the laws of physics? (Twitter thread)](<https://twitter.com/michael_nielsen/status/1377793211431673857>) 2021-04-01
 -   **[Maps of Matter](<https://futureofmatter.com/maps_of_matter.html>)** 2021-02-01

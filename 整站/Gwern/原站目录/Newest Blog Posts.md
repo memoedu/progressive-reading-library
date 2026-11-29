@@ -4,7 +4,7 @@
 
 -   [LLM Time Travel Visualization](<../../../%E5%8E%9F%E7%A8%BF/de3679faa6d8365f5d57dd05/27accd82b5e2d52da64af18dd17d849f381f3be99c7e334e821571189552fa48.md>)
 
--   [Face Recognition Training App](<../../../%E5%8E%9F%E7%A8%BF/9777618bab7bbf4c62ae0817/a10f21e9925964cd62813e5e6586d535496ad5d66fe77e36282e344a87fccd1d.md>)
+-   [“人脸识别训练应用”，作者：Gwern｜“Face Recognition Training App”, by Gwern](<../../../%E5%8E%9F%E7%A8%BF/9777618bab7bbf4c62ae0817/a10f21e9925964cd62813e5e6586d535496ad5d66fe77e36282e344a87fccd1d.md>)
 
 -   [Better Fiction via Retcon Planning](<../../../%E5%8E%9F%E7%A8%BF/4632daf366a9cc24f0bca7d1/003fc3219a0d13b06f14ef404128d57a5b3a5badf93ffde8be5b3d293f68740d.md>)
 

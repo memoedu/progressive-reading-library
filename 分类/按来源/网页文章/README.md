@@ -1,0 +1,127 @@
+# 网页文章
+
+第 1 / 38 页，共 3,746 条来源记录。
+
+[下一页](2.md)
+
+
+## a16z.com
+
+- AI 为什么会拯救世界 · [原稿](../../../AI%20and%20future/AI%20%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%9A%E6%8B%AF%E6%95%91%E4%B8%96%E7%95%8C.md)
+
+## blog.alexewerlof.com
+
+- Coding is NOT solved · [原稿](../../../%E5%8E%9F%E7%A8%BF/0308da670e2689fb7afd8ca9/3a9d34f1b6934f79ac2c01d6605a12a302f60372f8be4900025ea24770bc77cd.md)
+
+## blog.samaltman.com
+
+- The Gentle Singularity · [原稿](../../../%E5%8E%9F%E7%A8%BF/2bc0d4251ea0868f58cb8dbd/5a68f3949027c249e0351daec35e9d3471e18c3feb57f1edbc95dd2de3274c0f.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2bc0d4251ea0868f58cb8dbd/reading-bc32216c9edcce8386c85e3672dbebe75c499523209c42b2dfcb0e078f4ebc79.md)
+
+## books.trinket.io
+
+- Computer Programming | Think Java · [原稿](../../../%E5%8E%9F%E7%A8%BF/2ccfc5836cdaf63f8139d76c/0b2511b799e69d58e6644384748873e0e0ba443e93330fb1700d7c245aadc72f.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2ccfc5836cdaf63f8139d76c/reading-1c7e3d6e2cea6eb4f4680e82df8d0cbb9239d53b281ebca163e37f38d4638883.md)
+
+## borretti.me
+
+- When The Future Doesn’t Need Us · [原稿](../../../%E5%8E%9F%E7%A8%BF/28996efdc96c0bdbf1d724aa/0223fd0fc3eb001a0b4f1296580d447f1793b06f13565e4e8aba9745ba7de844.md)
+
+## cs-plan.com
+
+- BrownCS0300 · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/BrownCS0300.md)
+- BrownCSCI1260 · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/PL/%E7%BC%96%E8%AF%91%E8%AF%AD%E8%A8%80%E8%AE%BE%E8%AE%A1%E5%92%8C%E7%A8%8B%E5%BA%8F%E5%88%86%E6%9E%90/BrownCSCI1260.md)
+- CINTA · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E6%95%B0%E5%AD%A6%E8%BF%9B%E9%98%B6/CINTA.md)
+- CornellCS3110 · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/PL/%E5%87%BD%E6%95%B0%E5%BC%8F%E7%BC%96%E7%A8%8B/CornellCS3110.md)
+- DL · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/DL.md)
+- end · [原稿](../../../cs-plan-full/end.md)
+- HarvardCS50 · [原稿](../../../cs-plan-full/CS%E5%9F%BA%E7%A1%80/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AF%BC%E8%AE%BA/HarvardCS50.md)
+- index · [原稿](../../../cs-plan-full/index.md)
+- ITOC · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E8%AE%A1%E7%AE%97%E7%90%86%E8%AE%BA/ITOC.md)
+- MIT6.5840 · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/Systems/%E5%88%86%E5%B8%83%E5%BC%8F%E7%B3%BB%E7%BB%9F/MIT6.5840.md)
+- MIT6.S1810 · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/Systems/OS/MIT6.S1810.md)
+- MITGSLA · [原稿](../../../cs-plan-full/CS%E5%9F%BA%E7%A1%80/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80/MITGSLA.md)
+- MordernCompilerImpl · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/PL/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/MordernCompilerImpl.md)
+- Network · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/Network.md)
+- OS · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/Systems/OS/OS.md)
+- OSTEP · [原稿](../../../cs-plan-full/books/OSTEP.md)
+- Probability · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E6%95%B0%E5%AD%A6%E8%BF%9B%E9%98%B6/Probability.md)
+- Security · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AE%89%E5%85%A8/Security.md)
+- todo · [原稿](../../../cs-plan-full/todo.md)
+- UCBCS161 · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AE%89%E5%85%A8/%E7%BB%BC%E5%90%88/UCBCS161.md)
+- UCBCS162 · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/Systems/OS/UCBCS162.md)
+- UCBCS168 · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/UCBCS168.md)
+- UCBCS170 · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E7%AE%97%E6%B3%95%E8%BF%9B%E9%98%B6/UCBCS170.md)
+- UCBCS188 · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/UCBCS188.md)
+- UCBCS61A · [原稿](../../../cs-plan-full/CS%E5%9F%BA%E7%A1%80/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/UCBCS61A.md)
+- UCBCS61B · [原稿](../../../cs-plan-full/CS%E5%9F%BA%E7%A1%80/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E7%AE%97%E6%B3%95%E5%9F%BA%E7%A1%80/UCBCS61B.md)
+- UCBCS61C · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/UCBCS61C.md)
+- UCBDM · [原稿](../../../cs-plan-full/CS%E5%9F%BA%E7%A1%80/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80/UCBDM.md)
+- UMEECS498 · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/UMEECS498.md)
+- version · [原稿](../../../cs-plan-full/version.md)
+- 书籍推荐 · [原稿](../../../cs-plan-full/%E4%B9%A6%E7%B1%8D%E6%8E%A8%E8%8D%90.md)
+- 基础编程资源汇总 · [原稿](../../../cs-plan-full/CS%E5%9F%BA%E7%A1%80/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/%E5%9F%BA%E7%A1%80%E7%BC%96%E7%A8%8B%E8%B5%84%E6%BA%90%E6%B1%87%E6%80%BB.md)
+- 导览 · [原稿](../../../cs-plan-full/%E5%9F%BA%E7%A1%80%E6%B7%B1%E5%85%A5/%E5%AF%BC%E8%A7%88.md)
+- 导览 · [原稿](../../../cs-plan-full/CS%E5%9F%BA%E7%A1%80/%E5%AF%BC%E8%A7%88.md)
+- 工具与策略 · [原稿](../../../cs-plan-full/CS%E5%9F%BA%E7%A1%80/%E5%B7%A5%E5%85%B7%E4%B8%8E%E7%AD%96%E7%95%A5.md)
+- 计算机速成课 · [原稿](../../../cs-plan-full/CS%E5%9F%BA%E7%A1%80/%E8%AF%BE%E7%A8%8B%E6%8E%A8%E8%8D%90/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AF%BC%E8%AE%BA/%E8%AE%A1%E7%AE%97%E6%9C%BA%E9%80%9F%E6%88%90%E8%AF%BE.md)
+- 贡献方式及要求 · [原稿](../../../cs-plan-full/%E8%B4%A1%E7%8C%AE%E6%96%B9%E5%BC%8F%E5%8F%8A%E8%A6%81%E6%B1%82.md)
+
+## csdiy.wiki
+
+- 15445 · [原稿](../../../csdiy-full/%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F/15445.md)
+- 15445.en · [原稿](../../../csdiy-full/%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F/15445.en.md)
+- 15462 · [原稿](../../../csdiy-full/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6/15462.md)
+- 15462.en · [原稿](../../../csdiy-full/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6/15462.en.md)
+- 15799 · [原稿](../../../csdiy-full/%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F/15799.md)
+- 15799.en · [原稿](../../../csdiy-full/%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F/15799.en.md)
+- 17803 · [原稿](../../../csdiy-full/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/17803.md)
+- 17803.en · [原稿](../../../csdiy-full/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/17803.en.md)
+- 6.006 · [原稿](../../../csdiy-full/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95/6.006.md)
+- 6.006.en · [原稿](../../../csdiy-full/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95/6.006.en.md)
+- 6.042J · [原稿](../../../csdiy-full/%E6%95%B0%E5%AD%A6%E8%BF%9B%E9%98%B6/6.042J.md)
+- 6.042J.en · [原稿](../../../csdiy-full/%E6%95%B0%E5%AD%A6%E8%BF%9B%E9%98%B6/6.042J.en.md)
+- 6.046 · [原稿](../../../csdiy-full/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95/6.046.md)
+- 6.046.en · [原稿](../../../csdiy-full/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95/6.046.en.md)
+- 6031 · [原稿](../../../csdiy-full/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/6031.md)
+- 6031.en · [原稿](../../../csdiy-full/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/6031.en.md)
+- AICS · [原稿](../../../csdiy-full/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%B3%BB%E7%BB%9F/AICS.md)
+- AICS.en · [原稿](../../../csdiy-full/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%B3%BB%E7%BB%9F/AICS.en.md)
+- Algo · [原稿](../../../csdiy-full/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95/Algo.md)
+- Algo.en · [原稿](../../../csdiy-full/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95/Algo.en.md)
+- AUT1400 · [原稿](../../../csdiy-full/%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8/cpp/AUT1400.md)
+- AUT1400.en · [原稿](../../../csdiy-full/%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8/cpp/AUT1400.en.md)
+- CA · [原稿](../../../csdiy-full/%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/CA.md)
+- CA.en · [原稿](../../../csdiy-full/%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/CA.en.md)
+- Cambridge-Semantics · [原稿](../../../csdiy-full/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%88%86%E6%9E%90/Cambridge-Semantics.md)
+- Cambridge-Semantics.en · [原稿](../../../csdiy-full/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%88%86%E6%9E%90/Cambridge-Semantics.en.md)
+- CMake · [原稿](../../../csdiy-full/%E5%BF%85%E5%AD%A6%E5%B7%A5%E5%85%B7/CMake.md)
+- CMake.en · [原稿](../../../csdiy-full/%E5%BF%85%E5%AD%A6%E5%B7%A5%E5%85%B7/CMake.en.md)
+- CMU10-414 · [原稿](../../../csdiy-full/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%B3%BB%E7%BB%9F/CMU10-414.md)
+- CMU10-414.en · [原稿](../../../csdiy-full/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%B3%BB%E7%BB%9F/CMU10-414.en.md)
+- CMU10-708 · [原稿](../../../csdiy-full/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E8%BF%9B%E9%98%B6/CMU10-708.md)
+- CMU10-708.en · [原稿](../../../csdiy-full/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E8%BF%9B%E9%98%B6/CMU10-708.en.md)
+- CMU11-667 · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/CMU11-667.md)
+- CMU11-667.en · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/CMU11-667.en.md)
+- CMU11-711 · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/CMU11-711.md)
+- CMU11-711.en · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/CMU11-711.en.md)
+- CMU11-785 · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/CMU11-785.md)
+- CMU11-785.en · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/CMU11-785.en.md)
+- CMU11-868 · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/CMU11-868.md)
+- CMU11-868.en · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/CMU11-868.en.md)
+- CMU15-779 · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/CMU15-779.md)
+- CMU15-779.en · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/CMU15-779.en.md)
+- convex · [原稿](../../../csdiy-full/%E6%95%B0%E5%AD%A6%E8%BF%9B%E9%98%B6/convex.md)
+- convex.en · [原稿](../../../csdiy-full/%E6%95%B0%E5%AD%A6%E8%BF%9B%E9%98%B6/convex.en.md)
+- CS106B_CS106X · [原稿](../../../csdiy-full/%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8/cpp/CS106B_CS106X.md)
+- CS106B_CS106X.en · [原稿](../../../csdiy-full/%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8/cpp/CS106B_CS106X.en.md)
+- CS106L · [原稿](../../../csdiy-full/%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8/cpp/CS106L.md)
+- CS106L.en · [原稿](../../../csdiy-full/%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8/cpp/CS106L.en.md)
+- CS110 · [原稿](../../../csdiy-full/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/CS110.md)
+- CS110.en · [原稿](../../../csdiy-full/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/CS110.en.md)
+- CS110L · [原稿](../../../csdiy-full/%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8/Rust/CS110L.md)
+- CS110L.en · [原稿](../../../csdiy-full/%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8/Rust/CS110L.en.md)
+- CS122 · [原稿](../../../csdiy-full/%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F/CS122.md)
+- CS122.en · [原稿](../../../csdiy-full/%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F/CS122.en.md)
+- CS126 · [原稿](../../../csdiy-full/%E6%95%B0%E5%AD%A6%E8%BF%9B%E9%98%B6/CS126.md)
+- CS126.en · [原稿](../../../csdiy-full/%E6%95%B0%E5%AD%A6%E8%BF%9B%E9%98%B6/CS126.en.md)
+- CS142 · [原稿](../../../csdiy-full/Web%E5%BC%80%E5%8F%91/CS142.md)
+- CS142.en · [原稿](../../../csdiy-full/Web%E5%BC%80%E5%8F%91/CS142.en.md)

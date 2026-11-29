@@ -1,10 +1,11 @@
 # 视频转写
 
-第 1 / 1 页，共 16 条来源记录。
+第 1 / 1 页，共 17 条来源记录。
 
 
 ## www.bilibili.com
 
+- 【零到全栈】2.2-终端与Linux直觉 · [原稿](../../../%E5%8E%9F%E7%A8%BF/c891ec6de38a3593c38a7b9c/c7569068cb3174ed0e1ba699e49c48a8ac11334c04f1fb2cc697561f94879e84.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c891ec6de38a3593c38a7b9c/reading-b13144422b8a5c6bdf3c4c62895154a88a8056b93f886971fa3fa7210df4efdc.md)
 - 对谢赛宁的7小时马拉松访谈：世界模型、逃出硅谷、反OpenAI、AMI Labs、两次拒绝Ilya、杨立昆、李飞飞和42 · [原稿](../../../%E5%8E%9F%E7%A8%BF/899dcd081c15b5d6fa001892/d260c7062a5748bf9aefb54a1ebfdc49ffb3f5c4f2dc064a757625ed724b7e0b.md)
 - 软件发布与运维 \[14-Raw/26生成式软件工程/NJU\] · [原稿](../../../%E5%8E%9F%E7%A8%BF/57230c873fe2f186b5760165/1ff36071d447f32bcfc6c657299410cba9c6ebd8f1f78e072ad888dab662a93d.md)
 

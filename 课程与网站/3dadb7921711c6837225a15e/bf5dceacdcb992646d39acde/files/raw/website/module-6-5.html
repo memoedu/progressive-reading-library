@@ -1,0 +1,268 @@
+<blockquote><p>把文件版的存储系统换成数据库的版本</p></blockquote><hr/><h2 id="这一节的目标">这一节的目标</h2><p>上一节我们已经学习了 <code>SQLite</code> 数据库的用法，但是我们的 <code>zero-to-tech</code> 项目现在还没有用上 SQLite，仍然是在用 <code>history.json</code> 这个文件在承担存储的职责。这一节，就可以换成用 SQLite 做存储了。</p><p>这一节我们要改造一下 <code>zero-to-tech</code> 这个项目，但是<strong>只动存储层</strong>：会需要改动不少 python 代码，但<strong>不会破坏接口约定</strong>（<code>/api/analyze</code> 和 <code>/api/history</code> 对老调用方的行为不变），前端也就"毫无察觉"，因此也不需要改前端代码。</p><hr/><h2 id="先给-mainpy-分层">先给 main.py 分层</h2><p>“把存储层换成数据库”，听着像一件事，落到代码里其实是好几处。我们把 <code>backend/main.py</code> 打开，从头到尾扫一遍，看一看这个文件目前做了哪些事情。</p><p>这个文件现在也就几十行，看着是一整块。但仔细看，它里面已经住着<strong>三种不同的职责</strong>：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#f92672">import</span> json                                     <span style="color:#75715e"># ← 存储</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">from</span> datetime <span style="color:#f92672">import</span> datetime, timezone          <span style="color:#75715e"># ← 业务（时间戳是 analyze 生成的）</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>app <span style="color:#f92672">=</span> FastAPI()                                 <span style="color:#75715e"># ← 启动/配置区，不归这三层</span>
+</span></span><span style="display:flex"><span><span style="color:#75715e"># ... CORS ...</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>HISTORY_FILE <span style="color:#f92672">=</span> <span style="color:#e6db74">"history.json"</span>                   <span style="color:#75715e"># ← 存储</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">load_history</span>(): <span style="color:#f92672">...</span>                         <span style="color:#75715e"># ← 存储</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">save_record</span>(record): <span style="color:#f92672">...</span>                    <span style="color:#75715e"># ← 存储</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">@app.get</span>(<span style="color:#e6db74">"/api/profile"</span>)                        <span style="color:#75715e"># ← 接口</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">get_profile</span>():<span style="color:#f92672">...</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">score_label</span>(score):<span style="color:#f92672">...</span>                      <span style="color:#75715e"># ← 业务</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">@app.post</span>(<span style="color:#e6db74">"/api/analyze"</span>)                       <span style="color:#75715e"># ← 接口</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">analyze</span>(req: AnalyzeRequest):
+</span></span><span style="display:flex"><span>    text <span style="color:#f92672">=</span> req<span style="color:#f92672">.</span>text                             <span style="color:#75715e"># ← 业务</span>
+</span></span><span style="display:flex"><span>    score <span style="color:#f92672">=</span> round(SnowNLP(text)<span style="color:#f92672">.</span>sentiments, <span style="color:#ae81ff">2</span>)  <span style="color:#75715e"># ← 业务</span>
+</span></span><span style="display:flex"><span>    result <span style="color:#f92672">=</span> { <span style="color:#f92672">...</span> }                            <span style="color:#75715e"># ← 业务</span>
+</span></span><span style="display:flex"><span>    save_record(result)                         <span style="color:#75715e">#   （接口层喊一声存储层）</span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> result
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">@app.get</span>(<span style="color:#e6db74">"/api/history"</span>)                        <span style="color:#75715e"># ← 接口</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">history</span>():
+</span></span><span style="display:flex"><span>    records <span style="color:#f92672">=</span> load_history()                    <span style="color:#75715e"># ← 存储？</span>
+</span></span><span style="display:flex"><span>    records<span style="color:#f92672">.</span>reverse()                           <span style="color:#75715e"># ← 存储？</span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> records[:<span style="color:#ae81ff">10</span>]                         <span style="color:#75715e"># ← 存储？</span>
+</span></span></code></pre></div><p>三层各管各的：</p><ul><li><strong>接口层</strong>——对接前端的 API（<code>@app.post</code> / <code>@app.get</code>），管的是"接收什么、响应什么"；</li><li><strong>业务层</strong>——算情感分、算拼音、把结果拼成一条记录，管的是"这件事本身怎么做"；</li><li><strong>存储层</strong>——所有跟"东西存在哪儿、怎么存、怎么取"打交道的代码。</li></ul><p>目前这三层的代码都放在 <code>main.py</code>，在项目还小的时候这么做是没问题的，不一定要分开成不同的文件，因为分层分的是职责，不是文件。</p><p>但是，还有个小问题，看 <code>/api/history</code> 里那三行：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span>records <span style="color:#f92672">=</span> load_history()   <span style="color:#75715e"># 读出全部</span>
+</span></span><span style="display:flex"><span>records<span style="color:#f92672">.</span>reverse()          <span style="color:#75715e"># 倒序</span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">return</span> records[:<span style="color:#ae81ff">10</span>]        <span style="color:#75715e"># 切前 10 条</span>
+</span></span></code></pre></div><p>“读出全部、倒过来、切前十”——这是<strong>取数据的手法</strong>，是地地道道存储层的活儿，可它现在长在接口函数里。可以看出来我们此前写的 <code>main.py</code> 文件，代码的分层设计并不清晰。</p><p>分层设计不清晰的代价就是，当我们要改项目背后的存储的时候，因为这个接口函数里直接写了与存储相关的三行代码，我们不得不伸手去改这个接口函数（因为<strong>换成数据库之后，这三行会变成一句 SQL</strong>）。所以，在真正的做存储层的切换之前，我们值得先对 <code>main.py</code> 中的代码做一次小型的重构。</p><hr/><h2 id="重构方案">重构方案</h2><p>在之前学习前端的时候，我们也做过重构，基本思路就是重新划分代码职责，用一种更易于管理的方式组织代码。我们的 <code>main.py</code> 也可以按照分层思想进行重构，把代码拆成多个文件，再用 <code>import</code> 把它们的依赖关系写进代码里。</p><p>重构还有一条铁律要记住：<strong>功能一点都不能变。</strong> 重构只挪位置、不改行为，跑出来但凡有一点不一样，就说明搬错了。这条铁律其实不是额外的纪律，<strong>它就是"重构"这个词的定义</strong>——业内对重构的定义是：在不改变外部可观察行为的前提下，调整代码的内部结构。行为一变，就不叫重构了。（所以严格说，这一节的第二步"把文件换成 SQLite"<strong>不算重构</strong>，那是换实现；只有第一步的搬家、以及后面把 <code>10</code> 改成参数，才是重构。）</p><p>此外，不要为了重构而重构，现在 main.py 中的代码比较少，接口层和业务层就那么几行，而且今天一行都不用改；真正要动的只有存储层，它今天整个要被换掉。这种情况下把业务层和接口层拆开几乎换不来任何好处，只会多增加一些来回跳转的成本，而把存储层拆开就很值得。</p><p>所以比较合适的方案是只把存储层单独拆出来一个文件，拆完之后是这样两个文件：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-text" data-lang="text"><span style="display:flex"><span>backend/
+</span></span><span style="display:flex"><span>  main.py       ← 接口层 ＋ 业务层：对外的门，和"这件事怎么算"
+</span></span><span style="display:flex"><span>  storage.py    ← 存储层：数据存在哪儿、怎么存、怎么取
+</span></span></code></pre></div><p>那什么时候才该给业务层也开一个文件？<strong>等它也长到"我们一眼看不出它的边界在哪"的时候。</strong> 6.2 那一节我们给业务层换过一次分析内核（从写死的占位值切换到 snownlp），那次没拆文件也很轻松，因为要换的东西就窝在一个函数里。但今天要换的存储层，是散落在文件各处的，<strong>边界看不见了，才需要用文件把它框出来</strong>。</p><p>再说文件名。文件名为什么叫 <code>storage.py</code>，因为这一层的职责就是存储，无论是用文件实现还是用 SQLite 实现，哪怕以后改了别的存储实现，它的职责不会变。给边界起名字，要用<strong>职责</strong>起名字，不用<strong>实现</strong>来起名字。这和 <code>save_record()</code>、<code>get_history()</code> 是一个道理：这两个函数名里，也没有"file"或"SQL"这些字眼。</p><p>这么一通分析，今天要干的活儿就清楚了，分<strong>两步</strong>：</p><ol><li><strong>搬家</strong>——把存储层原样搬进 <code>storage.py</code>。<strong>功能一点不变</strong>，存储还是用 <code>history.json</code>；</li><li><strong>装修</strong>——把 <code>storage.py</code> 整个换成 SQLite 版。<code>main.py</code> 几乎不用碰。</li></ol><blockquote><p>为什么非要分两步、不能一边搬一边改？因为<strong>搬坏了和改坏了，是两种完全不同的问题</strong>。搬完先跑一遍，如果一切没变，说明搬对了；装修之后再跑一遍，如果坏了，那一定是装修弄的。一次只做一件事，出了问题范围就小，这也是一个很值钱的习惯。</p><p>而且这两件事<strong>性质本来就不一样</strong>：搬家是重构，行为必须不变，所以它<strong>自带一把尺子</strong>——跑一遍，不一样就是错了；装修是换实现，行为本来就该变，<strong>它没有这把尺子</strong>。混在一起做，那把尺子就废了：跑出来不对，我们根本分不清是搬错了还是换错了。</p></blockquote><hr/><h2 id="第一步搬家功能零变化">第一步：搬家（功能零变化）</h2><p>在 <code>backend/</code> 里新建一个 <code>storage.py</code>，把 <code>main.py</code> 里所有属于存储层的东西<strong>原样剪切</strong>过来：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#75715e"># backend/storage.py</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">import</span> json
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>HISTORY_FILE <span style="color:#f92672">=</span> <span style="color:#e6db74">"history.json"</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">load_history</span>():
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">try</span>:
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">with</span> open(HISTORY_FILE, <span style="color:#e6db74">"r"</span>, encoding<span style="color:#f92672">=</span><span style="color:#e6db74">"utf-8"</span>) <span style="color:#66d9ef">as</span> f:
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">return</span> json<span style="color:#f92672">.</span>load(f)
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">except</span> <span style="color:#a6e22e">FileNotFoundError</span>:
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">return</span> []
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">save_record</span>(record):
+</span></span><span style="display:flex"><span>    records <span style="color:#f92672">=</span> load_history()
+</span></span><span style="display:flex"><span>    records<span style="color:#f92672">.</span>append(record)
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">with</span> open(HISTORY_FILE, <span style="color:#e6db74">"w"</span>, encoding<span style="color:#f92672">=</span><span style="color:#e6db74">"utf-8"</span>) <span style="color:#66d9ef">as</span> f:
+</span></span><span style="display:flex"><span>        json<span style="color:#f92672">.</span>dump(records, f, ensure_ascii<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>, indent<span style="color:#f92672">=</span><span style="color:#ae81ff">2</span>)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">get_history</span>():
+</span></span><span style="display:flex"><span>    records <span style="color:#f92672">=</span> load_history()
+</span></span><span style="display:flex"><span>    records<span style="color:#f92672">.</span>reverse()
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> records[:<span style="color:#ae81ff">10</span>]
+</span></span></code></pre></div><p>前两个函数是<strong>一个字没改</strong>地搬过来的。最后那个 <code>get_history</code> 是一个新定义的函数，它里面写的就是我们前面说的那三行职责定义不清晰的部分，现在我们把它们从接口函数里搬到了真正应该属于它的位置，原样包成一个函数。注意连那个写死的 数字 <code>10</code> 都照抄了过来，<strong>搬家就是搬家，一个字都不改。</strong></p><p>再回到 <code>main.py</code>。这一侧要做四件事：</p><ol><li>顶上把 <code>import json</code> 换成 <code>from storage import save_record, get_history</code>；</li><li>删掉 <code>HISTORY_FILE</code>、<code>load_history</code>、<code>save_record</code> 这三样（它们已经在 <code>storage.py</code> 里了）；</li><li><code>/api/history</code> 瘦身成一句 <code>return get_history()</code>；</li><li><strong>其余一个字都不动。</strong></li></ol><p><code>from datetime import datetime, timezone</code> <strong>要留着</strong>：时间戳是 <code>analyze</code> 生成的，那是业务层的活儿，不跟着搬家。</p><p>搬完之后的 <code>main.py</code>，完整长如下这样，<strong>对着核一遍，别搬串了</strong>：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#75715e"># backend/main.py</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">from</span> fastapi <span style="color:#f92672">import</span> FastAPI
+</span></span><span style="display:flex"><span><span style="color:#f92672">from</span> fastapi.middleware.cors <span style="color:#f92672">import</span> CORSMiddleware
+</span></span><span style="display:flex"><span><span style="color:#f92672">from</span> pydantic <span style="color:#f92672">import</span> BaseModel
+</span></span><span style="display:flex"><span><span style="color:#f92672">from</span> pypinyin <span style="color:#f92672">import</span> lazy_pinyin, Style
+</span></span><span style="display:flex"><span><span style="color:#f92672">from</span> snownlp <span style="color:#f92672">import</span> SnowNLP
+</span></span><span style="display:flex"><span><span style="color:#f92672">from</span> datetime <span style="color:#f92672">import</span> datetime, timezone
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">from</span> storage <span style="color:#f92672">import</span> save_record, get_history      <span style="color:#75715e"># ← 新增：跟存储层打交道，只经过这一行</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>app <span style="color:#f92672">=</span> FastAPI()
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>app<span style="color:#f92672">.</span>add_middleware(
+</span></span><span style="display:flex"><span>    CORSMiddleware,
+</span></span><span style="display:flex"><span>    allow_origins<span style="color:#f92672">=</span>[<span style="color:#e6db74">"http://localhost:3000"</span>],
+</span></span><span style="display:flex"><span>    allow_methods<span style="color:#f92672">=</span>[<span style="color:#e6db74">"GET"</span>, <span style="color:#e6db74">"POST"</span>],
+</span></span><span style="display:flex"><span>)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>profile <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex"><span>    <span style="color:#e6db74">"heroTitle"</span>: <span style="color:#e6db74">"关于我"</span>,
+</span></span><span style="display:flex"><span>    <span style="color:#e6db74">"heroSubtitle"</span>: <span style="color:#e6db74">"项目，创意，灵感，心得，我的作品"</span>,
+</span></span><span style="display:flex"><span>    <span style="color:#e6db74">"featuredWork"</span>: {
+</span></span><span style="display:flex"><span>        <span style="color:#e6db74">"kicker"</span>: <span style="color:#e6db74">"作品"</span>,
+</span></span><span style="display:flex"><span>        <span style="color:#e6db74">"title"</span>: <span style="color:#e6db74">"文字实验室"</span>,
+</span></span><span style="display:flex"><span>        <span style="color:#e6db74">"copy"</span>: <span style="color:#e6db74">"拼音和情绪，挖掘中文里的细节"</span>,
+</span></span><span style="display:flex"><span>        <span style="color:#e6db74">"linkLabel"</span>: <span style="color:#e6db74">"打开作品"</span>,
+</span></span><span style="display:flex"><span>    },
+</span></span><span style="display:flex"><span>    <span style="color:#e6db74">"identity"</span>: {
+</span></span><span style="display:flex"><span>        <span style="color:#e6db74">"motto"</span>: <span style="color:#e6db74">"已识乾坤大，尤怜草木青"</span>,
+</span></span><span style="display:flex"><span>        <span style="color:#e6db74">"learning"</span>: <span style="color:#e6db74">"零到全栈"</span>,
+</span></span><span style="display:flex"><span>    },
+</span></span><span style="display:flex"><span>}
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">AnalyzeRequest</span>(BaseModel):
+</span></span><span style="display:flex"><span>    text: str
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">score_label</span>(score):
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">if</span> score <span style="color:#f92672">&gt;=</span> <span style="color:#ae81ff">0.6</span>:
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">return</span> <span style="color:#e6db74">"偏积极"</span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">elif</span> score <span style="color:#f92672">&lt;=</span> <span style="color:#ae81ff">0.4</span>:
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">return</span> <span style="color:#e6db74">"偏消极"</span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">else</span>:
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">return</span> <span style="color:#e6db74">"中性"</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">@app.get</span>(<span style="color:#e6db74">"/api/profile"</span>)
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">get_profile</span>():
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> profile
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">@app.post</span>(<span style="color:#e6db74">"/api/analyze"</span>)
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">analyze</span>(req: AnalyzeRequest):
+</span></span><span style="display:flex"><span>    text <span style="color:#f92672">=</span> req<span style="color:#f92672">.</span>text
+</span></span><span style="display:flex"><span>    score <span style="color:#f92672">=</span> round(SnowNLP(text)<span style="color:#f92672">.</span>sentiments, <span style="color:#ae81ff">2</span>)
+</span></span><span style="display:flex"><span>    result <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex"><span>        <span style="color:#e6db74">"text"</span>: text,
+</span></span><span style="display:flex"><span>        <span style="color:#e6db74">"score"</span>: score,
+</span></span><span style="display:flex"><span>        <span style="color:#e6db74">"label"</span>: score_label(score),
+</span></span><span style="display:flex"><span>        <span style="color:#e6db74">"pinyin"</span>: <span style="color:#e6db74">" "</span><span style="color:#f92672">.</span>join(lazy_pinyin(text, style<span style="color:#f92672">=</span>Style<span style="color:#f92672">.</span>TONE)),
+</span></span><span style="display:flex"><span>        <span style="color:#e6db74">"created_at"</span>: datetime<span style="color:#f92672">.</span>now(timezone<span style="color:#f92672">.</span>utc)<span style="color:#f92672">.</span>isoformat(timespec<span style="color:#f92672">=</span><span style="color:#e6db74">"seconds"</span>),
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>    save_record(result)
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> result
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#a6e22e">@app.get</span>(<span style="color:#e6db74">"/api/history"</span>)
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">history</span>():
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> get_history()
+</span></span></code></pre></div><p>改完之后，如果启动应用，访问文字实验室、访问 <code>/api/history</code>，看到的效果和改之前完全一样，那就说明重构成功了。然后我们再分析一下这次改动之后，两个文件之间是怎么共同工作的。</p><p>首先，在通过 <code>fastapi dev</code> 启动应用的时候，<code>uvicorn</code> 还是只会去找 <code>main.py</code>, 但是因为下面这一行 <code>import</code>，就让 <code>storage.py</code> 文件成功被加载了：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#f92672">from</span> storage <span style="color:#f92672">import</span> save_record, get_history
+</span></span></code></pre></div><p>可以看出来 Python 的 import 很朴素，因为 <code>storage.py</code> 和 <code>main.py</code> 在同一个目录里，所以写 <code>from storage import save_record</code> 就能找到，不用写路径，不用写 <code>.py</code>。</p><p>也就是因为这个原因，<code>storage.py</code> 一定要建在 <code>backend/</code> 目录下，和 main.py 两个文件得在一块儿才行。</p><hr/><h2 id="职责真的分干净了吗">职责真的分干净了吗？</h2><p>文件拆开了，代码也各就各位，看上去挺整齐。但<strong>整齐从来不是重构的目的</strong>。</p><p>回头想一想我们为什么要做这次重构——不是为了让代码好看，是为了<strong>让每一层只管自己该管的事</strong>。分层的价值就在于，如果哪天要换某一层，只动那一层，别人不受牵连。今天我们马上就要换存储层，指望的正是这个。</p><p>所以，判断一次重构做到位了没有，标准不是"文件变多了"“函数变短了”，而是这么一句追问：</p><blockquote><p><strong>这一层里面，还有没有不属于它的东西？</strong></p></blockquote><p>那接下来我们就拿这把尺子，量一量刚拆出来的 <code>storage.py</code>。</p><p><code>storage.py</code> 这一层的职责是存储，也就是 <strong>数据存在哪儿、怎么存进去、怎么取出来。</strong> 除此之外的事，都不该由它操心。</p><p>再逐行看代码：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">get_history</span>():
+</span></span><span style="display:flex"><span>    records <span style="color:#f92672">=</span> load_history()   <span style="color:#75715e"># 把数据取出来   —— 它的事</span>
+</span></span><span style="display:flex"><span>    records<span style="color:#f92672">.</span>reverse()          <span style="color:#75715e"># 新的排前面     —— 它的事（"怎么取"的一部分）</span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> records[:<span style="color:#ae81ff">10</span>]        <span style="color:#75715e"># 只给 10 条     —— ？</span>
+</span></span></code></pre></div><p>前两行没有疑问。第三行得停一下。它是不是把<strong>两件事捏在了一起</strong>？</p><ul><li><strong>“切一刀，只给一部分”</strong> 这个动作——是存储层的活儿没错（等会儿换成数据库，它就是那句 <code>LIMIT</code>）；</li><li><strong>“切在 10 这个位置”</strong> 这个决定——<strong>这应该是它管的事吗？</strong></li></ul><p>想两个场景：</p><ul><li>哪天业务需求改了，想在手机上显示的时候取出来 20 条——照现在这个写法，我们得去改 <code>storage.py</code>。可它是管"数据存储"的，<strong>凭什么把一次取多少条这个事情交给它管理？</strong></li><li>反过来问：<code>storage.py</code> 需要知道什么时候取 10 条什么时候取 20 条吗？知道用户是在手机上看还是在电脑上看吗？——<strong>不知道，也不该知道。</strong></li></ul><p>所以答案很清楚：<strong>动作归存储层，决定归调用方。</strong> 这个数字不属于这一层，它属于调用它的那一层。存储层该说的话只有一句——“你要几条，我给几条”。</p><p><strong>那就把这个数字的决定权交出去。</strong> <code>storage.py</code> 里，把写死的数字换成一个参数：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">get_history</span>(limit):
+</span></span><span style="display:flex"><span>    records <span style="color:#f92672">=</span> load_history()
+</span></span><span style="display:flex"><span>    records<span style="color:#f92672">.</span>reverse()
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> records[:limit]
+</span></span></code></pre></div><p><code>main.py</code> 这一侧，由调用方把数字传给它：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#a6e22e">@app.get</span>(<span style="color:#e6db74">"/api/history"</span>)
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">history</span>():
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> get_history(<span style="color:#ae81ff">10</span>)
+</span></span></code></pre></div><p>这样改完之后，功能一点没变，还是最近 10 条，跑一遍结果一模一样；变的只是<strong>这个决定归谁管</strong>。</p><p>这同样是一次重构，搬家挪的是代码的位置，而这一次挪的是决定的归属。看似只是挪了一个数字，但背后其实是关于职责的划分。</p><hr/><h2 id="第二步装修把文件存储换成-sqlite">第二步：装修（把文件存储换成 SQLite）</h2><p>现在 <code>storage.py</code> 是一个独立的、边界清清楚楚的文件。但是它目前还是在使用文件版的存储系统。接下来我们就要给它换成 SQLite 的存储方式。</p><p>这次“装修”，我们要改 6 处代码，<strong>全在 <code>storage.py</code> 里面</strong></p><table><thead><tr><th>#</th><th>现在（文件版）</th><th>改成（数据库版）</th></tr></thead><tbody><tr><td>1</td><td><code>import json</code></td><td><code>import sqlite3</code></td></tr><tr><td>2</td><td><code>HISTORY_FILE = "history.json"</code></td><td><code>DB_FILE</code> ＋ 一个 <code>get_conn()</code></td></tr><tr><td>3</td><td>（文件时代没有这一步）</td><td><code>init_db()</code>：启动时<strong>建表</strong></td></tr><tr><td>4</td><td><code>save_record</code>：读全部 + 追加 + 整个写回</td><td>一句 <code>INSERT</code></td></tr><tr><td>5</td><td><code>get_history</code>：全量读 + 倒序 + 切片</td><td>一句 <code>SELECT … ORDER BY … LIMIT</code></td></tr><tr><td>6</td><td><code>load_history</code></td><td><strong>删掉</strong>（数据库不需要"整份读出来"）</td></tr></tbody></table><p>下面一处一处来</p><h3 id="第-1-处换-import">第 1 处：换 import</h3><p>把 <code>storage.py</code> 顶上这一行：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#f92672">import</span> json
+</span></span></code></pre></div><p>换成：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#f92672">import</span> sqlite3
+</span></span></code></pre></div><p>换成数据库就不需要再和硬盘上的 .json 文件打交道了。</p><h3 id="第-2-处从文件名到连接">第 2 处：从"文件名"到"连接"</h3><p>用 json 文件做存储的时候，入口就是一个文件名，<code>open()</code> 一下就能读写：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span>HISTORY_FILE <span style="color:#f92672">=</span> <span style="color:#e6db74">"history.json"</span>
+</span></span></code></pre></div><p>而 <code>SQLite</code> 是一个 <code>.db</code> 文件，程序得先通过 <code>sqlite3</code>** 连上**它。所以这一处不是简单换个常量，而是多出一个新概念——把上面那一行，换成下面这一段：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span>DB_FILE <span style="color:#f92672">=</span> <span style="color:#e6db74">"history.db"</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">get_conn</span>():
+</span></span><span style="display:flex"><span>    conn <span style="color:#f92672">=</span> sqlite3<span style="color:#f92672">.</span>connect(DB_FILE)
+</span></span><span style="display:flex"><span>    conn<span style="color:#f92672">.</span>row_factory <span style="color:#f92672">=</span> sqlite3<span style="color:#f92672">.</span>Row      <span style="color:#75715e"># 让查询结果带上列名（默认是元组）</span>
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> conn
+</span></span></code></pre></div><p>中间 <code>row_factory</code> 那行值得说一句。上一节我们在试验田里查出来的每一行都是元组，比如 <code>(1, '肖申克的救赎', '英语', '1994-09-23', ...)</code>——<strong>光有值，没有名</strong>。加上这一行之后，查出来的每一行就带上了列名，可以直接用 <code>dict(row)</code> 转成一个<strong>带字段名的字典</strong>，而这正好就是要回给前端的 JSON 形状。等会儿第 5 处就会用到它。</p><p>注意 <code>get_conn()</code> 是个<strong>函数</strong>，它定义了如何连接数据库。下面每个函数需要连接数据库的时候就调用它、用完 <code>close()</code>——<strong>用的时候开门、用完关门</strong>，这是最简单也最不容易出错的写法。</p><h3 id="第-3-处建表">第 3 处：建表</h3><p>这一处比较特殊：<strong>文件版里没有对应的代码，是数据库多出来的一步。</strong></p><p>往文件里写，格式想怎么定就怎么定，写之前不用跟谁打招呼；而关系型数据库是<strong>先定表结构、再往里放数据</strong>的。所以多一个"确保表在"的函数。</p><p>紧接着 <code>get_conn()</code> 下面，新增：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">init_db</span>():
+</span></span><span style="display:flex"><span>    conn <span style="color:#f92672">=</span> get_conn()
+</span></span><span style="display:flex"><span>    cur <span style="color:#f92672">=</span> conn<span style="color:#f92672">.</span>cursor()
+</span></span><span style="display:flex"><span>    cur<span style="color:#f92672">.</span>execute(<span style="color:#e6db74">"""
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    CREATE TABLE IF NOT EXISTS history (
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        id INTEGER PRIMARY KEY AUTOINCREMENT,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        text TEXT,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        score REAL,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        label TEXT,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        pinyin TEXT,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        created_at TEXT
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    )
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    """</span>)
+</span></span><span style="display:flex"><span>    conn<span style="color:#f92672">.</span>commit()
+</span></span><span style="display:flex"><span>    conn<span style="color:#f92672">.</span>close()
+</span></span></code></pre></div><p>上一节我们已经学过了如何建表，这里只是换了表名和字段，<code>id</code> 依旧是自增主键。<code>CREATE TABLE IF NOT EXISTS</code> 这个写法的意思是如果还没有这个表就建，如果这个表已经在了就跳过了。</p><h3 id="第-4-处save_record-换成-sql-的写法">第 4 处：<code>save_record</code> 换成 SQL 的写法</h3><p>文件版的 <code>save_record</code> 是"读出整个文件 → 内存里追加一条 → 整个写回"三步：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">save_record</span>(record):
+</span></span><span style="display:flex"><span>    records <span style="color:#f92672">=</span> load_history()
+</span></span><span style="display:flex"><span>    records<span style="color:#f92672">.</span>append(record)
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">with</span> open(HISTORY_FILE, <span style="color:#e6db74">"w"</span>, encoding<span style="color:#f92672">=</span><span style="color:#e6db74">"utf-8"</span>) <span style="color:#66d9ef">as</span> f:
+</span></span><span style="display:flex"><span>        json<span style="color:#f92672">.</span>dump(records, f, ensure_ascii<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>, indent<span style="color:#f92672">=</span><span style="color:#ae81ff">2</span>)
+</span></span></code></pre></div><p>用 SQLite 的实现就是通过 SQL 的 <code>INSERT</code> 语句来操作：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">save_record</span>(record):
+</span></span><span style="display:flex"><span>    conn <span style="color:#f92672">=</span> get_conn()
+</span></span><span style="display:flex"><span>    cur <span style="color:#f92672">=</span> conn<span style="color:#f92672">.</span>cursor()
+</span></span><span style="display:flex"><span>    cur<span style="color:#f92672">.</span>execute(
+</span></span><span style="display:flex"><span>        <span style="color:#e6db74">"INSERT INTO history (text, score, label, pinyin, created_at) VALUES (?, ?, ?, ?, ?)"</span>,
+</span></span><span style="display:flex"><span>        [record[<span style="color:#e6db74">"text"</span>], record[<span style="color:#e6db74">"score"</span>], record[<span style="color:#e6db74">"label"</span>], record[<span style="color:#e6db74">"pinyin"</span>], record[<span style="color:#e6db74">"created_at"</span>]],
+</span></span><span style="display:flex"><span>    )
+</span></span><span style="display:flex"><span>    conn<span style="color:#f92672">.</span>commit()
+</span></span><span style="display:flex"><span>    conn<span style="color:#f92672">.</span>close()
+</span></span></code></pre></div><p>中间那句 <code>INSERT</code> 就是往表中插入数据的 SQL，注意所有的值都没有直接拼进 SQL 里，而是用 <code>?</code> 占位、把值放进后面那个列表交给 <code>execute</code>——这就是上一节立下的防 SQL 注入的规矩。</p><p>还有个细节值得说一句：<strong>时间戳沿用 Python 生成的那一份。</strong> 上一节我们用的是 SQLite 自带的 <code>datetime('now')</code>，图的是省事；而这里我们没有依赖 SQLite 自己的时间函数，而是用了 Python 生成的时间。</p><h3 id="第-5-处get_history三行变一句">第 5 处：<code>get_history</code>——三行变一句</h3><p>文件版的 <code>get_history</code> 是"全量读 → 倒序 → 切片"三行：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">get_history</span>(limit):
+</span></span><span style="display:flex"><span>    records <span style="color:#f92672">=</span> load_history()
+</span></span><span style="display:flex"><span>    records<span style="color:#f92672">.</span>reverse()
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> records[:limit]
+</span></span></code></pre></div><p>现在换成 SQL 版：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">get_history</span>(limit):
+</span></span><span style="display:flex"><span>    conn <span style="color:#f92672">=</span> get_conn()
+</span></span><span style="display:flex"><span>    cur <span style="color:#f92672">=</span> conn<span style="color:#f92672">.</span>cursor()
+</span></span><span style="display:flex"><span>    rows <span style="color:#f92672">=</span> cur<span style="color:#f92672">.</span>execute(
+</span></span><span style="display:flex"><span>        <span style="color:#e6db74">"SELECT * FROM history ORDER BY created_at DESC LIMIT ?"</span>,
+</span></span><span style="display:flex"><span>        [limit],
+</span></span><span style="display:flex"><span>    )<span style="color:#f92672">.</span>fetchall()
+</span></span><span style="display:flex"><span>    conn<span style="color:#f92672">.</span>close()
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    records <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">for</span> row <span style="color:#f92672">in</span> rows:
+</span></span><span style="display:flex"><span>        records<span style="color:#f92672">.</span>append(dict(row))
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> records
+</span></span></code></pre></div><p>看点有四个：</p><ul><li>文件版要自己动手做的三件事（全量读、自己倒序、自己切片），现在<strong>一句 SQL 全包了</strong>。</li><li>连 <code>LIMIT</code> 后面那个数字都走占位符 <code>[limit]</code>。<strong>值永远走 <code>?</code>，没有例外</strong>——这条规矩的价值就在于，我们不必每次都停下来判断“这个值危不危险”，一律照办就不会漏；</li><li>末尾的 <code>.fetchall()</code> 上一节讲过，凡是需要拿到数据作为结果的就要写它；</li><li>最后那个循环里的 <code>dict(row)</code>，可以把数据库查回来的内容直接当 JSON 回给前端。</li></ul><blockquote><p><strong>别被 <code>fetchall</code> 里的 “all” 骗了。</strong> 这个"all"不是表里全部的数据，而是 SQL 语句查回来的全部的数据，如果 SQL 的 limit 是 10，那么就只会 fetch 到 10 条。</p></blockquote><h3 id="第-6-处把-load_history-删掉">第 6 处：把 <code>load_history</code> 删掉</h3><p>这个函数现在没人调用了：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">load_history</span>():
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">try</span>:
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">with</span> open(HISTORY_FILE, <span style="color:#e6db74">"r"</span>, encoding<span style="color:#f92672">=</span><span style="color:#e6db74">"utf-8"</span>) <span style="color:#66d9ef">as</span> f:
+</span></span><span style="display:flex"><span>            <span style="color:#66d9ef">return</span> json<span style="color:#f92672">.</span>load(f)
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">except</span> <span style="color:#a6e22e">FileNotFoundError</span>:
+</span></span><span style="display:flex"><span>        <span style="color:#66d9ef">return</span> []
+</span></span></code></pre></div><p><strong>整个删掉。</strong> “把整份数据读进内存"这个动作，从今天起再也不需要了。</p><h3 id="对一下换完的-storagepy">对一下：换完的 storage.py</h3><p>六处都改完，<code>storage.py</code> 应该长这样。对着核一遍，别漏别错：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#75715e"># backend/storage.py</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">import</span> sqlite3
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>DB_FILE <span style="color:#f92672">=</span> <span style="color:#e6db74">"history.db"</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">get_conn</span>():
+</span></span><span style="display:flex"><span>    conn <span style="color:#f92672">=</span> sqlite3<span style="color:#f92672">.</span>connect(DB_FILE)
+</span></span><span style="display:flex"><span>    conn<span style="color:#f92672">.</span>row_factory <span style="color:#f92672">=</span> sqlite3<span style="color:#f92672">.</span>Row
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> conn
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">init_db</span>():
+</span></span><span style="display:flex"><span>    conn <span style="color:#f92672">=</span> get_conn()
+</span></span><span style="display:flex"><span>    cur <span style="color:#f92672">=</span> conn<span style="color:#f92672">.</span>cursor()
+</span></span><span style="display:flex"><span>    cur<span style="color:#f92672">.</span>execute(<span style="color:#e6db74">"""
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    CREATE TABLE IF NOT EXISTS history (
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        id INTEGER PRIMARY KEY AUTOINCREMENT,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        text TEXT,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        score REAL,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        label TEXT,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        pinyin TEXT,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        created_at TEXT
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    )
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    """</span>)
+</span></span><span style="display:flex"><span>    conn<span style="color:#f92672">.</span>commit()
+</span></span><span style="display:flex"><span>    conn<span style="color:#f92672">.</span>close()
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">save_record</span>(record):
+</span></span><span style="display:flex"><span>    conn <span style="color:#f92672">=</span> get_conn()
+</span></span><span style="display:flex"><span>    cur <span style="color:#f92672">=</span> conn<span style="color:#f92672">.</span>cursor()
+</span></span><span style="display:flex"><span>    cur<span style="color:#f92672">.</span>execute(
+</span></span><span style="display:flex"><span>        <span style="color:#e6db74">"INSERT INTO history (text, score, label, pinyin, created_at) VALUES (?, ?, ?, ?, ?)"</span>,
+</span></span><span style="display:flex"><span>        [record[<span style="color:#e6db74">"text"</span>], record[<span style="color:#e6db74">"score"</span>], record[<span style="color:#e6db74">"label"</span>], record[<span style="color:#e6db74">"pinyin"</span>], record[<span style="color:#e6db74">"created_at"</span>]],
+</span></span><span style="display:flex"><span>    )
+</span></span><span style="display:flex"><span>    conn<span style="color:#f92672">.</span>commit()
+</span></span><span style="display:flex"><span>    conn<span style="color:#f92672">.</span>close()
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">get_history</span>(limit):
+</span></span><span style="display:flex"><span>    conn <span style="color:#f92672">=</span> get_conn()
+</span></span><span style="display:flex"><span>    cur <span style="color:#f92672">=</span> conn<span style="color:#f92672">.</span>cursor()
+</span></span><span style="display:flex"><span>    rows <span style="color:#f92672">=</span> cur<span style="color:#f92672">.</span>execute(
+</span></span><span style="display:flex"><span>        <span style="color:#e6db74">"SELECT * FROM history ORDER BY created_at DESC LIMIT ?"</span>,
+</span></span><span style="display:flex"><span>        [limit],
+</span></span><span style="display:flex"><span>    )<span style="color:#f92672">.</span>fetchall()
+</span></span><span style="display:flex"><span>    conn<span style="color:#f92672">.</span>close()
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    records <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">for</span> row <span style="color:#f92672">in</span> rows:
+</span></span><span style="display:flex"><span>        records<span style="color:#f92672">.</span>append(dict(row))
+</span></span><span style="display:flex"><span>    <span style="color:#66d9ef">return</span> records
+</span></span></code></pre></div><p>整个文件里，再也找不到 <code>json</code>、<code>open()</code>、<code>history.json</code>——<strong>存储的实现，从文件彻底换成了数据库。</strong></p><p>（这份还不是最终版：这一节结尾的“善后”里，我们还会往 <code>init_db()</code> 里加一行索引。到时候会把最终的样子再贴一次。）</p><h3 id="那-mainpy-呢只多两行">那 main.py 呢？只多两行</h3><p><code>storage.py</code> 整个被换掉了。回头看 <code>main.py</code>——<strong>它只多了两行</strong>，都是为了那个新冒出来的建表动作：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#f92672">from</span> storage <span style="color:#f92672">import</span> init_db, save_record, get_history   <span style="color:#75715e"># ← 这一行：import 里多个 init_db</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>app <span style="color:#f92672">=</span> FastAPI()
+</span></span><span style="display:flex"><span><span style="color:#75715e"># ... CORS 等原有代码，一个字不动 ...</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>init_db()                                               <span style="color:#75715e"># ← 这一行：启动时确保表在</span>
+</span></span></code></pre></div><p>在 <code>storage.py</code> 中定义的函数，通过一行 import 就引入到了 main.py 中。另外，每次启动的时候都执行一次 <code>init_db()</code>，这是为了确保数据库和表都在。正常情况下，只有第一次运行的时候它才会真的建表，以后每次启动都会跳过。</p><hr/><h2 id="验证切换成功">验证切换成功</h2><p>把存储从文件系统换成 SQLite 之后，还需要进行测试来检验我们的存储系统是否切换成功：</p><ul><li>打开文字实验室，分析一句，结果照常出来（前端用的是 <code>/api/analyze</code>，它的路径、请求体、返回字段一个没动，前端自然毫无察觉）；</li><li>请求 <code>/api/history</code> 接口，看到数据库中已经存储有刚才通过文字实验室分析的那行文本。</li></ul><p>上面两步验证通过，也只能说明功能和此前一致（除了 <code>/api/history</code> 的返回里面多出来了一个 <code>id</code> 字段）。如果想看一看数据确实已经被写入到了数据库，还可以用类似 DB Browser 这样的数据库可视化工具打开 <code>backend/history.db</code> 看一看——在 Browse Data 里，刚才那句分析应该已经<strong>躺在表里，<code>id</code> 也自动发好了</strong>。</p><p>顺带一提：<code>/api/history</code> 的返回里现在多了个 <code>id</code> 字段，是因为 <code>SELECT *</code> 把 <code>id</code> 也带了出来。我们此前提到过，往返回里加字段并不破坏约定，所以这个 <code>id</code> 可以让它继续待在返回里，下一节还会用到它。</p><p>还有一件事值得说一句：这一节从头到尾，<strong>我们没有打开过任何一个前端文件</strong>。存储从一个 JSON 文件换成了一个数据库，这是地板下面天翻地覆的改动，可页面上什么都没发生。</p><p>这就是 6.2 那句”<strong>换芯不换壳</strong>"，今天又演了一遍——而且这次演了三层：</p><ul><li><code>/api/analyze</code> 和 <code>/api/history</code> 这两个 <strong>HTTP 接口</strong>没变，所以前端毫无察觉；</li><li><code>save_record()</code> 和 <code>get_history()</code> 这两个<strong>函数</strong>的名字和参数没变，所以 <code>analyze</code> 一个字都不用改；</li><li><code>storage.py</code> 这个<strong>文件</strong>对外的样子没变，所以 <code>main.py</code> 只多了两行。</li></ul><p>同一件事，在接口、函数、文件三个尺度上各成立了一次。<strong>只要边界立得住，边界后面的东西就可以整个换掉。</strong> 模块 7 我们还会再用一次这个红利——那时候要换的是 SQLite 本身。</p><hr/><h2 id="善后四件事">善后四件事</h2><p><strong>其一：数据不进 Git。</strong> 所以 <code>.gitignore</code> 中需要加一行：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-text" data-lang="text"><span style="display:flex"><span>backend/*.db
+</span></span></code></pre></div><p>道理：数据是<strong>运行时产生的</strong>，每台机器、每个环境都该有自己的数据，它和代码不是一类东西。</p><p>这已经是我们立的第三条同类规矩了——前两条是"依赖不进"（<code>node_modules</code>、<code>.venv</code>）和"产物不进"（<code>out</code>、<code>.next</code>）。这三条合起来到底意味着什么，等模块 7 我们把项目搬上服务器、在一台全新的机器上 <code>git pull</code> 完的那一刻，会看得特别清楚。</p><p><strong>其二：<code>history.json</code> 退役。</strong> 直接删掉就可以了。真实项目里“<strong>数据迁移</strong>”是一门正经手艺，老的数据一条都不能丢、格式还得对上。但毕竟我们项目还没上线，里面的历史数据也不值钱，从零开始最干净也最省事儿。</p><p><strong>其三：认识一下 ORM。</strong> 真实项目里，很多人不直接手写 SQL，而是用 <strong>ORM</strong>（比如 Python 的 <code>SQLAlchemy</code>），它的做法是把表包装成 Python 对象来操作，由框架帮自动生成 SQL。这个东西我们没有用到（我们这两句 SQL，手写反而更清楚），我也不打算展开讲，在这里提出来你知道就行。</p><p><strong>其四：给 <code>created_at</code> 建一个索引。</strong> 上一节讲索引的时候立过一条原则——<strong>经常拿来排序、或经常拿来筛选的列，才值得建索引</strong>。回头看我们这张 <code>history</code>：每次查历史都是 <code>ORDER BY created_at DESC</code>，<code>created_at</code> 正是那种"天天拿来排序"的列，这是标准的建索引场景。</p><p>那就建。回到 <code>storage.py</code> 的 <code>init_db()</code>，在建表语句后面再加一句：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span>    cur<span style="color:#f92672">.</span>execute(<span style="color:#e6db74">"CREATE INDEX IF NOT EXISTS idx_history_created ON history(created_at)"</span>)
+</span></span></code></pre></div><p><code>IF NOT EXISTS</code> 还是老搭档：第一次启动的时候建，以后跳过。名字 <code>idx_history_created</code> 是个惯例写法——<code>idx_表名_列名</code>，一眼看得出它是给谁建的。</p><p>加完这一行，<code>init_db()</code> 的最终样子是这样（<code>storage.py</code> 里其余的函数都不用再动）：</p><div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none" tabindex="0"><code class="language-python" data-lang="python"><span style="display:flex"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">init_db</span>():
+</span></span><span style="display:flex"><span>    conn <span style="color:#f92672">=</span> get_conn()
+</span></span><span style="display:flex"><span>    cur <span style="color:#f92672">=</span> conn<span style="color:#f92672">.</span>cursor()
+</span></span><span style="display:flex"><span>    cur<span style="color:#f92672">.</span>execute(<span style="color:#e6db74">"""
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    CREATE TABLE IF NOT EXISTS history (
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        id INTEGER PRIMARY KEY AUTOINCREMENT,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        text TEXT,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        score REAL,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        label TEXT,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        pinyin TEXT,
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">        created_at TEXT
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    )
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">    """</span>)
+</span></span><span style="display:flex"><span>    cur<span style="color:#f92672">.</span>execute(<span style="color:#e6db74">"CREATE INDEX IF NOT EXISTS idx_history_created ON history(created_at)"</span>)
+</span></span><span style="display:flex"><span>    conn<span style="color:#f92672">.</span>commit()
+</span></span><span style="display:flex"><span>    conn<span style="color:#f92672">.</span>close()
+</span></span></code></pre></div><p>改完记得让后端重启一次，索引才会真的建出来。</p><p><strong>建完去看一眼。</strong> 用 DB Browser 打开 <code>history.db</code>，在 Database Structure 那一栏展开——<code>history</code> 表下面多了个 <strong>Indices</strong>，<code>idx_history_created</code> 就挂在那儿。6.4 我们讲了半天"在正表旁边，多存一份按时间排好序的目录"，那时候它只是个比喻；现在，<strong>它是一个你能点开、能看见的东西了</strong>。</p><p>不过我们这张表目前数据量不大，全表扫一遍比眨眼还快，所以建了之后无法察觉速度的提升，甚至 SQLite 的优化器可能压根不会用这个索引，因为走索引还得再回表拿数据，还不如直接扫。索引真正开始省时间，得是几十万、几百万条的时候。</p><p>我们建这个索引主要是为了让大家感受如何为一个表创建索引。但是 6.4 那条原则不能忘，我们应该<strong>只给经常排序、经常筛选的列建索引，别每个字段都建</strong>。一张表挂十几个索引的事真有人干，查是快了点，但写的时候能慢到让人受不了。</p><hr/><h2 id="还差一步让历史分到每个人">还差一步：让历史“分到每个人”</h2><p>存储层升级完成，历史稳稳落进了 <code>history.db</code>。但它现在还是<strong>全站一份</strong>——所有访客的记录混在一张表里，<code>/api/history</code> 查的是所有用户的记录。</p><p>下一节我们会讲如何通过会话<strong>让每个访客只看到自己的记录</strong>。</p><hr/><p><a href="/zero-to-fullstack/lessons/module-6-4/">← 上一节：模块 6.4 数据库正传</a> | <a href="/zero-to-fullstack/lessons/module-6-6/">下一节：模块 6.6 状态与会话 →</a></p>

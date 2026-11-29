@@ -36,7 +36,7 @@
 
 -   [The Meta-LW Doomsday Argument](<../../../%E5%8E%9F%E7%A8%BF/20f806d56a62fe7127e025b1/0fe65dd1c58bbec870a532378bf92028a3efe55edf50099932ab695969afaab1.md>)
 
--   [AI Cannibalism Can Be Good](<../../../%E5%8E%9F%E7%A8%BF/f8a8a445e956093543fcee88/d64b8c2473ccbb15c6c008bd1d8b3a33a818fe7cb34d47244dba078659b71bd2.md>)
+-   [AI 同类相食未必是件坏事｜AI Cannibalism Can Be Good](<../../../%E5%8E%9F%E7%A8%BF/f8a8a445e956093543fcee88/d64b8c2473ccbb15c6c008bd1d8b3a33a818fe7cb34d47244dba078659b71bd2.md>)
 
 -   [Area Man Angry AI Not Silver Bullet](<../../../%E5%8E%9F%E7%A8%BF/a615e37fbfb74f96ff6053b8/845ea462a6ef75f3907f12b0763959434b570d9f989eade8e21a73a3f7c72827.md>)
 

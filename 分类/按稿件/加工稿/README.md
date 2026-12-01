@@ -1,12 +1,14 @@
 # 加工稿
 
-第 1 / 23 页，共 2,207 条来源记录。
+第 1 / 23 页，共 2,209 条来源记录。
 
 [下一页](2.md)
 
 
 ## api.github.com
 
+- 第一章 公式 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3016ac97a0b962273fcd5d1b/reading-03dc0934c55de6baeab0749a30fcc2826096a71a2c1606f7a48f94e8a4bf01b3.md)
+- 第一章 观察 (测试) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ef6e6b2c6d78059072e752ad/reading-e18215bb7fa06449769b7d936e386ad6b158e9341e1916ee05ccf2ded7d4c730.md)
 - 阅读与学习 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d4be1ce604a15b3ed0e0848d/reading-c0ec8a0c8687aa9df4c0befdc45040310ebd1debe3f0a2390f1a38592bbf291d.md)
 
 ## blog.samaltman.com
@@ -111,5 +113,3 @@
 - 04连接体 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/98d977b0c913184d15ca191d/reading-edf8eaec9f888069c465f79e67ee3240b4fa5a104493eb72aace93f4c2d86406.md)
 - 04阻尼振动 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/57939ce1991342881f32ad24/reading-e7b6ab7b1939a0afe4f21f166de33506fea5c35924959fd3d98184e2ba80a024.md)
 - 05体积 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c8b226af02c255c4b5652b5a/reading-bc68ac27370e20dd110f9d02b00f873d1055c450d519290166734fe98de2f2e5.md)
-- 05光的折射 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0ae1d3805fbfcf7fa0e245d9/reading-d6cda00868fc6e09b2b646d8085c76c18058c445f79b2fe5c0c45aa9be93fd2b.md)
-- 05典型的场源 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/378ad915b083ebe08a5b14e9/reading-e69c7e7f6e6cf46d9a7ad223a221d225c76b7cabe430bb32c574936fbf65a417.md)

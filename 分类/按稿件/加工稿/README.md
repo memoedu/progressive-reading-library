@@ -1,6 +1,6 @@
 # 加工稿
 
-第 1 / 23 页，共 2,215 条来源记录。
+第 1 / 23 页，共 2,216 条来源记录。
 
 [下一页](2.md)
 
@@ -8,6 +8,7 @@
 ## api.github.com
 
 - 第一章 公式 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3016ac97a0b962273fcd5d1b/reading-03dc0934c55de6baeab0749a30fcc2826096a71a2c1606f7a48f94e8a4bf01b3.md)
+- 第一章 公式 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6a05f5cf59fdf8f3ef1ab70e/reading-18637eed846e5946f2218682d8997d8300bef261a90f8928e920e4ec2a3b6d12.md)
 - 第一章 学习 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7fe922aadb4651e6f8c8a028/reading-721eb2ac59ab05c465d2de860b1a802d3ee12eacfd4fbe0101ee6fea03380c7c.md)
 - 第一章 观察 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8161f344b7c462507ed13231/reading-3ed1c1a6c36cc257b9926d239efffb8594752e943efe3bddcdd81f4e5ddd6ef1.md)
 - 第一章 观察 (测试) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ef6e6b2c6d78059072e752ad/reading-e18215bb7fa06449769b7d936e386ad6b158e9341e1916ee05ccf2ded7d4c730.md)
@@ -112,4 +113,3 @@
 - 04波粒二象性 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/cfe61999db1012666740133a/reading-1fdedbf4782950b4cb89a4120f27f7bf16c402e4c412ea40af5b6e13707b9363.md)
 - 04测量元件的伏安特性曲线 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/1b57b0a772758e882edac4d6/reading-8099feb88b741330d1e107720913338d28582b7b85ee2b7823db5224af5e9a04.md)
 - 04温度 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0e63e8a04313c148c8bdbc6b/reading-497e254cfd49767efbd79ef2de34806aa4200ca07a4c63fdefcb7940573336b4.md)
-- 04电场强度和电场力 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a03b108af605af3bf24833c0/reading-58afb3b7742a32961be044592c4adb8e9bad90aa9f27d7b71b188ef849bcdbb9.md)

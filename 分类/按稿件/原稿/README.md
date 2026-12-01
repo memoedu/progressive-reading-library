@@ -1,6 +1,6 @@
 # 原稿
 
-第 1 / 68 页，共 6,701 条来源记录。
+第 1 / 68 页，共 6,702 条来源记录。
 
 [下一页](2.md)
 
@@ -14,6 +14,7 @@
 - 第一章 公式 · [原稿](../../../%E5%8E%9F%E7%A8%BF/3016ac97a0b962273fcd5d1b/f427d840ddf79ecabf6c47a9d8ff7fde0edac7526af82742d9f274389cb658a0.md)
 - 第一章 观察 (测试) · [原稿](../../../%E5%8E%9F%E7%A8%BF/ef6e6b2c6d78059072e752ad/1fe362ce7aa8f7f388a46de86a6d3876b74c7ddb95118e1204d4af8749ee4b36.md)
 - 第一章 起源 · [原稿](../../../%E5%8E%9F%E7%A8%BF/77fdcb0cfa1fbfeb49146e76/aa30e81f751f5d4a2a64d5f3cff03f831e92886b5025242c92ac5e87c4f2cd4b.md)
+- 第二章 结论 · [原稿](../../../%E5%8E%9F%E7%A8%BF/6f810f138fc192f0bc12ccab/fb0120b55919b6d92df6fa89f40810e1c6636b3c90adb6a9b17d09233ec5147d.md)
 - 阅读与学习 · [原稿](../../../%E5%8E%9F%E7%A8%BF/d4be1ce604a15b3ed0e0848d/e4e61e48266248a5a4a1e566a5b816526a334d1d9fa62f551c4c43711691e87b.md)
 
 ## blog.alexewerlof.com
@@ -118,4 +119,3 @@
 - 04电场强度和电场力 · [原稿](../../../%E5%8E%9F%E7%A8%BF/a03b108af605af3bf24833c0/37b4012fa72bfd006f03103703aee47891993b05ecf4dc2ed066c909c79e571f.md)
 - 04电流激发磁场 · [原稿](../../../%E5%8E%9F%E7%A8%BF/0d33fb133bc0a5d4425b5619/959aae70951f46d57b45251362670deceef18b4601406d8bef582b16fef8a34f.md)
 - 04薛定谔方程 · [原稿](../../../%E5%8E%9F%E7%A8%BF/49a6d75ea838ef9d2304c303/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.md)
-- 04质点组动量定理 · [原稿](../../../%E5%8E%9F%E7%A8%BF/580cf0bf514149fbd4357f0e/c007ed48fa2ef41a4817e8cdfbb85df811ddde9b1514395aa1afcb3eae70e44f.md)

@@ -1,6 +1,6 @@
 # 加工稿
 
-第 1 / 23 页，共 2,210 条来源记录。
+第 1 / 23 页，共 2,211 条来源记录。
 
 [下一页](2.md)
 
@@ -8,6 +8,7 @@
 ## api.github.com
 
 - 第一章 公式 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3016ac97a0b962273fcd5d1b/reading-03dc0934c55de6baeab0749a30fcc2826096a71a2c1606f7a48f94e8a4bf01b3.md)
+- 第一章 学习 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7fe922aadb4651e6f8c8a028/reading-721eb2ac59ab05c465d2de860b1a802d3ee12eacfd4fbe0101ee6fea03380c7c.md)
 - 第一章 观察 (测试) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ef6e6b2c6d78059072e752ad/reading-e18215bb7fa06449769b7d936e386ad6b158e9341e1916ee05ccf2ded7d4c730.md)
 - 第二章 结论 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6f810f138fc192f0bc12ccab/reading-24aef6bfab91a0c05d2b63f921ad53410268cf23949e52e43ef67c1beeeacd9b.md)
 - 阅读与学习 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d4be1ce604a15b3ed0e0848d/reading-c0ec8a0c8687aa9df4c0befdc45040310ebd1debe3f0a2390f1a38592bbf291d.md)
@@ -112,4 +113,3 @@
 - 04薛定谔方程 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/49a6d75ea838ef9d2304c303/reading-413104f48300f363f999e8952f64da9b465e708aa0e9cfbbe718c256d17c91f6.md)
 - 04质点组动量定理 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/580cf0bf514149fbd4357f0e/reading-ccacf3d080daeebad217e82845e68f573693de5cf40541ed20978c7a233c5a3c.md)
 - 04连接体 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/98d977b0c913184d15ca191d/reading-edf8eaec9f888069c465f79e67ee3240b4fa5a104493eb72aace93f4c2d86406.md)
-- 04阻尼振动 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/57939ce1991342881f32ad24/reading-e7b6ab7b1939a0afe4f21f166de33506fea5c35924959fd3d98184e2ba80a024.md)

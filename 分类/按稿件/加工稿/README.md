@@ -1,6 +1,6 @@
 # 加工稿
 
-第 1 / 23 页，共 2,214 条来源记录。
+第 1 / 23 页，共 2,215 条来源记录。
 
 [下一页](2.md)
 
@@ -12,6 +12,7 @@
 - 第一章 观察 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8161f344b7c462507ed13231/reading-3ed1c1a6c36cc257b9926d239efffb8594752e943efe3bddcdd81f4e5ddd6ef1.md)
 - 第一章 观察 (测试) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ef6e6b2c6d78059072e752ad/reading-e18215bb7fa06449769b7d936e386ad6b158e9341e1916ee05ccf2ded7d4c730.md)
 - 第一章 起源 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/77fdcb0cfa1fbfeb49146e76/reading-70025295552e5f219e6cbe87a83499ab73975a7bdf187fbc166abdcb7d38a90e.md)
+- 第二章 后续 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/dce8b1679f1638de06ed0350/reading-bbc1096318f59e16e4adffb96ad5fef73759c1f1e7eae4937474e6a8e7c6632e.md)
 - 第二章 注释 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/48fbd61264875cf543499ceb/reading-fd5c1e4ddec35cd05d7af7e89f516bdfdbe57267d091e332a2bfef43f7e05b6b.md)
 - 第二章 结论 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6f810f138fc192f0bc12ccab/reading-24aef6bfab91a0c05d2b63f921ad53410268cf23949e52e43ef67c1beeeacd9b.md)
 - 阅读与学习 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d4be1ce604a15b3ed0e0848d/reading-c0ec8a0c8687aa9df4c0befdc45040310ebd1debe3f0a2390f1a38592bbf291d.md)
@@ -112,4 +113,3 @@
 - 04测量元件的伏安特性曲线 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/1b57b0a772758e882edac4d6/reading-8099feb88b741330d1e107720913338d28582b7b85ee2b7823db5224af5e9a04.md)
 - 04温度 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0e63e8a04313c148c8bdbc6b/reading-497e254cfd49767efbd79ef2de34806aa4200ca07a4c63fdefcb7940573336b4.md)
 - 04电场强度和电场力 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a03b108af605af3bf24833c0/reading-58afb3b7742a32961be044592c4adb8e9bad90aa9f27d7b71b188ef849bcdbb9.md)
-- 04电流激发磁场 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0d33fb133bc0a5d4425b5619/reading-0d2e0050869ae0a02060d047e247749e98ebdfb297d3b8654d1cc361e478ce75.md)

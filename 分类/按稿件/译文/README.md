@@ -1,10 +1,11 @@
 # 译文
 
-第 1 / 1 页，共 17 条来源记录。
+第 1 / 1 页，共 19 条来源记录。
 
 
 ## genius.com
 
+- Lecture 11: Company Culture and Building a Team, Part II · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e669d500d5d8f555bcd57641/translation-e760f0c0d0686d274a3ee0ff164ba317d7723b8e35bb0cf3ea28cca4e3cac9e0.md)
 - Lecture 13: How To Be A Great Founder · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/837b15dc8caf50b9f3fbade1/translation-5e6cafb4287fc0db0a3050224bafc2c625ae6553059821a21e8068880fae8448.md)
 - Lecture 16: How to Run a User Interview · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/47d859c87a924560befb65a2/translation-e075a3f2fde00e41594a0a01f73818b76e2a9b4b7e10bdfdeaac3370ae9e73a7.md)
 - Lecture 17: How to Build Products Users Love, Part II · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/624cc3c8d53946e07171007c/translation-54523ab31c0d129ad4b9d7e4f9ea620bc171767d22a9b0f32c57d778ed9981a3.md)
@@ -14,6 +15,7 @@
 - Lecture 4: Building Product, Talking to Users, and Growing · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/426414b01ac80f11af1dda7e/translation-7b950b6d116a11a897096f00b2b892156af545b26f93bead64195322ae7d6da7.md)
 - Lecture 5: Business Strategy and Monopoly Theory · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3a431507084b7b39efe18ca9/translation-7b2d4e5009f6346069fc2928bea661dfd60120cb960039a213a713bdfaea9ea4.md)
 - Lecture 6: Growth · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/14e50121cf6d4d1d2fbe1209/translation-e6b0f68d9f3ab278d0252c55eb16b419b1a81a84672be15c39a122c407f66b71.md)
+- Lecture 9: How to Raise Money · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3097e40f8ce39b573d1cc793/translation-234527bad91cd0e05adbe7e5b080f8f3d4c288b57780c172e75392f0e213558a.md)
 
 ## justinmath.com
 

@@ -1,10 +1,11 @@
 # 译文
 
-第 1 / 1 页，共 23 条来源记录。
+第 1 / 1 页，共 24 条来源记录。
 
 
 ## genius.com
 
+- Lecture 10: Company Culture and Building a Team, Part I · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/05c21fc55f7a8eef1baa084e/translation-e38ffd5d7e9fb5c40bdde18bcb82339feee5df081b34c866013a3b7fb026901d.md)
 - Lecture 11: Company Culture and Building a Team, Part II · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e669d500d5d8f555bcd57641/translation-e760f0c0d0686d274a3ee0ff164ba317d7723b8e35bb0cf3ea28cca4e3cac9e0.md)
 - Lecture 12: Sales and Marketing · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ef2be87bd943fed950886885/translation-a67c936afd9311ce56a05a49bc346b9e691b5665ee1548def0324ea1336c5c40.md)
 - Lecture 13: How To Be A Great Founder · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/837b15dc8caf50b9f3fbade1/translation-5e6cafb4287fc0db0a3050224bafc2c625ae6553059821a21e8068880fae8448.md)

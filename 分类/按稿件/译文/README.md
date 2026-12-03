@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 15 条来源记录。
+第 1 / 1 页，共 17 条来源记录。
 
 
 ## genius.com
@@ -11,6 +11,8 @@
 - Lecture 1: How to Start a Startup · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e9b8bfd95e00264bc3068223/translation-c8850a15d06215214102c0e43ede0ce04e1c32ca488a91d6d5588a20d39ab01c.md)
 - Lecture 2: Ideas, Products, Teams and Execution Part II · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/93ecddd0fa65966700d72a1d/translation-399644226c007e20f27c5b7aab948404ce61cb731ec1e4edd2e439116823ee90.md)
 - Lecture 3: Counterintuitive Parts of Startups, and How to Have Ideas · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5a6a07cc455d00a0e89d3ca6/translation-b9d4dce19f7680de68cf5cd6330f25338529cb9783805cd050ca532cb04102ca.md)
+- Lecture 4: Building Product, Talking to Users, and Growing · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/426414b01ac80f11af1dda7e/translation-7b950b6d116a11a897096f00b2b892156af545b26f93bead64195322ae7d6da7.md)
+- Lecture 5: Business Strategy and Monopoly Theory · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3a431507084b7b39efe18ca9/translation-7b2d4e5009f6346069fc2928bea661dfd60120cb960039a213a713bdfaea9ea4.md)
 - Lecture 6: Growth · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/14e50121cf6d4d1d2fbe1209/translation-e6b0f68d9f3ab278d0252c55eb16b419b1a81a84672be15c39a122c407f66b71.md)
 
 ## justinmath.com

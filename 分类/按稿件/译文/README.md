@@ -1,7 +1,11 @@
 # 译文
 
-第 1 / 1 页，共 7 条来源记录。
+第 1 / 1 页，共 8 条来源记录。
 
+
+## genius.com
+
+- Lecture 3: Counterintuitive Parts of Startups, and How to Have Ideas · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5a6a07cc455d00a0e89d3ca6/translation-b9d4dce19f7680de68cf5cd6330f25338529cb9783805cd050ca532cb04102ca.md)
 
 ## justinmath.com
 

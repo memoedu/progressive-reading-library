@@ -1,6 +1,6 @@
 # 导读
 
-第 1 / 1 页，共 3 条来源记录。
+第 1 / 1 页，共 4 条来源记录。
 
 
 ## radimentary.wordpress.com
@@ -10,6 +10,7 @@
 ## www.bilibili.com
 
 - 开源软件生态 · [导读](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b610ca174b23c3e19b380210/reading_guide-9ec1d2c5120620503a072ad305658199544159fc85cc8c4e5bf07bdc73fb7adb.md)
+- 毕英杰：哲学是否沦为了精英阶层的表演？【偏见09】 · [导读](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/137bad29b4391cf7ac512390/reading_guide-d49ad34f60cb88d1a823a6f6744530b63615344c7d620c846e9873c44084d47f.md)
 
 ## www.youtube.com
 

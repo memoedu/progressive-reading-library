@@ -1,10 +1,11 @@
 # 译文
 
-第 1 / 1 页，共 12 条来源记录。
+第 1 / 1 页，共 13 条来源记录。
 
 
 ## genius.com
 
+- Lecture 13: How To Be A Great Founder · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/837b15dc8caf50b9f3fbade1/translation-5e6cafb4287fc0db0a3050224bafc2c625ae6553059821a21e8068880fae8448.md)
 - Lecture 16: How to Run a User Interview · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/47d859c87a924560befb65a2/translation-e075a3f2fde00e41594a0a01f73818b76e2a9b4b7e10bdfdeaac3370ae9e73a7.md)
 - Lecture 2: Ideas, Products, Teams and Execution Part II · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/93ecddd0fa65966700d72a1d/translation-399644226c007e20f27c5b7aab948404ce61cb731ec1e4edd2e439116823ee90.md)
 - Lecture 3: Counterintuitive Parts of Startups, and How to Have Ideas · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5a6a07cc455d00a0e89d3ca6/translation-b9d4dce19f7680de68cf5cd6330f25338529cb9783805cd050ca532cb04102ca.md)

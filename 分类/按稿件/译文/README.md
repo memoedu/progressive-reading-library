@@ -1,12 +1,13 @@
 # 译文
 
-第 1 / 1 页，共 13 条来源记录。
+第 1 / 1 页，共 14 条来源记录。
 
 
 ## genius.com
 
 - Lecture 13: How To Be A Great Founder · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/837b15dc8caf50b9f3fbade1/translation-5e6cafb4287fc0db0a3050224bafc2c625ae6553059821a21e8068880fae8448.md)
 - Lecture 16: How to Run a User Interview · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/47d859c87a924560befb65a2/translation-e075a3f2fde00e41594a0a01f73818b76e2a9b4b7e10bdfdeaac3370ae9e73a7.md)
+- Lecture 17: How to Build Products Users Love, Part II · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/624cc3c8d53946e07171007c/translation-54523ab31c0d129ad4b9d7e4f9ea620bc171767d22a9b0f32c57d778ed9981a3.md)
 - Lecture 2: Ideas, Products, Teams and Execution Part II · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/93ecddd0fa65966700d72a1d/translation-399644226c007e20f27c5b7aab948404ce61cb731ec1e4edd2e439116823ee90.md)
 - Lecture 3: Counterintuitive Parts of Startups, and How to Have Ideas · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5a6a07cc455d00a0e89d3ca6/translation-b9d4dce19f7680de68cf5cd6330f25338529cb9783805cd050ca532cb04102ca.md)
 - Lecture 6: Growth · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/14e50121cf6d4d1d2fbe1209/translation-e6b0f68d9f3ab278d0252c55eb16b419b1a81a84672be15c39a122c407f66b71.md)

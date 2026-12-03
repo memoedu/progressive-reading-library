@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 24 条来源记录。
+第 1 / 1 页，共 25 条来源记录。
 
 
 ## genius.com
@@ -41,3 +41,7 @@
 ## radimentary.wordpress.com
 
 - Where do your eyes go · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/73d060a34f233e854fbb4d74/translation-0f4f2062124011e0f629830e323226f09e37cc61fa581951b8a35a668ce62b55.md)
+
+## www.youtube.com
+
+- Masters vs. Slaves | Nietzsche's Genealogy of Morality Explained · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0c77c5b44010dd4d435401c7/translation-22f3f0651c73b674107901880488a5cb8ac5d5661d4763a69ab038025669b6f6.md)

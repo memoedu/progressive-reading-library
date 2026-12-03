@@ -1,6 +1,6 @@
 # 视频转写
 
-第 1 / 1 页，共 18 条来源记录。
+第 1 / 1 页，共 19 条来源记录。
 
 
 ## www.bilibili.com
@@ -13,6 +13,7 @@
 ## www.youtube.com
 
 - 2026年，千万不要盲目读硕士和考研了！为什么读硕士不会给你带来更好的工作机会？ · [原稿](../../../%E5%8E%9F%E7%A8%BF/69f691f6e9c186d3c844bda3/ee1fb4ea8f09819f49d6a06295cb4d7e6515a6bf69bf142948b3338bb0692673.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/69f691f6e9c186d3c844bda3/reading-e321aec67db1835318691cdb810ba5dfc6f9eea80b401973440aa23627faef9d.md)
+- Masters vs. Slaves | Nietzsche's Genealogy of Morality Explained · [原稿](../../../%E5%8E%9F%E7%A8%BF/0c77c5b44010dd4d435401c7/3c78bf50f2fad101c136772c520f40ced7c4c3669ca9a8d913f67802aa0975f9.md)
 - 一小时长聊：AI正在摧毁科技互联网行业，让程序员大批量失业？为什么程序员危机感空前强烈？为什么中国大学计算机专业教育质量太差？大学还有存在的意义吗？ · [原稿](../../../%E5%8E%9F%E7%A8%BF/d6f298d6e469aeee02ebaf45/81d1e78b3cb9d0f9b76b987fda692178b9f009d08d1ddb0461226381f1b21fa6.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d6f298d6e469aeee02ebaf45/reading-6cd451ed1a6bb989d53147449f993721935867c1d055ffb0625957e80ecff972.md)
 - 从国债到期权：普通人如何建立投资体系？（7级投资天梯完整版） · [原稿](../../../%E5%8E%9F%E7%A8%BF/7402c7c9b5a8ae43684f2103/bdb960561f6ffeaa53af5c54f3e66105f7b7f001535f0dc40656072f10a83764.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7402c7c9b5a8ae43684f2103/reading-6d0dec39f3621b0993c54a461bf687b11f44622a0a3d1167a7d0c104695915a3.md)
 - 国际学校顶级富豪千金，被立党当场臭骂：别碰金融，必须给我学电子计算机！ · [原稿](../../../%E5%8E%9F%E7%A8%BF/a107a2075429851cb084f7ee/367eb6e9dbbf3462c1dcbecb840702e5e6b9a1d4b59825da71534c91d7a4990d.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a107a2075429851cb084f7ee/reading-bc0819a8828bdc7523c5488cddfae6e82597183b3b7897747f757fd10f17444f.md)

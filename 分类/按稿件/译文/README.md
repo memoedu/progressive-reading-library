@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 6 条来源记录。
+第 1 / 1 页，共 7 条来源记录。
 
 
 ## justinmath.com
@@ -15,6 +15,7 @@
 
 - Pmarchive · The only thing that matters · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0c14aba72ce536c72542e53a/translation-c788869b2f20f0d60c158b3a6975fe0a2f9e2715e40401fdcfb99f4a5af161c7.md)
 - Pmarchive · When the VCs say “no” · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/244ccd41dd31a29344e81330/translation-ede6c79c2b84d287b4d4e0e838dec6589cd34c5602fe841484a8844d29b37b8b.md)
+- Pmarchive · Why a startup’s initial business plan doesn’t matter that much · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a8610e54989aa4b3850dc0d5/translation-0d93378aaba62feda05a98625c76c21a25528f32394d48c28a5a0fbe5176ddaf.md)
 - Pmarchive · “But I don’t know any VCs!” · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e048d1caa1b7bf4f52450234/translation-640565f41135efc91a0249f598dd96b5bcf8816b93f1fe2980ae3b7938966984.md)
 
 ## radimentary.wordpress.com

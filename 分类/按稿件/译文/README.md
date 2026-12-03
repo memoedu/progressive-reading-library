@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 22 条来源记录。
+第 1 / 1 页，共 23 条来源记录。
 
 
 ## genius.com
@@ -12,6 +12,7 @@
 - Lecture 15: How to Manage · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/930604684c46ce0ca8c5c2f3/translation-16818813c87d30d37a358025af91e4a8553abcd52b66a3290151c8671903a7c9.md)
 - Lecture 16: How to Run a User Interview · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/47d859c87a924560befb65a2/translation-e075a3f2fde00e41594a0a01f73818b76e2a9b4b7e10bdfdeaac3370ae9e73a7.md)
 - Lecture 17: How to Build Products Users Love, Part II · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/624cc3c8d53946e07171007c/translation-54523ab31c0d129ad4b9d7e4f9ea620bc171767d22a9b0f32c57d778ed9981a3.md)
+- Lecture 19: Sales and Marketing, How to Pitch, and Investor Meeting Roleplaying · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c9bfe81caa04b5675fddb3a4/translation-46eb36642e400a37943d6740576995ddc90ed39902077d98c9ce37f9aeb2a5c1.md)
 - Lecture 1: How to Start a Startup · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e9b8bfd95e00264bc3068223/translation-c8850a15d06215214102c0e43ede0ce04e1c32ca488a91d6d5588a20d39ab01c.md)
 - Lecture 2: Ideas, Products, Teams and Execution Part II · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/93ecddd0fa65966700d72a1d/translation-399644226c007e20f27c5b7aab948404ce61cb731ec1e4edd2e439116823ee90.md)
 - Lecture 3: Counterintuitive Parts of Startups, and How to Have Ideas · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5a6a07cc455d00a0e89d3ca6/translation-b9d4dce19f7680de68cf5cd6330f25338529cb9783805cd050ca532cb04102ca.md)

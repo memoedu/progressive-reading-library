@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 25 条来源记录。
+第 1 / 1 页，共 26 条来源记录。
 
 
 ## genius.com
@@ -41,6 +41,10 @@
 ## radimentary.wordpress.com
 
 - Where do your eyes go · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/73d060a34f233e854fbb4d74/translation-0f4f2062124011e0f629830e323226f09e37cc61fa581951b8a35a668ce62b55.md)
+
+## www.bilibili.com
+
+- 复积分、柯西定理与留数定理 － 复分析精髓 #6 - Mathemaniac · P1 英语原声 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7b3895cdb30ee7924e44dbe1/translation-9f613744b59989dc0eb818ee65385a726ccd00dfae7b2a1bf341464231bd2b1b.md)
 
 ## www.youtube.com
 

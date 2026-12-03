@@ -1,6 +1,6 @@
 # 视频转写
 
-第 1 / 1 页，共 19 条来源记录。
+第 1 / 1 页，共 20 条来源记录。
 
 
 ## www.bilibili.com
@@ -8,6 +8,7 @@
 - 【零到全栈】2.2-终端与Linux直觉 · [原稿](../../../%E5%8E%9F%E7%A8%BF/c891ec6de38a3593c38a7b9c/c7569068cb3174ed0e1ba699e49c48a8ac11334c04f1fb2cc697561f94879e84.md) · [原稿](../../../%E5%8E%9F%E7%A8%BF/c891ec6de38a3593c38a7b9c/911b109164aa823b8eef9f7247330bbb017249ff0bab4d298f885ea7e772222d.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c891ec6de38a3593c38a7b9c/reading-b13144422b8a5c6bdf3c4c62895154a88a8056b93f886971fa3fa7210df4efdc.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c891ec6de38a3593c38a7b9c/reading-580bafac41135568b1d5c047ec7b3e04e7a30f89ff76a629e95146d2aafb7f8a.md)
 - 对谢赛宁的7小时马拉松访谈：世界模型、逃出硅谷、反OpenAI、AMI Labs、两次拒绝Ilya、杨立昆、李飞飞和42 · [原稿](../../../%E5%8E%9F%E7%A8%BF/899dcd081c15b5d6fa001892/d260c7062a5748bf9aefb54a1ebfdc49ffb3f5c4f2dc064a757625ed724b7e0b.md)
 - 开源软件生态 · [原稿](../../../%E5%8E%9F%E7%A8%BF/b610ca174b23c3e19b380210/db64fbd9a428a69868f004b4ca2746905259900d09165473e91034fb6b2874f4.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b610ca174b23c3e19b380210/reading-9ec1d2c5120620503a072ad305658199544159fc85cc8c4e5bf07bdc73fb7adb.md) · [导读](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b610ca174b23c3e19b380210/reading_guide-9ec1d2c5120620503a072ad305658199544159fc85cc8c4e5bf07bdc73fb7adb.md)
+- 毕英杰：哲学是否沦为了精英阶层的表演？【偏见09】 · [原稿](../../../%E5%8E%9F%E7%A8%BF/137bad29b4391cf7ac512390/8fe1fcb18c67e9d71f9a4463e3c57d53df38c6d73b9c93ae1d58e8df39cfa03b.md)
 - 软件发布与运维 \[14-Raw/26生成式软件工程/NJU\] · [原稿](../../../%E5%8E%9F%E7%A8%BF/57230c873fe2f186b5760165/1ff36071d447f32bcfc6c657299410cba9c6ebd8f1f78e072ad888dab662a93d.md)
 
 ## www.youtube.com

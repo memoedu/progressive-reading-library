@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 3 条来源记录。
+第 1 / 1 页，共 4 条来源记录。
 
 
 ## justinmath.com
@@ -10,6 +10,10 @@
 ## letters.thedankoe.com
 
 - The deep work routine that changed my life · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0b0fedbbe857d94f4836bd66/translation-3aedc5480d92299f7c5ed095a462db264cd26805904e2792db820bfea70c519c.md)
+
+## pmarchive.com
+
+- Pmarchive · When the VCs say “no” · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/244ccd41dd31a29344e81330/translation-ede6c79c2b84d287b4d4e0e838dec6589cd34c5602fe841484a8844d29b37b8b.md)
 
 ## radimentary.wordpress.com
 

@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 20 条来源记录。
+第 1 / 1 页，共 22 条来源记录。
 
 
 ## genius.com
@@ -8,6 +8,8 @@
 - Lecture 11: Company Culture and Building a Team, Part II · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e669d500d5d8f555bcd57641/translation-e760f0c0d0686d274a3ee0ff164ba317d7723b8e35bb0cf3ea28cca4e3cac9e0.md)
 - Lecture 12: Sales and Marketing · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ef2be87bd943fed950886885/translation-a67c936afd9311ce56a05a49bc346b9e691b5665ee1548def0324ea1336c5c40.md)
 - Lecture 13: How To Be A Great Founder · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/837b15dc8caf50b9f3fbade1/translation-5e6cafb4287fc0db0a3050224bafc2c625ae6553059821a21e8068880fae8448.md)
+- Lecture 14: How to Operate · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d568805377add4084f0f44fd/translation-3c2b5983a2b7d265753cb229965dc9c70b8ba639b0f6c8fa8651861ef89d063c.md)
+- Lecture 15: How to Manage · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/930604684c46ce0ca8c5c2f3/translation-16818813c87d30d37a358025af91e4a8553abcd52b66a3290151c8671903a7c9.md)
 - Lecture 16: How to Run a User Interview · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/47d859c87a924560befb65a2/translation-e075a3f2fde00e41594a0a01f73818b76e2a9b4b7e10bdfdeaac3370ae9e73a7.md)
 - Lecture 17: How to Build Products Users Love, Part II · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/624cc3c8d53946e07171007c/translation-54523ab31c0d129ad4b9d7e4f9ea620bc171767d22a9b0f32c57d778ed9981a3.md)
 - Lecture 1: How to Start a Startup · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e9b8bfd95e00264bc3068223/translation-c8850a15d06215214102c0e43ede0ce04e1c32ca488a91d6d5588a20d39ab01c.md)

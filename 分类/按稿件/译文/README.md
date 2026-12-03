@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 26 条来源记录。
+第 1 / 1 页，共 27 条来源记录。
 
 
 ## genius.com
@@ -44,6 +44,7 @@
 
 ## www.bilibili.com
 
+- 复分析的本质 - 1 为何学习复分析？ · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/519e28525dac1d36fc8d9e84/translation-85c21de07cc1bb7af83bc8ebbbbe07d502ccfe04a68037da3212a8be00ff8960.md)
 - 复积分、柯西定理与留数定理 － 复分析精髓 #6 - Mathemaniac · P1 英语原声 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7b3895cdb30ee7924e44dbe1/translation-9f613744b59989dc0eb818ee65385a726ccd00dfae7b2a1bf341464231bd2b1b.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7b3895cdb30ee7924e44dbe1/translation-4ec7aa2c8abac444727866d6ebd04c464fc0d4db98a28cf8a5fef2e726d1e920.md)
 
 ## www.youtube.com

@@ -1,34 +1,45 @@
-name: 更新阅读分类
+name: Prepare reading catalogue for a publication PR
 on:
-  push:
-    branches: [main]
-    paths: ['index/articles/**', 'index/collections/**', 'tools/build_catalog.py', '.github/workflows/reading-catalog.yml']
-  workflow_dispatch:
+  repository_dispatch:
+    types: [prepare-reading-catalog]
 permissions:
   contents: write
+  pull-requests: read
+  actions: write
 concurrency:
-  group: reading-catalog
+  group: reading-catalog-${{ github.event.client_payload.pull }}
   cancel-in-progress: false
 jobs:
-  catalog:
+  prepare:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: main
-      - name: 按最新资料索引更新分类
+          persist-credentials: false
+          path: trusted
+      - name: Prepare generated pages on the requesting branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL: ${{ github.event.client_payload.pull }}
+          EXPECTED: ${{ github.event.client_payload.head }}
         shell: bash
         run: |
           set -euo pipefail
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for attempt in 1 2 3 4 5; do
-            git fetch origin main
-            git switch --detach origin/main
-            python3 tools/build_catalog.py
-            git add -- 分类
-            if git diff --cached --quiet; then exit 0; fi
-            git commit -m '更新阅读资料分类'
-            if git push origin HEAD:main; then exit 0; fi
-          done
-          exit 1
+          [[ "$PULL" =~ ^[1-9][0-9]*$ && "$EXPECTED" =~ ^[0-9a-f]{40}$ ]]
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL")
+          jq -e --arg repo "$GITHUB_REPOSITORY" '.base.ref=="main" and .head.repo.full_name==$repo' <<<"$pr" > /dev/null
+          [[ $(jq -r '.state' <<<"$pr") == open && $(jq -r '.head.sha' <<<"$pr") == "$EXPECTED" ]] || exit 0
+          branch=$(jq -r '.head.ref' <<<"$pr")
+          [[ "$branch" =~ ^codex/reading-[0-9a-f]{40}$ ]]
+          git init -q candidate
+          git -C candidate remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git -C candidate fetch --no-tags --depth=1 origin "$EXPECTED" main:refs/remotes/origin/main
+          git -C candidate diff --quiet origin/main "$EXPECTED" -- .github tools ':(glob)**/.gitattributes' .gitattributes .gitmodules
+          git -C candidate -c core.hooksPath=/dev/null checkout -q --detach "$EXPECTED"
+          python3 trusted/tools/check_catalog.py --root candidate --base origin/main --write
+          git -C candidate add -A -- 分类
+          if git -C candidate diff --cached --quiet; then exit 0; fi
+          git -C candidate -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' -c core.hooksPath=/dev/null commit -m '更新本次资料变更的阅读分类'
+          git -C candidate -c core.hooksPath=/dev/null -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/$branch"
+          gh workflow run pr-gate.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"

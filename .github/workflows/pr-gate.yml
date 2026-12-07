@@ -1,0 +1,21 @@
+name: Reading library validation
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    name: pr-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Check the candidate's records, links and generated pages
+        run: |
+          git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
+          python3 tools/check_catalog.py --base origin/main

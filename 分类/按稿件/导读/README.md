@@ -1,6 +1,6 @@
 # 导读
 
-第 1 / 1 页，共 7 条来源记录。
+第 1 / 1 页，共 8 条来源记录。
 
 
 ## radimentary.wordpress.com
@@ -17,4 +17,5 @@
 
 ## www.youtube.com
 
+- Failure Modes in Teaching | Math Academy Podcast #8, Part 2 · [导读](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d8233dfbd37dec109ef2126f/reading_guide-bd59690deb3e369d68493cb24bd33caeb9480a3026ff905a8928076835772619.md)
 - Masters vs. Slaves | Nietzsche's Genealogy of Morality Explained · [导读](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0c77c5b44010dd4d435401c7/reading_guide-5d08f8d6fc62e6e08a452b4cd9483a3fb5aba8dcf92c6009ea864a2f6e499703.md)

@@ -1,6 +1,6 @@
 # 视频转写
 
-第 1 / 1 页，共 24 条来源记录。
+第 1 / 1 页，共 25 条来源记录。
 
 
 ## www.bilibili.com
@@ -18,6 +18,7 @@
 ## www.youtube.com
 
 - 2026年，千万不要盲目读硕士和考研了！为什么读硕士不会给你带来更好的工作机会？ · [原稿](../../../%E5%8E%9F%E7%A8%BF/69f691f6e9c186d3c844bda3/ee1fb4ea8f09819f49d6a06295cb4d7e6515a6bf69bf142948b3338bb0692673.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/69f691f6e9c186d3c844bda3/reading-e321aec67db1835318691cdb810ba5dfc6f9eea80b401973440aa23627faef9d.md)
+- Failure Modes in Teaching | Math Academy Podcast #8, Part 2 · [原稿](../../../%E5%8E%9F%E7%A8%BF/d8233dfbd37dec109ef2126f/b114c2b6bb4d486341f73974b3a1bed65a0fac43ecb06998e4a4031247b49997.md)
 - Masters vs. Slaves | Nietzsche's Genealogy of Morality Explained · [原稿](../../../%E5%8E%9F%E7%A8%BF/0c77c5b44010dd4d435401c7/3c78bf50f2fad101c136772c520f40ced7c4c3669ca9a8d913f67802aa0975f9.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0c77c5b44010dd4d435401c7/reading-3cf39f4e4fed746b939d54f6e3415d81952b4c6b6dc5d63d4d3b677a637c9806.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0c77c5b44010dd4d435401c7/translation-22f3f0651c73b674107901880488a5cb8ac5d5661d4763a69ab038025669b6f6.md) · [导读](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0c77c5b44010dd4d435401c7/reading_guide-5d08f8d6fc62e6e08a452b4cd9483a3fb5aba8dcf92c6009ea864a2f6e499703.md)
 - 一小时长聊：AI正在摧毁科技互联网行业，让程序员大批量失业？为什么程序员危机感空前强烈？为什么中国大学计算机专业教育质量太差？大学还有存在的意义吗？ · [原稿](../../../%E5%8E%9F%E7%A8%BF/d6f298d6e469aeee02ebaf45/81d1e78b3cb9d0f9b76b987fda692178b9f009d08d1ddb0461226381f1b21fa6.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d6f298d6e469aeee02ebaf45/reading-6cd451ed1a6bb989d53147449f993721935867c1d055ffb0625957e80ecff972.md)
 - 从国债到期权：普通人如何建立投资体系？（7级投资天梯完整版） · [原稿](../../../%E5%8E%9F%E7%A8%BF/7402c7c9b5a8ae43684f2103/bdb960561f6ffeaa53af5c54f3e66105f7b7f001535f0dc40656072f10a83764.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7402c7c9b5a8ae43684f2103/reading-6d0dec39f3621b0993c54a461bf687b11f44622a0a3d1167a7d0c104695915a3.md)

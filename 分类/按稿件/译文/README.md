@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 28 条来源记录。
+第 1 / 1 页，共 29 条来源记录。
 
 
 ## genius.com
@@ -50,4 +50,5 @@
 
 ## www.youtube.com
 
+- Failure Modes in Teaching | Math Academy Podcast #8, Part 2 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d8233dfbd37dec109ef2126f/translation-f9bda95e600d4b8db33b6491f56889cc891647e2f870bc9d2c137b71d3c7b5a3.md)
 - Masters vs. Slaves | Nietzsche's Genealogy of Morality Explained · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0c77c5b44010dd4d435401c7/translation-22f3f0651c73b674107901880488a5cb8ac5d5661d4763a69ab038025669b6f6.md)

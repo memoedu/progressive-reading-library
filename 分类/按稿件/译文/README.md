@@ -1,12 +1,13 @@
 # 译文
 
-第 1 / 1 页，共 32 条来源记录。
+第 1 / 1 页，共 33 条来源记录。
 
 
 ## danluu.com
 
 - 95%-ile isn't that good · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f89f36fbc15c40f5f51a59d6/translation-e7bbd2f7b98be10ff05e0fbc45c03cad863868b0d1c0c545dfcd263ec4ed7a98.md)
 - Computer latency: 1977-2017 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9763788ad87d8f578a017ca0/translation-5264124246ed27983a5c066ad161967c84389a61f0efd041f7402e64535fc353.md)
+- errors on fsync are unrecovarable · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/43d2ce2f411403768e8f883f/translation-f30d6019ff5d7ef2085d448bcda0b52d3285658250e3bd7f2a145de24c765b3a.md)
 
 ## genius.com
 

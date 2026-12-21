@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 51 条来源记录。
+第 1 / 1 页，共 52 条来源记录。
 
 
 ## danluu.com
@@ -21,6 +21,7 @@
 - Programming book recommendations and anti-recommendations · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/50a9515aa8e6b54e08a2fb6d/translation-5509055f2c118d9e22ce1967493ed635db12bd1b7100fb0cebab425b0e8f1b40.md)
 - Sampling v. tracing · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9cbced45ead1f09ed7544ccc/translation-375856d5fa46e7c84512e8797fa1f6f3911c4a829ccab6071d36e60fd956452a.md)
 - Sattolo's algorithm · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ca12da4f8b156ade2f6d5080/translation-547542cd73d9c6f463e16f244553671820303d5970228a1780092b12ff02b60d.md)
+- Some programming blogs to consider reading · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d4cf735edadd4fdbf2ab02a6/translation-89f9b07d3b72fbdb85b6a9794681c65b30b08dd1207fa57ebe1666b99c943c1e.md)
 - Startup options v. cash · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2bea203b640b4cfe993d8447/translation-2c1a3a3082519df630e40323a27adcf3c6c17731aa9f82cd84b0eacc5a96f4f6.md)
 - su3su2u1 physics tumblr archive · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/98c6d409c0fe9ae698f585b2/translation-b315fc4c488bd00ea37695ed227eaa20f2ec107acafb575a579e9152118edb3d.md)
 - UI backwards compatibility · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/18f894b8ed77aa8888337d8e/translation-af8eb894160b34afd0ed46db1d7db18d4c8ca4018a6cbbbf2f2b5c4acdc059c1.md)

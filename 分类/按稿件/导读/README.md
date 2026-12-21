@@ -1,6 +1,6 @@
 # 导读
 
-第 1 / 1 页，共 9 条来源记录。
+第 1 / 1 页，共 10 条来源记录。
 
 
 ## radimentary.wordpress.com
@@ -14,6 +14,7 @@
 - 复积分、柯西定理与留数定理 － 复分析精髓 #6 - Mathemaniac · P1 英语原声 · [导读](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7b3895cdb30ee7924e44dbe1/reading_guide-d456e2ebda1137ac4adb6b6a789a81f0f40e194abfa6c5d47f37b482606edfc7.md) · [导读](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7b3895cdb30ee7924e44dbe1/reading_guide-a735ab5b2e89d7f242c90deb52d93a6175598f7cc4c226bc5f370b4aaa2cefc0.md)
 - 开源软件生态 · [导读](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b610ca174b23c3e19b380210/reading_guide-9ec1d2c5120620503a072ad305658199544159fc85cc8c4e5bf07bdc73fb7adb.md)
 - 毕英杰：哲学是否沦为了精英阶层的表演？【偏见09】 · [导读](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/137bad29b4391cf7ac512390/reading_guide-d49ad34f60cb88d1a823a6f6744530b63615344c7d620c846e9873c44084d47f.md)
+- 软件工程中的人类因素 · [导读](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/00fc175b5191bbd20d910001/reading_guide-293f4143e4db82b35c1ce14e08290d8a4f02229d2aaadd4a035e575d1fe93ebd.md)
 - 软件工程的未来 · [导读](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0dbcbcec34cb10fda85fd5bd/reading_guide-06f36f6e63bf288ed5717b1bb9adae56defe4166b952d30645995fb697ee397d.md)
 
 ## www.youtube.com

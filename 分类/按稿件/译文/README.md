@@ -1,7 +1,11 @@
 # 译文
 
-第 1 / 1 页，共 30 条来源记录。
+第 1 / 1 页，共 31 条来源记录。
 
+
+## danluu.com
+
+- 95%-ile isn't that good · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f89f36fbc15c40f5f51a59d6/translation-e7bbd2f7b98be10ff05e0fbc45c03cad863868b0d1c0c545dfcd263ec4ed7a98.md)
 
 ## genius.com
 

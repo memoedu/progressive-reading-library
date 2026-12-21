@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 37 条来源记录。
+第 1 / 1 页，共 38 条来源记录。
 
 
 ## danluu.com
@@ -12,6 +12,7 @@
 - How good are decisions? Evaluating decision quality in domains where evaluation is easy · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/150ed0ab037075f632ae10b7/translation-a6c9a78709ba060d8a15cd10c3b0175a504cff691b680466019e4ddde5c44e47.md)
 - How web bloat impacts users with slow connections · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ad18a747b0aa666c3aeef415/translation-ef8e590359d6989c18c95ed11ca67ee3c3509f01e8b48a5bb089eb79791ac150.md)
 - Is dev compensation bimodal? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ce1ad87ebfc956e21b65be3e/translation-308e14ff2b41619a07a0cb03f0e02bc0dfaf00278d2861ce50cb37220f9bfc80.md)
+- Notes on concurrency bugs · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/68707129aef93d6aece2f5e3/translation-863d05f8635865eec96ec320a51caab0d305f1ae5c0e7858c4cb9bb0dd72a14e.md)
 
 ## genius.com
 

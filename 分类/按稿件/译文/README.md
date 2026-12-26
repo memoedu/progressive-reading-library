@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 59 条来源记录。
+第 1 / 1 页，共 61 条来源记录。
 
 
 ## 80000hours.org
@@ -27,6 +27,7 @@
 - How web bloat impacts users with slow connections · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ad18a747b0aa666c3aeef415/translation-ef8e590359d6989c18c95ed11ca67ee3c3509f01e8b48a5bb089eb79791ac150.md)
 - I could do that in a weekend! · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/08c8f2e953cc85257b8e6b72/translation-e16848c779045258c73974b95c44e2f1beb609d4dba859e0768999135ac53ad3.md)
 - Is dev compensation bimodal? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ce1ad87ebfc956e21b65be3e/translation-308e14ff2b41619a07a0cb03f0e02bc0dfaf00278d2861ce50cb37220f9bfc80.md)
+- Normalization of deviance · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/08730f45eafbfbbe590e3b2b/translation-7d4bb002f536538bfab8b667e18b3a89e54294dd4938f1a42d5587955bc32376.md)
 - Notes on concurrency bugs · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/68707129aef93d6aece2f5e3/translation-863d05f8635865eec96ec320a51caab0d305f1ae5c0e7858c4cb9bb0dd72a14e.md)
 - Programming book recommendations and anti-recommendations · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/50a9515aa8e6b54e08a2fb6d/translation-5509055f2c118d9e22ce1967493ed635db12bd1b7100fb0cebab425b0e8f1b40.md)
 - Sampling v. tracing · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9cbced45ead1f09ed7544ccc/translation-375856d5fa46e7c84512e8797fa1f6f3911c4a829ccab6071d36e60fd956452a.md)
@@ -37,6 +38,7 @@
 - UI backwards compatibility · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/18f894b8ed77aa8888337d8e/translation-af8eb894160b34afd0ed46db1d7db18d4c8ca4018a6cbbbf2f2b5c4acdc059c1.md)
 - We only hire the trendiest · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2d15846a6d7471cb0a693e4f/translation-68b783d9a04a18c4dd4a8ddf1cb1c6f361f3633eda48d29202e28229ddec71fb.md)
 - We saw some really bad Intel CPU bugs in 2015 and we should expect to see more in the future · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/95344c952a4ae880bef0b7fd/translation-6a92ae59937cb9cabda29c3da1171f39c8095cae98277e7a1c3dcc523a0350d4.md)
+- What's worked in Computer Science: 1999 v. 2015 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/075ccd98f5e239f17fa4119a/translation-6b752e6124f40db1528375ad4a1031653fc912efbf4367f9645cc247af8b394d.md)
 
 ## genius.com
 

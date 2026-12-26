@@ -1,6 +1,6 @@
 # 原稿
 
-第 1 / 68 页，共 6,789 条来源记录。
+第 1 / 68 页，共 6,790 条来源记录。
 
 [下一页](2.md)
 
@@ -12,6 +12,7 @@
 - Can one person make a difference? What the evidence says · [原稿](../../../%E5%8E%9F%E7%A8%BF/6ab61c2434bd29bcea3a2819/4c5cb505156bf4750e1eb4284469f1b0d074f948c23cf64647e825edde44e872.md)
 - How to choose which world problem to focus on · [原稿](../../../%E5%8E%9F%E7%A8%BF/45f4964038c9ac19dcbca329/d34367d543f28d1ac6bd5a95a3b7d1cbe842262f244b3a2938dea98a43f7adba.md)
 - How to make career decisions · [原稿](../../../%E5%8E%9F%E7%A8%BF/c156b5b82371d00a3485a7d1/1f6a9e8534982ddccaddab1f8ef7c1c991130cffed584f69daed56c512b66103.md)
+- How to make your career plan · [原稿](../../../%E5%8E%9F%E7%A8%BF/25f753125816c8409a8e156e/739cd2b4275188233c54dd8e46993e5f144d5749211366c436c2b16230f3081e.md)
 - How we rank the world's most pressing problems (and why) · [原稿](../../../%E5%8E%9F%E7%A8%BF/76a76283def7640628a27b73/6cd32a669f5bb2bb5dc806e6c4553f4b1912707523d530487fd80669ef632baa.md)
 - On your deathbed | 80,000 Hours · [原稿](../../../%E5%8E%9F%E7%A8%BF/de30ab3f0ae6e9ccce8f733d/0a561796904776d6bfbd6e190f4bf379d89ec42483bbfa538d4cbce26fee8017.md)
 - We reviewed over 60 studies about what makes for a dream job. Here’s what we found. · [原稿](../../../%E5%8E%9F%E7%A8%BF/ef112f030d457310ba75762e/851bb2e2d7e17dd9f608cf8d325ea8c63ab5a4b511637dbf68f92b84cf0bc10e.md)
@@ -121,4 +122,3 @@
 - 03磁场对运动电荷的作用——洛伦兹力 · [原稿](../../../%E5%8E%9F%E7%A8%BF/e0b2af698df4b35426a8d5d1/e73a2ada4513754812bba31f1ae3c3866b02448b53841cf73e2783a49e5a022d.md)
 - 03质心参考系 · [原稿](../../../%E5%8E%9F%E7%A8%BF/5205e5ac306af4cfd634ee32/ce83482c8ff7a22b4e885fc78715c8813199384490fa3b01644c1bbffc0bdeb1.md)
 - 03验证牛顿第二定律 · [原稿](../../../%E5%8E%9F%E7%A8%BF/6420681542f840b0e761b382/6b9c73b9bc53b17cef1bb8f68b88ce27aebacefe126e7a8ded828a9709d547a7.md)
-- 04光的偏振 · [原稿](../../../%E5%8E%9F%E7%A8%BF/d9044a4af5ee15a5ff6f8bbc/13e0464adf0ea35ce9d7b9bf399c3e6b4f577089d2d069e85ef3cd4691569ca5.md)

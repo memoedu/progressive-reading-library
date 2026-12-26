@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 119 条来源记录。
+第 1 / 2 页，共 120 条来源记录。
 
 [下一页](2.md)
 
@@ -116,6 +116,7 @@
 - Notes on deep atheism · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2532d7e54fa04210953572ec/translation-47fac2df26de964d3b826a609111ebdbf7e12b3b98eab3fd3b6321319768f77f.md)
 - Notes on Tanya Luhrmann's book "How God Becomes Real" · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5552750fff8b1aac8419e083/translation-949412c04bebc48f4582599edf73cb4a3fb72170afad5517fa3e9be6442b6342.md)
 - Review: Leo Tolstoy, ‘A Confession’ · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6d7a1e93e9e2e425c42697f7/translation-6446ba8061d705df03bd5ea37666108dbc51e5dce14410cfbf4538420c9e86b3.md)
+- The Sacrifices We Choose to Make · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/615406ee211b1ddf9143a746/translation-004ab38d6c824feef414b8ff0eb950277b565b7ce631c318101efdd88c7bfb67.md)
 - Why I took down my neural networks book · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ce3a2f48473a6577ec954cab/translation-3ecad16f3c19e53ee0bf90189cc1d7f135bcce5c6e8d7c05244a373c3ab2eef4.md)
 
 ## nintil.com
@@ -127,4 +128,3 @@
 
 - Pmarchive · The Moby Dick theory of big companies · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/63c602e78530236986d9457d/translation-0921e4f47189fad96b5d0c15c04eb9734085a171031214de6cfe3cec808da4cd.md)
 - Pmarchive · The only thing that matters · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0c14aba72ce536c72542e53a/translation-c788869b2f20f0d60c158b3a6975fe0a2f9e2715e40401fdcfb99f4a5af161c7.md)
-- Pmarchive · When the VCs say “no” · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/244ccd41dd31a29344e81330/translation-ede6c79c2b84d287b4d4e0e838dec6589cd34c5602fe841484a8844d29b37b8b.md)

@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 74 条来源记录。
+第 1 / 1 页，共 75 条来源记录。
 
 
 ## 80000hours.org
@@ -33,6 +33,7 @@
 - Is dev compensation bimodal? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ce1ad87ebfc956e21b65be3e/translation-308e14ff2b41619a07a0cb03f0e02bc0dfaf00278d2861ce50cb37220f9bfc80.md)
 - Normalization of deviance · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/08730f45eafbfbbe590e3b2b/translation-7d4bb002f536538bfab8b667e18b3a89e54294dd4938f1a42d5587955bc32376.md)
 - Notes on concurrency bugs · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/68707129aef93d6aece2f5e3/translation-863d05f8635865eec96ec320a51caab0d305f1ae5c0e7858c4cb9bb0dd72a14e.md)
+- PCA is not a panacea · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2ef6ad79564884fc0c0cdc1e/translation-f084de116d5122864ebd075130985d3dc6ca0f39678c93f4667b6644c7f41519.md)
 - Programming book recommendations and anti-recommendations · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/50a9515aa8e6b54e08a2fb6d/translation-5509055f2c118d9e22ce1967493ed635db12bd1b7100fb0cebab425b0e8f1b40.md)
 - Reading citations is easier than most people think · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/27b504313e35b8ff1108f72b/translation-b9d4a42bfa05f929599aaf38d2c2917dbb34fac1126b22700cef3614aaf4e114.md)
 - Reading postmortems · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/50d27bc5292b9eda90409093/translation-50f2cc740aa88b9f36605bc260f2a5c4df464ab91d8a8f1a204efc55597537e8.md)

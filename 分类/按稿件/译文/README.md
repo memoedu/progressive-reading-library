@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 67 条来源记录。
+第 1 / 1 页，共 68 条来源记录。
 
 
 ## 80000hours.org
@@ -31,6 +31,7 @@
 - Normalization of deviance · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/08730f45eafbfbbe590e3b2b/translation-7d4bb002f536538bfab8b667e18b3a89e54294dd4938f1a42d5587955bc32376.md)
 - Notes on concurrency bugs · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/68707129aef93d6aece2f5e3/translation-863d05f8635865eec96ec320a51caab0d305f1ae5c0e7858c4cb9bb0dd72a14e.md)
 - Programming book recommendations and anti-recommendations · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/50a9515aa8e6b54e08a2fb6d/translation-5509055f2c118d9e22ce1967493ed635db12bd1b7100fb0cebab425b0e8f1b40.md)
+- Reading citations is easier than most people think · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/27b504313e35b8ff1108f72b/translation-b9d4a42bfa05f929599aaf38d2c2917dbb34fac1126b22700cef3614aaf4e114.md)
 - Reading postmortems · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/50d27bc5292b9eda90409093/translation-50f2cc740aa88b9f36605bc260f2a5c4df464ab91d8a8f1a204efc55597537e8.md)
 - Sampling v. tracing · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9cbced45ead1f09ed7544ccc/translation-375856d5fa46e7c84512e8797fa1f6f3911c4a829ccab6071d36e60fd956452a.md)
 - Sattolo's algorithm · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ca12da4f8b156ade2f6d5080/translation-547542cd73d9c6f463e16f244553671820303d5970228a1780092b12ff02b60d.md)

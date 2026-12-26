@@ -1,9 +1,13 @@
 # 网页文章
 
-第 1 / 39 页，共 3,818 条来源记录。
+第 1 / 39 页，共 3,819 条来源记录。
 
 [下一页](2.md)
 
+
+## 80000hours.org
+
+- You have 80,000 hours in your career. Here’s how to make the most of them. · [原稿](../../../%E5%8E%9F%E7%A8%BF/fa4d6e4ee38787e3e5394af6/298783ac4e3d110d4bed8efa57e6b83f925173d7a6df74bc4070b4dc6649e6a5.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/reading-92c441fa88e198e364c1c08342955c41e60dae29c0d98f4f421c6bd820e80e8d.md)
 
 ## a16z.com
 
@@ -124,4 +128,3 @@
 - CS126 · [原稿](../../../csdiy-full/%E6%95%B0%E5%AD%A6%E8%BF%9B%E9%98%B6/CS126.md)
 - CS126.en · [原稿](../../../csdiy-full/%E6%95%B0%E5%AD%A6%E8%BF%9B%E9%98%B6/CS126.en.md)
 - CS142 · [原稿](../../../csdiy-full/Web%E5%BC%80%E5%8F%91/CS142.md)
-- CS142.en · [原稿](../../../csdiy-full/Web%E5%BC%80%E5%8F%91/CS142.en.md)

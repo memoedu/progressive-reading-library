@@ -1,9 +1,13 @@
 # 加工稿
 
-第 1 / 23 页，共 2,269 条来源记录。
+第 1 / 23 页，共 2,270 条来源记录。
 
 [下一页](2.md)
 
+
+## 80000hours.org
+
+- You have 80,000 hours in your career. Here’s how to make the most of them. · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/reading-92c441fa88e198e364c1c08342955c41e60dae29c0d98f4f421c6bd820e80e8d.md)
 
 ## api.github.com
 
@@ -112,4 +116,3 @@
 - 04波的干涉 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/49f5afd3b984e480c758fd81/reading-04726689a3917461185388738d836138567e8a4ec2d6421b109fa31370c76d96.md)
 - 04波粒二象性 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/cfe61999db1012666740133a/reading-1fdedbf4782950b4cb89a4120f27f7bf16c402e4c412ea40af5b6e13707b9363.md)
 - 04测量元件的伏安特性曲线 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/1b57b0a772758e882edac4d6/reading-8099feb88b741330d1e107720913338d28582b7b85ee2b7823db5224af5e9a04.md)
-- 04温度 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0e63e8a04313c148c8bdbc6b/reading-497e254cfd49767efbd79ef2de34806aa4200ca07a4c63fdefcb7940573336b4.md)

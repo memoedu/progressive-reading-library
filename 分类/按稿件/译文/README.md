@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 124 条来源记录。
+第 1 / 2 页，共 125 条来源记录。
 
 [下一页](2.md)
 
@@ -35,6 +35,7 @@
 - errors on fsync are unrecovarable · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/43d2ce2f411403768e8f883f/translation-f30d6019ff5d7ef2085d448bcda0b52d3285658250e3bd7f2a145de24c765b3a.md)
 - Everything is broken · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/35cf6d6724ade98a904ad794/translation-be288f2916bb033039bc8891cfe007d6e0941c7ad514cfade051d384eae271da.md)
 - Files are hard · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c2cfb8f1e0267208a016f5ad/translation-9f8f7c8c1549c8b73036dd26fbf5d041ddb22e935f67ec194e8113e502250632.md)
+- Given that we spend little effort on testing, how should we test software? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0d31e2a4265aea1b8e8addb8/translation-c384ed6b144d6878147f7a68b9f6c698981a13c89fd0e814bac4d677a5a6b41d.md)
 - Google SRE book · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/596bbd6052cf089668030302/translation-597cb6849fdcb157ba66826d190580edf9bb1fa506f30591989786f149b41776.md)
 - Google wage fixing, 11-CV-02509-LHK, ORDER DENYING PLAINTIFFS' MOTION FOR PRELIMINARY APPROVAL OF SETTLEMENTS WITH ADOBE, APPLE, GOOGLE, AND INTEL · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e84f19c6f3ea3fb9d6cf3974/translation-457323e9aeef803ef018713bf0dd844d7dbd8fb05fb1e1dfb134cd2060437c6b.md)
 - Hiring and the market for lemons · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/38a62c4b93d1291036b119fc/translation-ce9e132d6cf3f042d3c23ba05e4370d05bfed36e48c0cf5821a7bacf5a907dc7.md)
@@ -121,7 +122,3 @@
 - The Sacrifices We Choose to Make · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/615406ee211b1ddf9143a746/translation-004ab38d6c824feef414b8ff0eb950277b565b7ce631c318101efdd88c7bfb67.md)
 - The Unimagined Good · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2be9d6320b2c1e3eb4e907ef/translation-8b7a18046c67d74af8f831919363e86fcb177ce70ef42fa67c9ac2a2c98db540.md)
 - Why I took down my neural networks book · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ce3a2f48473a6577ec954cab/translation-3ecad16f3c19e53ee0bf90189cc1d7f135bcce5c6e8d7c05244a373c3ab2eef4.md)
-
-## nintil.com
-
-- How to figure it out · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/053fb86cd7dcf237cd1c2f72/translation-a2fcb53c697ac5691aea81abb60875640c1ee63cd928417d7bb3cd945bfc1847.md)

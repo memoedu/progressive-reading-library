@@ -1,6 +1,6 @@
 # 加工稿
 
-第 1 / 23 页，共 2,279 条来源记录。
+第 1 / 23 页，共 2,280 条来源记录。
 
 [下一页](2.md)
 
@@ -10,6 +10,7 @@
 - 3 evidence-based ways anyone can have a real impact, no matter your job · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e2cf43af3cb6305e7b161cd5/reading-089d7b50f69c79b49dcf05075d50546e83a16fd89ebd78ee99456c159badb4af.md)
 - All the evidence-based advice we’ve found on how to be more successful in any job · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/reading-bcea9c18e38551c6c50d76442981e78326d88389565f1495172d1a0af3ae77ce.md)
 - Can one person make a difference? What the evidence says · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6ab61c2434bd29bcea3a2819/reading-215acf15e21f70c3e5dd985ec9ebbd143508e93c08d3fcef5b48785c8ca5dba6.md)
+- Career capital: how to invest in yourself · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8f34b27b9594c262e1726910/reading-7dd1d17d2e19a5c888123d699e2397bd192c01d6e9b3cae9aac159cbe63b58b9.md)
 - How to choose which world problem to focus on · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/45f4964038c9ac19dcbca329/reading-67f56d1a6fee41c41912ec8d117418fde4098be6784cd037bacd681cf446b35b.md)
 - How we rank the world's most pressing problems (and why) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/76a76283def7640628a27b73/reading-414e23c12e3999c47740d139aefc7cef22ba62d2ad3b0d5507e77d7c6c225189.md)
 - On your deathbed | 80,000 Hours · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/de30ab3f0ae6e9ccce8f733d/reading-00e981dc73ba279a308b630ead44d0f5a103a5d5f119819c7c93d2a83cb0cf54.md)
@@ -115,4 +116,3 @@
 - 04光的反射 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b66efffe18170a816550dade/reading-2dff94d93f1ae513b4ad5ac142e61e89899011d780fff519408a969fa6f10bea.md)
 - 04功能关系 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2c592cb38170b8d72caa4729/reading-5e69b1ce619623aafb39e7ca1130914096f25757e6a47288d3fde17267a3ad71.md)
 - 04动量守恒定律 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/86e5378e177012b51f0446e6/reading-0f96e17b29226c5322ae25a63c2622b7ce2b58a04ec489181769538a5c7ef2dc.md)
-- 04参考系 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c92ffa69af7beb7705b41232/reading-dda2beca7f4b1d4106e77b50de18109936529c5927a302e858647dac5a145ffc.md)

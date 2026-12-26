@@ -1,6 +1,6 @@
 # 加工稿
 
-第 1 / 23 页，共 2,284 条来源记录。
+第 1 / 23 页，共 2,286 条来源记录。
 
 [下一页](2.md)
 
@@ -11,6 +11,7 @@
 - All the evidence-based advice we’ve found on how to be more successful in any job · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/reading-bcea9c18e38551c6c50d76442981e78326d88389565f1495172d1a0af3ae77ce.md)
 - Can one person make a difference? What the evidence says · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6ab61c2434bd29bcea3a2819/reading-215acf15e21f70c3e5dd985ec9ebbd143508e93c08d3fcef5b48785c8ca5dba6.md)
 - Career capital: how to invest in yourself · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8f34b27b9594c262e1726910/reading-7dd1d17d2e19a5c888123d699e2397bd192c01d6e9b3cae9aac159cbe63b58b9.md)
+- How to actually get a job · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5094abac429092d0b772e0a0/reading-b6f17207ec5295f3a48f34988288876340f0a4189218cb3ff06762c3cd762da8.md)
 - How to choose which world problem to focus on · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/45f4964038c9ac19dcbca329/reading-67f56d1a6fee41c41912ec8d117418fde4098be6784cd037bacd681cf446b35b.md)
 - How to find the right career for you · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0fa5b84b4f466deaef90e3cf/reading-a8b22e63d277b89320e18833b9f3312a8de792245afbf4987f5879337073f941.md)
 - How to make career decisions · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c156b5b82371d00a3485a7d1/reading-36b41c2caabdc8303fabbfb785081d77d7fe86841de6b556daf8e5b07a2bb223.md)
@@ -18,6 +19,7 @@
 - How we rank the world's most pressing problems (and why) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/76a76283def7640628a27b73/reading-414e23c12e3999c47740d139aefc7cef22ba62d2ad3b0d5507e77d7c6c225189.md)
 - On your deathbed | 80,000 Hours · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/de30ab3f0ae6e9ccce8f733d/reading-00e981dc73ba279a308b630ead44d0f5a103a5d5f119819c7c93d2a83cb0cf54.md)
 - We reviewed over 60 studies about what makes for a dream job. Here’s what we found. · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ef112f030d457310ba75762e/reading-09bd3ed4306e8334120b0981e01dfc0a7512325cda350067783a16da9339bd92.md)
+- When should you settle in your career? · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f6c17c64bd75e4b74301a603/reading-8efee348a2453a69a4b070160adfb36fcf3aeb1b845e8f3ceb5695584c83bd4e.md)
 - Which careers help the most people · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/44fe05cd2f59f67d29e89ae0/reading-2892b9deb63e97e506a3ce06fb7f98277686c1bc3a68a5cd5ad84164c9698ce6.md)
 - Which jobs best advance your career? · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3ef7ef223b8c154b4fda80be/reading-cf8a5bfe0d9c8d8b799fa00ae90cd42d28d2015d9f10b6506c511d43f1a58e45.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3ef7ef223b8c154b4fda80be/reading-f49a0b32578cc24118df17610b144a3183e2807fd237a36e38f42a6753771d90.md)
 - Which skills will be most valuable in the future? · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a1f1fd936534820635546e45/reading-13aa41097d146af7061213d02ea7190d080a7e01ae3333da98661b1476119bf0.md)
@@ -114,5 +116,3 @@
 - 03瞬时量、平均量、变化量 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b2022baef27a55459ca29493/reading-90c5c8d08509946580cf635d2789fa158aae6ff4d684e65422e41bf1207115aa.md)
 - 03研究对象的选择 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/040871e2d50dbbf7e0bf741d/reading-4c06aac70c58ebf6f65078294a10f8917fbe8aca704e11421ec264909eb5cc22.md)
 - 03磁场对运动电荷的作用——洛伦兹力 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e0b2af698df4b35426a8d5d1/reading-ef66fc7b9367311dabf25960f0e527df70a1e042f42fd38cf654ee36e8285cf5.md)
-- 03质心参考系 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5205e5ac306af4cfd634ee32/reading-fe802fc701f2affe9b1431198b0a1b66909806ce191d0a29d6bda9aefcb2fd3e.md)
-- 03验证牛顿第二定律 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6420681542f840b0e761b382/reading-75dc52a6ef8697106d85d1b4a783d44410a4a6f9d867adc46d982a25e2ca9795.md)

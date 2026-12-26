@@ -1,6 +1,6 @@
 # 加工稿
 
-第 1 / 23 页，共 2,279 条来源记录。
+第 1 / 23 页，共 2,280 条来源记录。
 
 [下一页](2.md)
 
@@ -16,6 +16,7 @@
 - We reviewed over 60 studies about what makes for a dream job. Here’s what we found. · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ef112f030d457310ba75762e/reading-09bd3ed4306e8334120b0981e01dfc0a7512325cda350067783a16da9339bd92.md)
 - Which careers help the most people · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/44fe05cd2f59f67d29e89ae0/reading-2892b9deb63e97e506a3ce06fb7f98277686c1bc3a68a5cd5ad84164c9698ce6.md)
 - Which jobs best advance your career? · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3ef7ef223b8c154b4fda80be/reading-cf8a5bfe0d9c8d8b799fa00ae90cd42d28d2015d9f10b6506c511d43f1a58e45.md)
+- Which skills will be most valuable in the future? · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a1f1fd936534820635546e45/reading-13aa41097d146af7061213d02ea7190d080a7e01ae3333da98661b1476119bf0.md)
 - You have 80,000 hours in your career. Here’s how to make the most of them. · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/reading-92c441fa88e198e364c1c08342955c41e60dae29c0d98f4f421c6bd820e80e8d.md)
 
 ## api.github.com
@@ -115,4 +116,3 @@
 - 04光的反射 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b66efffe18170a816550dade/reading-2dff94d93f1ae513b4ad5ac142e61e89899011d780fff519408a969fa6f10bea.md)
 - 04功能关系 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2c592cb38170b8d72caa4729/reading-5e69b1ce619623aafb39e7ca1130914096f25757e6a47288d3fde17267a3ad71.md)
 - 04动量守恒定律 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/86e5378e177012b51f0446e6/reading-0f96e17b29226c5322ae25a63c2622b7ce2b58a04ec489181769538a5c7ef2dc.md)
-- 04参考系 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c92ffa69af7beb7705b41232/reading-dda2beca7f4b1d4106e77b50de18109936529c5927a302e858647dac5a145ffc.md)

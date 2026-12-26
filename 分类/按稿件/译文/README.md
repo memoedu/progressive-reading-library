@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 109 条来源记录。
+第 1 / 2 页，共 110 条来源记录。
 
 [下一页](2.md)
 
@@ -62,6 +62,7 @@
 - That bogus gender gap article · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5286a76779331255bdf2dba5/translation-7b37383dfde571e75ab22ebcf98790805e009d84214de04e638e08c50fc227b0.md)
 - The googlebot monopoly · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b4e2e9ad88b8278032ea25c4/translation-55e8e5340d4bce6079745c1682cfc099bbb5ffe1f7019137f1158ab415606e55.md)
 - UI backwards compatibility · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/18f894b8ed77aa8888337d8e/translation-af8eb894160b34afd0ed46db1d7db18d4c8ca4018a6cbbbf2f2b5c4acdc059c1.md)
+- Verilog Won & VHDL Lost? — You Be The Judge! · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/247b929889ef33af4f57409a/translation-20c4864da5f413590b5803c8a39231565df7101e80dc10e07bbac904f9833d0d.md)
 - We only hire the trendiest · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2d15846a6d7471cb0a693e4f/translation-68b783d9a04a18c4dd4a8ddf1cb1c6f361f3633eda48d29202e28229ddec71fb.md)
 - We saw some really bad Intel CPU bugs in 2015 and we should expect to see more in the future · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/95344c952a4ae880bef0b7fd/translation-6a92ae59937cb9cabda29c3da1171f39c8095cae98277e7a1c3dcc523a0350d4.md)
 - We used to build steel mills near cheap power. Now that's where we build datacenters · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6891cdeb648b455a0015b4fc/translation-618130d36485e45d024beffc30ed9aba4298ac8eec67cbfa88b5daf6b9cd7ed2.md)
@@ -136,4 +137,3 @@
 ## www.scotthyoung.com
 
 - Book Recommendation: Life in Perspective - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ee8784f420b3a52e4be49c53/translation-dc27bc4a7ec5d0741f96c11606b9c90fc5f0b564866ad6a29937f3e98d0d3752.md)
-- How to Study for Any Exam - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c128bca80ba83f202e916cd8/translation-a05fdefd3f967bb0e48a14665e163f1b3b128e020f2f3d2ec1e0e478528fd2d4.md)

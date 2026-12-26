@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 83 条来源记录。
+第 1 / 1 页，共 84 条来源记录。
 
 
 ## 80000hours.org
@@ -84,6 +84,7 @@
 
 ## michaelnielsenupdates.substack.com
 
+- Interactive project timeline · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a5b42f80cf1d93698a7c4ffa/translation-796d731a10ce4ccf3fed0dc26f5f599dda1103e4cfd77c5a414a04037f16f04e.md)
 - New Essay: Which Future? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8030f19d4d48e7ba9fd22df2/translation-efd5748fc800b5bf91449b9a094c9da2ba8869e45958df93dff5edc377952167.md)
 - Notes on deep atheism · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2532d7e54fa04210953572ec/translation-47fac2df26de964d3b826a609111ebdbf7e12b3b98eab3fd3b6321319768f77f.md)
 

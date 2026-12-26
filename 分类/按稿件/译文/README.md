@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 70 条来源记录。
+第 1 / 1 页，共 71 条来源记录。
 
 
 ## 80000hours.org
@@ -94,6 +94,10 @@
 - 复分析的本质 - 1 为何学习复分析？ · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/519e28525dac1d36fc8d9e84/translation-85c21de07cc1bb7af83bc8ebbbbe07d502ccfe04a68037da3212a8be00ff8960.md)
 - 复分析的本质 - 2 何谓复数？｜What are complex numbers? | Essence of complex analysis #2 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d714291becdd8ec502a6e93e/translation-250eb7b2efb248c8c4ae9dd4d9bc20561d3f331fa3c34c66858065f84f00672a.md)
 - 复积分、柯西定理与留数定理 － 复分析精髓 #6 - Mathemaniac · P1 英语原声 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7b3895cdb30ee7924e44dbe1/translation-9f613744b59989dc0eb818ee65385a726ccd00dfae7b2a1bf341464231bd2b1b.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7b3895cdb30ee7924e44dbe1/translation-4ec7aa2c8abac444727866d6ebd04c464fc0d4db98a28cf8a5fef2e726d1e920.md)
+
+## www.scotthyoung.com
+
+- Make Learning Permanent - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/53f2063d877a728bf73e14f4/translation-4af55f39e20faab9ef37b8ef994c749b589a7d687d6466ff6f1ebc14812deaa8.md)
 
 ## www.youtube.com
 

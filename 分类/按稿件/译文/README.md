@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 118 条来源记录。
+第 1 / 2 页，共 119 条来源记录。
 
 [下一页](2.md)
 
@@ -56,6 +56,7 @@
 - Reading postmortems · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/50d27bc5292b9eda90409093/translation-50f2cc740aa88b9f36605bc260f2a5c4df464ab91d8a8f1a204efc55597537e8.md)
 - Sampling v. tracing · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9cbced45ead1f09ed7544ccc/translation-375856d5fa46e7c84512e8797fa1f6f3911c4a829ccab6071d36e60fd956452a.md)
 - Sattolo's algorithm · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ca12da4f8b156ade2f6d5080/translation-547542cd73d9c6f463e16f244553671820303d5970228a1780092b12ff02b60d.md)
+- Slashdot and Sourceforge · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/10d1ad57fa0c1cf88396259d/translation-b4ea72c53fe84cde3e7094071b21d7a1a52d7db2a3a0ee1c58f8e44b9d2c6290.md)
 - Slowlock · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/934c0bd0607cce5619d3865a/translation-8c65777707bc25acc8d3a2fa4a1223562785c4176358bd9e8d525754d5147458.md)
 - Some programming blogs to consider reading · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d4cf735edadd4fdbf2ab02a6/translation-89f9b07d3b72fbdb85b6a9794681c65b30b08dd1207fa57ebe1666b99c943c1e.md)
 - Speeding up this site by 50x · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7b8aa90aac05e1e2ee111547/translation-522ade00a1c2dbb896a425ba3b12c37b07599201537f6ad790d2008762a60162.md)
@@ -127,4 +128,3 @@
 - Pmarchive · The Moby Dick theory of big companies · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/63c602e78530236986d9457d/translation-0921e4f47189fad96b5d0c15c04eb9734085a171031214de6cfe3cec808da4cd.md)
 - Pmarchive · The only thing that matters · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0c14aba72ce536c72542e53a/translation-c788869b2f20f0d60c158b3a6975fe0a2f9e2715e40401fdcfb99f4a5af161c7.md)
 - Pmarchive · When the VCs say “no” · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/244ccd41dd31a29344e81330/translation-ede6c79c2b84d287b4d4e0e838dec6589cd34c5602fe841484a8844d29b37b8b.md)
-- Pmarchive · Why a startup’s initial business plan doesn’t matter that much · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a8610e54989aa4b3850dc0d5/translation-0d93378aaba62feda05a98625c76c21a25528f32394d48c28a5a0fbe5176ddaf.md)

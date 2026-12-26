@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 101 条来源记录。
+第 1 / 2 页，共 102 条来源记录。
 
 [下一页](2.md)
 
@@ -26,6 +26,7 @@
 - Data alignment and caches · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8d2467e3e055aa4c14852414/translation-d93de20d00369fedd7094928fe732b1612604fee8b0b5b929548f169997b3ace.md)
 - Data-driven bug finding · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ac6a0208f7467908b9e92880/translation-07284a51eec71ab291005b4a38ac880b7aee315cfc1ed210da238c282ba4f4b7.md)
 - Do programmers need math? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/1567830b8f3eb09848395089/translation-b66b8318c4c19a0ad980b4e0e343d1ab7fcbdff067dca265b4edc08665fe6dcc.md)
+- Editing binaries · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e03212dd4ec64dd0cdf458db/translation-ce991f31172415e1a3846d4de8e203aafb283e739c9421bec1c93de908b300ec.md)
 - errors on fsync are unrecovarable · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/43d2ce2f411403768e8f883f/translation-f30d6019ff5d7ef2085d448bcda0b52d3285658250e3bd7f2a145de24c765b3a.md)
 - Everything is broken · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/35cf6d6724ade98a904ad794/translation-be288f2916bb033039bc8891cfe007d6e0941c7ad514cfade051d384eae271da.md)
 - Files are hard · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c2cfb8f1e0267208a016f5ad/translation-9f8f7c8c1549c8b73036dd26fbf5d041ddb22e935f67ec194e8113e502250632.md)
@@ -136,7 +137,3 @@
 - The Best Way to Take Notes - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/eaffcb12632164a95f8547f5/translation-b4744d34bcd142039071ece6e3e6ec1bcea6079b67fb999180334c66523bff5a.md)
 - The Key to Creating Learning Projects You’ll Finish - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/dc610b71a6ce122c45c16df2/translation-c72b31785105417b7ba7a362c4dbbb2e7d1b94c0bd68591e4f2861cf624a236d.md)
 - Understanding is Memory in Disguise - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d6e89146aee481ade83d0554/translation-00e75610cd2a5d01047294c1af65a019f79a15c9fe4c6997bdbe8d56cda3f464.md)
-
-## www.youtube.com
-
-- Failure Modes in Teaching | Math Academy Podcast #8, Part 2 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d8233dfbd37dec109ef2126f/translation-f9bda95e600d4b8db33b6491f56889cc891647e2f870bc9d2c137b71d3c7b5a3.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d8233dfbd37dec109ef2126f/translation-8dbb831e8de463cdc1b0a9203763caff1a0c514f34f853b12ba22d1eb42080bf.md)

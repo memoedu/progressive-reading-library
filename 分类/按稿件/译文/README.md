@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 115 条来源记录。
+第 1 / 2 页，共 116 条来源记录。
 
 [下一页](2.md)
 
@@ -74,6 +74,7 @@
 - What's worked in Computer Science: 1999 v. 2015 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/075ccd98f5e239f17fa4119a/translation-6b752e6124f40db1528375ad4a1031653fc912efbf4367f9645cc247af8b394d.md)
 - Why don't schools teach debugging? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6343e26583ce7a613211886f/translation-1a47bd9761e9ab70ead0c44132fe0897670afc189e74f89358ab855f52d3feaf.md)
 - Why hardware development is hard · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/aa6e8494a87ef6405b3a2bd7/translation-dff9ab90c0c1bdd974ed2f423242099449da0b9cad9cb0993354596896edb1ac.md)
+- Why Intel added cache partitioning · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9d28ff56d0661faadae325bd/translation-0f5e48f742be691874eeed9ce955f61958e4caa2d707619460c6cdd02500b89e.md)
 
 ## genius.com
 
@@ -130,7 +131,3 @@
 ## radimentary.wordpress.com
 
 - Where do your eyes go · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/73d060a34f233e854fbb4d74/translation-0f4f2062124011e0f629830e323226f09e37cc61fa581951b8a35a668ce62b55.md)
-
-## www.bilibili.com
-
-- 复分析的本质 - 1 为何学习复分析？ · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/519e28525dac1d36fc8d9e84/translation-85c21de07cc1bb7af83bc8ebbbbe07d502ccfe04a68037da3212a8be00ff8960.md)

@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 99 条来源记录。
+第 1 / 1 页，共 100 条来源记录。
 
 
 ## 80000hours.org
@@ -128,6 +128,7 @@
 - How to Study for Any Exam - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c128bca80ba83f202e916cd8/translation-a05fdefd3f967bb0e48a14665e163f1b3b128e020f2f3d2ec1e0e478528fd2d4.md)
 - Make Learning Permanent - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/53f2063d877a728bf73e14f4/translation-4af55f39e20faab9ef37b8ef994c749b589a7d687d6466ff6f1ebc14812deaa8.md)
 - Reach the Top 1% of Your Field (Deliberate Practice) - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e6db1200e1651b1a7105dc47/translation-0e621451beb154a4837521ad4f9b07941ae6b19a80cadf134d6fa97d5513da7e.md)
+- Should You Study The Solutions Or Solve Problems? - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/27eaa9cbcfd9a943a61d75c5/translation-3209c9eedaadd776fa8dcccf9b54a84284a6e5e9c8a2861686e8df229dfaeb17.md)
 - The 10 Best Books I Read in 2026 - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/75efa71de8561e03cbe3ff7b/translation-2621c09ed8d19bb3e08b91e5e41aa1fd68d5ffe1006ba94e6d71e4c2c35ad6c8.md)
 - The Best Way to Take Notes - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/eaffcb12632164a95f8547f5/translation-b4744d34bcd142039071ece6e3e6ec1bcea6079b67fb999180334c66523bff5a.md)
 - The Key to Creating Learning Projects You’ll Finish - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/dc610b71a6ce122c45c16df2/translation-c72b31785105417b7ba7a362c4dbbb2e7d1b94c0bd68591e4f2861cf624a236d.md)

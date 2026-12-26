@@ -1,6 +1,6 @@
 # 原稿
 
-第 1 / 68 页，共 6,779 条来源记录。
+第 1 / 68 页，共 6,780 条来源记录。
 
 [下一页](2.md)
 
@@ -8,6 +8,7 @@
 ## 80000hours.org
 
 - All the evidence-based advice we’ve found on how to be more successful in any job · [原稿](../../../%E5%8E%9F%E7%A8%BF/7f1be546950dd60d300bbbe0/13ecb2ef3ad187b47910fb9db44acc63450cb415f4618ad861abb5bd9ad4fc0e.md)
+- Which skills will be most valuable in the future? · [原稿](../../../%E5%8E%9F%E7%A8%BF/a1f1fd936534820635546e45/1cf9e84099de2aecea730aef1140b253d9e3ee48e5181bc73cb3d95a068c0cc8.md)
 - You have 80,000 hours in your career. Here’s how to make the most of them. · [原稿](../../../%E5%8E%9F%E7%A8%BF/fa4d6e4ee38787e3e5394af6/298783ac4e3d110d4bed8efa57e6b83f925173d7a6df74bc4070b4dc6649e6a5.md)
 
 ## a16z.com
@@ -121,4 +122,3 @@
 - 04整体法和隔离法 · [原稿](../../../%E5%8E%9F%E7%A8%BF/efcacd519dc0e213205f04ba/31375a4b4da73fd243c4aa2ba26b3e80d5889216f3c45bc47946ba3d9c413c3c.md)
 - 04星球的自转 · [原稿](../../../%E5%8E%9F%E7%A8%BF/88d990a992a4e3f052f41608/56ac844e12f012d5301aa4caf752e7886cedd2470e73d11b9dd639ad32904569.md)
 - 04楞次定律 · [原稿](../../../%E5%8E%9F%E7%A8%BF/455e901831d30535434d8b64/130a5efe596586923c8232732f2ced306f5db5ca73da2e5614ef1b843743920a.md)
-- 04欧姆定律 · [原稿](../../../%E5%8E%9F%E7%A8%BF/8dfb63dedd40437a5a5958f4/06d29d993cba6a672e01b51523e59e1e6e5df914ca8e4793fb42030e3f595d49.md)

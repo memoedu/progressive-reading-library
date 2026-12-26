@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 64 条来源记录。
+第 1 / 1 页，共 65 条来源记录。
 
 
 ## 80000hours.org
@@ -37,6 +37,7 @@
 - Some programming blogs to consider reading · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d4cf735edadd4fdbf2ab02a6/translation-89f9b07d3b72fbdb85b6a9794681c65b30b08dd1207fa57ebe1666b99c943c1e.md)
 - Startup options v. cash · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2bea203b640b4cfe993d8447/translation-2c1a3a3082519df630e40323a27adcf3c6c17731aa9f82cd84b0eacc5a96f4f6.md)
 - su3su2u1 physics tumblr archive · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/98c6d409c0fe9ae698f585b2/translation-b315fc4c488bd00ea37695ed227eaa20f2ec107acafb575a579e9152118edb3d.md)
+- The googlebot monopoly · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b4e2e9ad88b8278032ea25c4/translation-55e8e5340d4bce6079745c1682cfc099bbb5ffe1f7019137f1158ab415606e55.md)
 - UI backwards compatibility · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/18f894b8ed77aa8888337d8e/translation-af8eb894160b34afd0ed46db1d7db18d4c8ca4018a6cbbbf2f2b5c4acdc059c1.md)
 - We only hire the trendiest · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2d15846a6d7471cb0a693e4f/translation-68b783d9a04a18c4dd4a8ddf1cb1c6f361f3633eda48d29202e28229ddec71fb.md)
 - We saw some really bad Intel CPU bugs in 2015 and we should expect to see more in the future · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/95344c952a4ae880bef0b7fd/translation-6a92ae59937cb9cabda29c3da1171f39c8095cae98277e7a1c3dcc523a0350d4.md)

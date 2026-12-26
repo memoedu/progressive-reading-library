@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 78 条来源记录。
+第 1 / 1 页，共 79 条来源记录。
 
 
 ## 80000hours.org
@@ -81,6 +81,10 @@
 
 - I’m 30. If you feel lost in your 20s, read this. · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c93b8cb8237fe0b936458ac6/translation-336467a88f872b753ec946a3cf35b5f7e2868f643f242b58079530941d452d39.md)
 - The deep work routine that changed my life · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0b0fedbbe857d94f4836bd66/translation-3aedc5480d92299f7c5ed095a462db264cd26805904e2792db820bfea70c519c.md)
+
+## michaelnielsenupdates.substack.com
+
+- Notes on deep atheism · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2532d7e54fa04210953572ec/translation-47fac2df26de964d3b826a609111ebdbf7e12b3b98eab3fd3b6321319768f77f.md)
 
 ## pmarchive.com
 

@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 104 条来源记录。
+第 1 / 2 页，共 105 条来源记录。
 
 [下一页](2.md)
 
@@ -21,6 +21,7 @@
 - Advantages of monorepos · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/99c353aa51a2b82fddc1c8a5/translation-32baa352f85bd4fc3d0061973991a1766778f4e17e75f4a64da039792579f35e.md)
 - AI doesn't have to be very good to displace humans · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8804de9ff40178d3627828ef/translation-af008a4f3d346e21850b6845e559164d4b7ff8972cdaf9bcbf35f53046101038.md)
 - Assembly v. intrinsics · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3e62db7b686852cff0a7e38f/translation-5b567813d298cee3d76864c9bbb78c6539b7ce87685bc7695d0394fd131c76cd.md)
+- Blog monetization · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f72b3d4cee7a9bbc53ae44d/translation-819fd7faaeb133215bbbcf2c4c62e627eab133de89b6ddb523a7f0d7fdf144ff.md)
 - Branch prediction · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/073c35b5487e3b05fd4bf4d5/translation-76373ddc72b150cc5e58231f46102008e161c3a07f5c2c1b0333439af0426bba.md)
 - Computer latency: 1977-2017 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9763788ad87d8f578a017ca0/translation-5264124246ed27983a5c066ad161967c84389a61f0efd041f7402e64535fc353.md)
 - Data alignment and caches · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8d2467e3e055aa4c14852414/translation-d93de20d00369fedd7094928fe732b1612604fee8b0b5b929548f169997b3ace.md)
@@ -136,4 +137,3 @@
 - Reach the Top 1% of Your Field (Deliberate Practice) - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e6db1200e1651b1a7105dc47/translation-0e621451beb154a4837521ad4f9b07941ae6b19a80cadf134d6fa97d5513da7e.md)
 - Should You Study The Solutions Or Solve Problems? - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/27eaa9cbcfd9a943a61d75c5/translation-3209c9eedaadd776fa8dcccf9b54a84284a6e5e9c8a2861686e8df229dfaeb17.md)
 - The 10 Best Books I Read in 2026 - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/75efa71de8561e03cbe3ff7b/translation-2621c09ed8d19bb3e08b91e5e41aa1fd68d5ffe1006ba94e6d71e4c2c35ad6c8.md)
-- The Best Way to Take Notes - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/eaffcb12632164a95f8547f5/translation-b4744d34bcd142039071ece6e3e6ec1bcea6079b67fb999180334c66523bff5a.md)

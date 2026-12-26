@@ -1,6 +1,6 @@
 # 加工稿
 
-第 1 / 23 页，共 2,277 条来源记录。
+第 1 / 23 页，共 2,278 条来源记录。
 
 [下一页](2.md)
 
@@ -14,6 +14,7 @@
 - How we rank the world's most pressing problems (and why) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/76a76283def7640628a27b73/reading-414e23c12e3999c47740d139aefc7cef22ba62d2ad3b0d5507e77d7c6c225189.md)
 - On your deathbed | 80,000 Hours · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/de30ab3f0ae6e9ccce8f733d/reading-00e981dc73ba279a308b630ead44d0f5a103a5d5f119819c7c93d2a83cb0cf54.md)
 - We reviewed over 60 studies about what makes for a dream job. Here’s what we found. · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ef112f030d457310ba75762e/reading-09bd3ed4306e8334120b0981e01dfc0a7512325cda350067783a16da9339bd92.md)
+- Which jobs best advance your career? · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3ef7ef223b8c154b4fda80be/reading-cf8a5bfe0d9c8d8b799fa00ae90cd42d28d2015d9f10b6506c511d43f1a58e45.md)
 - You have 80,000 hours in your career. Here’s how to make the most of them. · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/reading-92c441fa88e198e364c1c08342955c41e60dae29c0d98f4f421c6bd820e80e8d.md)
 
 ## api.github.com
@@ -115,4 +116,3 @@
 - 04动量守恒定律 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/86e5378e177012b51f0446e6/reading-0f96e17b29226c5322ae25a63c2622b7ce2b58a04ec489181769538a5c7ef2dc.md)
 - 04参考系 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c92ffa69af7beb7705b41232/reading-dda2beca7f4b1d4106e77b50de18109936529c5927a302e858647dac5a145ffc.md)
 - 04平抛运动 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0f5bc31f5c5a6aca6928b838/reading-3422d87d6d0fc0cd2853d13212d762fe17885fae898936d92db949d7e20aea58.md)
-- 04指数函数和对数函数 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7443e577d4948bc1f66c2b48/reading-186647fa80158fcae313a45f7b272b08c4e60a272acfaffe583763664ca6292a.md)

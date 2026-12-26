@@ -9,7 +9,7 @@
 - How to make career decisions · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c156b5b82371d00a3485a7d1/translation-fda37f04a946dc8f0ec207b7d80295afab3f72313ef7df2000ab209bfa6d4a45.md)
 - How to make your career plan · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/25f753125816c8409a8e156e/translation-e40b2e0bc6b651cef1b7a593a9c577da9ab13203fdd2ac4000b9b136142ff890.md)
 - On your deathbed | 80,000 Hours · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/de30ab3f0ae6e9ccce8f733d/translation-af3ecffb138ddc5ce5fd31f1faf3d92f5a4d3bfdb3dd90528e710109d04b445c.md)
-- When should you settle in your career? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f6c17c64bd75e4b74301a603/translation-50a31f13de9f2bfa89669bc49ded6cbcb6759e0a85bc4a94ead47d4ea42c0bf2.md)
+- When should you settle in your career? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f6c17c64bd75e4b74301a603/translation-50a31f13de9f2bfa89669bc49ded6cbcb6759e0a85bc4a94ead47d4ea42c0bf2.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f6c17c64bd75e4b74301a603/translation-c796c44281da327b7374cbf83fac556e40e0fe37c077e8399d6c5fdfb8a2b648.md)
 - Which jobs best advance your career? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3ef7ef223b8c154b4fda80be/translation-c54de8b0ce98547df51ef18de2f3e5bc386874ebe9605ec0e5810473cd16a7fb.md)
 - You have 80,000 hours in your career. Here’s how to make the most of them. · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/translation-8a5d73a544d9f71dd638b78efa5e504ede87e93b792f27e953b20e04d41b8412.md)
 

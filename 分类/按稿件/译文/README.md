@@ -1,11 +1,12 @@
 # 译文
 
-第 1 / 1 页，共 55 条来源记录。
+第 1 / 1 页，共 56 条来源记录。
 
 
 ## 80000hours.org
 
 - All the evidence-based advice we’ve found on how to be more successful in any job · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/translation-6f3bfc5a55a0ff58a36cb3ecabed6794860f6b91db9282fe493b55631e4cb9b2.md)
+- How to make your career plan · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/25f753125816c8409a8e156e/translation-e40b2e0bc6b651cef1b7a593a9c577da9ab13203fdd2ac4000b9b136142ff890.md)
 - On your deathbed | 80,000 Hours · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/de30ab3f0ae6e9ccce8f733d/translation-af3ecffb138ddc5ce5fd31f1faf3d92f5a4d3bfdb3dd90528e710109d04b445c.md)
 - You have 80,000 hours in your career. Here’s how to make the most of them. · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/translation-8a5d73a544d9f71dd638b78efa5e504ede87e93b792f27e953b20e04d41b8412.md)
 

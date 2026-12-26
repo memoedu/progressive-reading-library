@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 76 条来源记录。
+第 1 / 1 页，共 77 条来源记录。
 
 
 ## 80000hours.org
@@ -101,6 +101,7 @@
 
 ## www.scotthyoung.com
 
+- Book Recommendation: Life in Perspective - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ee8784f420b3a52e4be49c53/translation-dc27bc4a7ec5d0741f96c11606b9c90fc5f0b564866ad6a29937f3e98d0d3752.md)
 - Make Learning Permanent - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/53f2063d877a728bf73e14f4/translation-4af55f39e20faab9ef37b8ef994c749b589a7d687d6466ff6f1ebc14812deaa8.md)
 - The Best Way to Take Notes - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/eaffcb12632164a95f8547f5/translation-b4744d34bcd142039071ece6e3e6ec1bcea6079b67fb999180334c66523bff5a.md)
 

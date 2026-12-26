@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 107 条来源记录。
+第 1 / 2 页，共 108 条来源记录。
 
 [下一页](2.md)
 
@@ -18,6 +18,7 @@
 ## danluu.com
 
 - 95%-ile isn't that good · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f89f36fbc15c40f5f51a59d6/translation-e7bbd2f7b98be10ff05e0fbc45c03cad863868b0d1c0c545dfcd263ec4ed7a98.md)
+- A defense of boring languages · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5503203bdf4abbc515bcaf8a/translation-0b5a8ff325429c266469ef1cbb7145b6bd173557714afb5b3cbc34d58c1b969c.md)
 - Advantages of monorepos · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/99c353aa51a2b82fddc1c8a5/translation-32baa352f85bd4fc3d0061973991a1766778f4e17e75f4a64da039792579f35e.md)
 - AI doesn't have to be very good to displace humans · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8804de9ff40178d3627828ef/translation-af008a4f3d346e21850b6845e559164d4b7ff8972cdaf9bcbf35f53046101038.md)
 - Assembly v. intrinsics · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3e62db7b686852cff0a7e38f/translation-5b567813d298cee3d76864c9bbb78c6539b7ce87685bc7695d0394fd131c76cd.md)
@@ -136,4 +137,3 @@
 - Book Recommendation: Life in Perspective - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ee8784f420b3a52e4be49c53/translation-dc27bc4a7ec5d0741f96c11606b9c90fc5f0b564866ad6a29937f3e98d0d3752.md)
 - How to Study for Any Exam - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c128bca80ba83f202e916cd8/translation-a05fdefd3f967bb0e48a14665e163f1b3b128e020f2f3d2ec1e0e478528fd2d4.md)
 - Make Learning Permanent - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/53f2063d877a728bf73e14f4/translation-4af55f39e20faab9ef37b8ef994c749b589a7d687d6466ff6f1ebc14812deaa8.md)
-- Reach the Top 1% of Your Field (Deliberate Practice) - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e6db1200e1651b1a7105dc47/translation-0e621451beb154a4837521ad4f9b07941ae6b19a80cadf134d6fa97d5513da7e.md)

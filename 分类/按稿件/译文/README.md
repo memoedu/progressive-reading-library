@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 120 条来源记录。
+第 1 / 2 页，共 121 条来源记录。
 
 [下一页](2.md)
 
@@ -61,6 +61,7 @@
 - Some programming blogs to consider reading · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d4cf735edadd4fdbf2ab02a6/translation-89f9b07d3b72fbdb85b6a9794681c65b30b08dd1207fa57ebe1666b99c943c1e.md)
 - Speeding up this site by 50x · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7b8aa90aac05e1e2ee111547/translation-522ade00a1c2dbb896a425ba3b12c37b07599201537f6ad790d2008762a60162.md)
 - Startup options v. cash · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2bea203b640b4cfe993d8447/translation-2c1a3a3082519df630e40323a27adcf3c6c17731aa9f82cd84b0eacc5a96f4f6.md)
+- Steve Yegge's prediction record · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a536620820ed19c623dde033/translation-ab2bfe1fcc1e4bc3afb93b309c916c7fad6c95b5dff384efe9e6a718c7e7ef86.md)
 - su3su2u1 physics tumblr archive · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/98c6d409c0fe9ae698f585b2/translation-b315fc4c488bd00ea37695ed227eaa20f2ec107acafb575a579e9152118edb3d.md)
 - Testing v. informal reasoning · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/db3099734bfdb7b3ba8d80d9/translation-26c96fe94ca927bf124aa7361326b8b8d0eb15443eff80b81c3c516c0fdbd3c0.md)
 - TF-IDF linux commits · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7bfe4fa4b5e233dbffbc76c5/translation-58a9ed52066b25f2aeef21814b33b3c76cbcd63348fc533083df64198eb4fe38.md)
@@ -127,4 +128,3 @@
 ## pmarchive.com
 
 - Pmarchive · The Moby Dick theory of big companies · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/63c602e78530236986d9457d/translation-0921e4f47189fad96b5d0c15c04eb9734085a171031214de6cfe3cec808da4cd.md)
-- Pmarchive · The only thing that matters · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0c14aba72ce536c72542e53a/translation-c788869b2f20f0d60c158b3a6975fe0a2f9e2715e40401fdcfb99f4a5af161c7.md)

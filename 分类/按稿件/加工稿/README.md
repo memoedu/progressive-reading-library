@@ -1,6 +1,6 @@
 # 加工稿
 
-第 1 / 23 页，共 2,273 条来源记录。
+第 1 / 23 页，共 2,274 条来源记录。
 
 [下一页](2.md)
 
@@ -8,6 +8,7 @@
 ## 80000hours.org
 
 - All the evidence-based advice we’ve found on how to be more successful in any job · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/reading-bcea9c18e38551c6c50d76442981e78326d88389565f1495172d1a0af3ae77ce.md)
+- Can one person make a difference? What the evidence says · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6ab61c2434bd29bcea3a2819/reading-215acf15e21f70c3e5dd985ec9ebbd143508e93c08d3fcef5b48785c8ca5dba6.md)
 - On your deathbed | 80,000 Hours · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/de30ab3f0ae6e9ccce8f733d/reading-00e981dc73ba279a308b630ead44d0f5a103a5d5f119819c7c93d2a83cb0cf54.md)
 - We reviewed over 60 studies about what makes for a dream job. Here’s what we found. · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ef112f030d457310ba75762e/reading-09bd3ed4306e8334120b0981e01dfc0a7512325cda350067783a16da9339bd92.md)
 - You have 80,000 hours in your career. Here’s how to make the most of them. · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/reading-92c441fa88e198e364c1c08342955c41e60dae29c0d98f4f421c6bd820e80e8d.md)
@@ -115,4 +116,3 @@
 - 04整体法和隔离法 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/efcacd519dc0e213205f04ba/reading-866ec9c617dbc85f4eddd8bc8a29fd3b7f0e956f512e59393fec75cd6998d58d.md)
 - 04星球的自转 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/88d990a992a4e3f052f41608/reading-e16119fb550ed98b559e58a4aab665926443e61a571400295300d57ddb5df1b3.md)
 - 04楞次定律 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/455e901831d30535434d8b64/reading-177e8b1157c943fea6061a0867a6ec9c4a92a87748964c5f2e7484a25fd40d44.md)
-- 04欧姆定律 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8dfb63dedd40437a5a5958f4/reading-1656f1996cb4208c85a31b94dc9f3f10f441d830bf38858c7c05e040b47bbb7f.md)

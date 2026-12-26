@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 102 条来源记录。
+第 1 / 2 页，共 103 条来源记录。
 
 [下一页](2.md)
 
@@ -49,6 +49,7 @@
 - Sampling v. tracing · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9cbced45ead1f09ed7544ccc/translation-375856d5fa46e7c84512e8797fa1f6f3911c4a829ccab6071d36e60fd956452a.md)
 - Sattolo's algorithm · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ca12da4f8b156ade2f6d5080/translation-547542cd73d9c6f463e16f244553671820303d5970228a1780092b12ff02b60d.md)
 - Some programming blogs to consider reading · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d4cf735edadd4fdbf2ab02a6/translation-89f9b07d3b72fbdb85b6a9794681c65b30b08dd1207fa57ebe1666b99c943c1e.md)
+- Speeding up this site by 50x · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7b8aa90aac05e1e2ee111547/translation-522ade00a1c2dbb896a425ba3b12c37b07599201537f6ad790d2008762a60162.md)
 - Startup options v. cash · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2bea203b640b4cfe993d8447/translation-2c1a3a3082519df630e40323a27adcf3c6c17731aa9f82cd84b0eacc5a96f4f6.md)
 - su3su2u1 physics tumblr archive · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/98c6d409c0fe9ae698f585b2/translation-b315fc4c488bd00ea37695ed227eaa20f2ec107acafb575a579e9152118edb3d.md)
 - Testing v. informal reasoning · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/db3099734bfdb7b3ba8d80d9/translation-26c96fe94ca927bf124aa7361326b8b8d0eb15443eff80b81c3c516c0fdbd3c0.md)
@@ -136,4 +137,3 @@
 - The 10 Best Books I Read in 2026 - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/75efa71de8561e03cbe3ff7b/translation-2621c09ed8d19bb3e08b91e5e41aa1fd68d5ffe1006ba94e6d71e4c2c35ad6c8.md)
 - The Best Way to Take Notes - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/eaffcb12632164a95f8547f5/translation-b4744d34bcd142039071ece6e3e6ec1bcea6079b67fb999180334c66523bff5a.md)
 - The Key to Creating Learning Projects You’ll Finish - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/dc610b71a6ce122c45c16df2/translation-c72b31785105417b7ba7a362c4dbbb2e7d1b94c0bd68591e4f2861cf624a236d.md)
-- Understanding is Memory in Disguise - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d6e89146aee481ade83d0554/translation-00e75610cd2a5d01047294c1af65a019f79a15c9fe4c6997bdbe8d56cda3f464.md)

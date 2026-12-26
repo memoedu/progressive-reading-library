@@ -1,6 +1,6 @@
 # 加工稿
 
-第 1 / 23 页，共 2,271 条来源记录。
+第 1 / 23 页，共 2,272 条来源记录。
 
 [下一页](2.md)
 
@@ -8,6 +8,7 @@
 ## 80000hours.org
 
 - All the evidence-based advice we’ve found on how to be more successful in any job · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/reading-bcea9c18e38551c6c50d76442981e78326d88389565f1495172d1a0af3ae77ce.md)
+- On your deathbed | 80,000 Hours · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/de30ab3f0ae6e9ccce8f733d/reading-00e981dc73ba279a308b630ead44d0f5a103a5d5f119819c7c93d2a83cb0cf54.md)
 - You have 80,000 hours in your career. Here’s how to make the most of them. · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/reading-92c441fa88e198e364c1c08342955c41e60dae29c0d98f4f421c6bd820e80e8d.md)
 
 ## api.github.com
@@ -115,4 +116,3 @@
 - 04楞次定律 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/455e901831d30535434d8b64/reading-177e8b1157c943fea6061a0867a6ec9c4a92a87748964c5f2e7484a25fd40d44.md)
 - 04欧姆定律 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8dfb63dedd40437a5a5958f4/reading-1656f1996cb4208c85a31b94dc9f3f10f441d830bf38858c7c05e040b47bbb7f.md)
 - 04波的干涉 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/49f5afd3b984e480c758fd81/reading-04726689a3917461185388738d836138567e8a4ec2d6421b109fa31370c76d96.md)
-- 04波粒二象性 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/cfe61999db1012666740133a/reading-1fdedbf4782950b4cb89a4120f27f7bf16c402e4c412ea40af5b6e13707b9363.md)

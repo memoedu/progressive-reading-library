@@ -1,12 +1,13 @@
 # 原稿
 
-第 1 / 68 页，共 6,784 条来源记录。
+第 1 / 68 页，共 6,785 条来源记录。
 
 [下一页](2.md)
 
 
 ## 80000hours.org
 
+- 3 evidence-based ways anyone can have a real impact, no matter your job · [原稿](../../../%E5%8E%9F%E7%A8%BF/e2cf43af3cb6305e7b161cd5/40fc767a9c6d9b582f91612e4ed7fe060b41b1661e27d91e07c8dc29888c99a1.md)
 - All the evidence-based advice we’ve found on how to be more successful in any job · [原稿](../../../%E5%8E%9F%E7%A8%BF/7f1be546950dd60d300bbbe0/13ecb2ef3ad187b47910fb9db44acc63450cb415f4618ad861abb5bd9ad4fc0e.md)
 - Can one person make a difference? What the evidence says · [原稿](../../../%E5%8E%9F%E7%A8%BF/6ab61c2434bd29bcea3a2819/4c5cb505156bf4750e1eb4284469f1b0d074f948c23cf64647e825edde44e872.md)
 - How to choose which world problem to focus on · [原稿](../../../%E5%8E%9F%E7%A8%BF/45f4964038c9ac19dcbca329/d34367d543f28d1ac6bd5a95a3b7d1cbe842262f244b3a2938dea98a43f7adba.md)
@@ -121,4 +122,3 @@
 - 04功能关系 · [原稿](../../../%E5%8E%9F%E7%A8%BF/2c592cb38170b8d72caa4729/1f27577ca5af3064d93e0ed1af8b840bb5e3cbf6f024ee6963e0141952610c3c.md)
 - 04动量守恒定律 · [原稿](../../../%E5%8E%9F%E7%A8%BF/86e5378e177012b51f0446e6/6e535deed7c293d4dc8a6a5b3779adc8513ba8448bfff12a35e3e6045af49eb9.md)
 - 04参考系 · [原稿](../../../%E5%8E%9F%E7%A8%BF/c92ffa69af7beb7705b41232/aad78502a378f55443ae8637288387ee8214473e29c720de7bdc8a8e15b3706d.md)
-- 04平抛运动 · [原稿](../../../%E5%8E%9F%E7%A8%BF/0f5bc31f5c5a6aca6928b838/7d82f29f5e099f0a1aad60cb0f6f0af197fa872642d5f151808e825c447aa0b6.md)

@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 63 条来源记录。
+第 1 / 1 页，共 64 条来源记录。
 
 
 ## 80000hours.org
@@ -16,6 +16,7 @@
 ## danluu.com
 
 - 95%-ile isn't that good · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f89f36fbc15c40f5f51a59d6/translation-e7bbd2f7b98be10ff05e0fbc45c03cad863868b0d1c0c545dfcd263ec4ed7a98.md)
+- Advantages of monorepos · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/99c353aa51a2b82fddc1c8a5/translation-32baa352f85bd4fc3d0061973991a1766778f4e17e75f4a64da039792579f35e.md)
 - Branch prediction · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/073c35b5487e3b05fd4bf4d5/translation-76373ddc72b150cc5e58231f46102008e161c3a07f5c2c1b0333439af0426bba.md)
 - Computer latency: 1977-2017 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9763788ad87d8f578a017ca0/translation-5264124246ed27983a5c066ad161967c84389a61f0efd041f7402e64535fc353.md)
 - errors on fsync are unrecovarable · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/43d2ce2f411403768e8f883f/translation-f30d6019ff5d7ef2085d448bcda0b52d3285658250e3bd7f2a145de24c765b3a.md)

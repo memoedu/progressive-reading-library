@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 68 条来源记录。
+第 1 / 1 页，共 69 条来源记录。
 
 
 ## 80000hours.org
@@ -27,6 +27,7 @@
 - How out of date are Android devices? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7cde31d0a3e188dfe8d152ba/translation-ff2a14fc1445a8b035e3f6ddf0ad94bd4c47a57f4946e1ed137d9b1e0a521390.md)
 - How web bloat impacts users with slow connections · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ad18a747b0aa666c3aeef415/translation-ef8e590359d6989c18c95ed11ca67ee3c3509f01e8b48a5bb089eb79791ac150.md)
 - I could do that in a weekend! · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/08c8f2e953cc85257b8e6b72/translation-e16848c779045258c73974b95c44e2f1beb609d4dba859e0768999135ac53ad3.md)
+- Integer overflow checking cost · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/20c5a8a0b8ba65cd864ad355/translation-12846e3fdf0a08c5fdfb3bef76d7a2d0fcc856eec354f1b43689ef554ca54e1c.md)
 - Is dev compensation bimodal? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ce1ad87ebfc956e21b65be3e/translation-308e14ff2b41619a07a0cb03f0e02bc0dfaf00278d2861ce50cb37220f9bfc80.md)
 - Normalization of deviance · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/08730f45eafbfbbe590e3b2b/translation-7d4bb002f536538bfab8b667e18b3a89e54294dd4938f1a42d5587955bc32376.md)
 - Notes on concurrency bugs · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/68707129aef93d6aece2f5e3/translation-863d05f8635865eec96ec320a51caab0d305f1ae5c0e7858c4cb9bb0dd72a14e.md)

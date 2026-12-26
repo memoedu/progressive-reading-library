@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 117 条来源记录。
+第 1 / 2 页，共 118 条来源记录。
 
 [下一页](2.md)
 
@@ -36,6 +36,7 @@
 - Everything is broken · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/35cf6d6724ade98a904ad794/translation-be288f2916bb033039bc8891cfe007d6e0941c7ad514cfade051d384eae271da.md)
 - Files are hard · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c2cfb8f1e0267208a016f5ad/translation-9f8f7c8c1549c8b73036dd26fbf5d041ddb22e935f67ec194e8113e502250632.md)
 - Google SRE book · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/596bbd6052cf089668030302/translation-597cb6849fdcb157ba66826d190580edf9bb1fa506f30591989786f149b41776.md)
+- Google wage fixing, 11-CV-02509-LHK, ORDER DENYING PLAINTIFFS' MOTION FOR PRELIMINARY APPROVAL OF SETTLEMENTS WITH ADOBE, APPLE, GOOGLE, AND INTEL · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e84f19c6f3ea3fb9d6cf3974/translation-457323e9aeef803ef018713bf0dd844d7dbd8fb05fb1e1dfb134cd2060437c6b.md)
 - Hiring and the market for lemons · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/38a62c4b93d1291036b119fc/translation-ce9e132d6cf3f042d3c23ba05e4370d05bfed36e48c0cf5821a7bacf5a907dc7.md)
 - How good are decisions? Evaluating decision quality in domains where evaluation is easy · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/150ed0ab037075f632ae10b7/translation-a6c9a78709ba060d8a15cd10c3b0175a504cff691b680466019e4ddde5c44e47.md)
 - How I learned to program · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fc095e90424b67cf5b83fa7e/translation-9384c1b6a314ff4f545665dbb40f02bb3e1c5aa783d6e06496c2aecc9160bfb2.md)
@@ -127,4 +128,3 @@
 - Pmarchive · The only thing that matters · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0c14aba72ce536c72542e53a/translation-c788869b2f20f0d60c158b3a6975fe0a2f9e2715e40401fdcfb99f4a5af161c7.md)
 - Pmarchive · When the VCs say “no” · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/244ccd41dd31a29344e81330/translation-ede6c79c2b84d287b4d4e0e838dec6589cd34c5602fe841484a8844d29b37b8b.md)
 - Pmarchive · Why a startup’s initial business plan doesn’t matter that much · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a8610e54989aa4b3850dc0d5/translation-0d93378aaba62feda05a98625c76c21a25528f32394d48c28a5a0fbe5176ddaf.md)
-- Pmarchive · “But I don’t know any VCs!” · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e048d1caa1b7bf4f52450234/translation-640565f41135efc91a0249f598dd96b5bcf8816b93f1fe2980ae3b7938966984.md)

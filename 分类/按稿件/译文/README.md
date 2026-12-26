@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 103 条来源记录。
+第 1 / 2 页，共 104 条来源记录。
 
 [下一页](2.md)
 
@@ -61,6 +61,7 @@
 - We saw some really bad Intel CPU bugs in 2015 and we should expect to see more in the future · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/95344c952a4ae880bef0b7fd/translation-6a92ae59937cb9cabda29c3da1171f39c8095cae98277e7a1c3dcc523a0350d4.md)
 - We used to build steel mills near cheap power. Now that's where we build datacenters · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6891cdeb648b455a0015b4fc/translation-618130d36485e45d024beffc30ed9aba4298ac8eec67cbfa88b5daf6b9cd7ed2.md)
 - What happens when you load a URL? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3ba71e5a768ed5e065e1e058/translation-75695adb8ba2583ce49c7708e0d87f0fd7ef16fec57fe12250127a297ee304cc.md)
+- What's new in CPUs since the 80s? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/98239a62d6ecf30bceed6cd9/translation-b34c80b32fd942c3947ea33f6e26ec5e8983c83dab968fadd4d2b9f8714ac385.md)
 - What's worked in Computer Science: 1999 v. 2015 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/075ccd98f5e239f17fa4119a/translation-6b752e6124f40db1528375ad4a1031653fc912efbf4367f9645cc247af8b394d.md)
 - Why don't schools teach debugging? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6343e26583ce7a613211886f/translation-1a47bd9761e9ab70ead0c44132fe0897670afc189e74f89358ab855f52d3feaf.md)
 - Why hardware development is hard · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/aa6e8494a87ef6405b3a2bd7/translation-dff9ab90c0c1bdd974ed2f423242099449da0b9cad9cb0993354596896edb1ac.md)
@@ -136,4 +137,3 @@
 - Should You Study The Solutions Or Solve Problems? - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/27eaa9cbcfd9a943a61d75c5/translation-3209c9eedaadd776fa8dcccf9b54a84284a6e5e9c8a2861686e8df229dfaeb17.md)
 - The 10 Best Books I Read in 2026 - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/75efa71de8561e03cbe3ff7b/translation-2621c09ed8d19bb3e08b91e5e41aa1fd68d5ffe1006ba94e6d71e4c2c35ad6c8.md)
 - The Best Way to Take Notes - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/eaffcb12632164a95f8547f5/translation-b4744d34bcd142039071ece6e3e6ec1bcea6079b67fb999180334c66523bff5a.md)
-- The Key to Creating Learning Projects You’ll Finish - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/dc610b71a6ce122c45c16df2/translation-c72b31785105417b7ba7a362c4dbbb2e7d1b94c0bd68591e4f2861cf624a236d.md)

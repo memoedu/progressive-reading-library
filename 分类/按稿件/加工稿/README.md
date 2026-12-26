@@ -1,6 +1,6 @@
 # 加工稿
 
-第 1 / 24 页，共 2,304 条来源记录。
+第 1 / 24 页，共 2,305 条来源记录。
 
 [下一页](2.md)
 
@@ -9,7 +9,7 @@
 
 - 3 evidence-based ways anyone can have a real impact, no matter your job · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e2cf43af3cb6305e7b161cd5/reading-089d7b50f69c79b49dcf05075d50546e83a16fd89ebd78ee99456c159badb4af.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e2cf43af3cb6305e7b161cd5/reading-ac371c76f8ae14638466de421b68a22cad0ff586ac271f15a0e5d2e44cbccc4c.md)
 - All the evidence-based advice we’ve found on how to be more successful in any job · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/reading-bcea9c18e38551c6c50d76442981e78326d88389565f1495172d1a0af3ae77ce.md)
-- Can one person make a difference? What the evidence says · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6ab61c2434bd29bcea3a2819/reading-215acf15e21f70c3e5dd985ec9ebbd143508e93c08d3fcef5b48785c8ca5dba6.md)
+- Can one person make a difference? What the evidence says · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6ab61c2434bd29bcea3a2819/reading-215acf15e21f70c3e5dd985ec9ebbd143508e93c08d3fcef5b48785c8ca5dba6.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6ab61c2434bd29bcea3a2819/reading-02422b75fa9fc7f5a847d4ae6c6f21051980879623721f326ad4abdaa89b22aa.md)
 - Career capital: how to invest in yourself · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8f34b27b9594c262e1726910/reading-7dd1d17d2e19a5c888123d699e2397bd192c01d6e9b3cae9aac159cbe63b58b9.md)
 - How to actually get a job · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5094abac429092d0b772e0a0/reading-b6f17207ec5295f3a48f34988288876340f0a4189218cb3ff06762c3cd762da8.md)
 - How to choose which world problem to focus on · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/45f4964038c9ac19dcbca329/reading-67f56d1a6fee41c41912ec8d117418fde4098be6784cd037bacd681cf446b35b.md)

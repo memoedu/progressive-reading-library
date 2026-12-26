@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 98 条来源记录。
+第 1 / 1 页，共 99 条来源记录。
 
 
 ## 80000hours.org
@@ -47,6 +47,7 @@
 - Some programming blogs to consider reading · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d4cf735edadd4fdbf2ab02a6/translation-89f9b07d3b72fbdb85b6a9794681c65b30b08dd1207fa57ebe1666b99c943c1e.md)
 - Startup options v. cash · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2bea203b640b4cfe993d8447/translation-2c1a3a3082519df630e40323a27adcf3c6c17731aa9f82cd84b0eacc5a96f4f6.md)
 - su3su2u1 physics tumblr archive · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/98c6d409c0fe9ae698f585b2/translation-b315fc4c488bd00ea37695ed227eaa20f2ec107acafb575a579e9152118edb3d.md)
+- Testing v. informal reasoning · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/db3099734bfdb7b3ba8d80d9/translation-26c96fe94ca927bf124aa7361326b8b8d0eb15443eff80b81c3c516c0fdbd3c0.md)
 - TF-IDF linux commits · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7bfe4fa4b5e233dbffbc76c5/translation-58a9ed52066b25f2aeef21814b33b3c76cbcd63348fc533083df64198eb4fe38.md)
 - That bogus gender gap article · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5286a76779331255bdf2dba5/translation-7b37383dfde571e75ab22ebcf98790805e009d84214de04e638e08c50fc227b0.md)
 - The googlebot monopoly · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b4e2e9ad88b8278032ea25c4/translation-55e8e5340d4bce6079745c1682cfc099bbb5ffe1f7019137f1158ab415606e55.md)

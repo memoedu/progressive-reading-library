@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 110 条来源记录。
+第 1 / 2 页，共 111 条来源记录。
 
 [下一页](2.md)
 
@@ -8,6 +8,7 @@
 ## 80000hours.org
 
 - All the evidence-based advice we’ve found on how to be more successful in any job · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/translation-6f3bfc5a55a0ff58a36cb3ecabed6794860f6b91db9282fe493b55631e4cb9b2.md)
+- Can one person make a difference? What the evidence says · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6ab61c2434bd29bcea3a2819/translation-fc74037f3c77df685d8d7a3acb60e2bd833e55ca81f48e27f5fb5e36b3f495d5.md)
 - How to make career decisions · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c156b5b82371d00a3485a7d1/translation-fda37f04a946dc8f0ec207b7d80295afab3f72313ef7df2000ab209bfa6d4a45.md)
 - How to make your career plan · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/25f753125816c8409a8e156e/translation-e40b2e0bc6b651cef1b7a593a9c577da9ab13203fdd2ac4000b9b136142ff890.md)
 - On your deathbed | 80,000 Hours · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/de30ab3f0ae6e9ccce8f733d/translation-af3ecffb138ddc5ce5fd31f1faf3d92f5a4d3bfdb3dd90528e710109d04b445c.md)
@@ -133,7 +134,3 @@
 - 复分析的本质 - 1 为何学习复分析？ · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/519e28525dac1d36fc8d9e84/translation-85c21de07cc1bb7af83bc8ebbbbe07d502ccfe04a68037da3212a8be00ff8960.md)
 - 复分析的本质 - 2 何谓复数？｜What are complex numbers? | Essence of complex analysis #2 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d714291becdd8ec502a6e93e/translation-250eb7b2efb248c8c4ae9dd4d9bc20561d3f331fa3c34c66858065f84f00672a.md)
 - 复积分、柯西定理与留数定理 － 复分析精髓 #6 - Mathemaniac · P1 英语原声 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7b3895cdb30ee7924e44dbe1/translation-9f613744b59989dc0eb818ee65385a726ccd00dfae7b2a1bf341464231bd2b1b.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7b3895cdb30ee7924e44dbe1/translation-4ec7aa2c8abac444727866d6ebd04c464fc0d4db98a28cf8a5fef2e726d1e920.md)
-
-## www.scotthyoung.com
-
-- Book Recommendation: Life in Perspective - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ee8784f420b3a52e4be49c53/translation-dc27bc4a7ec5d0741f96c11606b9c90fc5f0b564866ad6a29937f3e98d0d3752.md)

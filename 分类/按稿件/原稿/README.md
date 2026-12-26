@@ -1,6 +1,6 @@
 # 原稿
 
-第 1 / 68 页，共 6,793 条来源记录。
+第 1 / 68 页，共 6,795 条来源记录。
 
 [下一页](2.md)
 
@@ -11,10 +11,12 @@
 - All the evidence-based advice we’ve found on how to be more successful in any job · [原稿](../../../%E5%8E%9F%E7%A8%BF/7f1be546950dd60d300bbbe0/13ecb2ef3ad187b47910fb9db44acc63450cb415f4618ad861abb5bd9ad4fc0e.md)
 - Can one person make a difference? What the evidence says · [原稿](../../../%E5%8E%9F%E7%A8%BF/6ab61c2434bd29bcea3a2819/4c5cb505156bf4750e1eb4284469f1b0d074f948c23cf64647e825edde44e872.md)
 - Career capital: how to invest in yourself · [原稿](../../../%E5%8E%9F%E7%A8%BF/8f34b27b9594c262e1726910/115a2d842f0cf33215ff31d22a5b872277e5fa6a429a9707bf239df444ff227b.md)
+- How to actually get a job · [原稿](../../../%E5%8E%9F%E7%A8%BF/5094abac429092d0b772e0a0/4ac095412c7308043a747b3c7f3dcb472fd870a3bc6bef87d389c2127192fbc4.md)
 - How to choose which world problem to focus on · [原稿](../../../%E5%8E%9F%E7%A8%BF/45f4964038c9ac19dcbca329/d34367d543f28d1ac6bd5a95a3b7d1cbe842262f244b3a2938dea98a43f7adba.md)
 - How to find the right career for you · [原稿](../../../%E5%8E%9F%E7%A8%BF/0fa5b84b4f466deaef90e3cf/6da86547b205d18740d6c1f6859b44569656ca3e3c95ee5143e6bfaf860b11e1.md)
 - How to make career decisions · [原稿](../../../%E5%8E%9F%E7%A8%BF/c156b5b82371d00a3485a7d1/1f6a9e8534982ddccaddab1f8ef7c1c991130cffed584f69daed56c512b66103.md)
 - How to make your career plan · [原稿](../../../%E5%8E%9F%E7%A8%BF/25f753125816c8409a8e156e/739cd2b4275188233c54dd8e46993e5f144d5749211366c436c2b16230f3081e.md)
+- How to network towards a more fulfilling career · [原稿](../../../%E5%8E%9F%E7%A8%BF/5f7fd096e3adf070f735b9f3/e63fba9bacaad104afe7173f73b257b9585dbed75c92fc852bd47b4a40928d47.md)
 - How we rank the world's most pressing problems (and why) · [原稿](../../../%E5%8E%9F%E7%A8%BF/76a76283def7640628a27b73/6cd32a669f5bb2bb5dc806e6c4553f4b1912707523d530487fd80669ef632baa.md)
 - On your deathbed | 80,000 Hours · [原稿](../../../%E5%8E%9F%E7%A8%BF/de30ab3f0ae6e9ccce8f733d/0a561796904776d6bfbd6e190f4bf379d89ec42483bbfa538d4cbce26fee8017.md)
 - We reviewed over 60 studies about what makes for a dream job. Here’s what we found. · [原稿](../../../%E5%8E%9F%E7%A8%BF/ef112f030d457310ba75762e/851bb2e2d7e17dd9f608cf8d325ea8c63ab5a4b511637dbf68f92b84cf0bc10e.md)
@@ -120,5 +122,3 @@
 - 03测量定值电阻的阻值 · [原稿](../../../%E5%8E%9F%E7%A8%BF/4341c1e68e4277d3ca158ed8/c511880509ea67f6d7e575a18c69f41a4b9481e52d54c5602868f2eb05e69316.md)
 - 03电场概念的引入 · [原稿](../../../%E5%8E%9F%E7%A8%BF/0ec7faa259380f08c15f6226/068053f1c5d4796d7d83a2ba6336aa64220e575735dc8698723ea8dd30a69510.md)
 - 03电阻定律 · [原稿](../../../%E5%8E%9F%E7%A8%BF/16474ab5aa00944f6d018b40/82cffa5341533b06103841364db3c9a19310a3a032b6a290e7f0ca308b89a83b.md)
-- 03瞬时量、平均量、变化量 · [原稿](../../../%E5%8E%9F%E7%A8%BF/b2022baef27a55459ca29493/ec8432f5d5dba4a8dcb19d1a01c875b4433700ce036fa53a2dacd0025307769a.md)
-- 03研究对象的选择 · [原稿](../../../%E5%8E%9F%E7%A8%BF/040871e2d50dbbf7e0bf741d/9260cfb95cb2f28237b2c55a1c1ae90e2866679524fab5b210c9960826159471.md)

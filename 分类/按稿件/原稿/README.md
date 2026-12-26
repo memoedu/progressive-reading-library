@@ -1,6 +1,6 @@
 # 原稿
 
-第 1 / 68 页，共 6,787 条来源记录。
+第 1 / 68 页，共 6,788 条来源记录。
 
 [下一页](2.md)
 
@@ -14,6 +14,7 @@
 - How we rank the world's most pressing problems (and why) · [原稿](../../../%E5%8E%9F%E7%A8%BF/76a76283def7640628a27b73/6cd32a669f5bb2bb5dc806e6c4553f4b1912707523d530487fd80669ef632baa.md)
 - On your deathbed | 80,000 Hours · [原稿](../../../%E5%8E%9F%E7%A8%BF/de30ab3f0ae6e9ccce8f733d/0a561796904776d6bfbd6e190f4bf379d89ec42483bbfa538d4cbce26fee8017.md)
 - We reviewed over 60 studies about what makes for a dream job. Here’s what we found. · [原稿](../../../%E5%8E%9F%E7%A8%BF/ef112f030d457310ba75762e/851bb2e2d7e17dd9f608cf8d325ea8c63ab5a4b511637dbf68f92b84cf0bc10e.md)
+- Which careers help the most people · [原稿](../../../%E5%8E%9F%E7%A8%BF/44fe05cd2f59f67d29e89ae0/da4b80f5bd66939c4d66542a80f58330b822909554dde60ab72f476b5aa4a033.md)
 - Which jobs best advance your career? · [原稿](../../../%E5%8E%9F%E7%A8%BF/3ef7ef223b8c154b4fda80be/290d818288ebcdb6dc26a57b213c99042100af3f88891b638de05e1bac496c17.md)
 - Which skills will be most valuable in the future? · [原稿](../../../%E5%8E%9F%E7%A8%BF/a1f1fd936534820635546e45/1cf9e84099de2aecea730aef1140b253d9e3ee48e5181bc73cb3d95a068c0cc8.md)
 - You have 80,000 hours in your career. Here’s how to make the most of them. · [原稿](../../../%E5%8E%9F%E7%A8%BF/fa4d6e4ee38787e3e5394af6/298783ac4e3d110d4bed8efa57e6b83f925173d7a6df74bc4070b4dc6649e6a5.md)
@@ -121,4 +122,3 @@
 - 03验证牛顿第二定律 · [原稿](../../../%E5%8E%9F%E7%A8%BF/6420681542f840b0e761b382/6b9c73b9bc53b17cef1bb8f68b88ce27aebacefe126e7a8ded828a9709d547a7.md)
 - 04光的偏振 · [原稿](../../../%E5%8E%9F%E7%A8%BF/d9044a4af5ee15a5ff6f8bbc/13e0464adf0ea35ce9d7b9bf399c3e6b4f577089d2d069e85ef3cd4691569ca5.md)
 - 04光的反射 · [原稿](../../../%E5%8E%9F%E7%A8%BF/b66efffe18170a816550dade/d8f89e2f2658aafea7f85ff886f1d1adf839c5b615825d190ad6fa082965f724.md)
-- 04功能关系 · [原稿](../../../%E5%8E%9F%E7%A8%BF/2c592cb38170b8d72caa4729/1f27577ca5af3064d93e0ed1af8b840bb5e3cbf6f024ee6963e0141952610c3c.md)

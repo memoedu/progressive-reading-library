@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 94 条来源记录。
+第 1 / 1 页，共 95 条来源记录。
 
 
 ## 80000hours.org
@@ -97,6 +97,7 @@
 
 ## nintil.com
 
+- How to figure it out · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/053fb86cd7dcf237cd1c2f72/translation-a2fcb53c697ac5691aea81abb60875640c1ee63cd928417d7bb3cd945bfc1847.md)
 - Links (98) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e65ea235445ffd411bf345b4/translation-5f33689f1d4bc7c085d7a1e0e9305ef75cd8dc9642cdd0ad06314b18777ad176.md)
 
 ## pmarchive.com

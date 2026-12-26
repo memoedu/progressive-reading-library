@@ -1,6 +1,6 @@
 # 网页文章
 
-第 1 / 39 页，共 3,829 条来源记录。
+第 1 / 39 页，共 3,830 条来源记录。
 
 [下一页](2.md)
 
@@ -11,6 +11,7 @@
 - All the evidence-based advice we’ve found on how to be more successful in any job · [原稿](../../../%E5%8E%9F%E7%A8%BF/7f1be546950dd60d300bbbe0/13ecb2ef3ad187b47910fb9db44acc63450cb415f4618ad861abb5bd9ad4fc0e.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/reading-bcea9c18e38551c6c50d76442981e78326d88389565f1495172d1a0af3ae77ce.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/translation-6f3bfc5a55a0ff58a36cb3ecabed6794860f6b91db9282fe493b55631e4cb9b2.md)
 - Can one person make a difference? What the evidence says · [原稿](../../../%E5%8E%9F%E7%A8%BF/6ab61c2434bd29bcea3a2819/4c5cb505156bf4750e1eb4284469f1b0d074f948c23cf64647e825edde44e872.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6ab61c2434bd29bcea3a2819/reading-215acf15e21f70c3e5dd985ec9ebbd143508e93c08d3fcef5b48785c8ca5dba6.md)
 - How to choose which world problem to focus on · [原稿](../../../%E5%8E%9F%E7%A8%BF/45f4964038c9ac19dcbca329/d34367d543f28d1ac6bd5a95a3b7d1cbe842262f244b3a2938dea98a43f7adba.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/45f4964038c9ac19dcbca329/reading-67f56d1a6fee41c41912ec8d117418fde4098be6784cd037bacd681cf446b35b.md)
+- How to make career decisions · [原稿](../../../%E5%8E%9F%E7%A8%BF/c156b5b82371d00a3485a7d1/1f6a9e8534982ddccaddab1f8ef7c1c991130cffed584f69daed56c512b66103.md)
 - How we rank the world's most pressing problems (and why) · [原稿](../../../%E5%8E%9F%E7%A8%BF/76a76283def7640628a27b73/6cd32a669f5bb2bb5dc806e6c4553f4b1912707523d530487fd80669ef632baa.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/76a76283def7640628a27b73/reading-414e23c12e3999c47740d139aefc7cef22ba62d2ad3b0d5507e77d7c6c225189.md)
 - On your deathbed | 80,000 Hours · [原稿](../../../%E5%8E%9F%E7%A8%BF/de30ab3f0ae6e9ccce8f733d/0a561796904776d6bfbd6e190f4bf379d89ec42483bbfa538d4cbce26fee8017.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/de30ab3f0ae6e9ccce8f733d/reading-00e981dc73ba279a308b630ead44d0f5a103a5d5f119819c7c93d2a83cb0cf54.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/de30ab3f0ae6e9ccce8f733d/translation-af3ecffb138ddc5ce5fd31f1faf3d92f5a4d3bfdb3dd90528e710109d04b445c.md)
 - We reviewed over 60 studies about what makes for a dream job. Here’s what we found. · [原稿](../../../%E5%8E%9F%E7%A8%BF/ef112f030d457310ba75762e/851bb2e2d7e17dd9f608cf8d325ea8c63ab5a4b511637dbf68f92b84cf0bc10e.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ef112f030d457310ba75762e/reading-09bd3ed4306e8334120b0981e01dfc0a7512325cda350067783a16da9339bd92.md)
@@ -127,4 +128,3 @@
 - convex.en · [原稿](../../../csdiy-full/%E6%95%B0%E5%AD%A6%E8%BF%9B%E9%98%B6/convex.en.md)
 - CS106B_CS106X · [原稿](../../../csdiy-full/%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8/cpp/CS106B_CS106X.md)
 - CS106B_CS106X.en · [原稿](../../../csdiy-full/%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8/cpp/CS106B_CS106X.en.md)
-- CS106L · [原稿](../../../csdiy-full/%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8/cpp/CS106L.md)

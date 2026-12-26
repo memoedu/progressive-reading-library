@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 75 条来源记录。
+第 1 / 1 页，共 76 条来源记录。
 
 
 ## 80000hours.org
@@ -21,6 +21,7 @@
 - Assembly v. intrinsics · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3e62db7b686852cff0a7e38f/translation-5b567813d298cee3d76864c9bbb78c6539b7ce87685bc7695d0394fd131c76cd.md)
 - Branch prediction · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/073c35b5487e3b05fd4bf4d5/translation-76373ddc72b150cc5e58231f46102008e161c3a07f5c2c1b0333439af0426bba.md)
 - Computer latency: 1977-2017 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9763788ad87d8f578a017ca0/translation-5264124246ed27983a5c066ad161967c84389a61f0efd041f7402e64535fc353.md)
+- Data-driven bug finding · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ac6a0208f7467908b9e92880/translation-07284a51eec71ab291005b4a38ac880b7aee315cfc1ed210da238c282ba4f4b7.md)
 - errors on fsync are unrecovarable · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/43d2ce2f411403768e8f883f/translation-f30d6019ff5d7ef2085d448bcda0b52d3285658250e3bd7f2a145de24c765b3a.md)
 - Google SRE book · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/596bbd6052cf089668030302/translation-597cb6849fdcb157ba66826d190580edf9bb1fa506f30591989786f149b41776.md)
 - Hiring and the market for lemons · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/38a62c4b93d1291036b119fc/translation-ce9e132d6cf3f042d3c23ba05e4370d05bfed36e48c0cf5821a7bacf5a907dc7.md)

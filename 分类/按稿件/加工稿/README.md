@@ -1,12 +1,13 @@
 # 加工稿
 
-第 1 / 23 页，共 2,274 条来源记录。
+第 1 / 23 页，共 2,275 条来源记录。
 
 [下一页](2.md)
 
 
 ## 80000hours.org
 
+- 3 evidence-based ways anyone can have a real impact, no matter your job · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e2cf43af3cb6305e7b161cd5/reading-089d7b50f69c79b49dcf05075d50546e83a16fd89ebd78ee99456c159badb4af.md)
 - All the evidence-based advice we’ve found on how to be more successful in any job · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/reading-bcea9c18e38551c6c50d76442981e78326d88389565f1495172d1a0af3ae77ce.md)
 - Can one person make a difference? What the evidence says · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6ab61c2434bd29bcea3a2819/reading-215acf15e21f70c3e5dd985ec9ebbd143508e93c08d3fcef5b48785c8ca5dba6.md)
 - On your deathbed | 80,000 Hours · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/de30ab3f0ae6e9ccce8f733d/reading-00e981dc73ba279a308b630ead44d0f5a103a5d5f119819c7c93d2a83cb0cf54.md)
@@ -115,4 +116,3 @@
 - 04指数函数和对数函数 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7443e577d4948bc1f66c2b48/reading-186647fa80158fcae313a45f7b272b08c4e60a272acfaffe583763664ca6292a.md)
 - 04整体法和隔离法 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/efcacd519dc0e213205f04ba/reading-866ec9c617dbc85f4eddd8bc8a29fd3b7f0e956f512e59393fec75cd6998d58d.md)
 - 04星球的自转 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/88d990a992a4e3f052f41608/reading-e16119fb550ed98b559e58a4aab665926443e61a571400295300d57ddb5df1b3.md)
-- 04楞次定律 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/455e901831d30535434d8b64/reading-177e8b1157c943fea6061a0867a6ec9c4a92a87748964c5f2e7484a25fd40d44.md)

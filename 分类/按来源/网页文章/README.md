@@ -1,12 +1,13 @@
 # 网页文章
 
-第 1 / 39 页，共 3,824 条来源记录。
+第 1 / 39 页，共 3,825 条来源记录。
 
 [下一页](2.md)
 
 
 ## 80000hours.org
 
+- 3 evidence-based ways anyone can have a real impact, no matter your job · [原稿](../../../%E5%8E%9F%E7%A8%BF/e2cf43af3cb6305e7b161cd5/40fc767a9c6d9b582f91612e4ed7fe060b41b1661e27d91e07c8dc29888c99a1.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e2cf43af3cb6305e7b161cd5/reading-089d7b50f69c79b49dcf05075d50546e83a16fd89ebd78ee99456c159badb4af.md)
 - All the evidence-based advice we’ve found on how to be more successful in any job · [原稿](../../../%E5%8E%9F%E7%A8%BF/7f1be546950dd60d300bbbe0/13ecb2ef3ad187b47910fb9db44acc63450cb415f4618ad861abb5bd9ad4fc0e.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/reading-bcea9c18e38551c6c50d76442981e78326d88389565f1495172d1a0af3ae77ce.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/translation-6f3bfc5a55a0ff58a36cb3ecabed6794860f6b91db9282fe493b55631e4cb9b2.md)
 - Can one person make a difference? What the evidence says · [原稿](../../../%E5%8E%9F%E7%A8%BF/6ab61c2434bd29bcea3a2819/4c5cb505156bf4750e1eb4284469f1b0d074f948c23cf64647e825edde44e872.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6ab61c2434bd29bcea3a2819/reading-215acf15e21f70c3e5dd985ec9ebbd143508e93c08d3fcef5b48785c8ca5dba6.md)
 - On your deathbed | 80,000 Hours · [原稿](../../../%E5%8E%9F%E7%A8%BF/de30ab3f0ae6e9ccce8f733d/0a561796904776d6bfbd6e190f4bf379d89ec42483bbfa538d4cbce26fee8017.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/de30ab3f0ae6e9ccce8f733d/reading-00e981dc73ba279a308b630ead44d0f5a103a5d5f119819c7c93d2a83cb0cf54.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/de30ab3f0ae6e9ccce8f733d/translation-af3ecffb138ddc5ce5fd31f1faf3d92f5a4d3bfdb3dd90528e710109d04b445c.md)
@@ -127,4 +128,3 @@
 - CS110 · [原稿](../../../csdiy-full/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/CS110.md)
 - CS110.en · [原稿](../../../csdiy-full/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/CS110.en.md)
 - CS110L · [原稿](../../../csdiy-full/%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8/Rust/CS110L.md)
-- CS110L.en · [原稿](../../../csdiy-full/%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8/Rust/CS110L.en.md)

@@ -1,6 +1,6 @@
 # 原稿
 
-第 1 / 68 页，共 6,780 条来源记录。
+第 1 / 68 页，共 6,781 条来源记录。
 
 [下一页](2.md)
 
@@ -8,6 +8,7 @@
 ## 80000hours.org
 
 - All the evidence-based advice we’ve found on how to be more successful in any job · [原稿](../../../%E5%8E%9F%E7%A8%BF/7f1be546950dd60d300bbbe0/13ecb2ef3ad187b47910fb9db44acc63450cb415f4618ad861abb5bd9ad4fc0e.md)
+- We reviewed over 60 studies about what makes for a dream job. Here’s what we found. · [原稿](../../../%E5%8E%9F%E7%A8%BF/ef112f030d457310ba75762e/851bb2e2d7e17dd9f608cf8d325ea8c63ab5a4b511637dbf68f92b84cf0bc10e.md)
 - Which skills will be most valuable in the future? · [原稿](../../../%E5%8E%9F%E7%A8%BF/a1f1fd936534820635546e45/1cf9e84099de2aecea730aef1140b253d9e3ee48e5181bc73cb3d95a068c0cc8.md)
 - You have 80,000 hours in your career. Here’s how to make the most of them. · [原稿](../../../%E5%8E%9F%E7%A8%BF/fa4d6e4ee38787e3e5394af6/298783ac4e3d110d4bed8efa57e6b83f925173d7a6df74bc4070b4dc6649e6a5.md)
 
@@ -121,4 +122,3 @@
 - 04指数函数和对数函数 · [原稿](../../../%E5%8E%9F%E7%A8%BF/7443e577d4948bc1f66c2b48/0c81d096183f91cf0efa59b3de08478f1a5284f4c03b608abe52a7e2272987b5.md)
 - 04整体法和隔离法 · [原稿](../../../%E5%8E%9F%E7%A8%BF/efcacd519dc0e213205f04ba/31375a4b4da73fd243c4aa2ba26b3e80d5889216f3c45bc47946ba3d9c413c3c.md)
 - 04星球的自转 · [原稿](../../../%E5%8E%9F%E7%A8%BF/88d990a992a4e3f052f41608/56ac844e12f012d5301aa4caf752e7886cedd2470e73d11b9dd639ad32904569.md)
-- 04楞次定律 · [原稿](../../../%E5%8E%9F%E7%A8%BF/455e901831d30535434d8b64/130a5efe596586923c8232732f2ced306f5db5ca73da2e5614ef1b843743920a.md)

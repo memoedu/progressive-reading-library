@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 84 条来源记录。
+第 1 / 1 页，共 85 条来源记录。
 
 
 ## 80000hours.org
@@ -117,6 +117,7 @@
 - The 10 Best Books I Read in 2026 - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/75efa71de8561e03cbe3ff7b/translation-2621c09ed8d19bb3e08b91e5e41aa1fd68d5ffe1006ba94e6d71e4c2c35ad6c8.md)
 - The Best Way to Take Notes - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/eaffcb12632164a95f8547f5/translation-b4744d34bcd142039071ece6e3e6ec1bcea6079b67fb999180334c66523bff5a.md)
 - Understanding is Memory in Disguise - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d6e89146aee481ade83d0554/translation-00e75610cd2a5d01047294c1af65a019f79a15c9fe4c6997bdbe8d56cda3f464.md)
+- You Should Care Less About Practical Advice - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e0dba0a4d11ee9fcf04be974/translation-46af1af65172ea6cc4dff02bcee9938e6ee9bea74de2a8c65a7466c674a4e352.md)
 
 ## www.youtube.com
 

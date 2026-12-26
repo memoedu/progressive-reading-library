@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 116 条来源记录。
+第 1 / 2 页，共 117 条来源记录。
 
 [下一页](2.md)
 
@@ -39,6 +39,7 @@
 - Hiring and the market for lemons · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/38a62c4b93d1291036b119fc/translation-ce9e132d6cf3f042d3c23ba05e4370d05bfed36e48c0cf5821a7bacf5a907dc7.md)
 - How good are decisions? Evaluating decision quality in domains where evaluation is easy · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/150ed0ab037075f632ae10b7/translation-a6c9a78709ba060d8a15cd10c3b0175a504cff691b680466019e4ddde5c44e47.md)
 - How I learned to program · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fc095e90424b67cf5b83fa7e/translation-9384c1b6a314ff4f545665dbb40f02bb3e1c5aa783d6e06496c2aecc9160bfb2.md)
+- How often is the build broken? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/32cf5729d4cda25011d19260/translation-50a8e56abc26ca2e7e6c01fe38b8a1584d48bf97c20dbd190a0eef2395531e33.md)
 - How out of date are Android devices? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7cde31d0a3e188dfe8d152ba/translation-ff2a14fc1445a8b035e3f6ddf0ad94bd4c47a57f4946e1ed137d9b1e0a521390.md)
 - How web bloat impacts users with slow connections · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ad18a747b0aa666c3aeef415/translation-ef8e590359d6989c18c95ed11ca67ee3c3509f01e8b48a5bb089eb79791ac150.md)
 - I could do that in a weekend! · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/08c8f2e953cc85257b8e6b72/translation-e16848c779045258c73974b95c44e2f1beb609d4dba859e0768999135ac53ad3.md)
@@ -127,7 +128,3 @@
 - Pmarchive · When the VCs say “no” · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/244ccd41dd31a29344e81330/translation-ede6c79c2b84d287b4d4e0e838dec6589cd34c5602fe841484a8844d29b37b8b.md)
 - Pmarchive · Why a startup’s initial business plan doesn’t matter that much · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a8610e54989aa4b3850dc0d5/translation-0d93378aaba62feda05a98625c76c21a25528f32394d48c28a5a0fbe5176ddaf.md)
 - Pmarchive · “But I don’t know any VCs!” · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e048d1caa1b7bf4f52450234/translation-640565f41135efc91a0249f598dd96b5bcf8816b93f1fe2980ae3b7938966984.md)
-
-## radimentary.wordpress.com
-
-- Where do your eyes go · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/73d060a34f233e854fbb4d74/translation-0f4f2062124011e0f629830e323226f09e37cc61fa581951b8a35a668ce62b55.md)

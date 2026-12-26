@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 105 条来源记录。
+第 1 / 2 页，共 106 条来源记录。
 
 [下一页](2.md)
 
@@ -49,6 +49,7 @@
 - Reading postmortems · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/50d27bc5292b9eda90409093/translation-50f2cc740aa88b9f36605bc260f2a5c4df464ab91d8a8f1a204efc55597537e8.md)
 - Sampling v. tracing · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9cbced45ead1f09ed7544ccc/translation-375856d5fa46e7c84512e8797fa1f6f3911c4a829ccab6071d36e60fd956452a.md)
 - Sattolo's algorithm · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ca12da4f8b156ade2f6d5080/translation-547542cd73d9c6f463e16f244553671820303d5970228a1780092b12ff02b60d.md)
+- Slowlock · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/934c0bd0607cce5619d3865a/translation-8c65777707bc25acc8d3a2fa4a1223562785c4176358bd9e8d525754d5147458.md)
 - Some programming blogs to consider reading · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d4cf735edadd4fdbf2ab02a6/translation-89f9b07d3b72fbdb85b6a9794681c65b30b08dd1207fa57ebe1666b99c943c1e.md)
 - Speeding up this site by 50x · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7b8aa90aac05e1e2ee111547/translation-522ade00a1c2dbb896a425ba3b12c37b07599201537f6ad790d2008762a60162.md)
 - Startup options v. cash · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2bea203b640b4cfe993d8447/translation-2c1a3a3082519df630e40323a27adcf3c6c17731aa9f82cd84b0eacc5a96f4f6.md)
@@ -136,4 +137,3 @@
 - Make Learning Permanent - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/53f2063d877a728bf73e14f4/translation-4af55f39e20faab9ef37b8ef994c749b589a7d687d6466ff6f1ebc14812deaa8.md)
 - Reach the Top 1% of Your Field (Deliberate Practice) - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e6db1200e1651b1a7105dc47/translation-0e621451beb154a4837521ad4f9b07941ae6b19a80cadf134d6fa97d5513da7e.md)
 - Should You Study The Solutions Or Solve Problems? - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/27eaa9cbcfd9a943a61d75c5/translation-3209c9eedaadd776fa8dcccf9b54a84284a6e5e9c8a2861686e8df229dfaeb17.md)
-- The 10 Best Books I Read in 2026 - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/75efa71de8561e03cbe3ff7b/translation-2621c09ed8d19bb3e08b91e5e41aa1fd68d5ffe1006ba94e6d71e4c2c35ad6c8.md)

@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 106 条来源记录。
+第 1 / 2 页，共 107 条来源记录。
 
 [下一页](2.md)
 
@@ -40,6 +40,7 @@
 - I could do that in a weekend! · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/08c8f2e953cc85257b8e6b72/translation-e16848c779045258c73974b95c44e2f1beb609d4dba859e0768999135ac53ad3.md)
 - Integer overflow checking cost · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/20c5a8a0b8ba65cd864ad355/translation-12846e3fdf0a08c5fdfb3bef76d7a2d0fcc856eec354f1b43689ef554ca54e1c.md)
 - Is dev compensation bimodal? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ce1ad87ebfc956e21b65be3e/translation-308e14ff2b41619a07a0cb03f0e02bc0dfaf00278d2861ce50cb37220f9bfc80.md)
+- Keyboard latency · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/10b3d71acd1796460b4d5878/translation-5402d4250ca86116ff065123b5616955ecab2a975bb8b9e5d59a160ec9cfe672.md)
 - Normalization of deviance · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/08730f45eafbfbbe590e3b2b/translation-7d4bb002f536538bfab8b667e18b3a89e54294dd4938f1a42d5587955bc32376.md)
 - Notes on concurrency bugs · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/68707129aef93d6aece2f5e3/translation-863d05f8635865eec96ec320a51caab0d305f1ae5c0e7858c4cb9bb0dd72a14e.md)
 - PCA is not a panacea · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2ef6ad79564884fc0c0cdc1e/translation-f084de116d5122864ebd075130985d3dc6ca0f39678c93f4667b6644c7f41519.md)
@@ -136,4 +137,3 @@
 - How to Study for Any Exam - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c128bca80ba83f202e916cd8/translation-a05fdefd3f967bb0e48a14665e163f1b3b128e020f2f3d2ec1e0e478528fd2d4.md)
 - Make Learning Permanent - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/53f2063d877a728bf73e14f4/translation-4af55f39e20faab9ef37b8ef994c749b589a7d687d6466ff6f1ebc14812deaa8.md)
 - Reach the Top 1% of Your Field (Deliberate Practice) - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e6db1200e1651b1a7105dc47/translation-0e621451beb154a4837521ad4f9b07941ae6b19a80cadf134d6fa97d5513da7e.md)
-- Should You Study The Solutions Or Solve Problems? - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/27eaa9cbcfd9a943a61d75c5/translation-3209c9eedaadd776fa8dcccf9b54a84284a6e5e9c8a2861686e8df229dfaeb17.md)

@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 85 条来源记录。
+第 1 / 1 页，共 86 条来源记录。
 
 
 ## 80000hours.org
@@ -117,6 +117,7 @@
 - Make Learning Permanent - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/53f2063d877a728bf73e14f4/translation-4af55f39e20faab9ef37b8ef994c749b589a7d687d6466ff6f1ebc14812deaa8.md)
 - The 10 Best Books I Read in 2026 - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/75efa71de8561e03cbe3ff7b/translation-2621c09ed8d19bb3e08b91e5e41aa1fd68d5ffe1006ba94e6d71e4c2c35ad6c8.md)
 - The Best Way to Take Notes - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/eaffcb12632164a95f8547f5/translation-b4744d34bcd142039071ece6e3e6ec1bcea6079b67fb999180334c66523bff5a.md)
+- The Key to Creating Learning Projects You’ll Finish - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/dc610b71a6ce122c45c16df2/translation-c72b31785105417b7ba7a362c4dbbb2e7d1b94c0bd68591e4f2861cf624a236d.md)
 - Understanding is Memory in Disguise - Scott H Young · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d6e89146aee481ade83d0554/translation-00e75610cd2a5d01047294c1af65a019f79a15c9fe4c6997bdbe8d56cda3f464.md)
 
 ## www.youtube.com

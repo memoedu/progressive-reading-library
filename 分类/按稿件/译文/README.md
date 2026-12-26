@@ -1,7 +1,11 @@
 # 译文
 
-第 1 / 1 页，共 52 条来源记录。
+第 1 / 1 页，共 53 条来源记录。
 
+
+## 80000hours.org
+
+- All the evidence-based advice we’ve found on how to be more successful in any job · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/translation-6f3bfc5a55a0ff58a36cb3ecabed6794860f6b91db9282fe493b55631e4cb9b2.md)
 
 ## danluu.com
 

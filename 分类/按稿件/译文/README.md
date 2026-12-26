@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 60 条来源记录。
+第 1 / 1 页，共 61 条来源记录。
 
 
 ## 80000hours.org
@@ -38,6 +38,7 @@
 - UI backwards compatibility · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/18f894b8ed77aa8888337d8e/translation-af8eb894160b34afd0ed46db1d7db18d4c8ca4018a6cbbbf2f2b5c4acdc059c1.md)
 - We only hire the trendiest · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2d15846a6d7471cb0a693e4f/translation-68b783d9a04a18c4dd4a8ddf1cb1c6f361f3633eda48d29202e28229ddec71fb.md)
 - We saw some really bad Intel CPU bugs in 2015 and we should expect to see more in the future · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/95344c952a4ae880bef0b7fd/translation-6a92ae59937cb9cabda29c3da1171f39c8095cae98277e7a1c3dcc523a0350d4.md)
+- What's worked in Computer Science: 1999 v. 2015 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/075ccd98f5e239f17fa4119a/translation-6b752e6124f40db1528375ad4a1031653fc912efbf4367f9645cc247af8b394d.md)
 
 ## genius.com
 

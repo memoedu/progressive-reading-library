@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 113 条来源记录。
+第 1 / 2 页，共 114 条来源记录。
 
 [下一页](2.md)
 
@@ -27,6 +27,7 @@
 - Branch prediction · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/073c35b5487e3b05fd4bf4d5/translation-76373ddc72b150cc5e58231f46102008e161c3a07f5c2c1b0333439af0426bba.md)
 - CLWB and PCOMMIT · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8eeae611b99b72132aa76f32/translation-a6df2c80ce579a48a8dfd9b646a93f2dbbeb6f132d738608686f855507cbc46b.md)
 - Computer latency: 1977-2017 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9763788ad87d8f578a017ca0/translation-5264124246ed27983a5c066ad161967c84389a61f0efd041f7402e64535fc353.md)
+- CPU backdoors · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/93a987ae82fcb75296a4c156/translation-20a0b8c5d5e42cc01b1c108f5c1d18ee84f2a0a0f42a7a578b4ce797d2ccf15f.md)
 - Data alignment and caches · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8d2467e3e055aa4c14852414/translation-d93de20d00369fedd7094928fe732b1612604fee8b0b5b929548f169997b3ace.md)
 - Data-driven bug finding · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ac6a0208f7467908b9e92880/translation-07284a51eec71ab291005b4a38ac880b7aee315cfc1ed210da238c282ba4f4b7.md)
 - Do programmers need math? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/1567830b8f3eb09848395089/translation-b66b8318c4c19a0ad980b4e0e343d1ab7fcbdff067dca265b4edc08665fe6dcc.md)
@@ -133,4 +134,3 @@
 
 - 复分析的本质 - 1 为何学习复分析？ · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/519e28525dac1d36fc8d9e84/translation-85c21de07cc1bb7af83bc8ebbbbe07d502ccfe04a68037da3212a8be00ff8960.md)
 - 复分析的本质 - 2 何谓复数？｜What are complex numbers? | Essence of complex analysis #2 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d714291becdd8ec502a6e93e/translation-250eb7b2efb248c8c4ae9dd4d9bc20561d3f331fa3c34c66858065f84f00672a.md)
-- 复积分、柯西定理与留数定理 － 复分析精髓 #6 - Mathemaniac · P1 英语原声 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7b3895cdb30ee7924e44dbe1/translation-9f613744b59989dc0eb818ee65385a726ccd00dfae7b2a1bf341464231bd2b1b.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7b3895cdb30ee7924e44dbe1/translation-4ec7aa2c8abac444727866d6ebd04c464fc0d4db98a28cf8a5fef2e726d1e920.md)

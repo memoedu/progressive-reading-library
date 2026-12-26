@@ -1,4 +1,4 @@
-name: Prepare reading catalogue for a publication PR
+name: Prepare reading catalogue for a publication candidate
 on:
   repository_dispatch:
     types: [prepare-reading-catalog]
@@ -6,7 +6,7 @@ permissions:
   contents: write
   pull-requests: read
 concurrency:
-  group: reading-catalog-${{ github.event.client_payload.pull }}
+  group: reading-catalog-${{ github.event.client_payload.pull || github.event.client_payload.branch }}
   cancel-in-progress: false
 jobs:
   prepare:
@@ -22,23 +22,39 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PULL: ${{ github.event.client_payload.pull }}
           EXPECTED: ${{ github.event.client_payload.head }}
+          BRANCH: ${{ github.event.client_payload.branch }}
+          BASE: ${{ github.event.client_payload.base }}
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$PULL" =~ ^[1-9][0-9]*$ && "$EXPECTED" =~ ^[0-9a-f]{40}$ ]]
-          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL")
-          jq -e --arg repo "$GITHUB_REPOSITORY" '.base.ref=="main" and .head.repo.full_name==$repo' <<<"$pr" > /dev/null
-          [[ $(jq -r '.state' <<<"$pr") == open && $(jq -r '.head.sha' <<<"$pr") == "$EXPECTED" ]] || exit 0
-          branch=$(jq -r '.head.ref' <<<"$pr")
+          [[ "$EXPECTED" =~ ^[0-9a-f]{40}$ ]]
+          if [[ -n "$PULL" ]]; then
+            [[ "$PULL" =~ ^[1-9][0-9]*$ ]]
+            pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL")
+            jq -e --arg repo "$GITHUB_REPOSITORY" '.base.ref=="main" and .head.repo.full_name==$repo' <<<"$pr" > /dev/null
+            [[ $(jq -r '.state' <<<"$pr") == open && $(jq -r '.head.sha' <<<"$pr") == "$EXPECTED" ]] || exit 0
+            branch=$(jq -r '.head.ref' <<<"$pr")
+          else
+            [[ "$BRANCH" =~ ^codex/reading-[0-9a-f]{40}$ && "$BASE" =~ ^[0-9a-f]{40}$ ]]
+            branch=$BRANCH
+            [[ $(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$branch" --jq '.object.sha') == "$EXPECTED" ]] || exit 0
+          fi
           [[ "$branch" =~ ^codex/reading-[0-9a-f]{40}$ ]]
           git init -q candidate
           git -C candidate remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
           git -C candidate fetch --no-tags --depth=1 origin "$EXPECTED" main:refs/remotes/origin/main
+          if [[ -z "$PULL" ]]; then
+            [[ $(git -C candidate rev-parse origin/main) == "$BASE" ]] || exit 0
+          fi
           [[ $(git -C candidate rev-parse "$EXPECTED^{tree}") == "${branch#codex/reading-}" ]]
           git -C candidate diff --quiet origin/main "$EXPECTED" -- .github tools ':(glob)**/.gitattributes' .gitattributes .gitmodules
           git -C candidate -c core.hooksPath=/dev/null checkout -q --detach "$EXPECTED"
           python3 trusted/tools/check_catalog.py --root candidate --base origin/main --write
           git -C candidate add -A -- 分类
-          if git -C candidate diff --cached --quiet; then exit 0; fi
-          git -C candidate -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' -c core.hooksPath=/dev/null commit -m '更新本次资料变更的阅读分类'
+          if git -C candidate diff --cached --quiet; then
+            # Legacy PR callers expect a prepared ref only when the catalogue changed.
+            [[ -z "$PULL" ]] || exit 0
+          else
+            git -C candidate -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' -c core.hooksPath=/dev/null commit -m '更新本次资料变更的阅读分类'
+          fi
           git -C candidate -c core.hooksPath=/dev/null -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/catalog-prepared/$EXPECTED"

@@ -1,6 +1,8 @@
 # 译文
 
-第 1 / 1 页，共 100 条来源记录。
+第 1 / 2 页，共 101 条来源记录。
+
+[下一页](2.md)
 
 
 ## 80000hours.org
@@ -26,6 +28,7 @@
 - Do programmers need math? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/1567830b8f3eb09848395089/translation-b66b8318c4c19a0ad980b4e0e343d1ab7fcbdff067dca265b4edc08665fe6dcc.md)
 - errors on fsync are unrecovarable · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/43d2ce2f411403768e8f883f/translation-f30d6019ff5d7ef2085d448bcda0b52d3285658250e3bd7f2a145de24c765b3a.md)
 - Everything is broken · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/35cf6d6724ade98a904ad794/translation-be288f2916bb033039bc8891cfe007d6e0941c7ad514cfade051d384eae271da.md)
+- Files are hard · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c2cfb8f1e0267208a016f5ad/translation-9f8f7c8c1549c8b73036dd26fbf5d041ddb22e935f67ec194e8113e502250632.md)
 - Google SRE book · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/596bbd6052cf089668030302/translation-597cb6849fdcb157ba66826d190580edf9bb1fa506f30591989786f149b41776.md)
 - Hiring and the market for lemons · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/38a62c4b93d1291036b119fc/translation-ce9e132d6cf3f042d3c23ba05e4370d05bfed36e48c0cf5821a7bacf5a907dc7.md)
 - How good are decisions? Evaluating decision quality in domains where evaluation is easy · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/150ed0ab037075f632ae10b7/translation-a6c9a78709ba060d8a15cd10c3b0175a504cff691b680466019e4ddde5c44e47.md)
@@ -137,4 +140,3 @@
 ## www.youtube.com
 
 - Failure Modes in Teaching | Math Academy Podcast #8, Part 2 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d8233dfbd37dec109ef2126f/translation-f9bda95e600d4b8db33b6491f56889cc891647e2f870bc9d2c137b71d3c7b5a3.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d8233dfbd37dec109ef2126f/translation-8dbb831e8de463cdc1b0a9203763caff1a0c514f34f853b12ba22d1eb42080bf.md)
-- Masters vs. Slaves | Nietzsche's Genealogy of Morality Explained · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0c77c5b44010dd4d435401c7/translation-22f3f0651c73b674107901880488a5cb8ac5d5661d4763a69ab038025669b6f6.md)

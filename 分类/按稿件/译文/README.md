@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 122 条来源记录。
+第 1 / 2 页，共 123 条来源记录。
 
 [下一页](2.md)
 
@@ -79,6 +79,7 @@
 - Why don't schools teach debugging? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6343e26583ce7a613211886f/translation-1a47bd9761e9ab70ead0c44132fe0897670afc189e74f89358ab855f52d3feaf.md)
 - Why hardware development is hard · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/aa6e8494a87ef6405b3a2bd7/translation-dff9ab90c0c1bdd974ed2f423242099449da0b9cad9cb0993354596896edb1ac.md)
 - Why Intel added cache partitioning · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9d28ff56d0661faadae325bd/translation-0f5e48f742be691874eeed9ce955f61958e4caa2d707619460c6cdd02500b89e.md)
+- Why use ECC? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3f9afe8489ecbad122d01cea/translation-c09d07c64352c2853948c089c7a17cf90d866de0495d1e7a87cad9e5c02ac027.md)
 
 ## genius.com
 
@@ -124,7 +125,3 @@
 
 - How to figure it out · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/053fb86cd7dcf237cd1c2f72/translation-a2fcb53c697ac5691aea81abb60875640c1ee63cd928417d7bb3cd945bfc1847.md)
 - Links (98) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e65ea235445ffd411bf345b4/translation-5f33689f1d4bc7c085d7a1e0e9305ef75cd8dc9642cdd0ad06314b18777ad176.md)
-
-## pmarchive.com
-
-- Pmarchive · The Moby Dick theory of big companies · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/63c602e78530236986d9457d/translation-0921e4f47189fad96b5d0c15c04eb9734085a171031214de6cfe3cec808da4cd.md)

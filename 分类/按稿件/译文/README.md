@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 1 页，共 97 条来源记录。
+第 1 / 1 页，共 98 条来源记录。
 
 
 ## 80000hours.org
@@ -56,6 +56,7 @@
 - We used to build steel mills near cheap power. Now that's where we build datacenters · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6891cdeb648b455a0015b4fc/translation-618130d36485e45d024beffc30ed9aba4298ac8eec67cbfa88b5daf6b9cd7ed2.md)
 - What happens when you load a URL? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3ba71e5a768ed5e065e1e058/translation-75695adb8ba2583ce49c7708e0d87f0fd7ef16fec57fe12250127a297ee304cc.md)
 - What's worked in Computer Science: 1999 v. 2015 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/075ccd98f5e239f17fa4119a/translation-6b752e6124f40db1528375ad4a1031653fc912efbf4367f9645cc247af8b394d.md)
+- Why don't schools teach debugging? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6343e26583ce7a613211886f/translation-1a47bd9761e9ab70ead0c44132fe0897670afc189e74f89358ab855f52d3feaf.md)
 - Why hardware development is hard · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/aa6e8494a87ef6405b3a2bd7/translation-dff9ab90c0c1bdd974ed2f423242099449da0b9cad9cb0993354596896edb1ac.md)
 
 ## genius.com

@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 123 条来源记录。
+第 1 / 2 页，共 124 条来源记录。
 
 [下一页](2.md)
 
@@ -119,9 +119,9 @@
 - Notes on Tanya Luhrmann's book "How God Becomes Real" · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5552750fff8b1aac8419e083/translation-949412c04bebc48f4582599edf73cb4a3fb72170afad5517fa3e9be6442b6342.md)
 - Review: Leo Tolstoy, ‘A Confession’ · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6d7a1e93e9e2e425c42697f7/translation-6446ba8061d705df03bd5ea37666108dbc51e5dce14410cfbf4538420c9e86b3.md)
 - The Sacrifices We Choose to Make · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/615406ee211b1ddf9143a746/translation-004ab38d6c824feef414b8ff0eb950277b565b7ce631c318101efdd88c7bfb67.md)
+- The Unimagined Good · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2be9d6320b2c1e3eb4e907ef/translation-8b7a18046c67d74af8f831919363e86fcb177ce70ef42fa67c9ac2a2c98db540.md)
 - Why I took down my neural networks book · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ce3a2f48473a6577ec954cab/translation-3ecad16f3c19e53ee0bf90189cc1d7f135bcce5c6e8d7c05244a373c3ab2eef4.md)
 
 ## nintil.com
 
 - How to figure it out · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/053fb86cd7dcf237cd1c2f72/translation-a2fcb53c697ac5691aea81abb60875640c1ee63cd928417d7bb3cd945bfc1847.md)
-- Links (98) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e65ea235445ffd411bf345b4/translation-5f33689f1d4bc7c085d7a1e0e9305ef75cd8dc9642cdd0ad06314b18777ad176.md)

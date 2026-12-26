@@ -24,7 +24,7 @@
 - Which careers help the most people · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/44fe05cd2f59f67d29e89ae0/reading-2892b9deb63e97e506a3ce06fb7f98277686c1bc3a68a5cd5ad84164c9698ce6.md)
 - Which jobs best advance your career? · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3ef7ef223b8c154b4fda80be/reading-cf8a5bfe0d9c8d8b799fa00ae90cd42d28d2015d9f10b6506c511d43f1a58e45.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3ef7ef223b8c154b4fda80be/reading-f49a0b32578cc24118df17610b144a3183e2807fd237a36e38f42a6753771d90.md)
 - Which skills will be most valuable in the future? · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a1f1fd936534820635546e45/reading-13aa41097d146af7061213d02ea7190d080a7e01ae3333da98661b1476119bf0.md)
-- You have 80,000 hours in your career. Here’s how to make the most of them. · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/reading-92c441fa88e198e364c1c08342955c41e60dae29c0d98f4f421c6bd820e80e8d.md)
+- You have 80,000 hours in your career. Here’s how to make the most of them. · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/reading-92c441fa88e198e364c1c08342955c41e60dae29c0d98f4f421c6bd820e80e8d.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/reading-7090719c59759b5e03120d474f253a7140dcac217db58b95bc8f8462ddee5d58.md)
 
 ## api.github.com
 

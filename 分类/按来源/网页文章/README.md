@@ -1,6 +1,6 @@
 # 网页文章
 
-第 1 / 39 页，共 3,819 条来源记录。
+第 1 / 39 页，共 3,820 条来源记录。
 
 [下一页](2.md)
 
@@ -8,6 +8,7 @@
 ## 80000hours.org
 
 - All the evidence-based advice we’ve found on how to be more successful in any job · [原稿](../../../%E5%8E%9F%E7%A8%BF/7f1be546950dd60d300bbbe0/13ecb2ef3ad187b47910fb9db44acc63450cb415f4618ad861abb5bd9ad4fc0e.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/reading-bcea9c18e38551c6c50d76442981e78326d88389565f1495172d1a0af3ae77ce.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/translation-6f3bfc5a55a0ff58a36cb3ecabed6794860f6b91db9282fe493b55631e4cb9b2.md)
+- Which skills will be most valuable in the future? · [原稿](../../../%E5%8E%9F%E7%A8%BF/a1f1fd936534820635546e45/1cf9e84099de2aecea730aef1140b253d9e3ee48e5181bc73cb3d95a068c0cc8.md)
 
 ## a16z.com
 
@@ -127,4 +128,3 @@
 - CS122.en · [原稿](../../../csdiy-full/%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F/CS122.en.md)
 - CS126 · [原稿](../../../csdiy-full/%E6%95%B0%E5%AD%A6%E8%BF%9B%E9%98%B6/CS126.md)
 - CS126.en · [原稿](../../../csdiy-full/%E6%95%B0%E5%AD%A6%E8%BF%9B%E9%98%B6/CS126.en.md)
-- CS142 · [原稿](../../../csdiy-full/Web%E5%BC%80%E5%8F%91/CS142.md)

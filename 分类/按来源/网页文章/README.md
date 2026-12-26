@@ -1,9 +1,13 @@
 # 网页文章
 
-第 1 / 39 页，共 3,818 条来源记录。
+第 1 / 39 页，共 3,819 条来源记录。
 
 [下一页](2.md)
 
+
+## 80000hours.org
+
+- All the evidence-based advice we’ve found on how to be more successful in any job · [原稿](../../../%E5%8E%9F%E7%A8%BF/7f1be546950dd60d300bbbe0/13ecb2ef3ad187b47910fb9db44acc63450cb415f4618ad861abb5bd9ad4fc0e.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/reading-bcea9c18e38551c6c50d76442981e78326d88389565f1495172d1a0af3ae77ce.md)
 
 ## a16z.com
 
@@ -124,4 +128,3 @@
 - CS126 · [原稿](../../../csdiy-full/%E6%95%B0%E5%AD%A6%E8%BF%9B%E9%98%B6/CS126.md)
 - CS126.en · [原稿](../../../csdiy-full/%E6%95%B0%E5%AD%A6%E8%BF%9B%E9%98%B6/CS126.en.md)
 - CS142 · [原稿](../../../csdiy-full/Web%E5%BC%80%E5%8F%91/CS142.md)
-- CS142.en · [原稿](../../../csdiy-full/Web%E5%BC%80%E5%8F%91/CS142.en.md)

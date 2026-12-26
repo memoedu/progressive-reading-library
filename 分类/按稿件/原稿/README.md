@@ -1,9 +1,13 @@
 # 原稿
 
-第 1 / 68 页，共 6,777 条来源记录。
+第 1 / 68 页，共 6,778 条来源记录。
 
 [下一页](2.md)
 
+
+## 80000hours.org
+
+- All the evidence-based advice we’ve found on how to be more successful in any job · [原稿](../../../%E5%8E%9F%E7%A8%BF/7f1be546950dd60d300bbbe0/13ecb2ef3ad187b47910fb9db44acc63450cb415f4618ad861abb5bd9ad4fc0e.md)
 
 ## a16z.com
 
@@ -118,4 +122,3 @@
 - 04楞次定律 · [原稿](../../../%E5%8E%9F%E7%A8%BF/455e901831d30535434d8b64/130a5efe596586923c8232732f2ced306f5db5ca73da2e5614ef1b843743920a.md)
 - 04欧姆定律 · [原稿](../../../%E5%8E%9F%E7%A8%BF/8dfb63dedd40437a5a5958f4/06d29d993cba6a672e01b51523e59e1e6e5df914ca8e4793fb42030e3f595d49.md)
 - 04波的干涉 · [原稿](../../../%E5%8E%9F%E7%A8%BF/49f5afd3b984e480c758fd81/ab7541a6e92cb77088f62893676e5b0ef75256ae711cf4b3d95952a26f7df8ea.md)
-- 04波粒二象性 · [原稿](../../../%E5%8E%9F%E7%A8%BF/cfe61999db1012666740133a/906368703a39c813a12ef30b89b53303652832ccdf97e300990e2c9f84d077e3.md)

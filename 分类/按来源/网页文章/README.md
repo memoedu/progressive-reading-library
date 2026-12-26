@@ -8,7 +8,7 @@
 ## 80000hours.org
 
 - All the evidence-based advice we’ve found on how to be more successful in any job · [原稿](../../../%E5%8E%9F%E7%A8%BF/7f1be546950dd60d300bbbe0/13ecb2ef3ad187b47910fb9db44acc63450cb415f4618ad861abb5bd9ad4fc0e.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/reading-bcea9c18e38551c6c50d76442981e78326d88389565f1495172d1a0af3ae77ce.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/translation-6f3bfc5a55a0ff58a36cb3ecabed6794860f6b91db9282fe493b55631e4cb9b2.md)
-- You have 80,000 hours in your career. Here’s how to make the most of them. · [原稿](../../../%E5%8E%9F%E7%A8%BF/fa4d6e4ee38787e3e5394af6/298783ac4e3d110d4bed8efa57e6b83f925173d7a6df74bc4070b4dc6649e6a5.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/reading-92c441fa88e198e364c1c08342955c41e60dae29c0d98f4f421c6bd820e80e8d.md)
+- You have 80,000 hours in your career. Here’s how to make the most of them. · [原稿](../../../%E5%8E%9F%E7%A8%BF/fa4d6e4ee38787e3e5394af6/298783ac4e3d110d4bed8efa57e6b83f925173d7a6df74bc4070b4dc6649e6a5.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/reading-92c441fa88e198e364c1c08342955c41e60dae29c0d98f4f421c6bd820e80e8d.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/translation-8a5d73a544d9f71dd638b78efa5e504ede87e93b792f27e953b20e04d41b8412.md)
 
 ## a16z.com
 

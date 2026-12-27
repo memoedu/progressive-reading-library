@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 127 条来源记录。
+第 1 / 2 页，共 128 条来源记录。
 
 [下一页](2.md)
 
@@ -24,6 +24,7 @@
 - Advantages of monorepos · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/99c353aa51a2b82fddc1c8a5/translation-32baa352f85bd4fc3d0061973991a1766778f4e17e75f4a64da039792579f35e.md)
 - AI doesn't have to be very good to displace humans · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8804de9ff40178d3627828ef/translation-af008a4f3d346e21850b6845e559164d4b7ff8972cdaf9bcbf35f53046101038.md)
 - Assembly v. intrinsics · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3e62db7b686852cff0a7e38f/translation-5b567813d298cee3d76864c9bbb78c6539b7ce87685bc7695d0394fd131c76cd.md)
+- Big companies v. startups · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6aa88e136ddc118cb854d3eb/translation-fc5577ec3162257305447869838d8daa118fb9383152c9c08d74d879997c1ec4.md)
 - Blog monetization · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f72b3d4cee7a9bbc53ae44d/translation-819fd7faaeb133215bbbcf2c4c62e627eab133de89b6ddb523a7f0d7fdf144ff.md)
 - Branch prediction · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/073c35b5487e3b05fd4bf4d5/translation-76373ddc72b150cc5e58231f46102008e161c3a07f5c2c1b0333439af0426bba.md)
 - CLWB and PCOMMIT · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8eeae611b99b72132aa76f32/translation-a6df2c80ce579a48a8dfd9b646a93f2dbbeb6f132d738608686f855507cbc46b.md)
@@ -121,4 +122,3 @@
 - Notes on deep atheism · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2532d7e54fa04210953572ec/translation-47fac2df26de964d3b826a609111ebdbf7e12b3b98eab3fd3b6321319768f77f.md)
 - Notes on Tanya Luhrmann's book "How God Becomes Real" · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5552750fff8b1aac8419e083/translation-949412c04bebc48f4582599edf73cb4a3fb72170afad5517fa3e9be6442b6342.md)
 - Review: Leo Tolstoy, ‘A Confession’ · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6d7a1e93e9e2e425c42697f7/translation-6446ba8061d705df03bd5ea37666108dbc51e5dce14410cfbf4538420c9e86b3.md)
-- The Sacrifices We Choose to Make · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/615406ee211b1ddf9143a746/translation-004ab38d6c824feef414b8ff0eb950277b565b7ce631c318101efdd88c7bfb67.md)

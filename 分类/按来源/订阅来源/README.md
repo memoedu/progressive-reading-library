@@ -1,6 +1,6 @@
 # 订阅来源
 
-第 1 / 17 页，共 1,643 条来源记录。
+第 1 / 17 页，共 1,644 条来源记录。
 
 [下一页](2.md)
 
@@ -27,6 +27,7 @@
 ## kirigaya.cn
 
 - Agentic RL 训练用 sandbox 后端汇总 · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/%E6%B1%87%E5%B0%98%E8%BD%A9%20%C2%B7%20%E9%94%A6%E6%81%A2%E7%9A%84%E5%8D%9A%E5%AE%A2/Agentic%20RL%20%E8%AE%AD%E7%BB%83%E7%94%A8%20sandbox%20%E5%90%8E%E7%AB%AF%E6%B1%87%E6%80%BB.md)
+- AI Infra 的帕累托改进 Pareto Improvement · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/%E6%B1%87%E5%B0%98%E8%BD%A9%20%C2%B7%20%E9%94%A6%E6%81%A2%E7%9A%84%E5%8D%9A%E5%AE%A2/13cdc29020f0b26ff68b92d9.md)
 - DeepSeek V4.1 Flash 的 Rollout 异步调度算法 · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/%E6%B1%87%E5%B0%98%E8%BD%A9%20%C2%B7%20%E9%94%A6%E6%81%A2%E7%9A%84%E5%8D%9A%E5%AE%A2/77a2a6fe1d338326d896644a.md)
 - Kernel Selection, CUDA Graph 和 TMS · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/%E6%B1%87%E5%B0%98%E8%BD%A9%20%C2%B7%20%E9%94%A6%E6%81%A2%E7%9A%84%E5%8D%9A%E5%AE%A2/d82aee0dd4b2e83a49e458a7.md) · [原稿](../../../%E5%8E%9F%E7%A8%BF/d82aee0dd4b2e83a49e458a7/cb70d9784471ac2876fc64b45ba451782b270cf384b3764acc8e1b53565b3587.md) · [原稿](../../../%E5%8E%9F%E7%A8%BF/d82aee0dd4b2e83a49e458a7/a24494919eeff8787c7f0fcbd443ec7c88c46331228c7cf3ffb51dd48fe3b386.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d82aee0dd4b2e83a49e458a7/reading-29e3e2966cbd4078b6fc9ef3e07b6594facb9ad4e1244ee26bbc8ad0db0cf13c.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d82aee0dd4b2e83a49e458a7/reading-aa8dc6daafa3026c6946dc3e5a137cd7c06bc24f33948fa1e96d5d6125b0d298.md)
 - SGLang 教程（六） | 连续批处理与调度 · [原稿](../../../%E8%AE%A2%E9%98%85/RSS/%E6%B1%87%E5%B0%98%E8%BD%A9%20%C2%B7%20%E9%94%A6%E6%81%A2%E7%9A%84%E5%8D%9A%E5%AE%A2/9cca4c6aba5d729ebced5e17.md)
@@ -112,4 +113,3 @@
 - 2005：稳定性增长函数 · [原稿](../../../%E8%AE%A2%E9%98%85/GitHub%E4%BB%93%E5%BA%93/Thoughts%20Memo%20%E7%BF%BB%E8%AF%91%E5%90%88%E9%9B%86/woz/prose/history-of-spaced-repetition/2005%EF%BC%9A%E7%A8%B3%E5%AE%9A%E6%80%A7%E5%A2%9E%E9%95%BF%E5%87%BD%E6%95%B0--%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8A%A0%E5%B7%A5--fe7affb1ba.md)
 - 2014：SM-17 算法 · [原稿](../../../%E8%AE%A2%E9%98%85/GitHub%E4%BB%93%E5%BA%93/Thoughts%20Memo%20%E7%BF%BB%E8%AF%91%E5%90%88%E9%9B%86/woz/prose/history-of-spaced-repetition/2014%EF%BC%9ASM-17%20%E7%AE%97%E6%B3%95--%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8A%A0%E5%B7%A5--9f345a067a.md)
 - 2021 年的经验所得 · [原稿](../../../%E8%AE%A2%E9%98%85/GitHub%E4%BB%93%E5%BA%93/Thoughts%20Memo%20%E7%BF%BB%E8%AF%91%E5%90%88%E9%9B%86/andy/prose/2021%20%E5%B9%B4%E7%9A%84%E7%BB%8F%E9%AA%8C%E6%89%80%E5%BE%97--%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8A%A0%E5%B7%A5--9a60b9d482.md)
-- 2022 学生之春 · [原稿](../../../%E8%AE%A2%E9%98%85/GitHub%E4%BB%93%E5%BA%93/Thoughts%20Memo%20%E7%BF%BB%E8%AF%91%E5%90%88%E9%9B%86/woz/prose/student-spring-2022/2022%20%E5%AD%A6%E7%94%9F%E4%B9%8B%E6%98%A5--%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8A%A0%E5%B7%A5--87e272642e.md)

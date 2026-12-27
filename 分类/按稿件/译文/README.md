@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 134 条来源记录。
+第 1 / 2 页，共 135 条来源记录。
 
 [下一页](2.md)
 
@@ -33,6 +33,7 @@
 - CPU backdoors · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/93a987ae82fcb75296a4c156/translation-20a0b8c5d5e42cc01b1c108f5c1d18ee84f2a0a0f42a7a578b4ce797d2ccf15f.md)
 - Data alignment and caches · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8d2467e3e055aa4c14852414/translation-d93de20d00369fedd7094928fe732b1612604fee8b0b5b929548f169997b3ace.md)
 - Data-driven bug finding · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ac6a0208f7467908b9e92880/translation-07284a51eec71ab291005b4a38ac880b7aee315cfc1ed210da238c282ba4f4b7.md)
+- Diseconomies of scale in fraud, spam, support, and moderation · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ca3a8a59fca79bd8f04cd3b5/translation-a5319954d65646d467c224e2d7a6b0c86bd849440d2ba18500cd629bd7430411.md)
 - Do programmers need math? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/1567830b8f3eb09848395089/translation-b66b8318c4c19a0ad980b4e0e343d1ab7fcbdff067dca265b4edc08665fe6dcc.md)
 - Editing binaries · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e03212dd4ec64dd0cdf458db/translation-ce991f31172415e1a3846d4de8e203aafb283e739c9421bec1c93de908b300ec.md)
 - errors on fsync are unrecovarable · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/43d2ce2f411403768e8f883f/translation-f30d6019ff5d7ef2085d448bcda0b52d3285658250e3bd7f2a145de24c765b3a.md)
@@ -118,7 +119,3 @@
 
 - I’m 30. If you feel lost in your 20s, read this. · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c93b8cb8237fe0b936458ac6/translation-336467a88f872b753ec946a3cf35b5f7e2868f643f242b58079530941d452d39.md)
 - The deep work routine that changed my life · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0b0fedbbe857d94f4836bd66/translation-3aedc5480d92299f7c5ed095a462db264cd26805904e2792db820bfea70c519c.md)
-
-## michaelnielsenupdates.substack.com
-
-- Conversation with Joe Carlsmith on deep atheism, death, and sincereity · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/23329c1ebdbef1083dcef99d/translation-26bd8c54ac854f51aa7730c962b430b22ac244f5d41c1f4330f53e4983ffb267.md)

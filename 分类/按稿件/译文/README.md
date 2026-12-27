@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 133 条来源记录。
+第 1 / 2 页，共 134 条来源记录。
 
 [下一页](2.md)
 
@@ -27,6 +27,7 @@
 - Big companies v. startups · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6aa88e136ddc118cb854d3eb/translation-fc5577ec3162257305447869838d8daa118fb9383152c9c08d74d879997c1ec4.md)
 - Blog monetization · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f72b3d4cee7a9bbc53ae44d/translation-819fd7faaeb133215bbbcf2c4c62e627eab133de89b6ddb523a7f0d7fdf144ff.md)
 - Branch prediction · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/073c35b5487e3b05fd4bf4d5/translation-76373ddc72b150cc5e58231f46102008e161c3a07f5c2c1b0333439af0426bba.md)
+- Caches: LRU v. random · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/98e355e6af0819b00f493ef1/translation-d0c27ccc2b53aeaf75de991d01782414423927a53035f03ec34cf1957aa09545.md)
 - CLWB and PCOMMIT · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8eeae611b99b72132aa76f32/translation-a6df2c80ce579a48a8dfd9b646a93f2dbbeb6f132d738608686f855507cbc46b.md)
 - Computer latency: 1977-2017 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9763788ad87d8f578a017ca0/translation-5264124246ed27983a5c066ad161967c84389a61f0efd041f7402e64535fc353.md)
 - CPU backdoors · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/93a987ae82fcb75296a4c156/translation-20a0b8c5d5e42cc01b1c108f5c1d18ee84f2a0a0f42a7a578b4ce797d2ccf15f.md)
@@ -121,4 +122,3 @@
 ## michaelnielsenupdates.substack.com
 
 - Conversation with Joe Carlsmith on deep atheism, death, and sincereity · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/23329c1ebdbef1083dcef99d/translation-26bd8c54ac854f51aa7730c962b430b22ac244f5d41c1f4330f53e4983ffb267.md)
-- Conversation with Tim Hwang · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/685c045bf7356e0e95d0675a/translation-b486daecca10bf4ffb76b9341fcbe674fd230174de682b663840614df962c1d9.md)

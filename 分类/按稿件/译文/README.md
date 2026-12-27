@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 132 条来源记录。
+第 1 / 2 页，共 133 条来源记录。
 
 [下一页](2.md)
 
@@ -54,6 +54,7 @@
 - Is dev compensation bimodal? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ce1ad87ebfc956e21b65be3e/translation-308e14ff2b41619a07a0cb03f0e02bc0dfaf00278d2861ce50cb37220f9bfc80.md)
 - Keyboard latency · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/10b3d71acd1796460b4d5878/translation-5402d4250ca86116ff065123b5616955ecab2a975bb8b9e5d59a160ec9cfe672.md)
 - Literature review on the benefits of static types · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a598971a84e0cc17ef21a3b8/translation-a4f451d0d95f94333dd273215c3191cc6680c1295bbe751cffba8cf1e9bc98a1.md)
+- Markets, discrimination, and "lowering the bar" · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ac84a6e75ddda4053f2cb06a/translation-09960e4caa6a3c133145d4087e9dfefc9ebbc2db2f6eb9807e3c7f0db3c0cd64.md)
 - Normalization of deviance · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/08730f45eafbfbbe590e3b2b/translation-7d4bb002f536538bfab8b667e18b3a89e54294dd4938f1a42d5587955bc32376.md)
 - Notes on concurrency bugs · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/68707129aef93d6aece2f5e3/translation-863d05f8635865eec96ec320a51caab0d305f1ae5c0e7858c4cb9bb0dd72a14e.md)
 - PCA is not a panacea · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2ef6ad79564884fc0c0cdc1e/translation-f084de116d5122864ebd075130985d3dc6ca0f39678c93f4667b6644c7f41519.md)
@@ -121,4 +122,3 @@
 
 - Conversation with Joe Carlsmith on deep atheism, death, and sincereity · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/23329c1ebdbef1083dcef99d/translation-26bd8c54ac854f51aa7730c962b430b22ac244f5d41c1f4330f53e4983ffb267.md)
 - Conversation with Tim Hwang · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/685c045bf7356e0e95d0675a/translation-b486daecca10bf4ffb76b9341fcbe674fd230174de682b663840614df962c1d9.md)
-- Interactive project timeline · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a5b42f80cf1d93698a7c4ffa/translation-796d731a10ce4ccf3fed0dc26f5f599dda1103e4cfd77c5a414a04037f16f04e.md)

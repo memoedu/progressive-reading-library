@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 128 条来源记录。
+第 1 / 2 页，共 129 条来源记录。
 
 [下一页](2.md)
 
@@ -39,6 +39,7 @@
 - Files are hard · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c2cfb8f1e0267208a016f5ad/translation-9f8f7c8c1549c8b73036dd26fbf5d041ddb22e935f67ec194e8113e502250632.md)
 - Filesystem error handling · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/53a38f355bc6d254b04e95e7/translation-95ddb2114253cb94a4435b524f39c4a649677ecf9d0f4ab79859d3102b795f47.md)
 - Given that we spend little effort on testing, how should we test software? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0d31e2a4265aea1b8e8addb8/translation-c384ed6b144d6878147f7a68b9f6c698981a13c89fd0e814bac4d677a5a6b41d.md)
+- Goodhearting IQ, cholesterol, and tail latency · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/512e5fcfa4ca79e95300cbd9/translation-298b2043cc921db4150505f0ffd6fa7122981bea67af1f1269dea7fdf31590af.md)
 - Google SRE book · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/596bbd6052cf089668030302/translation-597cb6849fdcb157ba66826d190580edf9bb1fa506f30591989786f149b41776.md)
 - Google wage fixing, 11-CV-02509-LHK, ORDER DENYING PLAINTIFFS' MOTION FOR PRELIMINARY APPROVAL OF SETTLEMENTS WITH ADOBE, APPLE, GOOGLE, AND INTEL · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e84f19c6f3ea3fb9d6cf3974/translation-457323e9aeef803ef018713bf0dd844d7dbd8fb05fb1e1dfb134cd2060437c6b.md)
 - Hiring and the market for lemons · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/38a62c4b93d1291036b119fc/translation-ce9e132d6cf3f042d3c23ba05e4370d05bfed36e48c0cf5821a7bacf5a907dc7.md)
@@ -121,4 +122,3 @@
 - New Essay: Which Future? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8030f19d4d48e7ba9fd22df2/translation-efd5748fc800b5bf91449b9a094c9da2ba8869e45958df93dff5edc377952167.md)
 - Notes on deep atheism · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2532d7e54fa04210953572ec/translation-47fac2df26de964d3b826a609111ebdbf7e12b3b98eab3fd3b6321319768f77f.md)
 - Notes on Tanya Luhrmann's book "How God Becomes Real" · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5552750fff8b1aac8419e083/translation-949412c04bebc48f4582599edf73cb4a3fb72170afad5517fa3e9be6442b6342.md)
-- Review: Leo Tolstoy, ‘A Confession’ · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6d7a1e93e9e2e425c42697f7/translation-6446ba8061d705df03bd5ea37666108dbc51e5dce14410cfbf4538420c9e86b3.md)

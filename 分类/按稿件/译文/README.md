@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 129 条来源记录。
+第 1 / 2 页，共 130 条来源记录。
 
 [下一页](2.md)
 
@@ -73,6 +73,7 @@
 - That bogus gender gap article · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5286a76779331255bdf2dba5/translation-7b37383dfde571e75ab22ebcf98790805e009d84214de04e638e08c50fc227b0.md)
 - That time Oracle tried to have a professor fired for benchmarking their database · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9f5f1f5f8f11da65036058e9/translation-ec87b0b83cbf080b013b08148769246110307fd991401c9b079ccaf5ba56ad59.md)
 - The googlebot monopoly · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b4e2e9ad88b8278032ea25c4/translation-55e8e5340d4bce6079745c1682cfc099bbb5ffe1f7019137f1158ab415606e55.md)
+- The widely cited studies on mouse vs. keyboard efficiency are completely bogus · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b93dd9a7ceb5f75d7fb90b9f/translation-481501cc2c87723cf1c51fe054ac56c1f2c59d23f264080c3f26554787a3cf91.md)
 - UI backwards compatibility · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/18f894b8ed77aa8888337d8e/translation-af8eb894160b34afd0ed46db1d7db18d4c8ca4018a6cbbbf2f2b5c4acdc059c1.md)
 - Verilog Won & VHDL Lost? — You Be The Judge! · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/247b929889ef33af4f57409a/translation-20c4864da5f413590b5803c8a39231565df7101e80dc10e07bbac904f9833d0d.md)
 - We only hire the trendiest · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2d15846a6d7471cb0a693e4f/translation-68b783d9a04a18c4dd4a8ddf1cb1c6f361f3633eda48d29202e28229ddec71fb.md)
@@ -121,4 +122,3 @@
 - Interactive project timeline · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a5b42f80cf1d93698a7c4ffa/translation-796d731a10ce4ccf3fed0dc26f5f599dda1103e4cfd77c5a414a04037f16f04e.md)
 - New Essay: Which Future? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8030f19d4d48e7ba9fd22df2/translation-efd5748fc800b5bf91449b9a094c9da2ba8869e45958df93dff5edc377952167.md)
 - Notes on deep atheism · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2532d7e54fa04210953572ec/translation-47fac2df26de964d3b826a609111ebdbf7e12b3b98eab3fd3b6321319768f77f.md)
-- Notes on Tanya Luhrmann's book "How God Becomes Real" · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5552750fff8b1aac8419e083/translation-949412c04bebc48f4582599edf73cb4a3fb72170afad5517fa3e9be6442b6342.md)

@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 130 条来源记录。
+第 1 / 2 页，共 131 条来源记录。
 
 [下一页](2.md)
 
@@ -47,6 +47,7 @@
 - How I learned to program · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fc095e90424b67cf5b83fa7e/translation-9384c1b6a314ff4f545665dbb40f02bb3e1c5aa783d6e06496c2aecc9160bfb2.md)
 - How often is the build broken? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/32cf5729d4cda25011d19260/translation-50a8e56abc26ca2e7e6c01fe38b8a1584d48bf97c20dbd190a0eef2395531e33.md)
 - How out of date are Android devices? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7cde31d0a3e188dfe8d152ba/translation-ff2a14fc1445a8b035e3f6ddf0ad94bd4c47a57f4946e1ed137d9b1e0a521390.md)
+- How to discourage open source contributions · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3c9fa77c06fcbafbb7c7e091/translation-bcf8ae46badacbe9b4d5cd38eb220c04831d9235b70e830ef2aa19fe9dfa493c.md)
 - How web bloat impacts users with slow connections · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ad18a747b0aa666c3aeef415/translation-ef8e590359d6989c18c95ed11ca67ee3c3509f01e8b48a5bb089eb79791ac150.md)
 - I could do that in a weekend! · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/08c8f2e953cc85257b8e6b72/translation-e16848c779045258c73974b95c44e2f1beb609d4dba859e0768999135ac53ad3.md)
 - Integer overflow checking cost · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/20c5a8a0b8ba65cd864ad355/translation-12846e3fdf0a08c5fdfb3bef76d7a2d0fcc856eec354f1b43689ef554ca54e1c.md)
@@ -121,4 +122,3 @@
 - Conversation with Tim Hwang · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/685c045bf7356e0e95d0675a/translation-b486daecca10bf4ffb76b9341fcbe674fd230174de682b663840614df962c1d9.md)
 - Interactive project timeline · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a5b42f80cf1d93698a7c4ffa/translation-796d731a10ce4ccf3fed0dc26f5f599dda1103e4cfd77c5a414a04037f16f04e.md)
 - New Essay: Which Future? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8030f19d4d48e7ba9fd22df2/translation-efd5748fc800b5bf91449b9a094c9da2ba8869e45958df93dff5edc377952167.md)
-- Notes on deep atheism · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2532d7e54fa04210953572ec/translation-47fac2df26de964d3b826a609111ebdbf7e12b3b98eab3fd3b6321319768f77f.md)

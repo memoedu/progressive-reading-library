@@ -1,9 +1,30 @@
 # 加工稿
 
-第 1 / 23 页，共 2,269 条来源记录。
+第 1 / 24 页，共 2,308 条来源记录。
 
 [下一页](2.md)
 
+
+## 80000hours.org
+
+- 3 evidence-based ways anyone can have a real impact, no matter your job · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e2cf43af3cb6305e7b161cd5/reading-089d7b50f69c79b49dcf05075d50546e83a16fd89ebd78ee99456c159badb4af.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e2cf43af3cb6305e7b161cd5/reading-ac371c76f8ae14638466de421b68a22cad0ff586ac271f15a0e5d2e44cbccc4c.md)
+- All the evidence-based advice we’ve found on how to be more successful in any job · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/reading-bcea9c18e38551c6c50d76442981e78326d88389565f1495172d1a0af3ae77ce.md)
+- Can one person make a difference? What the evidence says · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6ab61c2434bd29bcea3a2819/reading-215acf15e21f70c3e5dd985ec9ebbd143508e93c08d3fcef5b48785c8ca5dba6.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6ab61c2434bd29bcea3a2819/reading-02422b75fa9fc7f5a847d4ae6c6f21051980879623721f326ad4abdaa89b22aa.md)
+- Career capital: how to invest in yourself · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8f34b27b9594c262e1726910/reading-7dd1d17d2e19a5c888123d699e2397bd192c01d6e9b3cae9aac159cbe63b58b9.md)
+- How to actually get a job · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5094abac429092d0b772e0a0/reading-b6f17207ec5295f3a48f34988288876340f0a4189218cb3ff06762c3cd762da8.md)
+- How to choose which world problem to focus on · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/45f4964038c9ac19dcbca329/reading-67f56d1a6fee41c41912ec8d117418fde4098be6784cd037bacd681cf446b35b.md)
+- How to find the right career for you · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0fa5b84b4f466deaef90e3cf/reading-a8b22e63d277b89320e18833b9f3312a8de792245afbf4987f5879337073f941.md)
+- How to make career decisions · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c156b5b82371d00a3485a7d1/reading-36b41c2caabdc8303fabbfb785081d77d7fe86841de6b556daf8e5b07a2bb223.md)
+- How to make your career plan · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/25f753125816c8409a8e156e/reading-4c7e5425deb6ae8b0528230429614ce49d332a0276844d04dac025afb0412b5d.md)
+- How to network towards a more fulfilling career · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5f7fd096e3adf070f735b9f3/reading-ed86965e11e320a1338b740d318ba2edcb3074eea1ade16c2ec7f9dd062104ee.md)
+- How we rank the world's most pressing problems (and why) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/76a76283def7640628a27b73/reading-414e23c12e3999c47740d139aefc7cef22ba62d2ad3b0d5507e77d7c6c225189.md)
+- On your deathbed | 80,000 Hours · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/de30ab3f0ae6e9ccce8f733d/reading-00e981dc73ba279a308b630ead44d0f5a103a5d5f119819c7c93d2a83cb0cf54.md)
+- We reviewed over 60 studies about what makes for a dream job. Here’s what we found. · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ef112f030d457310ba75762e/reading-09bd3ed4306e8334120b0981e01dfc0a7512325cda350067783a16da9339bd92.md)
+- When should you settle in your career? · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f6c17c64bd75e4b74301a603/reading-1f1378f16f6c889b4a549aa7ebd1c57293725f1571bc6fd574522e9d6e8bfe00.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f6c17c64bd75e4b74301a603/reading-8efee348a2453a69a4b070160adfb36fcf3aeb1b845e8f3ceb5695584c83bd4e.md)
+- Which careers help the most people · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/44fe05cd2f59f67d29e89ae0/reading-2892b9deb63e97e506a3ce06fb7f98277686c1bc3a68a5cd5ad84164c9698ce6.md)
+- Which jobs best advance your career? · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3ef7ef223b8c154b4fda80be/reading-cf8a5bfe0d9c8d8b799fa00ae90cd42d28d2015d9f10b6506c511d43f1a58e45.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3ef7ef223b8c154b4fda80be/reading-f49a0b32578cc24118df17610b144a3183e2807fd237a36e38f42a6753771d90.md)
+- Which skills will be most valuable in the future? · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a1f1fd936534820635546e45/reading-13aa41097d146af7061213d02ea7190d080a7e01ae3333da98661b1476119bf0.md)
+- You have 80,000 hours in your career. Here’s how to make the most of them. · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/reading-92c441fa88e198e364c1c08342955c41e60dae29c0d98f4f421c6bd820e80e8d.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/reading-7090719c59759b5e03120d474f253a7140dcac217db58b95bc8f8462ddee5d58.md)
 
 ## api.github.com
 
@@ -95,21 +116,3 @@
 - 03电阻定律 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/16474ab5aa00944f6d018b40/reading-28900148355fada95c389e151c42d8d32c73f16a0de64e5074cfbc9cb1ee7f6e.md)
 - 03瞬时量、平均量、变化量 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b2022baef27a55459ca29493/reading-90c5c8d08509946580cf635d2789fa158aae6ff4d684e65422e41bf1207115aa.md)
 - 03研究对象的选择 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/040871e2d50dbbf7e0bf741d/reading-4c06aac70c58ebf6f65078294a10f8917fbe8aca704e11421ec264909eb5cc22.md)
-- 03磁场对运动电荷的作用——洛伦兹力 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e0b2af698df4b35426a8d5d1/reading-ef66fc7b9367311dabf25960f0e527df70a1e042f42fd38cf654ee36e8285cf5.md)
-- 03质心参考系 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5205e5ac306af4cfd634ee32/reading-fe802fc701f2affe9b1431198b0a1b66909806ce191d0a29d6bda9aefcb2fd3e.md)
-- 03验证牛顿第二定律 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6420681542f840b0e761b382/reading-75dc52a6ef8697106d85d1b4a783d44410a4a6f9d867adc46d982a25e2ca9795.md)
-- 04光的偏振 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d9044a4af5ee15a5ff6f8bbc/reading-2c5f1e0c0f29e9532bec2422a8054e3881df9bd8136f97848bfc2aa30fdf9f0a.md)
-- 04光的反射 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b66efffe18170a816550dade/reading-2dff94d93f1ae513b4ad5ac142e61e89899011d780fff519408a969fa6f10bea.md)
-- 04功能关系 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2c592cb38170b8d72caa4729/reading-5e69b1ce619623aafb39e7ca1130914096f25757e6a47288d3fde17267a3ad71.md)
-- 04动量守恒定律 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/86e5378e177012b51f0446e6/reading-0f96e17b29226c5322ae25a63c2622b7ce2b58a04ec489181769538a5c7ef2dc.md)
-- 04参考系 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c92ffa69af7beb7705b41232/reading-dda2beca7f4b1d4106e77b50de18109936529c5927a302e858647dac5a145ffc.md)
-- 04平抛运动 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0f5bc31f5c5a6aca6928b838/reading-3422d87d6d0fc0cd2853d13212d762fe17885fae898936d92db949d7e20aea58.md)
-- 04指数函数和对数函数 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7443e577d4948bc1f66c2b48/reading-186647fa80158fcae313a45f7b272b08c4e60a272acfaffe583763664ca6292a.md)
-- 04整体法和隔离法 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/efcacd519dc0e213205f04ba/reading-866ec9c617dbc85f4eddd8bc8a29fd3b7f0e956f512e59393fec75cd6998d58d.md)
-- 04星球的自转 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/88d990a992a4e3f052f41608/reading-e16119fb550ed98b559e58a4aab665926443e61a571400295300d57ddb5df1b3.md)
-- 04楞次定律 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/455e901831d30535434d8b64/reading-177e8b1157c943fea6061a0867a6ec9c4a92a87748964c5f2e7484a25fd40d44.md)
-- 04欧姆定律 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8dfb63dedd40437a5a5958f4/reading-1656f1996cb4208c85a31b94dc9f3f10f441d830bf38858c7c05e040b47bbb7f.md)
-- 04波的干涉 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/49f5afd3b984e480c758fd81/reading-04726689a3917461185388738d836138567e8a4ec2d6421b109fa31370c76d96.md)
-- 04波粒二象性 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/cfe61999db1012666740133a/reading-1fdedbf4782950b4cb89a4120f27f7bf16c402e4c412ea40af5b6e13707b9363.md)
-- 04测量元件的伏安特性曲线 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/1b57b0a772758e882edac4d6/reading-8099feb88b741330d1e107720913338d28582b7b85ee2b7823db5224af5e9a04.md)
-- 04温度 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0e63e8a04313c148c8bdbc6b/reading-497e254cfd49767efbd79ef2de34806aa4200ca07a4c63fdefcb7940573336b4.md)

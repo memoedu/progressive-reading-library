@@ -1,9 +1,30 @@
 # 原稿
 
-第 1 / 68 页，共 6,777 条来源记录。
+第 1 / 68 页，共 6,799 条来源记录。
 
 [下一页](2.md)
 
+
+## 80000hours.org
+
+- 3 evidence-based ways anyone can have a real impact, no matter your job · [原稿](../../../%E5%8E%9F%E7%A8%BF/e2cf43af3cb6305e7b161cd5/40fc767a9c6d9b582f91612e4ed7fe060b41b1661e27d91e07c8dc29888c99a1.md)
+- All the evidence-based advice we’ve found on how to be more successful in any job · [原稿](../../../%E5%8E%9F%E7%A8%BF/7f1be546950dd60d300bbbe0/13ecb2ef3ad187b47910fb9db44acc63450cb415f4618ad861abb5bd9ad4fc0e.md)
+- Can one person make a difference? What the evidence says · [原稿](../../../%E5%8E%9F%E7%A8%BF/6ab61c2434bd29bcea3a2819/4c5cb505156bf4750e1eb4284469f1b0d074f948c23cf64647e825edde44e872.md)
+- Career capital: how to invest in yourself · [原稿](../../../%E5%8E%9F%E7%A8%BF/8f34b27b9594c262e1726910/115a2d842f0cf33215ff31d22a5b872277e5fa6a429a9707bf239df444ff227b.md)
+- How to actually get a job · [原稿](../../../%E5%8E%9F%E7%A8%BF/5094abac429092d0b772e0a0/4ac095412c7308043a747b3c7f3dcb472fd870a3bc6bef87d389c2127192fbc4.md)
+- How to choose which world problem to focus on · [原稿](../../../%E5%8E%9F%E7%A8%BF/45f4964038c9ac19dcbca329/d34367d543f28d1ac6bd5a95a3b7d1cbe842262f244b3a2938dea98a43f7adba.md)
+- How to find the right career for you · [原稿](../../../%E5%8E%9F%E7%A8%BF/0fa5b84b4f466deaef90e3cf/6da86547b205d18740d6c1f6859b44569656ca3e3c95ee5143e6bfaf860b11e1.md)
+- How to make career decisions · [原稿](../../../%E5%8E%9F%E7%A8%BF/c156b5b82371d00a3485a7d1/1f6a9e8534982ddccaddab1f8ef7c1c991130cffed584f69daed56c512b66103.md)
+- How to make your career plan · [原稿](../../../%E5%8E%9F%E7%A8%BF/25f753125816c8409a8e156e/739cd2b4275188233c54dd8e46993e5f144d5749211366c436c2b16230f3081e.md)
+- How to network towards a more fulfilling career · [原稿](../../../%E5%8E%9F%E7%A8%BF/5f7fd096e3adf070f735b9f3/e63fba9bacaad104afe7173f73b257b9585dbed75c92fc852bd47b4a40928d47.md)
+- How we rank the world's most pressing problems (and why) · [原稿](../../../%E5%8E%9F%E7%A8%BF/76a76283def7640628a27b73/6cd32a669f5bb2bb5dc806e6c4553f4b1912707523d530487fd80669ef632baa.md)
+- On your deathbed | 80,000 Hours · [原稿](../../../%E5%8E%9F%E7%A8%BF/de30ab3f0ae6e9ccce8f733d/0a561796904776d6bfbd6e190f4bf379d89ec42483bbfa538d4cbce26fee8017.md)
+- We reviewed over 60 studies about what makes for a dream job. Here’s what we found. · [原稿](../../../%E5%8E%9F%E7%A8%BF/ef112f030d457310ba75762e/851bb2e2d7e17dd9f608cf8d325ea8c63ab5a4b511637dbf68f92b84cf0bc10e.md)
+- When should you settle in your career? · [原稿](../../../%E5%8E%9F%E7%A8%BF/f6c17c64bd75e4b74301a603/b1490904b1c33b3f28d4430b5324e71816000ad05c6747a59babc6462063b14d.md)
+- Which careers help the most people · [原稿](../../../%E5%8E%9F%E7%A8%BF/44fe05cd2f59f67d29e89ae0/da4b80f5bd66939c4d66542a80f58330b822909554dde60ab72f476b5aa4a033.md)
+- Which jobs best advance your career? · [原稿](../../../%E5%8E%9F%E7%A8%BF/3ef7ef223b8c154b4fda80be/290d818288ebcdb6dc26a57b213c99042100af3f88891b638de05e1bac496c17.md)
+- Which skills will be most valuable in the future? · [原稿](../../../%E5%8E%9F%E7%A8%BF/a1f1fd936534820635546e45/1cf9e84099de2aecea730aef1140b253d9e3ee48e5181bc73cb3d95a068c0cc8.md)
+- You have 80,000 hours in your career. Here’s how to make the most of them. · [原稿](../../../%E5%8E%9F%E7%A8%BF/fa4d6e4ee38787e3e5394af6/298783ac4e3d110d4bed8efa57e6b83f925173d7a6df74bc4070b4dc6649e6a5.md)
 
 ## a16z.com
 
@@ -101,21 +122,3 @@
 - 03测量定值电阻的阻值 · [原稿](../../../%E5%8E%9F%E7%A8%BF/4341c1e68e4277d3ca158ed8/c511880509ea67f6d7e575a18c69f41a4b9481e52d54c5602868f2eb05e69316.md)
 - 03电场概念的引入 · [原稿](../../../%E5%8E%9F%E7%A8%BF/0ec7faa259380f08c15f6226/068053f1c5d4796d7d83a2ba6336aa64220e575735dc8698723ea8dd30a69510.md)
 - 03电阻定律 · [原稿](../../../%E5%8E%9F%E7%A8%BF/16474ab5aa00944f6d018b40/82cffa5341533b06103841364db3c9a19310a3a032b6a290e7f0ca308b89a83b.md)
-- 03瞬时量、平均量、变化量 · [原稿](../../../%E5%8E%9F%E7%A8%BF/b2022baef27a55459ca29493/ec8432f5d5dba4a8dcb19d1a01c875b4433700ce036fa53a2dacd0025307769a.md)
-- 03研究对象的选择 · [原稿](../../../%E5%8E%9F%E7%A8%BF/040871e2d50dbbf7e0bf741d/9260cfb95cb2f28237b2c55a1c1ae90e2866679524fab5b210c9960826159471.md)
-- 03磁场对运动电荷的作用——洛伦兹力 · [原稿](../../../%E5%8E%9F%E7%A8%BF/e0b2af698df4b35426a8d5d1/e73a2ada4513754812bba31f1ae3c3866b02448b53841cf73e2783a49e5a022d.md)
-- 03质心参考系 · [原稿](../../../%E5%8E%9F%E7%A8%BF/5205e5ac306af4cfd634ee32/ce83482c8ff7a22b4e885fc78715c8813199384490fa3b01644c1bbffc0bdeb1.md)
-- 03验证牛顿第二定律 · [原稿](../../../%E5%8E%9F%E7%A8%BF/6420681542f840b0e761b382/6b9c73b9bc53b17cef1bb8f68b88ce27aebacefe126e7a8ded828a9709d547a7.md)
-- 04光的偏振 · [原稿](../../../%E5%8E%9F%E7%A8%BF/d9044a4af5ee15a5ff6f8bbc/13e0464adf0ea35ce9d7b9bf399c3e6b4f577089d2d069e85ef3cd4691569ca5.md)
-- 04光的反射 · [原稿](../../../%E5%8E%9F%E7%A8%BF/b66efffe18170a816550dade/d8f89e2f2658aafea7f85ff886f1d1adf839c5b615825d190ad6fa082965f724.md)
-- 04功能关系 · [原稿](../../../%E5%8E%9F%E7%A8%BF/2c592cb38170b8d72caa4729/1f27577ca5af3064d93e0ed1af8b840bb5e3cbf6f024ee6963e0141952610c3c.md)
-- 04动量守恒定律 · [原稿](../../../%E5%8E%9F%E7%A8%BF/86e5378e177012b51f0446e6/6e535deed7c293d4dc8a6a5b3779adc8513ba8448bfff12a35e3e6045af49eb9.md)
-- 04参考系 · [原稿](../../../%E5%8E%9F%E7%A8%BF/c92ffa69af7beb7705b41232/aad78502a378f55443ae8637288387ee8214473e29c720de7bdc8a8e15b3706d.md)
-- 04平抛运动 · [原稿](../../../%E5%8E%9F%E7%A8%BF/0f5bc31f5c5a6aca6928b838/7d82f29f5e099f0a1aad60cb0f6f0af197fa872642d5f151808e825c447aa0b6.md)
-- 04指数函数和对数函数 · [原稿](../../../%E5%8E%9F%E7%A8%BF/7443e577d4948bc1f66c2b48/0c81d096183f91cf0efa59b3de08478f1a5284f4c03b608abe52a7e2272987b5.md)
-- 04整体法和隔离法 · [原稿](../../../%E5%8E%9F%E7%A8%BF/efcacd519dc0e213205f04ba/31375a4b4da73fd243c4aa2ba26b3e80d5889216f3c45bc47946ba3d9c413c3c.md)
-- 04星球的自转 · [原稿](../../../%E5%8E%9F%E7%A8%BF/88d990a992a4e3f052f41608/56ac844e12f012d5301aa4caf752e7886cedd2470e73d11b9dd639ad32904569.md)
-- 04楞次定律 · [原稿](../../../%E5%8E%9F%E7%A8%BF/455e901831d30535434d8b64/130a5efe596586923c8232732f2ced306f5db5ca73da2e5614ef1b843743920a.md)
-- 04欧姆定律 · [原稿](../../../%E5%8E%9F%E7%A8%BF/8dfb63dedd40437a5a5958f4/06d29d993cba6a672e01b51523e59e1e6e5df914ca8e4793fb42030e3f595d49.md)
-- 04波的干涉 · [原稿](../../../%E5%8E%9F%E7%A8%BF/49f5afd3b984e480c758fd81/ab7541a6e92cb77088f62893676e5b0ef75256ae711cf4b3d95952a26f7df8ea.md)
-- 04波粒二象性 · [原稿](../../../%E5%8E%9F%E7%A8%BF/cfe61999db1012666740133a/906368703a39c813a12ef30b89b53303652832ccdf97e300990e2c9f84d077e3.md)

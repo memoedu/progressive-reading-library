@@ -1,32 +1,95 @@
 # 译文
 
-第 1 / 1 页，共 52 条来源记录。
+第 1 / 2 页，共 134 条来源记录。
 
+[下一页](2.md)
+
+
+## 80000hours.org
+
+- All the evidence-based advice we’ve found on how to be more successful in any job · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f1be546950dd60d300bbbe0/translation-6f3bfc5a55a0ff58a36cb3ecabed6794860f6b91db9282fe493b55631e4cb9b2.md)
+- Can one person make a difference? What the evidence says · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6ab61c2434bd29bcea3a2819/translation-fc74037f3c77df685d8d7a3acb60e2bd833e55ca81f48e27f5fb5e36b3f495d5.md)
+- How to make career decisions · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c156b5b82371d00a3485a7d1/translation-fda37f04a946dc8f0ec207b7d80295afab3f72313ef7df2000ab209bfa6d4a45.md)
+- How to make your career plan · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/25f753125816c8409a8e156e/translation-e40b2e0bc6b651cef1b7a593a9c577da9ab13203fdd2ac4000b9b136142ff890.md)
+- On your deathbed | 80,000 Hours · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/de30ab3f0ae6e9ccce8f733d/translation-af3ecffb138ddc5ce5fd31f1faf3d92f5a4d3bfdb3dd90528e710109d04b445c.md)
+- When should you settle in your career? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f6c17c64bd75e4b74301a603/translation-50a31f13de9f2bfa89669bc49ded6cbcb6759e0a85bc4a94ead47d4ea42c0bf2.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f6c17c64bd75e4b74301a603/translation-c796c44281da327b7374cbf83fac556e40e0fe37c077e8399d6c5fdfb8a2b648.md)
+- Which jobs best advance your career? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3ef7ef223b8c154b4fda80be/translation-c54de8b0ce98547df51ef18de2f3e5bc386874ebe9605ec0e5810473cd16a7fb.md)
+- You have 80,000 hours in your career. Here’s how to make the most of them. · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/translation-8a5d73a544d9f71dd638b78efa5e504ede87e93b792f27e953b20e04d41b8412.md)
 
 ## danluu.com
 
 - 95%-ile isn't that good · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f89f36fbc15c40f5f51a59d6/translation-e7bbd2f7b98be10ff05e0fbc45c03cad863868b0d1c0c545dfcd263ec4ed7a98.md)
+- A defense of boring languages · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5503203bdf4abbc515bcaf8a/translation-0b5a8ff325429c266469ef1cbb7145b6bd173557714afb5b3cbc34d58c1b969c.md)
+- A review of the Julia language · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/56fac398b6750e9fd991d450/translation-6929d66f39e27d0847a46c5d628636b55f25f442027e1392cfab237fafef1dc2.md)
+- Advantages of monorepos · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/99c353aa51a2b82fddc1c8a5/translation-32baa352f85bd4fc3d0061973991a1766778f4e17e75f4a64da039792579f35e.md)
+- AI doesn't have to be very good to displace humans · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8804de9ff40178d3627828ef/translation-af008a4f3d346e21850b6845e559164d4b7ff8972cdaf9bcbf35f53046101038.md)
+- Assembly v. intrinsics · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3e62db7b686852cff0a7e38f/translation-5b567813d298cee3d76864c9bbb78c6539b7ce87685bc7695d0394fd131c76cd.md)
+- Big companies v. startups · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6aa88e136ddc118cb854d3eb/translation-fc5577ec3162257305447869838d8daa118fb9383152c9c08d74d879997c1ec4.md)
+- Blog monetization · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7f72b3d4cee7a9bbc53ae44d/translation-819fd7faaeb133215bbbcf2c4c62e627eab133de89b6ddb523a7f0d7fdf144ff.md)
 - Branch prediction · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/073c35b5487e3b05fd4bf4d5/translation-76373ddc72b150cc5e58231f46102008e161c3a07f5c2c1b0333439af0426bba.md)
+- Caches: LRU v. random · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/98e355e6af0819b00f493ef1/translation-d0c27ccc2b53aeaf75de991d01782414423927a53035f03ec34cf1957aa09545.md)
+- CLWB and PCOMMIT · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8eeae611b99b72132aa76f32/translation-a6df2c80ce579a48a8dfd9b646a93f2dbbeb6f132d738608686f855507cbc46b.md)
 - Computer latency: 1977-2017 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9763788ad87d8f578a017ca0/translation-5264124246ed27983a5c066ad161967c84389a61f0efd041f7402e64535fc353.md)
+- CPU backdoors · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/93a987ae82fcb75296a4c156/translation-20a0b8c5d5e42cc01b1c108f5c1d18ee84f2a0a0f42a7a578b4ce797d2ccf15f.md)
+- Data alignment and caches · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/8d2467e3e055aa4c14852414/translation-d93de20d00369fedd7094928fe732b1612604fee8b0b5b929548f169997b3ace.md)
+- Data-driven bug finding · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ac6a0208f7467908b9e92880/translation-07284a51eec71ab291005b4a38ac880b7aee315cfc1ed210da238c282ba4f4b7.md)
+- Do programmers need math? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/1567830b8f3eb09848395089/translation-b66b8318c4c19a0ad980b4e0e343d1ab7fcbdff067dca265b4edc08665fe6dcc.md)
+- Editing binaries · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e03212dd4ec64dd0cdf458db/translation-ce991f31172415e1a3846d4de8e203aafb283e739c9421bec1c93de908b300ec.md)
 - errors on fsync are unrecovarable · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/43d2ce2f411403768e8f883f/translation-f30d6019ff5d7ef2085d448bcda0b52d3285658250e3bd7f2a145de24c765b3a.md)
+- Everything is broken · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/35cf6d6724ade98a904ad794/translation-be288f2916bb033039bc8891cfe007d6e0941c7ad514cfade051d384eae271da.md)
+- Files are hard · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c2cfb8f1e0267208a016f5ad/translation-9f8f7c8c1549c8b73036dd26fbf5d041ddb22e935f67ec194e8113e502250632.md)
+- Filesystem error handling · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/53a38f355bc6d254b04e95e7/translation-95ddb2114253cb94a4435b524f39c4a649677ecf9d0f4ab79859d3102b795f47.md)
+- Given that we spend little effort on testing, how should we test software? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0d31e2a4265aea1b8e8addb8/translation-c384ed6b144d6878147f7a68b9f6c698981a13c89fd0e814bac4d677a5a6b41d.md)
+- Goodhearting IQ, cholesterol, and tail latency · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/512e5fcfa4ca79e95300cbd9/translation-298b2043cc921db4150505f0ffd6fa7122981bea67af1f1269dea7fdf31590af.md)
 - Google SRE book · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/596bbd6052cf089668030302/translation-597cb6849fdcb157ba66826d190580edf9bb1fa506f30591989786f149b41776.md)
+- Google wage fixing, 11-CV-02509-LHK, ORDER DENYING PLAINTIFFS' MOTION FOR PRELIMINARY APPROVAL OF SETTLEMENTS WITH ADOBE, APPLE, GOOGLE, AND INTEL · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e84f19c6f3ea3fb9d6cf3974/translation-457323e9aeef803ef018713bf0dd844d7dbd8fb05fb1e1dfb134cd2060437c6b.md)
 - Hiring and the market for lemons · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/38a62c4b93d1291036b119fc/translation-ce9e132d6cf3f042d3c23ba05e4370d05bfed36e48c0cf5821a7bacf5a907dc7.md)
 - How good are decisions? Evaluating decision quality in domains where evaluation is easy · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/150ed0ab037075f632ae10b7/translation-a6c9a78709ba060d8a15cd10c3b0175a504cff691b680466019e4ddde5c44e47.md)
 - How I learned to program · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fc095e90424b67cf5b83fa7e/translation-9384c1b6a314ff4f545665dbb40f02bb3e1c5aa783d6e06496c2aecc9160bfb2.md)
+- How often is the build broken? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/32cf5729d4cda25011d19260/translation-50a8e56abc26ca2e7e6c01fe38b8a1584d48bf97c20dbd190a0eef2395531e33.md)
 - How out of date are Android devices? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7cde31d0a3e188dfe8d152ba/translation-ff2a14fc1445a8b035e3f6ddf0ad94bd4c47a57f4946e1ed137d9b1e0a521390.md)
+- How to discourage open source contributions · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3c9fa77c06fcbafbb7c7e091/translation-bcf8ae46badacbe9b4d5cd38eb220c04831d9235b70e830ef2aa19fe9dfa493c.md)
 - How web bloat impacts users with slow connections · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ad18a747b0aa666c3aeef415/translation-ef8e590359d6989c18c95ed11ca67ee3c3509f01e8b48a5bb089eb79791ac150.md)
 - I could do that in a weekend! · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/08c8f2e953cc85257b8e6b72/translation-e16848c779045258c73974b95c44e2f1beb609d4dba859e0768999135ac53ad3.md)
+- Integer overflow checking cost · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/20c5a8a0b8ba65cd864ad355/translation-12846e3fdf0a08c5fdfb3bef76d7a2d0fcc856eec354f1b43689ef554ca54e1c.md)
 - Is dev compensation bimodal? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ce1ad87ebfc956e21b65be3e/translation-308e14ff2b41619a07a0cb03f0e02bc0dfaf00278d2861ce50cb37220f9bfc80.md)
+- Keyboard latency · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/10b3d71acd1796460b4d5878/translation-5402d4250ca86116ff065123b5616955ecab2a975bb8b9e5d59a160ec9cfe672.md)
+- Literature review on the benefits of static types · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a598971a84e0cc17ef21a3b8/translation-a4f451d0d95f94333dd273215c3191cc6680c1295bbe751cffba8cf1e9bc98a1.md)
+- Markets, discrimination, and "lowering the bar" · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ac84a6e75ddda4053f2cb06a/translation-09960e4caa6a3c133145d4087e9dfefc9ebbc2db2f6eb9807e3c7f0db3c0cd64.md)
+- Normalization of deviance · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/08730f45eafbfbbe590e3b2b/translation-7d4bb002f536538bfab8b667e18b3a89e54294dd4938f1a42d5587955bc32376.md)
 - Notes on concurrency bugs · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/68707129aef93d6aece2f5e3/translation-863d05f8635865eec96ec320a51caab0d305f1ae5c0e7858c4cb9bb0dd72a14e.md)
+- PCA is not a panacea · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2ef6ad79564884fc0c0cdc1e/translation-f084de116d5122864ebd075130985d3dc6ca0f39678c93f4667b6644c7f41519.md)
 - Programming book recommendations and anti-recommendations · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/50a9515aa8e6b54e08a2fb6d/translation-5509055f2c118d9e22ce1967493ed635db12bd1b7100fb0cebab425b0e8f1b40.md)
+- Randomize HN · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9365f5b3204639779181af3f/translation-f98792427d3d25a01ed6fd24dbd4b6f109f4d30a99da92e88e3c0a20e3774d6c.md)
+- Reading citations is easier than most people think · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/27b504313e35b8ff1108f72b/translation-b9d4a42bfa05f929599aaf38d2c2917dbb34fac1126b22700cef3614aaf4e114.md)
+- Reading postmortems · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/50d27bc5292b9eda90409093/translation-50f2cc740aa88b9f36605bc260f2a5c4df464ab91d8a8f1a204efc55597537e8.md)
 - Sampling v. tracing · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9cbced45ead1f09ed7544ccc/translation-375856d5fa46e7c84512e8797fa1f6f3911c4a829ccab6071d36e60fd956452a.md)
 - Sattolo's algorithm · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/ca12da4f8b156ade2f6d5080/translation-547542cd73d9c6f463e16f244553671820303d5970228a1780092b12ff02b60d.md)
+- Slashdot and Sourceforge · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/10d1ad57fa0c1cf88396259d/translation-b4ea72c53fe84cde3e7094071b21d7a1a52d7db2a3a0ee1c58f8e44b9d2c6290.md)
+- Slowlock · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/934c0bd0607cce5619d3865a/translation-8c65777707bc25acc8d3a2fa4a1223562785c4176358bd9e8d525754d5147458.md)
 - Some programming blogs to consider reading · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d4cf735edadd4fdbf2ab02a6/translation-89f9b07d3b72fbdb85b6a9794681c65b30b08dd1207fa57ebe1666b99c943c1e.md)
+- Speeding up this site by 50x · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7b8aa90aac05e1e2ee111547/translation-522ade00a1c2dbb896a425ba3b12c37b07599201537f6ad790d2008762a60162.md)
 - Startup options v. cash · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2bea203b640b4cfe993d8447/translation-2c1a3a3082519df630e40323a27adcf3c6c17731aa9f82cd84b0eacc5a96f4f6.md)
+- Steve Yegge's prediction record · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a536620820ed19c623dde033/translation-ab2bfe1fcc1e4bc3afb93b309c916c7fad6c95b5dff384efe9e6a718c7e7ef86.md)
 - su3su2u1 physics tumblr archive · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/98c6d409c0fe9ae698f585b2/translation-b315fc4c488bd00ea37695ed227eaa20f2ec107acafb575a579e9152118edb3d.md)
+- Testing v. informal reasoning · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/db3099734bfdb7b3ba8d80d9/translation-26c96fe94ca927bf124aa7361326b8b8d0eb15443eff80b81c3c516c0fdbd3c0.md)
+- TF-IDF linux commits · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7bfe4fa4b5e233dbffbc76c5/translation-58a9ed52066b25f2aeef21814b33b3c76cbcd63348fc533083df64198eb4fe38.md)
+- That bogus gender gap article · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5286a76779331255bdf2dba5/translation-7b37383dfde571e75ab22ebcf98790805e009d84214de04e638e08c50fc227b0.md)
+- That time Oracle tried to have a professor fired for benchmarking their database · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9f5f1f5f8f11da65036058e9/translation-ec87b0b83cbf080b013b08148769246110307fd991401c9b079ccaf5ba56ad59.md)
+- The googlebot monopoly · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b4e2e9ad88b8278032ea25c4/translation-55e8e5340d4bce6079745c1682cfc099bbb5ffe1f7019137f1158ab415606e55.md)
+- The widely cited studies on mouse vs. keyboard efficiency are completely bogus · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b93dd9a7ceb5f75d7fb90b9f/translation-481501cc2c87723cf1c51fe054ac56c1f2c59d23f264080c3f26554787a3cf91.md)
 - UI backwards compatibility · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/18f894b8ed77aa8888337d8e/translation-af8eb894160b34afd0ed46db1d7db18d4c8ca4018a6cbbbf2f2b5c4acdc059c1.md)
+- Verilog Won & VHDL Lost? — You Be The Judge! · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/247b929889ef33af4f57409a/translation-20c4864da5f413590b5803c8a39231565df7101e80dc10e07bbac904f9833d0d.md)
 - We only hire the trendiest · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/2d15846a6d7471cb0a693e4f/translation-68b783d9a04a18c4dd4a8ddf1cb1c6f361f3633eda48d29202e28229ddec71fb.md)
 - We saw some really bad Intel CPU bugs in 2015 and we should expect to see more in the future · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/95344c952a4ae880bef0b7fd/translation-6a92ae59937cb9cabda29c3da1171f39c8095cae98277e7a1c3dcc523a0350d4.md)
+- We used to build steel mills near cheap power. Now that's where we build datacenters · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6891cdeb648b455a0015b4fc/translation-618130d36485e45d024beffc30ed9aba4298ac8eec67cbfa88b5daf6b9cd7ed2.md)
+- What happens when you load a URL? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3ba71e5a768ed5e065e1e058/translation-75695adb8ba2583ce49c7708e0d87f0fd7ef16fec57fe12250127a297ee304cc.md)
+- What's new in CPUs since the 80s? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/98239a62d6ecf30bceed6cd9/translation-b34c80b32fd942c3947ea33f6e26ec5e8983c83dab968fadd4d2b9f8714ac385.md)
+- What's worked in Computer Science: 1999 v. 2015 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/075ccd98f5e239f17fa4119a/translation-6b752e6124f40db1528375ad4a1031653fc912efbf4367f9645cc247af8b394d.md)
+- Why don't schools teach debugging? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6343e26583ce7a613211886f/translation-1a47bd9761e9ab70ead0c44132fe0897670afc189e74f89358ab855f52d3feaf.md)
+- Why hardware development is hard · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/aa6e8494a87ef6405b3a2bd7/translation-dff9ab90c0c1bdd974ed2f423242099449da0b9cad9cb0993354596896edb1ac.md)
+- Why Intel added cache partitioning · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/9d28ff56d0661faadae325bd/translation-0f5e48f742be691874eeed9ce955f61958e4caa2d707619460c6cdd02500b89e.md)
+- Why use ECC? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3f9afe8489ecbad122d01cea/translation-c09d07c64352c2853948c089c7a17cf90d866de0495d1e7a87cad9e5c02ac027.md)
 
 ## genius.com
 
@@ -56,25 +119,6 @@
 - I’m 30. If you feel lost in your 20s, read this. · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c93b8cb8237fe0b936458ac6/translation-336467a88f872b753ec946a3cf35b5f7e2868f643f242b58079530941d452d39.md)
 - The deep work routine that changed my life · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0b0fedbbe857d94f4836bd66/translation-3aedc5480d92299f7c5ed095a462db264cd26805904e2792db820bfea70c519c.md)
 
-## pmarchive.com
+## michaelnielsenupdates.substack.com
 
-- Pmarchive · The Moby Dick theory of big companies · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/63c602e78530236986d9457d/translation-0921e4f47189fad96b5d0c15c04eb9734085a171031214de6cfe3cec808da4cd.md)
-- Pmarchive · The only thing that matters · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0c14aba72ce536c72542e53a/translation-c788869b2f20f0d60c158b3a6975fe0a2f9e2715e40401fdcfb99f4a5af161c7.md)
-- Pmarchive · When the VCs say “no” · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/244ccd41dd31a29344e81330/translation-ede6c79c2b84d287b4d4e0e838dec6589cd34c5602fe841484a8844d29b37b8b.md)
-- Pmarchive · Why a startup’s initial business plan doesn’t matter that much · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a8610e54989aa4b3850dc0d5/translation-0d93378aaba62feda05a98625c76c21a25528f32394d48c28a5a0fbe5176ddaf.md)
-- Pmarchive · “But I don’t know any VCs!” · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/e048d1caa1b7bf4f52450234/translation-640565f41135efc91a0249f598dd96b5bcf8816b93f1fe2980ae3b7938966984.md)
-
-## radimentary.wordpress.com
-
-- Where do your eyes go · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/73d060a34f233e854fbb4d74/translation-0f4f2062124011e0f629830e323226f09e37cc61fa581951b8a35a668ce62b55.md)
-
-## www.bilibili.com
-
-- 复分析的本质 - 1 为何学习复分析？ · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/519e28525dac1d36fc8d9e84/translation-85c21de07cc1bb7af83bc8ebbbbe07d502ccfe04a68037da3212a8be00ff8960.md)
-- 复分析的本质 - 2 何谓复数？｜What are complex numbers? | Essence of complex analysis #2 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d714291becdd8ec502a6e93e/translation-250eb7b2efb248c8c4ae9dd4d9bc20561d3f331fa3c34c66858065f84f00672a.md)
-- 复积分、柯西定理与留数定理 － 复分析精髓 #6 - Mathemaniac · P1 英语原声 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7b3895cdb30ee7924e44dbe1/translation-9f613744b59989dc0eb818ee65385a726ccd00dfae7b2a1bf341464231bd2b1b.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7b3895cdb30ee7924e44dbe1/translation-4ec7aa2c8abac444727866d6ebd04c464fc0d4db98a28cf8a5fef2e726d1e920.md)
-
-## www.youtube.com
-
-- Failure Modes in Teaching | Math Academy Podcast #8, Part 2 · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d8233dfbd37dec109ef2126f/translation-f9bda95e600d4b8db33b6491f56889cc891647e2f870bc9d2c137b71d3c7b5a3.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d8233dfbd37dec109ef2126f/translation-8dbb831e8de463cdc1b0a9203763caff1a0c514f34f853b12ba22d1eb42080bf.md)
-- Masters vs. Slaves | Nietzsche's Genealogy of Morality Explained · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0c77c5b44010dd4d435401c7/translation-22f3f0651c73b674107901880488a5cb8ac5d5661d4763a69ab038025669b6f6.md)
+- Conversation with Joe Carlsmith on deep atheism, death, and sincereity · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/23329c1ebdbef1083dcef99d/translation-26bd8c54ac854f51aa7730c962b430b22ac244f5d41c1f4330f53e4983ffb267.md)

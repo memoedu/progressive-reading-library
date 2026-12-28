@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 135 条来源记录。
+第 1 / 2 页，共 136 条来源记录。
 
 [下一页](2.md)
 
@@ -15,6 +15,10 @@
 - When should you settle in your career? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f6c17c64bd75e4b74301a603/translation-50a31f13de9f2bfa89669bc49ded6cbcb6759e0a85bc4a94ead47d4ea42c0bf2.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f6c17c64bd75e4b74301a603/translation-c796c44281da327b7374cbf83fac556e40e0fe37c077e8399d6c5fdfb8a2b648.md)
 - Which jobs best advance your career? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3ef7ef223b8c154b4fda80be/translation-c54de8b0ce98547df51ef18de2f3e5bc386874ebe9605ec0e5810473cd16a7fb.md)
 - You have 80,000 hours in your career. Here’s how to make the most of them. · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/translation-8a5d73a544d9f71dd638b78efa5e504ede87e93b792f27e953b20e04d41b8412.md)
+
+## alexvermeer.com
+
+- How to Get Motivated: A Guide for Defeating Procrastination · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f5a3526e49d47f75e9d74f5b/translation-1545be694cb889123c3317f6067777cfb2a98acc0f3cecb7305d7f7d2d57c850.md)
 
 ## danluu.com
 
@@ -118,4 +122,3 @@
 ## letters.thedankoe.com
 
 - I’m 30. If you feel lost in your 20s, read this. · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c93b8cb8237fe0b936458ac6/translation-336467a88f872b753ec946a3cf35b5f7e2868f643f242b58079530941d452d39.md)
-- The deep work routine that changed my life · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0b0fedbbe857d94f4836bd66/translation-3aedc5480d92299f7c5ed095a462db264cd26805904e2792db820bfea70c519c.md)

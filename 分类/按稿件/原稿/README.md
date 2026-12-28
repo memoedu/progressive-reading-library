@@ -1,6 +1,6 @@
 # 原稿
 
-第 1 / 69 页，共 6,801 条来源记录。
+第 1 / 69 页，共 6,805 条来源记录。
 
 [下一页](2.md)
 
@@ -33,6 +33,8 @@
 ## alexvermeer.com
 
 - How to Generally Reduce Procrastination · [原稿](../../../%E5%8E%9F%E7%A8%BF/86156bbeb1ed6ff6720c3069/43ee97662153822cbf2338e10e79345e1eacaa2a5a43ca96e0c1ac58058f8a36.md)
+- How to Get Motivated: A Guide for Defeating Procrastination · [原稿](../../../%E5%8E%9F%E7%A8%BF/f5a3526e49d47f75e9d74f5b/059168f6c84d37f16660387751b020a12fe302a250895baee144b996ac57ac52.md)
+- How to Stop Procrastinating Right Now · [原稿](../../../%E5%8E%9F%E7%A8%BF/aac553b5025359302c9c21d1/ec54828d7527c7dd7407310c5665b499f4788d567892064a8425f868b00f36b0.md)
 
 ## api.github.com
 
@@ -123,5 +125,3 @@
 - 03斜面 · [原稿](../../../%E5%8E%9F%E7%A8%BF/cf1b170ecffc419065a2e4b1/ab62760ddb65b14fbbc1f00348ebf26eec4130ebf699bf5d8402bd983be00002.md)
 - 03法拉第电磁感应定律 · [原稿](../../../%E5%8E%9F%E7%A8%BF/d179b106f76fd94a3131c04b/04d5fc7f0c5a2cb0f1a52af7d253835ac6fc4ac493a6191b473729279db55797.md)
 - 03波的叠加 · [原稿](../../../%E5%8E%9F%E7%A8%BF/957ebc1a39b1c9a000e6be47/36981cb5fca7c66d396bf3533242471282fc1e6299e8b033ab3d4d9aefdffe72.md)
-- 03测量定值电阻的阻值 · [原稿](../../../%E5%8E%9F%E7%A8%BF/4341c1e68e4277d3ca158ed8/c511880509ea67f6d7e575a18c69f41a4b9481e52d54c5602868f2eb05e69316.md)
-- 03电场概念的引入 · [原稿](../../../%E5%8E%9F%E7%A8%BF/0ec7faa259380f08c15f6226/068053f1c5d4796d7d83a2ba6336aa64220e575735dc8698723ea8dd30a69510.md)

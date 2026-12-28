@@ -1,6 +1,6 @@
 # 加工稿
 
-第 1 / 24 页，共 2,312 条来源记录。
+第 1 / 24 页，共 2,315 条来源记录。
 
 [下一页](2.md)
 
@@ -28,7 +28,9 @@
 
 ## alexvermeer.com
 
+- How to Generally Reduce Procrastination · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/86156bbeb1ed6ff6720c3069/reading-ebff4cab6fbfc4238c68a774b8e8b82abc3bb9a092b469d7073d884897fe00f9.md)
 - How to Get Motivated: A Guide for Defeating Procrastination · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f5a3526e49d47f75e9d74f5b/reading-687ceada0264e1b5a7ed316c14355a30f83e0137c247171d2099bd6963ca76b3.md)
+- How to Stop Procrastinating Right Now · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/aac553b5025359302c9c21d1/reading-00b30bd53a8a37d4bca6d74e4da496e843d2dfaf95b825a8d98138e978dbe4a7.md)
 
 ## api.github.com
 
@@ -117,5 +119,3 @@
 - 03波的叠加 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/957ebc1a39b1c9a000e6be47/reading-9d1fbac8cb9dcf57306e79b1970fc8781c3e08a37c1270e49d5271ad0465aba0.md)
 - 03测量定值电阻的阻值 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/4341c1e68e4277d3ca158ed8/reading-7e8e0fbd0aab2ce06d9d613fcb80e6a58962da7cca9cd2ce10f70d715a2e7fad.md)
 - 03电场概念的引入 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0ec7faa259380f08c15f6226/reading-c4df51ba29100032f418e205cc9bb032976be99b5ed2affdf3c2c4d9af9b6941.md)
-- 03电阻定律 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/16474ab5aa00944f6d018b40/reading-28900148355fada95c389e151c42d8d32c73f16a0de64e5074cfbc9cb1ee7f6e.md)
-- 03瞬时量、平均量、变化量 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b2022baef27a55459ca29493/reading-90c5c8d08509946580cf635d2789fa158aae6ff4d684e65422e41bf1207115aa.md)

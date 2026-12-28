@@ -1,6 +1,6 @@
 # 加工稿
 
-第 1 / 24 页，共 2,309 条来源记录。
+第 1 / 24 页，共 2,310 条来源记录。
 
 [下一页](2.md)
 
@@ -25,6 +25,10 @@
 - Which jobs best advance your career? · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3ef7ef223b8c154b4fda80be/reading-cf8a5bfe0d9c8d8b799fa00ae90cd42d28d2015d9f10b6506c511d43f1a58e45.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3ef7ef223b8c154b4fda80be/reading-f49a0b32578cc24118df17610b144a3183e2807fd237a36e38f42a6753771d90.md)
 - Which skills will be most valuable in the future? · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/a1f1fd936534820635546e45/reading-13aa41097d146af7061213d02ea7190d080a7e01ae3333da98661b1476119bf0.md)
 - You have 80,000 hours in your career. Here’s how to make the most of them. · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/reading-92c441fa88e198e364c1c08342955c41e60dae29c0d98f4f421c6bd820e80e8d.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/fa4d6e4ee38787e3e5394af6/reading-7090719c59759b5e03120d474f253a7140dcac217db58b95bc8f8462ddee5d58.md)
+
+## alexvermeer.com
+
+- How to Get Motivated: A Guide for Defeating Procrastination · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f5a3526e49d47f75e9d74f5b/reading-687ceada0264e1b5a7ed316c14355a30f83e0137c247171d2099bd6963ca76b3.md)
 
 ## api.github.com
 
@@ -115,4 +119,3 @@
 - 03电场概念的引入 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0ec7faa259380f08c15f6226/reading-c4df51ba29100032f418e205cc9bb032976be99b5ed2affdf3c2c4d9af9b6941.md)
 - 03电阻定律 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/16474ab5aa00944f6d018b40/reading-28900148355fada95c389e151c42d8d32c73f16a0de64e5074cfbc9cb1ee7f6e.md)
 - 03瞬时量、平均量、变化量 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/b2022baef27a55459ca29493/reading-90c5c8d08509946580cf635d2789fa158aae6ff4d684e65422e41bf1207115aa.md)
-- 03研究对象的选择 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/040871e2d50dbbf7e0bf741d/reading-4c06aac70c58ebf6f65078294a10f8917fbe8aca704e11421ec264909eb5cc22.md)

@@ -1,6 +1,6 @@
 # 网页文章
 
-第 1 / 39 页，共 3,839 条来源记录。
+第 1 / 39 页，共 3,840 条来源记录。
 
 [下一页](2.md)
 
@@ -29,6 +29,10 @@
 ## a16z.com
 
 - AI 为什么会拯救世界 · [原稿](../../../AI%20and%20future/AI%20%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%9A%E6%8B%AF%E6%95%91%E4%B8%96%E7%95%8C.md)
+
+## alexvermeer.com
+
+- How to Generally Reduce Procrastination · [原稿](../../../%E5%8E%9F%E7%A8%BF/86156bbeb1ed6ff6720c3069/43ee97662153822cbf2338e10e79345e1eacaa2a5a43ca96e0c1ac58058f8a36.md)
 
 ## blog.alexewerlof.com
 
@@ -127,4 +131,3 @@
 - CMU11-785 · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/CMU11-785.md)
 - CMU11-785.en · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/CMU11-785.en.md)
 - CMU11-868 · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/CMU11-868.md)
-- CMU11-868.en · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/CMU11-868.en.md)

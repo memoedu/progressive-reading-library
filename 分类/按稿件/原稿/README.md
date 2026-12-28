@@ -1,6 +1,6 @@
 # 原稿
 
-第 1 / 68 页，共 6,800 条来源记录。
+第 1 / 69 页，共 6,801 条来源记录。
 
 [下一页](2.md)
 
@@ -29,6 +29,10 @@
 ## a16z.com
 
 - AI 为什么会拯救世界 · [原稿](../../../AI%20and%20future/AI%20%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%9A%E6%8B%AF%E6%95%91%E4%B8%96%E7%95%8C.md)
+
+## alexvermeer.com
+
+- How to Generally Reduce Procrastination · [原稿](../../../%E5%8E%9F%E7%A8%BF/86156bbeb1ed6ff6720c3069/43ee97662153822cbf2338e10e79345e1eacaa2a5a43ca96e0c1ac58058f8a36.md)
 
 ## api.github.com
 
@@ -121,4 +125,3 @@
 - 03波的叠加 · [原稿](../../../%E5%8E%9F%E7%A8%BF/957ebc1a39b1c9a000e6be47/36981cb5fca7c66d396bf3533242471282fc1e6299e8b033ab3d4d9aefdffe72.md)
 - 03测量定值电阻的阻值 · [原稿](../../../%E5%8E%9F%E7%A8%BF/4341c1e68e4277d3ca158ed8/c511880509ea67f6d7e575a18c69f41a4b9481e52d54c5602868f2eb05e69316.md)
 - 03电场概念的引入 · [原稿](../../../%E5%8E%9F%E7%A8%BF/0ec7faa259380f08c15f6226/068053f1c5d4796d7d83a2ba6336aa64220e575735dc8698723ea8dd30a69510.md)
-- 03电阻定律 · [原稿](../../../%E5%8E%9F%E7%A8%BF/16474ab5aa00944f6d018b40/82cffa5341533b06103841364db3c9a19310a3a032b6a290e7f0ca308b89a83b.md)

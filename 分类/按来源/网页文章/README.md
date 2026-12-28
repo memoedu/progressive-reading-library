@@ -1,6 +1,6 @@
 # 网页文章
 
-第 1 / 39 页，共 3,840 条来源记录。
+第 1 / 39 页，共 3,844 条来源记录。
 
 [下一页](2.md)
 
@@ -33,6 +33,8 @@
 ## alexvermeer.com
 
 - How to Generally Reduce Procrastination · [原稿](../../../%E5%8E%9F%E7%A8%BF/86156bbeb1ed6ff6720c3069/43ee97662153822cbf2338e10e79345e1eacaa2a5a43ca96e0c1ac58058f8a36.md)
+- How to Get Motivated: A Guide for Defeating Procrastination · [原稿](../../../%E5%8E%9F%E7%A8%BF/f5a3526e49d47f75e9d74f5b/059168f6c84d37f16660387751b020a12fe302a250895baee144b996ac57ac52.md)
+- How to Stop Procrastinating Right Now · [原稿](../../../%E5%8E%9F%E7%A8%BF/aac553b5025359302c9c21d1/ec54828d7527c7dd7407310c5665b499f4788d567892064a8425f868b00f36b0.md)
 
 ## blog.alexewerlof.com
 
@@ -129,5 +131,3 @@
 - CMU11-711 · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/CMU11-711.md)
 - CMU11-711.en · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/CMU11-711.en.md)
 - CMU11-785 · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/CMU11-785.md)
-- CMU11-785.en · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/CMU11-785.en.md)
-- CMU11-868 · [原稿](../../../csdiy-full/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/CMU11-868.md)

@@ -32,9 +32,9 @@
 
 ## alexvermeer.com
 
-- How to Generally Reduce Procrastination · [原稿](../../../%E5%8E%9F%E7%A8%BF/86156bbeb1ed6ff6720c3069/43ee97662153822cbf2338e10e79345e1eacaa2a5a43ca96e0c1ac58058f8a36.md)
+- How to Generally Reduce Procrastination · [原稿](../../../%E5%8E%9F%E7%A8%BF/86156bbeb1ed6ff6720c3069/43ee97662153822cbf2338e10e79345e1eacaa2a5a43ca96e0c1ac58058f8a36.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/86156bbeb1ed6ff6720c3069/reading-ebff4cab6fbfc4238c68a774b8e8b82abc3bb9a092b469d7073d884897fe00f9.md)
 - How to Get Motivated: A Guide for Defeating Procrastination · [原稿](../../../%E5%8E%9F%E7%A8%BF/f5a3526e49d47f75e9d74f5b/059168f6c84d37f16660387751b020a12fe302a250895baee144b996ac57ac52.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f5a3526e49d47f75e9d74f5b/reading-687ceada0264e1b5a7ed316c14355a30f83e0137c247171d2099bd6963ca76b3.md) · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f5a3526e49d47f75e9d74f5b/translation-1545be694cb889123c3317f6067777cfb2a98acc0f3cecb7305d7f7d2d57c850.md)
-- How to Stop Procrastinating Right Now · [原稿](../../../%E5%8E%9F%E7%A8%BF/aac553b5025359302c9c21d1/ec54828d7527c7dd7407310c5665b499f4788d567892064a8425f868b00f36b0.md)
+- How to Stop Procrastinating Right Now · [原稿](../../../%E5%8E%9F%E7%A8%BF/aac553b5025359302c9c21d1/ec54828d7527c7dd7407310c5665b499f4788d567892064a8425f868b00f36b0.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/aac553b5025359302c9c21d1/reading-00b30bd53a8a37d4bca6d74e4da496e843d2dfaf95b825a8d98138e978dbe4a7.md)
 
 ## blog.alexewerlof.com
 

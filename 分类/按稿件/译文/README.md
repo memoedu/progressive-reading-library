@@ -1,6 +1,6 @@
 # 译文
 
-第 1 / 2 页，共 138 条来源记录。
+第 1 / 2 页，共 139 条来源记录。
 
 [下一页](2.md)
 
@@ -19,6 +19,10 @@
 ## alexvermeer.com
 
 - How to Get Motivated: A Guide for Defeating Procrastination · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/f5a3526e49d47f75e9d74f5b/translation-1545be694cb889123c3317f6067777cfb2a98acc0f3cecb7305d7f7d2d57c850.md)
+
+## api.github.com
+
+- Making Beliefs Pay Rent (in Anticipated Experiences) — LessWrong · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5e6f7db5bbf4ce68419cdec1/translation-75d7c8352e32193a87f731ff41f7965e1d7d6da42594463e83a9948a7a610738.md)
 
 ## danluu.com
 
@@ -118,7 +122,3 @@
 ## justinmath.com
 
 - What Comes After the Riemann Hypothesis? · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/838d3b3eed4edd84877b153d/translation-f87a6a1e90174420e4558af6baf900b5aae21841b3fe88746a28a814f657fc0c.md)
-
-## letters.thedankoe.com
-
-- I’m 30. If you feel lost in your 20s, read this. · [译文](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/c93b8cb8237fe0b936458ac6/translation-336467a88f872b753ec946a3cf35b5f7e2868f643f242b58079530941d452d39.md)

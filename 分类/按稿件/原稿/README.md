@@ -1,6 +1,6 @@
 # 原稿
 
-第 1 / 69 页，共 6,808 条来源记录。
+第 1 / 69 页，共 6,815 条来源记录。
 
 [下一页](2.md)
 
@@ -38,6 +38,7 @@
 
 ## api.github.com
 
+- Making Beliefs Pay Rent (in Anticipated Experiences) — LessWrong · [原稿](../../../%E5%8E%9F%E7%A8%BF/5e6f7db5bbf4ce68419cdec1/361e9a5bae7d54b01e9892b69c23be830a96393245be3aef5ebd1d8cf0808f40.md)
 - 第一章 公式 · [原稿](../../../%E5%8E%9F%E7%A8%BF/3016ac97a0b962273fcd5d1b/f427d840ddf79ecabf6c47a9d8ff7fde0edac7526af82742d9f274389cb658a0.md)
 - 第一章 公式 · [原稿](../../../%E5%8E%9F%E7%A8%BF/6a05f5cf59fdf8f3ef1ab70e/1236d80d132ebbf411f9df55e7ac3d262ce99889b1aad84ace0a3452e961b433.md)
 - 第一章 学习 · [原稿](../../../%E5%8E%9F%E7%A8%BF/7fe922aadb4651e6f8c8a028/df5c13c596ec306315e47c4e24d2ce30d0e6f53af69eb960cb8b1eefc5c85963.md)
@@ -124,4 +125,3 @@
 - 03抛体运动 · [原稿](../../../%E5%8E%9F%E7%A8%BF/375850fe11007271c528acb8/26b4fe3af5af2e8987478546ee58a45bfd52ea230e08c61042941fa257219b48.md)
 - 03斜面 · [原稿](../../../%E5%8E%9F%E7%A8%BF/cf1b170ecffc419065a2e4b1/ab62760ddb65b14fbbc1f00348ebf26eec4130ebf699bf5d8402bd983be00002.md)
 - 03法拉第电磁感应定律 · [原稿](../../../%E5%8E%9F%E7%A8%BF/d179b106f76fd94a3131c04b/04d5fc7f0c5a2cb0f1a52af7d253835ac6fc4ac493a6191b473729279db55797.md)
-- 03波的叠加 · [原稿](../../../%E5%8E%9F%E7%A8%BF/957ebc1a39b1c9a000e6be47/36981cb5fca7c66d396bf3533242471282fc1e6299e8b033ab3d4d9aefdffe72.md)

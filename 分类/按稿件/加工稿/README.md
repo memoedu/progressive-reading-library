@@ -1,6 +1,6 @@
 # 加工稿
 
-第 1 / 24 页，共 2,317 条来源记录。
+第 1 / 24 页，共 2,318 条来源记录。
 
 [下一页](2.md)
 
@@ -34,6 +34,7 @@
 
 ## api.github.com
 
+- Making Beliefs Pay Rent (in Anticipated Experiences) — LessWrong · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5e6f7db5bbf4ce68419cdec1/reading-050de4827bf63420ca1954b819af442b971caf92ecf6dd20c56ce2b8455d1b7e.md)
 - 第一章 公式 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3016ac97a0b962273fcd5d1b/reading-03dc0934c55de6baeab0749a30fcc2826096a71a2c1606f7a48f94e8a4bf01b3.md)
 - 第一章 公式 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6a05f5cf59fdf8f3ef1ab70e/reading-18637eed846e5946f2218682d8997d8300bef261a90f8928e920e4ec2a3b6d12.md)
 - 第一章 学习 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7fe922aadb4651e6f8c8a028/reading-721eb2ac59ab05c465d2de860b1a802d3ee12eacfd4fbe0101ee6fea03380c7c.md)
@@ -118,4 +119,3 @@
 - 03法拉第电磁感应定律 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/d179b106f76fd94a3131c04b/reading-9723371115a49b72f5e2bd9e421c1fb7b287d76ea07205fad50cc07f8494f023.md)
 - 03波的叠加 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/957ebc1a39b1c9a000e6be47/reading-9d1fbac8cb9dcf57306e79b1970fc8781c3e08a37c1270e49d5271ad0465aba0.md)
 - 03测量定值电阻的阻值 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/4341c1e68e4277d3ca158ed8/reading-7e8e0fbd0aab2ce06d9d613fcb80e6a58962da7cca9cd2ce10f70d715a2e7fad.md)
-- 03电场概念的引入 · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/0ec7faa259380f08c15f6226/reading-c4df51ba29100032f418e205cc9bb032976be99b5ed2affdf3c2c4d9af9b6941.md)

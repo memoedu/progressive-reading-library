@@ -5,7 +5,7 @@
 
 ## api.github.com
 
-- Making Beliefs Pay Rent (in Anticipated Experiences) — LessWrong · [原稿](../../../%E5%8E%9F%E7%A8%BF/5e6f7db5bbf4ce68419cdec1/361e9a5bae7d54b01e9892b69c23be830a96393245be3aef5ebd1d8cf0808f40.md)
+- Making Beliefs Pay Rent (in Anticipated Experiences) — LessWrong · [原稿](../../../%E5%8E%9F%E7%A8%BF/5e6f7db5bbf4ce68419cdec1/361e9a5bae7d54b01e9892b69c23be830a96393245be3aef5ebd1d8cf0808f40.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/5e6f7db5bbf4ce68419cdec1/reading-050de4827bf63420ca1954b819af442b971caf92ecf6dd20c56ce2b8455d1b7e.md)
 - 第一章 公式 · [原稿](../../../%E5%8E%9F%E7%A8%BF/3016ac97a0b962273fcd5d1b/f427d840ddf79ecabf6c47a9d8ff7fde0edac7526af82742d9f274389cb658a0.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/3016ac97a0b962273fcd5d1b/reading-03dc0934c55de6baeab0749a30fcc2826096a71a2c1606f7a48f94e8a4bf01b3.md)
 - 第一章 公式 · [原稿](../../../%E5%8E%9F%E7%A8%BF/6a05f5cf59fdf8f3ef1ab70e/1236d80d132ebbf411f9df55e7ac3d262ce99889b1aad84ace0a3452e961b433.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/6a05f5cf59fdf8f3ef1ab70e/reading-18637eed846e5946f2218682d8997d8300bef261a90f8928e920e4ec2a3b6d12.md)
 - 第一章 学习 · [原稿](../../../%E5%8E%9F%E7%A8%BF/7fe922aadb4651e6f8c8a028/df5c13c596ec306315e47c4e24d2ce30d0e6f53af69eb960cb8b1eefc5c85963.md) · [加工稿](../../../%E5%8A%A0%E5%B7%A5%E7%89%88%E6%9C%AC/7fe922aadb4651e6f8c8a028/reading-721eb2ac59ab05c465d2de860b1a802d3ee12eacfd4fbe0101ee6fea03380c7c.md)
